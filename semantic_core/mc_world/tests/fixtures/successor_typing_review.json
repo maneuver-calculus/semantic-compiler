@@ -1,0 +1,279 @@
+{
+  "inputs": {
+    "known_prior_use": {
+      "items": [
+        {
+          "clock": [
+            {
+              "at_time": "2026-10-12T11:30:00Z",
+              "native_time": 10
+            },
+            {
+              "at_time": "2026-10-12T10:00:00Z",
+              "native_time": 5
+            }
+          ],
+          "consumption_history_complete": true,
+          "id": "urn:integration:history",
+          "kind": "state_lifecycle",
+          "orders": [
+            {
+              "before": [
+                [
+                  "urn:integration:key",
+                  "urn:integration:key2"
+                ]
+              ],
+              "ordering": "urn:integration:ordering",
+              "source": "urn:integration:source"
+            }
+          ],
+          "threadings": [
+            {
+              "at": 8,
+              "effects": [
+                {
+                  "fact": "urn:integration:fact2",
+                  "pattern": "urn:integration:different"
+                }
+              ],
+              "id": "urn:integration:laterIndependentWrite",
+              "record": "urn:integration:independentWriter",
+              "role_bindings": {
+                "urn:integration:role": "urn:integration:entity"
+              }
+            }
+          ],
+          "uses": [
+            {
+              "at": 5,
+              "fact": "urn:integration:fact",
+              "id": "urn:integration:priorUse",
+              "pattern": "urn:integration:matching",
+              "record": "urn:integration:record",
+              "role_bindings": {
+                "urn:integration:role": "urn:integration:entity"
+              }
+            }
+          ],
+          "withdrawals": []
+        },
+        {
+          "coverage_evaluations": [],
+          "id": "urn:integration:typing",
+          "kind": "typing_evaluation",
+          "library_scope": "urn:integration:library",
+          "role_bindings": {
+            "urn:integration:role": "urn:integration:entity"
+          },
+          "state_facts": [
+            "urn:integration:fact",
+            "urn:integration:fact2"
+          ],
+          "target_scope": "urn:integration:targetScope"
+        }
+      ],
+      "schema_version": "mc-ontology-inputs/1"
+    },
+    "no_prior_use": {
+      "items": [
+        {
+          "clock": [
+            {
+              "at_time": "2026-10-12T11:30:00Z",
+              "native_time": 10
+            }
+          ],
+          "consumption_history_complete": true,
+          "id": "urn:integration:history",
+          "kind": "state_lifecycle",
+          "orders": [
+            {
+              "before": [
+                [
+                  "urn:integration:key",
+                  "urn:integration:key2"
+                ]
+              ],
+              "ordering": "urn:integration:ordering",
+              "source": "urn:integration:source"
+            }
+          ],
+          "threadings": [
+            {
+              "at": 8,
+              "effects": [
+                {
+                  "fact": "urn:integration:fact2",
+                  "pattern": "urn:integration:different"
+                }
+              ],
+              "id": "urn:integration:laterIndependentWrite",
+              "record": "urn:integration:independentWriter",
+              "role_bindings": {
+                "urn:integration:role": "urn:integration:entity"
+              }
+            }
+          ],
+          "uses": [],
+          "withdrawals": []
+        },
+        {
+          "coverage_evaluations": [],
+          "id": "urn:integration:typing",
+          "kind": "typing_evaluation",
+          "library_scope": "urn:integration:library",
+          "role_bindings": {
+            "urn:integration:role": "urn:integration:entity"
+          },
+          "state_facts": [
+            "urn:integration:fact",
+            "urn:integration:fact2"
+          ],
+          "target_scope": "urn:integration:targetScope"
+        }
+      ],
+      "schema_version": "mc-ontology-inputs/1"
+    },
+    "uncertain_prior_use": {
+      "items": [
+        {
+          "clock": [
+            {
+              "at_time": "2026-10-12T11:30:00Z",
+              "native_time": 10
+            }
+          ],
+          "consumption_history_complete": true,
+          "id": "urn:integration:history",
+          "kind": "state_lifecycle",
+          "orders": [
+            {
+              "before": [
+                [
+                  "urn:integration:key",
+                  "urn:integration:key2"
+                ]
+              ],
+              "ordering": "urn:integration:ordering",
+              "source": "urn:integration:source"
+            }
+          ],
+          "threadings": [
+            {
+              "at": 8,
+              "effects": [
+                {
+                  "fact": "urn:integration:fact2",
+                  "pattern": "urn:integration:different"
+                }
+              ],
+              "id": "urn:integration:laterIndependentWrite",
+              "record": "urn:integration:independentWriter",
+              "role_bindings": {
+                "urn:integration:role": "urn:integration:entity"
+              }
+            }
+          ],
+          "uses": [
+            {
+              "at": 5,
+              "fact": "urn:integration:fact",
+              "id": "urn:integration:priorUse",
+              "pattern": "urn:integration:matching",
+              "record": "urn:integration:record",
+              "role_bindings": {
+                "urn:integration:role": "urn:integration:entity"
+              }
+            }
+          ],
+          "withdrawals": []
+        },
+        {
+          "coverage_evaluations": [],
+          "id": "urn:integration:typing",
+          "kind": "typing_evaluation",
+          "library_scope": "urn:integration:library",
+          "role_bindings": {
+            "urn:integration:role": "urn:integration:entity"
+          },
+          "state_facts": [
+            "urn:integration:fact",
+            "urn:integration:fact2"
+          ],
+          "target_scope": "urn:integration:targetScope"
+        }
+      ],
+      "schema_version": "mc-ontology-inputs/1"
+    },
+    "unordered_current_write": {
+      "items": [
+        {
+          "clock": [
+            {
+              "at_time": "2026-10-12T11:30:00Z",
+              "native_time": 10
+            }
+          ],
+          "consumption_history_complete": true,
+          "id": "urn:integration:history",
+          "kind": "state_lifecycle",
+          "orders": [],
+          "threadings": [
+            {
+              "at": 8,
+              "effects": [
+                {
+                  "fact": "urn:integration:fact2",
+                  "pattern": "urn:integration:different"
+                }
+              ],
+              "id": "urn:integration:laterIndependentWrite",
+              "record": "urn:integration:independentWriter",
+              "role_bindings": {
+                "urn:integration:role": "urn:integration:entity"
+              }
+            }
+          ],
+          "uses": [
+            {
+              "at": 5,
+              "fact": "urn:integration:fact",
+              "id": "urn:integration:priorUse",
+              "pattern": "urn:integration:matching",
+              "record": "urn:integration:record",
+              "role_bindings": {
+                "urn:integration:role": "urn:integration:entity"
+              }
+            }
+          ],
+          "withdrawals": []
+        },
+        {
+          "coverage_evaluations": [],
+          "id": "urn:integration:typing",
+          "kind": "typing_evaluation",
+          "library_scope": "urn:integration:library",
+          "role_bindings": {
+            "urn:integration:role": "urn:integration:entity"
+          },
+          "state_facts": [
+            "urn:integration:fact",
+            "urn:integration:fact2"
+          ],
+          "target_scope": "urn:integration:targetScope"
+        }
+      ],
+      "schema_version": "mc-ontology-inputs/1"
+    }
+  },
+  "source": "docs/ontology/2026-10-13/review-input/packet/evidence/repair_build_0_3/temporal",
+  "source_sha256": {
+    "known_prior_use_inputs.json": "e81ad4214352a464f27db10050848f23bdbceb338b2fcbaac6afd7adbfc2834b",
+    "no_prior_use_inputs.json": "05bcd23bba91ad3eecd165021744d43ae35282342da316d01ca38bdf0324285e",
+    "superseded_uncertainty.ttl": "2df3ef47326c812d97e66f1f32f481f5ee6d92f6edc49e81ae6f5d37b5b4e87a",
+    "uncertain_prior_use_inputs.json": "976df7403a510596eaeed57209011918c7b4b34466f53c7f5b23bc1d110d7880",
+    "unordered_current_write_inputs.json": "c6a3fd4fb2989ec882a0b1d5a03b70cb4027bc5cbec78f280d0f0bce46d64bf8"
+  },
+  "turtle": "\n@prefix mc: <https://maneuvercalculus.org/ontology/core#> .\n@prefix ex: <urn:integration:> .\nex:variable a mc:StateVariable ; mc:valueOrderKind mc:dominatesOrder ;\n    mc:originDeclaration mc:originDefender .\nex:held a mc:StateValue .\nex:other a mc:StateValue .\nex:role a mc:Role .\nex:entity a <https://maneuvercalculus.org/ontology/world/Entity> .\nex:key a mc:OrderKey ; mc:hasProvenanceKind mc:Asserted .\nex:fact a mc:ConditionState ; mc:onEntity ex:entity ; mc:onVariable ex:variable ; mc:atValue ex:held ;\n    mc:orderKey ex:key ; mc:hasProvenanceKind mc:Asserted .\nex:matching a mc:ConditionPattern ; mc:patternVariable ex:variable ;\n    mc:patternOperator mc:opEquals ; mc:patternRole ex:role ; mc:requiredValue ex:held .\nex:different a mc:ConditionPattern ; mc:patternVariable ex:variable ;\n    mc:patternOperator mc:opEquals ; mc:patternRole ex:role ; mc:requiredValue ex:other .\n\nex:key mc:drawnFromOrdering ex:ordering ; mc:writeSource ex:source ; mc:keyValue 1 .\nex:clause a mc:Clause ; mc:clausePattern ex:matching ; mc:hasProvenanceKind mc:Asserted .\nex:record a mc:ManeuverRecord ; mc:hasPreconditionClause ex:clause ; mc:hasProvenanceKind mc:Asserted .\nex:key2 a mc:OrderKey ; mc:drawnFromOrdering ex:ordering ; mc:writeSource ex:source ; mc:keyValue 2 ; mc:hasProvenanceKind mc:Asserted .\nex:fact2 a mc:ConditionState ; mc:onEntity ex:entity ; mc:onVariable ex:variable ; mc:atValue ex:other ; mc:orderKey ex:key2 ; mc:hasProvenanceKind mc:Asserted .\nex:fact mc:consumable true ;\n mc:validFrom \"2026-10-12T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n mc:validUntil \"2026-10-12T12:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .\nex:variable mc:admitsValue ex:held, ex:other .\nex:independentWriter a mc:ManeuverRecord ; mc:hasPostconditionClause ex:outClause ; mc:hasProvenanceKind mc:Asserted .\nex:outClause a mc:Clause ; mc:clausePattern ex:different ; mc:hasProvenanceKind mc:Asserted .\nex:currentTarget a mc:ManeuverRecord ; mc:hasPreconditionClause ex:targetClause ; mc:hasProvenanceKind mc:Asserted .\nex:targetClause a mc:Clause ; mc:clausePattern ex:different ; mc:hasProvenanceKind mc:Asserted .\nex:libraryMember a mc:ManeuverRecord ; mc:hasProvenanceKind mc:Asserted .\nex:library a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:libraryMember .\nex:targetScope a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:currentTarget .\nex:world_state <http://www.w3.org/2000/01/rdf-schema#seeAlso> ex:fact, ex:fact2 .\n"
+}

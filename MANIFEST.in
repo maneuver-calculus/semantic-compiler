@@ -1,0 +1,20 @@
+# Runtime data includes arbitrary extensions and content-addressed blobs.
+graft semantic_core
+graft docs
+graft reference
+graft research_alpha_full_release
+graft verification
+graft release_tests
+graft scripts
+graft provenance
+graft .github
+include .gitignore .gitattributes
+include README.md PYPI_README.md SETUP.md AUTHORING.md PUBLISHING.md
+include SOURCE_IDENTITY.md KNOWN_LIMITATIONS.md RELEASE_NOTES.md
+include LICENSE NOTICE requirements.txt MANIFEST.json CHANGES.json
+include author_case.py runtime_checks.py verify_package.py
+global-exclude __pycache__ *.py[cod] .DS_Store
+prune semantic_core/maneuver_calculus.egg-info
+prune semantic_core/mc_ontology/_legacy_v010
+prune semantic_core/mc_ontology/_legacy_v020
+prune semantic_core/mc_ontology/_legacy_v030

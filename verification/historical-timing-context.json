@@ -1,0 +1,35 @@
+{
+  "scope": "Inherited r1 timing context, not a fresh r3 result",
+  "default_checks": [
+    {
+      "check": "runtime",
+      "elapsed_seconds": 0.616
+    },
+    {
+      "check": "ordinary-examples",
+      "elapsed_seconds": 280.163
+    },
+    {
+      "check": "independent-authoring",
+      "elapsed_seconds": 23.944
+    },
+    {
+      "check": "independent-replay",
+      "elapsed_seconds": 26.108
+    }
+  ],
+  "native_group": {
+    "tests": 344,
+    "elapsed_seconds": 360.301,
+    "status": "passed",
+    "source": "Retained r1 review log"
+  },
+  "independent_review": {
+    "r2_default_minutes": 6.8,
+    "python": "3.13",
+    "platform": "Linux",
+    "source": "User-provided independent review feedback",
+    "ontology_world_previous_timeout_seconds": 1800
+  },
+  "note": "These observations motivated separating smoke from optional suites. They are not current hardware performance guarantees."
+}

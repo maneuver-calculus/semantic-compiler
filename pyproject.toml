@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maneuver-calculus"
+version = "0.1.0a2"
+description = "Maneuver Calculus research alpha: semantic compilation, maintained worlds, and research custody"
+readme = "PYPI_README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Jacob Schorr"}]
+keywords = ["maneuver-calculus", "ontology", "semantic-compiler", "research"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+dynamic = ["dependencies"]
+
+[project.urls]
+Repository = "https://github.com/maneuver-calculus/semantic-compiler"
+Issues = "https://github.com/maneuver-calculus/semantic-compiler/issues"
+
+[tool.setuptools]
+include-package-data = true
+py-modules = ["author_case"]
+
+# Keep the established import names and the existing top-level authoring runner.
+[tool.setuptools.package-dir]
+"" = "."
+mc_mvp = "semantic_core/mc_mvp"
+mc_rules_visibility = "semantic_core/mc_rules_visibility"
+mc_world = "semantic_core/mc_world"
+mc_ontology = "semantic_core/mc_ontology"
+mc_adapter = "semantic_core/mc_adapter"
+mc_practitioner = "semantic_core/mc_practitioner"
+research_swss = "semantic_core/research_swss"
+
+[tool.setuptools.packages.find]
+where = ["semantic_core"]
+include = [
+  "mc_mvp", "mc_mvp.*",
+  "mc_rules_visibility", "mc_rules_visibility.*",
+  "mc_world", "mc_world.*",
+  "mc_ontology", "mc_ontology.*",
+  "mc_adapter", "mc_adapter.*",
+  "mc_practitioner", "mc_practitioner.*",
+  "research_swss", "research_swss.*",
+]
+exclude = ["mc_ontology._legacy_v*"]
+# Research SWSS intentionally has no __init__.py.
+namespaces = true
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

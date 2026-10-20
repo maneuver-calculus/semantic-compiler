@@ -1,0 +1,133 @@
+{
+  "schema_version": "mc-ontology-inputs/1",
+  "items": [
+    {
+      "kind": "reconstruction",
+      "id": "urn:reconstruction:native:request",
+      "library_scope": "urn:reconstruction:native:library",
+      "library_revision": "native-library/1",
+      "depth_bound": 3,
+      "start_facts": [
+        "urn:reconstruction:native:start"
+      ],
+      "required_end": [
+        "urn:reconstruction:native:goal"
+      ],
+      "frame_scope": "urn:reconstruction:native:frame",
+      "role_bindings": {
+        "urn:reconstruction:native:role": "urn:reconstruction:native:entity"
+      },
+      "hard_observations": [],
+      "score_weights": {
+        "adversary_cost": -1,
+        "prior_likelihood": 1,
+        "parsimony": -1,
+        "observation_consistency": 1,
+        "fabricability": -1
+      },
+      "score_features": [
+        {
+          "sequence": [
+            "urn:reconstruction:native:direct"
+          ],
+          "features": {
+            "adversary_cost": 0,
+            "prior_likelihood": 0,
+            "parsimony": 1,
+            "observation_consistency": 0,
+            "fabricability": 0
+          }
+        },
+        {
+          "sequence": [
+            "urn:reconstruction:native:begin",
+            "urn:reconstruction:native:finish"
+          ],
+          "features": {
+            "adversary_cost": 0,
+            "prior_likelihood": 0,
+            "parsimony": 2,
+            "observation_consistency": 0,
+            "fabricability": 10
+          }
+        },
+        {
+          "sequence": [
+            "urn:reconstruction:native:begin",
+            "urn:reconstruction:native:loop",
+            "urn:reconstruction:native:finish"
+          ],
+          "features": {
+            "adversary_cost": 0,
+            "prior_likelihood": 0,
+            "parsimony": 3,
+            "observation_consistency": 0,
+            "fabricability": 1000
+          }
+        }
+      ],
+      "evidence_assessments": [
+        {
+          "evidence": "urn:reconstruction:native:highEvidence",
+          "observable": "urn:reconstruction:native:observable",
+          "classification_source": "urn:reconstruction:native:classification",
+          "fabricability": "high",
+          "robustness": "not-low"
+        },
+        {
+          "evidence": "urn:reconstruction:native:lowEvidence",
+          "observable": "urn:reconstruction:native:observable",
+          "classification_source": "urn:reconstruction:native:classification",
+          "fabricability": "not-high",
+          "robustness": "low"
+        },
+        {
+          "evidence": "urn:reconstruction:native:clearEvidence",
+          "observable": "urn:reconstruction:native:observable",
+          "classification_source": "urn:reconstruction:native:classification",
+          "fabricability": "not-high",
+          "robustness": "not-low"
+        },
+        {
+          "evidence": "urn:reconstruction:native:unrelatedEvidence",
+          "observable": "urn:reconstruction:native:observable",
+          "classification_source": "urn:reconstruction:native:classification",
+          "fabricability": "high",
+          "robustness": "low"
+        }
+      ],
+      "evidence_reliance": [
+        {
+          "sequence": [
+            "urn:reconstruction:native:direct"
+          ],
+          "evidence": [
+            "urn:reconstruction:native:highEvidence"
+          ],
+          "complete": true
+        },
+        {
+          "sequence": [
+            "urn:reconstruction:native:begin",
+            "urn:reconstruction:native:finish"
+          ],
+          "evidence": [
+            "urn:reconstruction:native:lowEvidence"
+          ],
+          "complete": true
+        },
+        {
+          "sequence": [
+            "urn:reconstruction:native:begin",
+            "urn:reconstruction:native:loop",
+            "urn:reconstruction:native:finish"
+          ],
+          "evidence": [
+            "urn:reconstruction:native:clearEvidence"
+          ],
+          "complete": true
+        }
+      ]
+    }
+  ]
+}

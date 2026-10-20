@@ -1,0 +1,119 @@
+# ============================================================================
+# r-c8-1-elimination.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation O1-C8-a · clause §11.3 (with §8.8 observability, §7.2.1 grounding)
+# Derives: mc:eliminates (mc:HardFact -> mc:Explanation) — the derived,
+#          rule-stratum elimination edge (mc.ttl:1159, mc:relationProvenance
+#          mc:Derived; "edges MUST NOT be asserted", §2.3).
+#
+# Operative sentence (byte-verbatim, §11.3):
+#   "Hard facts — present, absent, or a pinned position — eliminate every
+#   explanation inconsistent with them. An absent fact eliminates only where
+#   something could have observed it: elimination by absence MUST read the
+#   observing face’s health at the relevant time (§8.2) and an expected-
+#   observability check, and a signal missing from a face that was blind,
+#   degraded below the trigger, or never validated (§8.8) eliminates nothing.
+#   ... a spanning observable is expected whichever aligned record ran, so its
+#   absence eliminates every explanation using that core ..."
+#
+# WHAT THIS RULE AUTHORS — the elimination-by-absence rule, BOTH grounding limbs:
+#   (1) the observability GATE — an absent signal eliminates NOTHING unless the
+#       observing face is HEALTHY (mc:faceHealth in {mc:live, mc:uncertain}) AND
+#       VALIDATED (mc:validationStatus mc:validated). A blind/degraded face
+#       eliminates nothing (§11.3, §8.8); and C6 validation (RC-10, mc.ttl:1161):
+#       "a mc:validationFailed face is treated as blind, a mc:neverTested face
+#       eliminates nothing" — §11.3's "never validated ... eliminates nothing", so
+#       ONLY a mc:validated face passes the gate.
+#   (2a) SPANNING reach (unchanged) — a spanning observable's absence eliminates
+#        every explanation whose route (mc:positsManeuver -> mc:alignsToCore) uses
+#        the core the grounding is graded against (mc:gradedAgainstCore; mc.ttl:1159:
+#        "mc:spanning absence eliminates every explanation using that core").
+#   (2b) DISCRIMINATING reach (RC-11, now authored) — a discriminating observable's
+#        absence eliminates ONLY the route positing the SPECIFIC record its variation
+#        component belongs to, leaving siblings standing (mc.ttl:1159:
+#        "mc:discriminating absence eliminates only that route"). Keyed on the
+#        ratified link  grounding -mc:groundsInComponent-> variationElement
+#        <-mc:variationElement- mc:Variation -mc:variationOfRecord-> the record,
+#        with the Variation taken against the graded core (mc:variationAgainstCore).
+#        This is the §4.4.5.3 record precision over the same mc:Variation /
+#        variationElement structure r-c2-2 tiers as mc:VariationTier.
+#   The observing face is joined to the grounding by the SHARED OBSERVABLE, a fully
+#   confirmed path: ?face mc:requiresCondition/mc:conditionKeyedOn ?o and
+#   ?g mc:groundingObservable ?o (no stand-in). Reads derived inputs: mc:faceHealth
+#   (C6, R-C6-1), mc:validationStatus (C6), mc:groundingRole (C5), mc:alignsToCore
+#   (C2, R-C2-1), and the C2 mc:Variation structure (§4.4.4.1).
+#
+# HONEST SCOPE:
+#   * DISCRIMINATING reach is NOW AUTHORED (RC-11) via the ratified, Required
+#     mc:groundsInComponent (mc.ttl:1492) -> mc:variationElement (3583) ->
+#     mc:variationOfRecord (3593) link — the grounding->discriminated-record path
+#     EXISTS in the TBox; no property was invented (authorship gate honoured).
+#   * PRESENT / pinned "inconsistent-with" is a consistency check over posited
+#     state at the evidence altitude — na/W5 (§13.1), not authored here.
+#   * FLAG (occurrence-altitude, na — W5 §13.1): the substrate carries no
+#     first-class HardFact->observing-Grounding tie (mc:HardFact individuation
+#     is "na — W5", mc.ttl:3819); minting one breaches the authorship gate. This
+#     rule reads that ONE evidence tether via rdfs:seeAlso (standard RDF, no mc:
+#     mint) as a FLAGGED stand-in supplied by the fixture. CANDIDATE SPEC ITEM:
+#     a first-class evidence tie at W5.
+#
+# Provenance: mc:eliminates is a derived EDGE on a mc:relationProvenance
+# mc:Derived predicate; provenance is carried by residing in the SEPARATE
+# derived output graph (per-edge PF is not part of the ruled idiom). §2.3: this
+# edge is DERIVED, never written into mc.ttl.
+# ============================================================================
+PREFIX mc:   <https://maneuvercalculus.org/ontology/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?hf mc:eliminates ?e .
+}
+WHERE {
+  # -- the absent hard fact and the grounding it is a silence of --------------
+  ?hf a mc:HardFact ;
+      mc:hardFactKind mc:factAbsent ;
+      rdfs:seeAlso ?g .                        # [W5-FLAG] evidence tie: absence-at-grounding
+  ?g  a mc:Grounding ;                          # role (spanning|discriminating) is
+      mc:gradedAgainstCore   ?core ;           # matched per-branch below via a triple
+      mc:groundingObservable ?o .              # pattern (not an outer-var FILTER — that
+                                               # would be unbound inside the UNION branch)
+
+  # -- observability GATE via the SHARED OBSERVABLE (confirmed join path) ------
+  # the face keying a condition on ?o is the face that would have observed it.
+  ?face a mc:DetectionFace ;
+        mc:requiresCondition ?fc .
+  ?fc   mc:conditionKeyedOn ?o .
+
+  # health gate (R-C6-1): live/uncertain, else a blind/degraded face eliminates nothing
+  ?hfact a mc:HealthFact ;
+         mc:healthOfFace ?face ;
+         mc:faceHealth   ?h .
+  FILTER( ?h = mc:live || ?h = mc:uncertain )
+
+  # validation gate (RC-10; mc.ttl:1161 — validationFailed treated as blind,
+  # neverTested eliminates nothing; §11.3 "never validated ... eliminates nothing"):
+  # the observing face MUST be mc:validated.
+  ?face mc:validationStatus mc:validated .
+
+  # -- reach: SPANNING (unchanged) or DISCRIMINATING (RC-11) ------------------
+  ?e a mc:Explanation ;
+     mc:positsManeuver ?r .
+  {
+    # SPANNING: a spanning observable's absence eliminates EVERY explanation whose
+    # route (positsManeuver -> alignsToCore) uses the graded core.
+    ?g mc:groundingRole mc:spanning .
+    ?r mc:alignsToCore ?core .
+  }
+  UNION
+  {
+    # DISCRIMINATING (RC-11): eliminate ONLY the route positing the SPECIFIC record
+    # the grounding's variation component belongs to (siblings survive). The
+    # Variation is taken against the graded core.
+    ?g mc:groundingRole mc:discriminating .
+    ?g mc:groundsInComponent ?comp .
+    ?v a mc:Variation ;
+       mc:variationElement     ?comp ;
+       mc:variationAgainstCore ?core ;
+       mc:variationOfRecord    ?r .
+  }
+}

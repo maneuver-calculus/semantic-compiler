@@ -1,0 +1,76 @@
+{
+  "nomination_policy": "complete-source-paragraphs/2",
+  "publication_derivation": {
+    "catalog_sha256": "cfb4d9edc3b9cabd409b7c361baa890d5cd452975828493fd97bc950c88ea287",
+    "kind": "generated_from_synthetic_inputs",
+    "nomination_policy": "complete-source-paragraphs/2",
+    "notice": "Generated through fresh ingestion; exact paragraph anchors remain candidates only."
+  },
+  "source_mapping_coverage": [
+    {
+      "concept_ids": [
+        "concept:identity",
+        "concept:state-time",
+        "concept:evidence",
+        "concept:task-representation",
+        "concept:compilation",
+        "concept:governance"
+      ],
+      "path": "README.md",
+      "reason": "At least one complete exact paragraph is an organizational candidate; not comprehensive semantic mapping.",
+      "repository_id": "repository:df9e6c4dab0dc5c5c51ce48d",
+      "source_id": "source:b7f8072c6994b6731f41be60",
+      "state": "candidate_mapped"
+    },
+    {
+      "concept_ids": [],
+      "path": "example.json",
+      "reason": "No complete prose paragraph qualifies under the bounded lexical policy; no semantic extraction of code, JSON or HTML.",
+      "repository_id": "repository:df9e6c4dab0dc5c5c51ce48d",
+      "source_id": "source:2fe6d5bdb03f16e8070639c7",
+      "state": "captured_unplaced"
+    },
+    {
+      "concept_ids": [
+        "concept:state-time",
+        "concept:evidence",
+        "concept:task-representation",
+        "concept:compilation",
+        "concept:governance"
+      ],
+      "path": "README.md",
+      "reason": "At least one complete exact paragraph is an organizational candidate; not comprehensive semantic mapping.",
+      "repository_id": "repository:a011a7ee6f0715d93132e6ca",
+      "source_id": "source:29bdda51ee46671d7b6e7baa",
+      "state": "candidate_mapped"
+    },
+    {
+      "concept_ids": [
+        "concept:identity",
+        "concept:state-time",
+        "concept:task-representation",
+        "concept:governance"
+      ],
+      "path": "README.md",
+      "reason": "At least one complete exact paragraph is an organizational candidate; not comprehensive semantic mapping.",
+      "repository_id": "repository:c6f12a2a5c8685184ef63bd8",
+      "source_id": "source:eec00a418e2fee5b653e9ec7",
+      "state": "candidate_mapped"
+    },
+    {
+      "concept_ids": [
+        "concept:identity",
+        "concept:state-time",
+        "concept:evidence",
+        "concept:task-representation",
+        "concept:compilation",
+        "concept:governance"
+      ],
+      "path": "README.md",
+      "reason": "Shared candidate reading with distinct exact source occurrence and context; no additional independent warrant.",
+      "repository_id": "repository:ea9f58341cf77a0c9d0a5b02",
+      "source_id": "source:199693c65043bcc4d1417aa3",
+      "state": "literal_occurrence_linked"
+    }
+  ]
+}

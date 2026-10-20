@@ -1,0 +1,25 @@
+@prefix x: <urn:occurrence:test:> .
+@prefix o: <https://maneuvercalculus.org/ontology/runtime/> .
+@prefix s: <https://maneuvercalculus.org/ontology/state/> .
+@prefix m: <https://maneuvercalculus.org/ontology/maneuver/> .
+@prefix w: <https://maneuvercalculus.org/ontology/world/> .
+@prefix e: <https://maneuvercalculus.org/ontology/evidence/> .
+@prefix p: <https://maneuvercalculus.org/ontology/provenance/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+x:entity a w:Entity . x:role a s:Role . x:value a s:Value .
+x:variable a s:Variable ; s:variable.order_kind s:order.kind.dominates ; s:variable.origin s:origin.neither ; s:variable.admits_value x:value .
+x:pattern a s:ConditionPattern ; s:pattern.role x:role ; s:pattern.variable x:variable ; s:pattern.operator s:operator.equals ; s:pattern.required_value x:value .
+x:clause a s:clause.Clause ; s:clause.pattern x:pattern ; p:kind p:kind.asserted .
+x:supplier a m:Record ; m:record.postcondition_clause x:clause ; p:kind p:kind.asserted .
+x:consumer a m:Record ; m:record.precondition_clause x:clause ; p:kind p:kind.asserted .
+x:variant a m:ImplementationVariant ; p:kind p:kind.asserted .
+x:fact a s:ConditionState ; s:condition.entity x:entity ; s:condition.variable x:variable ; s:condition.value x:value ; s:condition.order_key x:key ; p:kind p:kind.asserted .
+x:key a s:OrderKey ; s:order_key.value 1 ; s:order_key.ordering x:ordering ; s:order_key.source x:source ; p:kind p:kind.asserted .
+x:binding a s:RoleBinding ; s:role_binding.role x:role ; s:role_binding.entity x:entity .
+x:a a o:ManeuverOccurrence ; o:occurrence.instantiates x:supplier ; o:occurrence.uses_variant x:variant ;
+ o:occurrence.role_binding x:binding ; o:occurrence.yields_state x:fact ;
+ o:occurrence.executed_at "2026-10-12T10:00:00Z"^^xsd:dateTime ; p:kind p:kind.asserted .
+x:b a o:ManeuverOccurrence ; o:occurrence.instantiates x:consumer ; o:occurrence.uses_variant x:variant ;
+ o:occurrence.role_binding x:binding ; o:occurrence.requires_state x:fact ;
+ o:occurrence.executed_at "2026-10-12T11:00:00Z"^^xsd:dateTime ; p:kind p:kind.asserted .
+x:evidence a e:Item ; e:item.locator "Trace correlates the supplier write with the required state read" .

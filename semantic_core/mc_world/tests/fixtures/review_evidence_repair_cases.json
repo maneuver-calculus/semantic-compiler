@@ -1,0 +1,771 @@
+{
+  "control": {
+    "id": "probe-event-control",
+    "kind": "record",
+    "record_time": 12,
+    "payload": {
+      "id": "probe-source-record-control",
+      "source": "probe-source-control",
+      "ontology": {
+        "format": "turtle",
+        "data": "@prefix mc: <https://maneuvercalculus.org/ontology/core#> .\n@prefix ex: <urn:required-set:test:> .\nex:access a mc:StateVariable ; mc:valueOrderKind mc:dominatesOrder ; mc:originDeclaration mc:originNeither ; mc:admitsValue ex:admin, ex:user, ex:guest .\nex:admin a mc:StateValue ; mc:assertedDominates ex:user . ex:user a mc:StateValue ; mc:assertedDominates ex:guest . ex:guest a mc:StateValue .\nex:actor a mc:Role . ex:primitive a mc:Primitive .\nex:a_p a mc:ConditionPattern ; mc:patternVariable ex:access ; mc:patternRole ex:actor ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:admin .\nex:a_clause a mc:Clause ; mc:clausePattern ex:a_p ; mc:hasProvenanceKind mc:Asserted .\nex:a a mc:ManeuverRecord ; mc:hasPreconditionClause ex:a_clause ; mc:composesPrimitive ex:primitive ; mc:hasProvenanceKind mc:Asserted .\nex:target a mc:ManeuverRecord ; mc:hasProvenanceKind mc:Asserted .\nex:population a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:a .\nex:library a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:target .\n@prefix d: <https://maneuvercalculus.org/ontology/detection/> .\n@prefix e: <https://maneuvercalculus.org/ontology/evidence/> .\n@prefix f: <https://maneuvercalculus.org/ontology/defense/> .\n@prefix m: <https://maneuvercalculus.org/ontology/maneuver/> .\n@prefix p: <https://maneuvercalculus.org/ontology/provenance/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:obs a e:Observable .\nex:primitive m:primitive.manifests_as ex:obs .\nex:sourceA a d:Source . ex:sourceB a d:Source .\nex:face a d:Face ; d:face.watches_maneuver ex:a ;\n d:face.combinator d:combinator.redundant ; d:face.combinator_threshold 1 ;\n d:face.trigger_source ex:sourceA, ex:sourceB ; d:face.requires_condition ex:condition ;\n d:face.falsifiable true ; d:face.falsification_method \"Independent reference observation\" ;\n d:face.validation_status d:validation.status.validated ;\n d:face.validation_test \"validation-run-1\" ; d:face.validation_date \"2026-10-11\"^^xsd:date ;\n d:face.selectivity d:selectivity.status.selective ; d:face.selectivity_test \"benign-run-1\" ;\n d:face.selectivity_population \"authorized control population\" ; p:kind p:kind.measured .\nex:condition a d:FaceCondition ; d:condition.pattern ex:a_p ; d:condition.keyed_on ex:obs ; p:kind p:kind.asserted .\nex:action a f:Maneuver ; f:maneuver.observes_face ex:face ;\n f:placement.function f:function.detect ; f:placement.locus f:locus.mechanism .\nex:posture a f:DeploymentPosture ; f:posture.deploys ex:action ; mc:postureCompletenessClaim ex:posture-claim .\nex:posture-claim a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:action .\n",
+        "context": "urn:core-semantics-review:context",
+        "inputs": {
+          "schema_version": "mc-ontology-inputs/1",
+          "items": [
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_a_precondition",
+              "record": "urn:required-set:test:a",
+              "element_kind": "precondition",
+              "element": "urn:required-set:test:a_clause",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_a_primitive",
+              "record": "urn:required-set:test:a",
+              "element_kind": "primitive",
+              "element": "urn:required-set:test:primitive",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "core_computation",
+              "id": "urn:required-set:test:computation",
+              "mode": "measured",
+              "population_scope": "urn:required-set:test:population",
+              "library_scope": "urn:required-set:test:library",
+              "library_revision": "native-core-library/1"
+            },
+            {
+              "kind": "grounding_evidence",
+              "id": "urn:required-set:test:ground-input",
+              "observables": [
+                "urn:required-set:test:obs"
+              ],
+              "component": "urn:required-set:test:primitive",
+              "component_position": "mechanism",
+              "core_computation": "urn:required-set:test:computation",
+              "record": "urn:required-set:test:a",
+              "evidence": [
+                "urn:required-set:test:manifestation-observation"
+              ]
+            },
+            {
+              "kind": "health_evaluation",
+              "id": "urn:required-set:test:health-input",
+              "faces": [
+                "urn:required-set:test:face"
+              ],
+              "at_time": "2026-10-12T12:00:00Z",
+              "source_statuses": [
+                {
+                  "source": "urn:required-set:test:sourceA",
+                  "availability": "up",
+                  "trust": "trusted"
+                },
+                {
+                  "source": "urn:required-set:test:sourceB",
+                  "availability": "up",
+                  "trust": "trusted"
+                }
+              ],
+              "shared_dependency_scope": "Both declared channels reviewed; shared collector dependence remains outside this fixture.",
+              "condition_observations": [
+                {
+                  "condition": "urn:required-set:test:condition",
+                  "satisfied": true
+                }
+              ]
+            },
+            {
+              "kind": "coverage_evaluation",
+              "id": "urn:required-set:test:coverage-input",
+              "maneuver": "urn:required-set:test:a",
+              "posture": "urn:required-set:test:posture",
+              "at_time": "2026-10-12T12:00:00Z",
+              "core_computation": "urn:required-set:test:computation",
+              "modeled_cells": [
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.postcondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.postcondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.postcondition"
+              ],
+              "projection": "reference"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "condition_false_then_true": {
+    "id": "probe-event-condition_false_then_true",
+    "kind": "record",
+    "record_time": 12,
+    "payload": {
+      "id": "probe-source-record-condition_false_then_true",
+      "source": "probe-source-condition_false_then_true",
+      "ontology": {
+        "format": "turtle",
+        "data": "@prefix mc: <https://maneuvercalculus.org/ontology/core#> .\n@prefix ex: <urn:required-set:test:> .\nex:access a mc:StateVariable ; mc:valueOrderKind mc:dominatesOrder ; mc:originDeclaration mc:originNeither ; mc:admitsValue ex:admin, ex:user, ex:guest .\nex:admin a mc:StateValue ; mc:assertedDominates ex:user . ex:user a mc:StateValue ; mc:assertedDominates ex:guest . ex:guest a mc:StateValue .\nex:actor a mc:Role . ex:primitive a mc:Primitive .\nex:a_p a mc:ConditionPattern ; mc:patternVariable ex:access ; mc:patternRole ex:actor ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:admin .\nex:a_clause a mc:Clause ; mc:clausePattern ex:a_p ; mc:hasProvenanceKind mc:Asserted .\nex:a a mc:ManeuverRecord ; mc:hasPreconditionClause ex:a_clause ; mc:composesPrimitive ex:primitive ; mc:hasProvenanceKind mc:Asserted .\nex:target a mc:ManeuverRecord ; mc:hasProvenanceKind mc:Asserted .\nex:population a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:a .\nex:library a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:target .\n@prefix d: <https://maneuvercalculus.org/ontology/detection/> .\n@prefix e: <https://maneuvercalculus.org/ontology/evidence/> .\n@prefix f: <https://maneuvercalculus.org/ontology/defense/> .\n@prefix m: <https://maneuvercalculus.org/ontology/maneuver/> .\n@prefix p: <https://maneuvercalculus.org/ontology/provenance/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:obs a e:Observable .\nex:primitive m:primitive.manifests_as ex:obs .\nex:sourceA a d:Source . ex:sourceB a d:Source .\nex:face a d:Face ; d:face.watches_maneuver ex:a ;\n d:face.combinator d:combinator.redundant ; d:face.combinator_threshold 1 ;\n d:face.trigger_source ex:sourceA, ex:sourceB ; d:face.requires_condition ex:condition ;\n d:face.falsifiable true ; d:face.falsification_method \"Independent reference observation\" ;\n d:face.validation_status d:validation.status.validated ;\n d:face.validation_test \"validation-run-1\" ; d:face.validation_date \"2026-10-11\"^^xsd:date ;\n d:face.selectivity d:selectivity.status.selective ; d:face.selectivity_test \"benign-run-1\" ;\n d:face.selectivity_population \"authorized control population\" ; p:kind p:kind.measured .\nex:condition a d:FaceCondition ; d:condition.pattern ex:a_p ; d:condition.keyed_on ex:obs ; p:kind p:kind.asserted .\nex:action a f:Maneuver ; f:maneuver.observes_face ex:face ;\n f:placement.function f:function.detect ; f:placement.locus f:locus.mechanism .\nex:posture a f:DeploymentPosture ; f:posture.deploys ex:action ; mc:postureCompletenessClaim ex:posture-claim .\nex:posture-claim a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:action .\n",
+        "context": "urn:core-semantics-review:context",
+        "inputs": {
+          "schema_version": "mc-ontology-inputs/1",
+          "items": [
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_a_precondition",
+              "record": "urn:required-set:test:a",
+              "element_kind": "precondition",
+              "element": "urn:required-set:test:a_clause",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_a_primitive",
+              "record": "urn:required-set:test:a",
+              "element_kind": "primitive",
+              "element": "urn:required-set:test:primitive",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "core_computation",
+              "id": "urn:required-set:test:computation",
+              "mode": "measured",
+              "population_scope": "urn:required-set:test:population",
+              "library_scope": "urn:required-set:test:library",
+              "library_revision": "native-core-library/1"
+            },
+            {
+              "kind": "grounding_evidence",
+              "id": "urn:required-set:test:ground-input",
+              "observables": [
+                "urn:required-set:test:obs"
+              ],
+              "component": "urn:required-set:test:primitive",
+              "component_position": "mechanism",
+              "core_computation": "urn:required-set:test:computation",
+              "record": "urn:required-set:test:a",
+              "evidence": [
+                "urn:required-set:test:manifestation-observation"
+              ]
+            },
+            {
+              "kind": "health_evaluation",
+              "id": "urn:required-set:test:health-input",
+              "faces": [
+                "urn:required-set:test:face"
+              ],
+              "at_time": "2026-10-12T12:00:00Z",
+              "source_statuses": [
+                {
+                  "source": "urn:required-set:test:sourceA",
+                  "availability": "up",
+                  "trust": "trusted"
+                },
+                {
+                  "source": "urn:required-set:test:sourceB",
+                  "availability": "up",
+                  "trust": "trusted"
+                }
+              ],
+              "shared_dependency_scope": "Both declared channels reviewed; shared collector dependence remains outside this fixture.",
+              "condition_observations": [
+                {
+                  "condition": "urn:required-set:test:condition",
+                  "satisfied": false
+                },
+                {
+                  "condition": "urn:required-set:test:condition",
+                  "satisfied": true
+                }
+              ]
+            },
+            {
+              "kind": "coverage_evaluation",
+              "id": "urn:required-set:test:coverage-input",
+              "maneuver": "urn:required-set:test:a",
+              "posture": "urn:required-set:test:posture",
+              "at_time": "2026-10-12T12:00:00Z",
+              "core_computation": "urn:required-set:test:computation",
+              "modeled_cells": [
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.postcondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.postcondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.postcondition"
+              ],
+              "projection": "reference"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "condition_true_then_false": {
+    "id": "probe-event-condition_true_then_false",
+    "kind": "record",
+    "record_time": 12,
+    "payload": {
+      "id": "probe-source-record-condition_true_then_false",
+      "source": "probe-source-condition_true_then_false",
+      "ontology": {
+        "format": "turtle",
+        "data": "@prefix mc: <https://maneuvercalculus.org/ontology/core#> .\n@prefix ex: <urn:required-set:test:> .\nex:access a mc:StateVariable ; mc:valueOrderKind mc:dominatesOrder ; mc:originDeclaration mc:originNeither ; mc:admitsValue ex:admin, ex:user, ex:guest .\nex:admin a mc:StateValue ; mc:assertedDominates ex:user . ex:user a mc:StateValue ; mc:assertedDominates ex:guest . ex:guest a mc:StateValue .\nex:actor a mc:Role . ex:primitive a mc:Primitive .\nex:a_p a mc:ConditionPattern ; mc:patternVariable ex:access ; mc:patternRole ex:actor ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:admin .\nex:a_clause a mc:Clause ; mc:clausePattern ex:a_p ; mc:hasProvenanceKind mc:Asserted .\nex:a a mc:ManeuverRecord ; mc:hasPreconditionClause ex:a_clause ; mc:composesPrimitive ex:primitive ; mc:hasProvenanceKind mc:Asserted .\nex:target a mc:ManeuverRecord ; mc:hasProvenanceKind mc:Asserted .\nex:population a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:a .\nex:library a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:target .\n@prefix d: <https://maneuvercalculus.org/ontology/detection/> .\n@prefix e: <https://maneuvercalculus.org/ontology/evidence/> .\n@prefix f: <https://maneuvercalculus.org/ontology/defense/> .\n@prefix m: <https://maneuvercalculus.org/ontology/maneuver/> .\n@prefix p: <https://maneuvercalculus.org/ontology/provenance/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:obs a e:Observable .\nex:primitive m:primitive.manifests_as ex:obs .\nex:sourceA a d:Source . ex:sourceB a d:Source .\nex:face a d:Face ; d:face.watches_maneuver ex:a ;\n d:face.combinator d:combinator.redundant ; d:face.combinator_threshold 1 ;\n d:face.trigger_source ex:sourceA, ex:sourceB ; d:face.requires_condition ex:condition ;\n d:face.falsifiable true ; d:face.falsification_method \"Independent reference observation\" ;\n d:face.validation_status d:validation.status.validated ;\n d:face.validation_test \"validation-run-1\" ; d:face.validation_date \"2026-10-11\"^^xsd:date ;\n d:face.selectivity d:selectivity.status.selective ; d:face.selectivity_test \"benign-run-1\" ;\n d:face.selectivity_population \"authorized control population\" ; p:kind p:kind.measured .\nex:condition a d:FaceCondition ; d:condition.pattern ex:a_p ; d:condition.keyed_on ex:obs ; p:kind p:kind.asserted .\nex:action a f:Maneuver ; f:maneuver.observes_face ex:face ;\n f:placement.function f:function.detect ; f:placement.locus f:locus.mechanism .\nex:posture a f:DeploymentPosture ; f:posture.deploys ex:action ; mc:postureCompletenessClaim ex:posture-claim .\nex:posture-claim a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:action .\n",
+        "context": "urn:core-semantics-review:context",
+        "inputs": {
+          "schema_version": "mc-ontology-inputs/1",
+          "items": [
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_a_precondition",
+              "record": "urn:required-set:test:a",
+              "element_kind": "precondition",
+              "element": "urn:required-set:test:a_clause",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_a_primitive",
+              "record": "urn:required-set:test:a",
+              "element_kind": "primitive",
+              "element": "urn:required-set:test:primitive",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "core_computation",
+              "id": "urn:required-set:test:computation",
+              "mode": "measured",
+              "population_scope": "urn:required-set:test:population",
+              "library_scope": "urn:required-set:test:library",
+              "library_revision": "native-core-library/1"
+            },
+            {
+              "kind": "grounding_evidence",
+              "id": "urn:required-set:test:ground-input",
+              "observables": [
+                "urn:required-set:test:obs"
+              ],
+              "component": "urn:required-set:test:primitive",
+              "component_position": "mechanism",
+              "core_computation": "urn:required-set:test:computation",
+              "record": "urn:required-set:test:a",
+              "evidence": [
+                "urn:required-set:test:manifestation-observation"
+              ]
+            },
+            {
+              "kind": "health_evaluation",
+              "id": "urn:required-set:test:health-input",
+              "faces": [
+                "urn:required-set:test:face"
+              ],
+              "at_time": "2026-10-12T12:00:00Z",
+              "source_statuses": [
+                {
+                  "source": "urn:required-set:test:sourceA",
+                  "availability": "up",
+                  "trust": "trusted"
+                },
+                {
+                  "source": "urn:required-set:test:sourceB",
+                  "availability": "up",
+                  "trust": "trusted"
+                }
+              ],
+              "shared_dependency_scope": "Both declared channels reviewed; shared collector dependence remains outside this fixture.",
+              "condition_observations": [
+                {
+                  "condition": "urn:required-set:test:condition",
+                  "satisfied": true
+                },
+                {
+                  "condition": "urn:required-set:test:condition",
+                  "satisfied": false
+                }
+              ]
+            },
+            {
+              "kind": "coverage_evaluation",
+              "id": "urn:required-set:test:coverage-input",
+              "maneuver": "urn:required-set:test:a",
+              "posture": "urn:required-set:test:posture",
+              "at_time": "2026-10-12T12:00:00Z",
+              "core_computation": "urn:required-set:test:computation",
+              "modeled_cells": [
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.postcondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.postcondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.postcondition"
+              ],
+              "projection": "reference"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "future_condition_firing": {
+    "id": "probe-event-future_condition_firing",
+    "kind": "record",
+    "record_time": 12,
+    "payload": {
+      "id": "probe-source-record-future_condition_firing",
+      "source": "probe-source-future_condition_firing",
+      "ontology": {
+        "format": "turtle",
+        "data": "@prefix mc: <https://maneuvercalculus.org/ontology/core#> .\n@prefix ex: <urn:required-set:test:> .\nex:access a mc:StateVariable ; mc:valueOrderKind mc:dominatesOrder ; mc:originDeclaration mc:originNeither ; mc:admitsValue ex:admin, ex:user, ex:guest .\nex:admin a mc:StateValue ; mc:assertedDominates ex:user . ex:user a mc:StateValue ; mc:assertedDominates ex:guest . ex:guest a mc:StateValue .\nex:actor a mc:Role . ex:primitive a mc:Primitive .\nex:a_p a mc:ConditionPattern ; mc:patternVariable ex:access ; mc:patternRole ex:actor ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:admin .\nex:a_clause a mc:Clause ; mc:clausePattern ex:a_p ; mc:hasProvenanceKind mc:Asserted .\nex:a a mc:ManeuverRecord ; mc:hasPreconditionClause ex:a_clause ; mc:composesPrimitive ex:primitive ; mc:hasProvenanceKind mc:Asserted .\nex:target a mc:ManeuverRecord ; mc:hasProvenanceKind mc:Asserted .\nex:population a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:a .\nex:library a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:target .\n@prefix d: <https://maneuvercalculus.org/ontology/detection/> .\n@prefix e: <https://maneuvercalculus.org/ontology/evidence/> .\n@prefix f: <https://maneuvercalculus.org/ontology/defense/> .\n@prefix m: <https://maneuvercalculus.org/ontology/maneuver/> .\n@prefix p: <https://maneuvercalculus.org/ontology/provenance/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:obs a e:Observable .\nex:primitive m:primitive.manifests_as ex:obs .\nex:sourceA a d:Source . ex:sourceB a d:Source .\nex:face a d:Face ; d:face.watches_maneuver ex:a ;\n d:face.combinator d:combinator.redundant ; d:face.combinator_threshold 1 ;\n d:face.trigger_source ex:sourceA, ex:sourceB ; d:face.requires_condition ex:condition ;\n d:face.falsifiable true ; d:face.falsification_method \"Independent reference observation\" ;\n d:face.validation_status d:validation.status.validated ;\n d:face.validation_test \"validation-run-1\" ; d:face.validation_date \"2026-10-11\"^^xsd:date ;\n d:face.selectivity d:selectivity.status.selective ; d:face.selectivity_test \"benign-run-1\" ;\n d:face.selectivity_population \"authorized control population\" ; p:kind p:kind.measured .\nex:condition a d:FaceCondition ; d:condition.pattern ex:a_p ; d:condition.keyed_on ex:obs ; p:kind p:kind.asserted .\nex:action a f:Maneuver ; f:maneuver.observes_face ex:face ;\n f:placement.function f:function.detect ; f:placement.locus f:locus.mechanism .\nex:posture a f:DeploymentPosture ; f:posture.deploys ex:action ; mc:postureCompletenessClaim ex:posture-claim .\nex:posture-claim a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:action .\n\nex:condition d:condition.fires_within \"2026-10-13T12:00:00Z\"^^xsd:dateTime .\n",
+        "context": "urn:core-semantics-review:context",
+        "inputs": {
+          "schema_version": "mc-ontology-inputs/1",
+          "items": [
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_a_precondition",
+              "record": "urn:required-set:test:a",
+              "element_kind": "precondition",
+              "element": "urn:required-set:test:a_clause",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_a_primitive",
+              "record": "urn:required-set:test:a",
+              "element_kind": "primitive",
+              "element": "urn:required-set:test:primitive",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "core_computation",
+              "id": "urn:required-set:test:computation",
+              "mode": "measured",
+              "population_scope": "urn:required-set:test:population",
+              "library_scope": "urn:required-set:test:library",
+              "library_revision": "native-core-library/1"
+            },
+            {
+              "kind": "grounding_evidence",
+              "id": "urn:required-set:test:ground-input",
+              "observables": [
+                "urn:required-set:test:obs"
+              ],
+              "component": "urn:required-set:test:primitive",
+              "component_position": "mechanism",
+              "core_computation": "urn:required-set:test:computation",
+              "record": "urn:required-set:test:a",
+              "evidence": [
+                "urn:required-set:test:manifestation-observation"
+              ]
+            },
+            {
+              "kind": "health_evaluation",
+              "id": "urn:required-set:test:health-input",
+              "faces": [
+                "urn:required-set:test:face"
+              ],
+              "at_time": "2026-10-12T12:00:00Z",
+              "source_statuses": [
+                {
+                  "source": "urn:required-set:test:sourceA",
+                  "availability": "up",
+                  "trust": "trusted"
+                },
+                {
+                  "source": "urn:required-set:test:sourceB",
+                  "availability": "up",
+                  "trust": "trusted"
+                }
+              ],
+              "shared_dependency_scope": "Both declared channels reviewed; shared collector dependence remains outside this fixture.",
+              "condition_observations": [
+                {
+                  "condition": "urn:required-set:test:condition",
+                  "satisfied": true,
+                  "fired_at": "2026-10-13T11:00:00Z"
+                }
+              ]
+            },
+            {
+              "kind": "coverage_evaluation",
+              "id": "urn:required-set:test:coverage-input",
+              "maneuver": "urn:required-set:test:a",
+              "posture": "urn:required-set:test:posture",
+              "at_time": "2026-10-12T12:00:00Z",
+              "core_computation": "urn:required-set:test:computation",
+              "modeled_cells": [
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.postcondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.postcondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.postcondition"
+              ],
+              "projection": "reference"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "variation_support": {
+    "id": "probe-event-variation_support",
+    "kind": "record",
+    "record_time": 12,
+    "payload": {
+      "id": "probe-source-record-variation_support",
+      "source": "probe-source-variation_support",
+      "ontology": {
+        "format": "turtle",
+        "data": "@prefix mc: <https://maneuvercalculus.org/ontology/core#> .\n@prefix ex: <urn:required-set:test:> .\nex:access a mc:StateVariable ; mc:valueOrderKind mc:dominatesOrder ; mc:originDeclaration mc:originNeither ; mc:admitsValue ex:admin, ex:user, ex:guest .\nex:admin a mc:StateValue ; mc:assertedDominates ex:user . ex:user a mc:StateValue ; mc:assertedDominates ex:guest . ex:guest a mc:StateValue .\nex:actor a mc:Role . ex:primitive a mc:Primitive .\nex:a_p a mc:ConditionPattern ; mc:patternVariable ex:access ; mc:patternRole ex:actor ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:admin .\nex:a_clause a mc:Clause ; mc:clausePattern ex:a_p ; mc:hasProvenanceKind mc:Asserted .\nex:a a mc:ManeuverRecord ; mc:hasPreconditionClause ex:a_clause ; mc:composesPrimitive ex:primitive ; mc:hasProvenanceKind mc:Asserted .\nex:target a mc:ManeuverRecord ; mc:hasProvenanceKind mc:Asserted .\nex:population a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:a .\nex:library a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:target .\n@prefix d: <https://maneuvercalculus.org/ontology/detection/> .\n@prefix e: <https://maneuvercalculus.org/ontology/evidence/> .\n@prefix f: <https://maneuvercalculus.org/ontology/defense/> .\n@prefix m: <https://maneuvercalculus.org/ontology/maneuver/> .\n@prefix p: <https://maneuvercalculus.org/ontology/provenance/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:obs a e:Observable .\nex:primitive m:primitive.manifests_as ex:obs .\nex:sourceA a d:Source . ex:sourceB a d:Source .\nex:face a d:Face ; d:face.watches_maneuver ex:a ;\n d:face.combinator d:combinator.redundant ; d:face.combinator_threshold 1 ;\n d:face.trigger_source ex:sourceA, ex:sourceB ; d:face.requires_condition ex:condition ;\n d:face.falsifiable true ; d:face.falsification_method \"Independent reference observation\" ;\n d:face.validation_status d:validation.status.validated ;\n d:face.validation_test \"validation-run-1\" ; d:face.validation_date \"2026-10-11\"^^xsd:date ;\n d:face.selectivity d:selectivity.status.selective ; d:face.selectivity_test \"benign-run-1\" ;\n d:face.selectivity_population \"authorized control population\" ; p:kind p:kind.measured .\nex:condition a d:FaceCondition ; d:condition.pattern ex:a_p ; d:condition.keyed_on ex:privateObs ; p:kind p:kind.asserted .\nex:action a f:Maneuver ; f:maneuver.observes_face ex:face ;\n f:placement.function f:function.detect ; f:placement.locus f:locus.mechanism .\nex:posture a f:DeploymentPosture ; f:posture.deploys ex:action ; mc:postureCompletenessClaim ex:posture-claim .\nex:posture-claim a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:action .\nex:b_p a mc:ConditionPattern ; mc:patternVariable ex:access ; mc:patternRole ex:actor ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:admin .\n    ex:b_clause a mc:Clause ; mc:clausePattern ex:b_p ; mc:hasProvenanceKind mc:Asserted .\n    ex:b a mc:ManeuverRecord ; mc:hasPreconditionClause ex:b_clause ; mc:composesPrimitive ex:primitive ; mc:hasProvenanceKind mc:Asserted .\n    ex:population mc:includesMember ex:b .\nex:privatePrimitive a mc:Primitive ; m:primitive.manifests_as ex:privateObs .\nex:privateObs a e:Observable .\nex:a mc:composesPrimitive ex:privatePrimitive .\n",
+        "context": "urn:core-semantics-review:context",
+        "inputs": {
+          "schema_version": "mc-ontology-inputs/1",
+          "items": [
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_a_precondition",
+              "record": "urn:required-set:test:a",
+              "element_kind": "precondition",
+              "element": "urn:required-set:test:a_clause",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_a_primitive",
+              "record": "urn:required-set:test:a",
+              "element_kind": "primitive",
+              "element": "urn:required-set:test:primitive",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_private_primitive",
+              "record": "urn:required-set:test:a",
+              "element_kind": "primitive",
+              "element": "urn:required-set:test:privatePrimitive",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_b_precondition",
+              "record": "urn:required-set:test:b",
+              "element_kind": "precondition",
+              "element": "urn:required-set:test:b_clause",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_b_primitive",
+              "record": "urn:required-set:test:b",
+              "element_kind": "primitive",
+              "element": "urn:required-set:test:primitive",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "core_computation",
+              "id": "urn:required-set:test:computation",
+              "mode": "measured",
+              "population_scope": "urn:required-set:test:population",
+              "library_scope": "urn:required-set:test:library",
+              "library_revision": "native-core-library/1"
+            },
+            {
+              "kind": "grounding_evidence",
+              "id": "urn:required-set:test:ground-input",
+              "observables": [
+                "urn:required-set:test:obs"
+              ],
+              "component": "urn:required-set:test:primitive",
+              "component_position": "mechanism",
+              "core_computation": "urn:required-set:test:computation",
+              "record": "urn:required-set:test:a",
+              "evidence": [
+                "urn:required-set:test:manifestation-observation"
+              ]
+            },
+            {
+              "kind": "grounding_evidence",
+              "id": "urn:required-set:test:private-ground-input",
+              "observables": [
+                "urn:required-set:test:privateObs"
+              ],
+              "component": "urn:required-set:test:privatePrimitive",
+              "component_position": "mechanism",
+              "core_computation": "urn:required-set:test:computation",
+              "record": "urn:required-set:test:a",
+              "evidence": [
+                "urn:required-set:test:private-manifestation-observation"
+              ]
+            },
+            {
+              "kind": "health_evaluation",
+              "id": "urn:required-set:test:health-input",
+              "faces": [
+                "urn:required-set:test:face"
+              ],
+              "at_time": "2026-10-12T12:00:00Z",
+              "source_statuses": [
+                {
+                  "source": "urn:required-set:test:sourceA",
+                  "availability": "up",
+                  "trust": "trusted"
+                },
+                {
+                  "source": "urn:required-set:test:sourceB",
+                  "availability": "up",
+                  "trust": "trusted"
+                }
+              ],
+              "shared_dependency_scope": "Both declared channels reviewed; shared collector dependence remains outside this fixture.",
+              "condition_observations": [
+                {
+                  "condition": "urn:required-set:test:condition",
+                  "satisfied": true
+                }
+              ]
+            },
+            {
+              "kind": "coverage_evaluation",
+              "id": "urn:required-set:test:coverage-input",
+              "maneuver": "urn:required-set:test:a",
+              "posture": "urn:required-set:test:posture",
+              "at_time": "2026-10-12T12:00:00Z",
+              "core_computation": "urn:required-set:test:computation",
+              "modeled_cells": [
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.prevent.postcondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.detect.postcondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.precondition",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.mechanism",
+                "https://maneuvercalculus.org/ontology/defense/cell.respond.postcondition"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "canonical_outside_population": {
+    "id": "probe-event-canonical_outside_population",
+    "kind": "record",
+    "record_time": 12,
+    "payload": {
+      "id": "probe-source-record-canonical_outside_population",
+      "source": "probe-source-canonical_outside_population",
+      "ontology": {
+        "format": "turtle",
+        "data": "@prefix mc: <https://maneuvercalculus.org/ontology/core#> .\n@prefix ex: <urn:required-set:test:> .\nex:access a mc:StateVariable ; mc:valueOrderKind mc:dominatesOrder ; mc:originDeclaration mc:originNeither ; mc:admitsValue ex:admin, ex:user, ex:guest .\nex:admin a mc:StateValue ; mc:assertedDominates ex:user . ex:user a mc:StateValue ; mc:assertedDominates ex:guest . ex:guest a mc:StateValue .\nex:actor a mc:Role . ex:primitive a mc:Primitive .\nex:a_p a mc:ConditionPattern ; mc:patternVariable ex:access ; mc:patternRole ex:actor ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:admin .\nex:a_clause a mc:Clause ; mc:clausePattern ex:a_p ; mc:hasProvenanceKind mc:Asserted .\nex:a a mc:ManeuverRecord ; mc:hasPreconditionClause ex:a_clause ; mc:composesPrimitive ex:primitive ; mc:hasProvenanceKind mc:Asserted .\nex:target a mc:ManeuverRecord ; mc:hasProvenanceKind mc:Asserted .\nex:population a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:a .\nex:library a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:target .ex:b_p a mc:ConditionPattern ; mc:patternVariable ex:access ; mc:patternRole ex:actor ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:admin .\n    ex:b_clause a mc:Clause ; mc:clausePattern ex:b_p ; mc:hasProvenanceKind mc:Asserted .\n    ex:b a mc:ManeuverRecord ; mc:hasPreconditionClause ex:b_clause ; mc:composesPrimitive ex:primitive ; mc:hasProvenanceKind mc:Asserted .\n    ex:population mc:includesMember ex:b .\nex:populationA a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:a .\nex:populationB a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:b .\n",
+        "context": "urn:core-semantics-review:context",
+        "inputs": {
+          "schema_version": "mc-ontology-inputs/1",
+          "items": [
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_a_precondition",
+              "record": "urn:required-set:test:a",
+              "element_kind": "precondition",
+              "element": "urn:required-set:test:a_clause",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_a_primitive",
+              "record": "urn:required-set:test:a",
+              "element_kind": "primitive",
+              "element": "urn:required-set:test:primitive",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_b_precondition",
+              "record": "urn:required-set:test:b",
+              "element_kind": "precondition",
+              "element": "urn:required-set:test:b_clause",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "perturbation_test",
+              "id": "urn:required-set:test:test_b_primitive",
+              "record": "urn:required-set:test:b",
+              "element_kind": "primitive",
+              "element": "urn:required-set:test:primitive",
+              "alteration": {
+                "mode": "removed",
+                "replacement": null
+              },
+              "observation": {
+                "postcondition_reached": false,
+                "criterion": "Required effect observation"
+              },
+              "population_scope": "urn:required-set:test:population"
+            },
+            {
+              "kind": "core_computation",
+              "id": "urn:required-set:test:computationA",
+              "mode": "measured",
+              "population_scope": "urn:required-set:test:populationA",
+              "library_scope": "urn:required-set:test:library",
+              "library_revision": "native-core-library/1"
+            },
+            {
+              "kind": "core_computation",
+              "id": "urn:required-set:test:computationB",
+              "mode": "measured",
+              "population_scope": "urn:required-set:test:populationB",
+              "library_scope": "urn:required-set:test:library",
+              "library_revision": "native-core-library/1"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

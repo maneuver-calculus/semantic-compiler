@@ -1,0 +1,58 @@
+# ============================================================================
+# r-c7-3-coverage-gap-cell.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation: C7 coverage gap (§9.4, §9.5) — V-C7-2 requires
+#             mc:coverageGapCell(env, cellGap) (input-end grid derivation).
+# Derives: mc:coverageGapCell (mc:Scope -> mc:GridCell), the scope-relative set of
+#          empty cells. mc.ttl:861 (mc:relationProvenance mc:Derived; "DERIVED ...
+#          over a stated corpus/library scope (section 9.5). Domain mc:Scope ...
+#          range mc:GridCell -- the empty cells are the first-class reified cells
+#          ... NOT an OWL closed-world complement").
+#
+# Operative sentence (byte-verbatim, §9.4):
+#   "A coverage gap is correspondingly a set of cells no action occupies, which
+#   preserves what exhaustiveness was for — a gap remains nameable as specific
+#   empty cells — without asserting a partition the model cannot check."
+#
+# WHAT THIS RULE AUTHORS — a cell is a gap for a scope exactly when NO
+#   mc:DefenderManeuver THAT IS A MEMBER OF THAT SCOPE occupies it. The occupancy
+#   edge (mc:occupiesCell, r-c7-2) is JOINED to the evaluated scope through
+#   mc:includesMember (domain mc:Scope, enumeration mode, mc.ttl:1579-1587) — the
+#   RC-06 fix: occupancy in one scope no longer suppresses the gap in another. The
+#   gap is named as the specific empty reified mc:GridCell (F-C7-1(a)), scope-relative
+#   (§9.5): the mc:Scope is the completeness-claim corpus the gap is claimed over.
+#   Scoped closed-world negation-as-failure over the IN-SCOPE occupancy edges, NOT an
+#   OWL open-world complement — specific empty cells, never a partition (§9.4).
+#
+# SCOPE MODE (task-directed): ENUMERATION only — mc:includesMember. Comprehension
+#   (mc:membershipComprehension, §14.2) stays row-37(c) DEFERRED and is NOT read.
+#   CONSEQUENCE (flagged): a scope whose membership is purely comprehension-based
+#   (no includesMember enumeration) has no in-scope occupier here and therefore
+#   yields a gap for every cell — the frozen oracle's C7-004 (an occupied cell with
+#   NO includesMember declared, expected NOT-a-gap under the pre-fix GLOBAL reading)
+#   diverges from this ratified scope-relative rule and from the acceptance
+#   checklist's own RC-06 direction ("an out-of-scope action cannot close an in-scope
+#   gap"); its fixture must add `?scope mc:includesMember ?action` to keep its
+#   NOT-a-gap verdict. Recorded, not silently worked around.
+#
+# Provenance: mc:coverageGapCell is a derived EDGE on a mc:relationProvenance
+# mc:Derived predicate; provenance is carried by residing in the SEPARATE derived
+# output graph. §2.3: derived, never written into mc.ttl.
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+
+CONSTRUCT {
+  ?scope mc:coverageGapCell ?cell .
+}
+WHERE {
+  ?scope a mc:Scope .
+  ?cell  a mc:GridCell .
+  # RC-06: gap for ?scope at ?cell only when NO DefenderManeuver that is a MEMBER of
+  # ?scope (mc:includesMember, enumeration) occupies ?cell — the occupier is joined
+  # to the evaluated scope, so an out-of-scope occupier does not close the gap.
+  FILTER NOT EXISTS {
+    ?action a mc:DefenderManeuver ;
+            mc:occupiesCell ?cell .
+    ?scope mc:includesMember ?action .        # the occupying action is IN this scope
+  }
+}

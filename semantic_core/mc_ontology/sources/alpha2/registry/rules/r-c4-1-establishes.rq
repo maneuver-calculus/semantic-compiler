@@ -1,0 +1,57 @@
+# ============================================================================
+# r-c4-1-establishes.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation: C4 establishment (§6.1) — the pattern-level enablement edge
+#             r-c4-2 (canUnlock) composes; r-c2-1 (core membership) reads it.
+# Derives: <https://maneuvercalculus.org/ontology/state/pattern.establishes> (<https://maneuvercalculus.org/ontology/state/ConditionPattern> -> <https://maneuvercalculus.org/ontology/state/ConditionPattern>), the
+#          derived §2.3 yields->requires edge. mc.ttl:1205 (<https://maneuvercalculus.org/ontology/provenance/relation_kind>
+#          <https://maneuvercalculus.org/ontology/provenance/kind.derived>; "DERIVED ... <https://maneuvercalculus.org/ontology/state/ConditionPattern> -> <https://maneuvercalculus.org/ontology/state/ConditionPattern>
+#          ... its O-1 rule RE-APPLIES §3.3's operator test directly over the two
+#          patterns' values").
+#
+# Operative sentence (byte-verbatim, §6.1):
+#   "A yields-pattern p_Y establishes a requires-pattern p_R exactly when the two
+#   share a StateVariable and p_Y's value satisfies p_R's under p_R's operator
+#   (§3.3). Derived from the value orders — never authored."
+#
+# WHAT THIS RULE AUTHORS — the §6.1 test over TWO patterns, re-applying §3.3's
+#   operator test (mc.ttl:1208 F7: establishes CANNOT join on a materialised
+#   <https://maneuvercalculus.org/ontology/state/condition.satisfies> edge — that relates a ConditionState to a pattern, not two
+#   patterns — so the operator test is re-applied directly):
+#     share a StateVariable : ?pY <https://maneuvercalculus.org/ontology/state/pattern.variable> ?var , ?pR <https://maneuvercalculus.org/ontology/state/pattern.variable> ?var
+#     p_Y's value satisfies p_R's under p_R's operator :
+#       opEquals    -> p_Y's <https://maneuvercalculus.org/ontology/state/pattern.required_value> = p_R's <https://maneuvercalculus.org/ontology/state/pattern.required_value>
+#       opDominates -> reflexive OR reachability downward through <https://maneuvercalculus.org/ontology/state/order.dominates>+
+#       opSubsumes  -> reflexive OR reachability downward through <https://maneuvercalculus.org/ontology/state/order.subsumes>+
+#   "p_Y's value" is the yields-pattern's <https://maneuvercalculus.org/ontology/state/pattern.required_value> slot (the value the
+#   pattern carries, §3.2). NOT owl:TransitiveProperty (DSP-E, mc.ttl:1207): the
+#   transitivity that matters lives on the C3 value orders, walked here by the
+#   SPARQL transitive path.
+#
+# Provenance: <https://maneuvercalculus.org/ontology/state/pattern.establishes> is a derived EDGE on a <https://maneuvercalculus.org/ontology/provenance/relation_kind>
+# <https://maneuvercalculus.org/ontology/provenance/kind.derived> predicate; provenance is carried by residing in the SEPARATE derived
+# output graph. §2.3: derived, never written into mc.ttl.
+# ============================================================================
+CONSTRUCT {
+  ?pY <https://maneuvercalculus.org/ontology/state/pattern.establishes> ?pR .
+}
+WHERE {
+  ?pY a <https://maneuvercalculus.org/ontology/state/ConditionPattern> ;
+      <https://maneuvercalculus.org/ontology/state/pattern.variable> ?var ;
+      <https://maneuvercalculus.org/ontology/state/pattern.required_value>   ?yVal .
+  ?pR a <https://maneuvercalculus.org/ontology/state/ConditionPattern> ;
+      <https://maneuvercalculus.org/ontology/state/pattern.variable> ?var ;          # share a StateVariable (§6.1)
+      <https://maneuvercalculus.org/ontology/state/pattern.operator> ?op ;
+      <https://maneuvercalculus.org/ontology/state/pattern.required_value>   ?rVal .
+  FILTER( ?pY != ?pR )                   # §6.1 "the two [patterns]" — distinct yields/
+                                         # requires patterns; excludes the vacuous
+                                         # self-edge (a pattern trivially satisfies its
+                                         # own requirement). Self-canUnlock (§6.2.1)
+                                         # stays reachable via DISTINCT post/pre patterns.
+  # p_Y's value satisfies p_R's under p_R's operator (§3.3 re-applied over patterns)
+  FILTER(
+       ( ?op = <https://maneuvercalculus.org/ontology/state/operator.equals>    &&   ?yVal = ?rVal )
+    || ( ?op = <https://maneuvercalculus.org/ontology/state/operator.dominates> && ( ?yVal = ?rVal || EXISTS { ?yVal <https://maneuvercalculus.org/ontology/state/order.dominates>+ ?rVal } ) )
+    || ( ?op = <https://maneuvercalculus.org/ontology/state/operator.subsumes>  && ( ?yVal = ?rVal || EXISTS { ?yVal <https://maneuvercalculus.org/ontology/state/order.subsumes>+  ?rVal } ) )
+  )
+}

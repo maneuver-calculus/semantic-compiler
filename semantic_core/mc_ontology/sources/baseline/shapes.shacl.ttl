@@ -1,0 +1,1462 @@
+@prefix mc: <https://maneuvercalculus.org/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mc:C4AnnotationCarriageShape a sh:NodeShape ;
+    rdfs:label "C4 annotation-carriage shape (trace + tier on every C4 term)" ;
+    rdfs:comment "The sheet requires trace + tier annotations everywhere (§14.1 tier line; §16.1/§2.5 corpus/revision provenance). This shape targets the 22 C4-minted schema IRIs by IRI (sh:targetNode) and requires mc:tracesToClause and mc:conformanceTier (each sh:minCount 1) -- absence is a reported violation, never a silent gap. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "every C4 schema term MUST carry mc:tracesToClause (trace annotation)." ;
+            sh:minCount 1 ;
+            sh:path mc:tracesToClause ],
+        [ sh:message "every C4 schema term MUST carry mc:conformanceTier (§14.1 tier annotation)." ;
+            sh:minCount 1 ;
+            sh:path mc:conformanceTier ] ;
+    sh:targetNode mc:AmbientClause,
+        mc:ClauseDisposition,
+        mc:ComposableClause,
+        mc:ContestedClause,
+        mc:HardeningAbsenceClause,
+        mc:ScopeLevel,
+        mc:adversaryEstablishable,
+        mc:canUnlock,
+        mc:canUnlockCore,
+        mc:clauseDisposition,
+        mc:defenderSettable,
+        mc:dispDefended,
+        mc:dispPreconditionUnmet,
+        mc:dispUndetermined,
+        mc:dispUnreachableByDefender,
+        mc:establishes,
+        mc:occurrenceEnables,
+        mc:resultTransfersTo,
+        mc:scopeClassWide,
+        mc:scopeRecord,
+        mc:scopeRecordSet,
+        mc:transferScope ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "14.1" .
+
+mc:C6AnnotationCarriageShape a sh:NodeShape ;
+    rdfs:label "C6 annotation carriage shape (trace + tier over every C6 schema term)" ;
+    rdfs:comment "The sheet requires trace + tier annotations everywhere (§14.1 tier line; §16.1/§2.5 corpus/revision provenance). This shape targets the C6-minted schema IRIs BY IRI (sh:targetNode) and requires mc:tracesToClause and mc:conformanceTier (each sh:minCount 1) -- absence is a reported violation, never a silent gap (cf. C4 mc:C4AnnotationCarriageShape). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "every C6 schema term MUST carry mc:tracesToClause (trace annotation)." ;
+            sh:minCount 1 ;
+            sh:path mc:tracesToClause ],
+        [ sh:message "every C6 schema term MUST carry mc:conformanceTier (§14.1 tier annotation)." ;
+            sh:minCount 1 ;
+            sh:path mc:conformanceTier ] ;
+    sh:targetNode mc:CollectionResource,
+        mc:CollectionResourceKind,
+        mc:Combinator,
+        mc:DetectionFace,
+        mc:FaceCondition,
+        mc:FaceHealthValue,
+        mc:HealthFact,
+        mc:SelectivityStatus,
+        mc:SourceAttributionValue,
+        mc:SourceAvailabilityValue,
+        mc:SourceStatusFact,
+        mc:SourceTrustValue,
+        mc:TelemetrySource,
+        mc:ValidationStatus,
+        mc:atEvaluationContext,
+        mc:attrAdversary,
+        mc:attrDefensiveChange,
+        mc:attrUnattributed,
+        mc:attributionScheme,
+        mc:availabilityScheme,
+        mc:blind,
+        mc:collectionResourceKind,
+        mc:collectionResourceKindScheme,
+        mc:combinator,
+        mc:combinatorScheme,
+        mc:combinatorThreshold,
+        mc:conditionKeyedOn,
+        mc:conditionPattern,
+        mc:crAgent,
+        mc:crCollector,
+        mc:crCredential,
+        mc:crPipeline,
+        mc:degraded,
+        mc:degradesTelemetry,
+        mc:enrichmentSource,
+        mc:faceHealth,
+        mc:faceHealthScheme,
+        mc:faceRobustness,
+        mc:falsifiable,
+        mc:falsificationMethod,
+        mc:firesWithin,
+        mc:healthOfFace,
+        mc:kOfN,
+        mc:live,
+        mc:neverTested,
+        mc:nonselective,
+        mc:redundant,
+        mc:required,
+        mc:requiresCondition,
+        mc:selective,
+        mc:selectivity,
+        mc:selectivityPopulation,
+        mc:selectivityScheme,
+        mc:selectivityTest,
+        mc:selectivityUntested,
+        mc:sharesCollectionVia,
+        mc:sourceAvailability,
+        mc:sourceDown,
+        mc:sourceStatusAttribution,
+        mc:sourceTrust,
+        mc:sourceTrusted,
+        mc:sourceUnreported,
+        mc:sourceUntrusted,
+        mc:sourceUp,
+        mc:statusOfSource,
+        mc:triggerPlusEnrichment,
+        mc:triggerSource,
+        mc:trustScheme,
+        mc:uncertain,
+        mc:validated,
+        mc:validationDate,
+        mc:validationFailed,
+        mc:validationScheme,
+        mc:validationStatus,
+        mc:validationTest,
+        mc:watchesManeuver ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "14.1" .
+
+mc:C7AnnotationCarriageShape a sh:NodeShape ;
+    rdfs:label "C7 annotation carriage shape (trace + tier over every C7 schema term)" ;
+    rdfs:comment "The sheet requires trace + tier annotations everywhere (section 14.1 tier line; sections 16.1/2.5 corpus/revision provenance). Targets the C7-minted schema IRIs by IRI (sh:targetNode) and requires mc:tracesToClause and mc:conformanceTier (each sh:minCount 1) -- absence is a reported violation, never a silent gap (cf. mc:C4AnnotationCarriageShape / mc:C6AnnotationCarriageShape). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "every C7 schema term MUST carry mc:tracesToClause (trace annotation)." ;
+            sh:minCount 1 ;
+            sh:path mc:tracesToClause ],
+        [ sh:message "every C7 schema term MUST carry mc:conformanceTier (section 14.1 tier annotation)." ;
+            sh:minCount 1 ;
+            sh:path mc:conformanceTier ] ;
+    sh:targetNode mc:CoverageRecord,
+        mc:CoverageStateValue,
+        mc:DeclaredDimension,
+        mc:DefenderManeuver,
+        mc:DefensiveDesignProfile,
+        mc:Function,
+        mc:GridCell,
+        mc:Locus,
+        mc:assuranceDimension,
+        mc:atFunction,
+        mc:atLocus,
+        mc:breakDimension,
+        mc:breaksManeuver,
+        mc:cellBreaks,
+        mc:cellDetectAtMechanism,
+        mc:cellDetectAtPostcondition,
+        mc:cellDetectAtPrecondition,
+        mc:cellFunction,
+        mc:cellLocus,
+        mc:cellPreventAtMechanism,
+        mc:cellPreventAtPostcondition,
+        mc:cellPreventAtPrecondition,
+        mc:cellRespondAtMechanism,
+        mc:cellRespondAtPostcondition,
+        mc:cellRespondAtPrecondition,
+        mc:containmentPlacement,
+        mc:coverageGapCell,
+        mc:detect,
+        mc:evicts,
+        mc:groundingDimension,
+        mc:invalidates,
+        mc:livenessDimension,
+        mc:mechanismLocus,
+        mc:namesPosture,
+        mc:observableSurface,
+        mc:observesFace,
+        mc:occupiesCell,
+        mc:placementAvailability,
+        mc:postconditionLocus,
+        mc:preconditionLocus,
+        mc:prevent,
+        mc:profileOf,
+        mc:reach,
+        mc:recordForManeuver,
+        mc:recoveryPlacement,
+        mc:respond,
+        mc:selectivityDimension,
+        mc:snapshotTime,
+        mc:stateNoPlacementAvailable,
+        mc:statePlacementDeployed,
+        mc:statePlacementUnplaced,
+        mc:transferReach ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "14.1" .
+
+mc:C8AnnotationCarriageShape a sh:NodeShape ;
+    rdfs:label "C8 annotation carriage shape (trace + tier over every C8 schema term)" ;
+    rdfs:comment "The sheet requires trace + tier annotations everywhere (§14.1 tier line; §16.1/§2.5 corpus/revision provenance). This shape targets the C8-minted schema IRIs BY IRI (sh:targetNode) and requires mc:tracesToClause and mc:conformanceTier (each sh:minCount 1) -- absence is a reported violation, never a silent gap (cf. C4 mc:C4AnnotationCarriageShape, C6 mc:C6AnnotationCarriageShape). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "every C8 schema term MUST carry mc:tracesToClause (trace annotation)." ;
+            sh:minCount 1 ;
+            sh:path mc:tracesToClause ],
+        [ sh:message "every C8 schema term MUST carry mc:conformanceTier (§14.1 tier annotation)." ;
+            sh:minCount 1 ;
+            sh:path mc:conformanceTier ] ;
+    sh:targetNode mc:DiagnosticObservation,
+        mc:Explanation,
+        mc:ExplanationFan,
+        mc:FanStatusValue,
+        mc:ForcedFact,
+        mc:HardFact,
+        mc:HardFactKind,
+        mc:ReconstructionRun,
+        mc:candidateObservable,
+        mc:depthBound,
+        mc:diagnosticValue,
+        mc:eliminates,
+        mc:eliminatesIfAbsent,
+        mc:eliminatesIfPresent,
+        mc:factAbsent,
+        mc:factPresent,
+        mc:fanEmpty,
+        mc:fanPopulated,
+        mc:fanStatus,
+        mc:fanStatusScheme,
+        mc:forcedFact,
+        mc:hardFactKind,
+        mc:hardFactKindScheme,
+        mc:hasExplanation,
+        mc:observationConsistency,
+        mc:parsimony,
+        mc:pinnedPosition,
+        mc:plausibilityQuantityScheme,
+        mc:plausibilityScore,
+        mc:plausibilityWeight,
+        mc:positsManeuver,
+        mc:runCompletenessClaim,
+        mc:survives ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "14.1" .
+
+mc:CanonicalManeuverShape a sh:NodeShape ;
+    rdfs:label "Canonical-maneuver cardinality shape (F-C2-4(c); replaces owl:FunctionalProperty)" ;
+    rdfs:comment "F4 (cure): a record has at most one mc:canonicalManeuver (sh:maxCount 1). This replaces the owl:FunctionalProperty axiom REMOVED from mc:canonicalManeuver (mc-c2.ttl): under OWL-RL prp-fp, two canonical targets on one record entail owl:sameAs between the two target records -- the node-collapse F-C2-4(c) excludes (against §2.3 legibility). The SHACL cardinality makes over-assignment a reported VIOLATION instead of a silent sameAs merge. The within-group selection (the target must lie in the record's mc:denotesSameManeuverAs group) is the canonical-key COMPUTATION, rule-stratum, deferred O-2 (deferral inventory D3) -- not expressible over the type layer. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "F-C2-4(c): a record MUST carry at most one mc:canonicalManeuver (deterministic canonical representative); over-assignment is a violation, NOT an owl:sameAs merge (owl:FunctionalProperty withheld to avoid prp-fp node-collapse)." ;
+            sh:path mc:canonicalManeuver ] ;
+    sh:targetClass mc:ManeuverRecord ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "4.4.2" .
+
+mc:ChokepointMStarOnlyShape a sh:NodeShape ;
+    rdfs:label "Chokepoint m*-only shape (§15.4 / F-C5-3 (a), DSP-9)" ;
+    rdfs:comment "§15.4: '“Chokepoint” survives ... as a derived label on invariant-core grounding, naming the part of the mechanism that cannot change without changing the goal.' F-C5-3 (a) (provisional ballot: 'PROVISIONAL RULING: (a) — m*-only'): the label attaches to m*-position grounding ONLY (DSP-9). This shape enforces it: if a grounding is a chokepoint grounding (mc:isChokepointGrounding true) then its mc:componentPosition MUST be mc:invariantMechanism -- so a P*- or Q*-keyed grounding carrying the label is a reported violation. A reversal to (b) any-core-component reopens only this shape and the marker's derivation rule (§S5). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration (and provisional pending ratification of F-C5-3)." ;
+    sh:message "§15.4 / F-C5-3 (a): the chokepoint label (mc:isChokepointGrounding true) attaches ONLY to an m*-position grounding (mc:componentPosition mc:invariantMechanism); a P*- or Q*-keyed grounding MUST NOT carry it." ;
+    sh:or ( [ sh:not [ sh:hasValue true ] ;
+                sh:path mc:isChokepointGrounding ] [ sh:hasValue mc:invariantMechanism ;
+                sh:path mc:componentPosition ] ) ;
+    sh:targetClass mc:Grounding ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "15.4" .
+
+mc:ClauseBooleanCardinalityShape a sh:NodeShape ;
+    rdfs:label "Clause derived-boolean single-value shape (§4.6.1; §4.6.2 disjointness precondition)" ;
+    rdfs:comment "§4.6.1 ('Every precondition clause carries two attributes'): the two derived booleans mc:adversaryEstablishable and mc:defenderSettable are single-valued per clause. The §4.6.2 four-reading disjointness (the owl:hasValue intersections in mc-c4.ttl) holds only under that single-valuedness -- a clause carrying both true and false on one boolean would satisfy two hasValue restrictions and derive two readings at once. This shape enforces the precondition in SHACL (sh:maxCount 1 on each boolean), the cardinality guard the mc-c4 header assigns to shapes (owl:FunctionalDataProperty is the RL-legal TBox alternative). Cure of c4-build review F3. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "§4.6.1: a clause carries at most one mc:defenderSettable value (single-valued derived boolean; the §4.6.2 reading disjointness depends on it)." ;
+            sh:path mc:defenderSettable ],
+        [ sh:maxCount 1 ;
+            sh:message "§4.6.1: a clause carries at most one mc:adversaryEstablishable value (single-valued derived boolean; the §4.6.2 reading disjointness depends on it)." ;
+            sh:path mc:adversaryEstablishable ] ;
+    sh:targetClass mc:Clause ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "4.6.1" .
+
+mc:ClauseDispositionClosureShape a sh:NodeShape ;
+    rdfs:label "ClauseDisposition closure shape (§4.6.4 closed vocabulary of four)" ;
+    rdfs:comment "§4.6.4: the disposition scheme is closed at four -- precondition-unmet / defended / unreachable-by-defender / undetermined. Enforces that every mc:clauseDisposition value is one of the four mc:ClauseDisposition individuals (sh:in), NOT by owl:oneOf (OWL-RL profile cleanliness; mirrors C2 mc:ElementTierAssignmentShape). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:ClauseDisposition ;
+            sh:in ( mc:dispPreconditionUnmet mc:dispDefended mc:dispUnreachableByDefender mc:dispUndetermined ) ;
+            sh:message "§4.6.4: a clause disposition MUST be one of the closed four -- mc:dispPreconditionUnmet / mc:dispDefended / mc:dispUnreachableByDefender / mc:dispUndetermined (an unsatisfied ambient clause yields NO disposition, §4.6.5)." ;
+            sh:path mc:clauseDisposition ] ;
+    sh:targetSubjectsOf mc:clauseDisposition ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "4.6.4" .
+
+mc:ClausePatternCardinalityShape a sh:NodeShape ;
+    rdfs:label "Clause clausePattern single-value shape (the mc:clausePattern 'wraps exactly' discipline; §4.1; row 52, pkg-0.9)" ;
+    rdfs:comment "§4.1 (verbatim): 'P is a conjunction of ConditionPatterns the maneuver requires; Q, a conjunction it yields.' Each mc:Clause reifies ONE conjunct, and the mc:clausePattern discipline in build/mc.ttl states it: 'a mc:Clause wraps exactly the C3 mc:ConditionPattern it reifies' (the mc:clausePattern rdfs:comment; the phrase 'wraps exactly' is the ontology's own gloss, NOT a §4.1 quote). This shape ENFORCES that discipline as SHACL cardinality -- exactly one mc:clausePattern per mc:Clause (sh:minCount 1 / sh:maxCount 1) -- which makes r-c2-3's clause-boundary / per-pattern value-set claim UNCONDITIONAL: a MALFORMED clause carrying two patterns (or none) is now a reported violation, no longer silently reconciled against two one-pattern clauses (reviews/repair-0.4.20.2-20260814.md F6). RULED (a), author the cardinality shape (row 52, pkg-0.9 return 2026-08-14). NAME minted on the <Thing>CardinalityShape idiom (cf. mc:ClauseBooleanCardinalityShape, the sibling clause-cardinality shape); arbitration-class, logged in run-log." ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "The mc:clausePattern discipline (build/mc.ttl, anchored to §4.1 'P is a conjunction of ConditionPatterns the maneuver requires; Q, a conjunction it yields'): a mc:Clause wraps exactly the C3 mc:ConditionPattern it reifies -- exactly one mc:clausePattern per mc:Clause (at least one, at most one)." ;
+            sh:minCount 1 ;
+            sh:path mc:clausePattern ] ;
+    sh:targetClass mc:Clause ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.2" ;
+    mc:tracesToClause "4.1" .
+
+mc:ClauseProvenanceShape a sh:NodeShape ;
+    rdfs:label "Clause provenance shape (PF-1 presence only -- authored, honestly scoped)" ;
+    rdfs:comment "PF-1: every reified fact node carries an explicit mc:hasProvenanceKind; absence is a shape violation. An mc:Clause is the reification of a P/Q conjunct, which is AUTHORED content (§4.3 'P is the declared precondition ... It is authored content') -- mc:hasProvenanceKind mc:Asserted at the ABox -- so it carries PF-1 presence (required here). PF-2 (mc:derivedInRun) is DELIBERATELY NOT required: a Clause is not a derived fact, and mc:derivedInRun links a derived fact to its closure run (§2.5). Scoping this shape PF-1-only (not PF-2) is the honest treatment of a non-derived fact node -- the F1 rider 'where a class can also be non-derived, scope the shape honestly and say so'. NAME minted on the <Thing>ProvenanceShape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:Clause (a reified P/Q conjunct fact node) MUST carry an explicit mc:hasProvenanceKind; no unmarked default. (Authored content -> mc:Asserted; no mc:derivedInRun requirement.)" ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ] ;
+    sh:targetClass mc:Clause ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:CollapseDeclaredShape a sh:NodeShape ;
+    rdfs:label "Collapse-declared shape (F-FIN-3(A): the mandatory declaration slot on every named projection)" ;
+    rdfs:comment "§10.5.3 (must): 'a projection that collapses it MUST declare that it does (§10.1.2).' §12.1: 'the narrowing MUST be declared'. FORK F-FIN-3 RULED (A): a MANDATORY declaration slot -- every mc:NamedProjection MUST carry mc:collapsesStates (sh:minCount 1), an explicit value naming which distinctions it collapses or 'declares-none'. Ruling grounds (verbatim): the PF-1 explicitness precedent (\"absence is a shape violation, never a semantic verdict\") over C7's anchor-only idiom — the anchor-only form was ruled where SHACL-core could not express the constraint AT ALL (§10.5.2 record⊆profile); here the declaration slot IS core-expressible and only the semantic match is not. The semantic MATCH (whether a projection's declaration matches its actual collapse of the §10.5.3 three derivable states) lands at rule stratum (O-1). This is the GENERAL anti-collapse-via-declared-dimension residual C7 handed to FIN (C7 closed the cost/prior sub-case, mc:NoDeclaredCostPriorDimensionShape). NAME on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "F-FIN-3(A) / §10.5.3 / §12.1: every mc:NamedProjection MUST declare what it collapses -- it MUST carry mc:collapsesStates (which distinctions it collapses, or 'declares-none'); absence is a shape violation, never a silent 'collapses nothing' (PF-1 precedent)." ;
+            sh:minCount 1 ;
+            sh:path mc:collapsesStates ] ;
+    sh:targetClass mc:NamedProjection ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.5.3" .
+
+mc:CombinatorThresholdDeclaredShape a sh:NodeShape ;
+    rdfs:label "Combinator-threshold-declared shape (§8.4.1; undeclared -> escalate, no default)" ;
+    rdfs:comment "§8.4.1: 'A combinator over several sources MUST declare how many of them it requires, per combinator rather than by framework default. ... Where the threshold is undeclared the face's health is not derivable and MUST NOT default to the permissive reading.' A face whose mc:combinator is mc:kOfN MUST carry a mc:combinatorThreshold (the k); absent, its health is not derivable and the rollup ESCALATES rather than defaulting (F-C2-1(b); the escalation itself is rule-stratum, O-1). Expressed as: NOT(combinator=kOfN) OR (threshold declared). Full combinator disposition (Note F9, W4-s7b): required = n-of-n and redundant = 1-of-n have thresholds DERIVABLE from the KIND (no declaration bites), so they are not targeted; k-of-n = k is the only KIND whose threshold is genuinely undeclared and MUST be declared (targeted here); trigger-plus-enrichment is a PARTITION MODE, not a threshold (§8.1: 'trigger from one source set, enrichment from another'; the sheet and deposit call it a partition mode, not a threshold), so §8.4.1's 'how many of them it requires' does not apply and it is deliberately NOT targeted -- the deferral is documented with basis, rather than widening the shape to a non-counting combinator (F9 resolved: document-the-deferral, not widen). NAME per the sheet (§S12). FLAGGED for orchestrator arbitration." ;
+    sh:message "§8.4.1: a k-of-n combinator (mc:combinator mc:kOfN) MUST declare mc:combinatorThreshold; where it is undeclared the face's health is not derivable and MUST NOT default to the permissive reading (it escalates, F-C2-1(b))." ;
+    sh:or ( [ sh:not [ sh:property [ sh:hasValue mc:kOfN ;
+                                sh:path mc:combinator ] ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:path mc:combinatorThreshold ] ] ) ;
+    sh:targetClass mc:DetectionFace ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "8.4.1" .
+
+mc:CompletenessClaimScopeShape a sh:NodeShape ;
+    rdfs:label "Completeness-claim scope shape (§4.3.3 'A claim MUST name its scope')" ;
+    rdfs:comment "§4.3.3: 'A claim MUST name its scope; a claim whose scope is unstated is not a claim.' Per D-C2-CC a completeness claim is a generic mc:Scope node bearing mc:scopeKind mc:completenessClaimKind; this shape requires such a node to carry at least one member -- mc:includesMember (enumeration) or mc:membershipComprehension (comprehension), C1 substrate. SHACL-AF SPARQL target selects the completeness-claim scopes. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:message "§4.3.3: A claim MUST name its scope (mc:includesMember or mc:membershipComprehension); a claim whose scope is unstated is not a claim." ;
+    sh:or ( [ sh:minCount 1 ;
+                sh:path mc:includesMember ] [ sh:minCount 1 ;
+                sh:path mc:membershipComprehension ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """PREFIX mc: <https://maneuvercalculus.org/ontology/core#>
+SELECT ?this WHERE {
+  ?this mc:scopeKind mc:completenessClaimKind .
+}""" ] ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "4.3.3" .
+
+mc:ConditionPatternShape a sh:NodeShape ;
+    rdfs:label "ConditionPattern shape (§3.2 four components; §3.2.1 role MUST)" ;
+    rdfs:comment "§3.2: A ConditionPattern names four things -- a role, a StateVariable, a StateValue, and an Operator. §3.2.1: Every ConditionPattern MUST carry a role (mc:patternRole sh:minCount 1; a pattern without one cannot ground). mc:requiredValue is min-count 1 and admits multiplicity for the §3.3.1 incomparable-set case. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:StateValue ;
+            sh:message "§3.2: a ConditionPattern names a required StateValue (mc:requiredValue) -- one of §3.2's four components (definitional completeness; §3.2 norm-None); multiplicity carries the §3.3.1 incomparable-set some-member case." ;
+            sh:minCount 1 ;
+            sh:path mc:requiredValue ],
+        [ sh:class mc:Operator ;
+            sh:message "§3.2: a ConditionPattern names an Operator (mc:patternOperator) -- one of §3.2's four components (definitional completeness; §3.2 norm-None). NO sh:in closure over the operator set (F-C3-4 (b))." ;
+            sh:minCount 1 ;
+            sh:path mc:patternOperator ],
+        [ sh:class mc:Role ;
+            sh:message "§3.2.1: Every ConditionPattern MUST carry a role (mc:patternRole)." ;
+            sh:minCount 1 ;
+            sh:path mc:patternRole ],
+        [ sh:class mc:StateVariable ;
+            sh:message "§3.2: a ConditionPattern names a StateVariable (mc:patternVariable) -- one of the four components §3.2 enumerates (definitional completeness; §3.2 carries no MUST -- the sole §3.2-family MUST is the role, §3.2.1)." ;
+            sh:minCount 1 ;
+            sh:path mc:patternVariable ] ;
+    sh:targetClass mc:ConditionPattern ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "3.2.1" .
+
+mc:ConditionStateShape a sh:NodeShape ;
+    rdfs:label "ConditionState shape (§3.4.1.1 order-key MUST; PF-1 provenance)" ;
+    rdfs:comment "§3.4.1.1: Every write to a state variable MUST carry an order key (mc:orderKey -> mc:OrderKey, sh:minCount 1). PF-1: every reified fact node carries an explicit mc:hasProvenanceKind (presence required here; exactly-one + valid-kind enforced by C1's mc:ProvenanceCarriageShape). Scope (review F4): the sheet's §S6 specifies exactly these two constraints -- the order-key MUST and the PF-1 provenance requirement. The (entity, variable, value) fact-triple min-counts (mc:onVariable / mc:atValue / mc:onEntity) were NOT sheet-specified and have been removed; they may return via a shapes-wave sheet row. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:OrderKey ;
+            sh:message "§3.4.1.1: Every write (a ConditionState) MUST carry an order key (mc:orderKey -> mc:OrderKey)." ;
+            sh:minCount 1 ;
+            sh:path mc:orderKey ],
+        [ sh:message "PF-1 (§2.3): every ConditionState fact node MUST carry an explicit mc:hasProvenanceKind; no unmarked default." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ] ;
+    sh:targetClass mc:ConditionState ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "3.4.1.1" .
+
+mc:ConformanceTierDeclarationShape a sh:NodeShape ;
+    rdfs:label "Conformance-tier declaration shape (skeleton)" ;
+    rdfs:comment "SKELETON (§14.1: every field, dimension and attribute MUST declare which). Deactivated at C1 -- active enforcement is a later shapes wave. C1's own constructs already carry mc:conformanceTier, so activation would not flag them." ;
+    sh:deactivated true ;
+    sh:property [ sh:message "Every field/dimension/attribute MUST declare its conformance tier. (§14.1)" ;
+            sh:minCount 1 ;
+            sh:path mc:conformanceTier ] ;
+    sh:targetClass owl:Class ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "14.1" .
+
+mc:ContainmentNotBreakShape a sh:NodeShape ;
+    rdfs:label "Containment-not-break shape (section 9.4.1: a containment placement MUST NOT be a structural break)" ;
+    rdfs:comment "Section 9.4.1: 'It is a respond placement at Q (§9.3), and it MUST NOT be reported as a structural break (§9.2): the postcondition stands, so any continuation requiring only what it established remains available.' A mc:containmentPlacement MUST NOT carry mc:breaksManeuver (sh:maxCount 0). What it changes is the enablement graph (section 6.2, C4), a derived consequence, not a break of the contained maneuver. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "section 9.4.1: a containment placement MUST NOT be reported as a structural break (no mc:breaksManeuver); it changes the enablement graph (section 6.2), not the break." ;
+            sh:path mc:breaksManeuver ] ;
+    sh:targetClass mc:containmentPlacement ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "9.4.1" .
+
+mc:CoverageDerivedNotAssertedShape a sh:NodeShape ;
+    rdfs:label "Coverage derived-not-asserted shape (section 2.3: coverage is derived and MUST NOT be asserted)" ;
+    rdfs:comment "Section 2.3 (carried at C1): coverage records are derived and MUST NOT be asserted (section 10.3: 'The coverage record is derived and is the framework’s namesake output'). A mc:CoverageRecord mc:hasProvenanceKind MUST be mc:Derived (sh:hasValue) -- an asserted coverage record (mc:Asserted / mc:Measured) is a reported violation. This is the no-asserted-coverage door: membership/coverage derivation stays rule-side (O-1); coverage is never authored. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:hasValue mc:Derived ;
+            sh:message "section 2.3: a coverage record is derived and MUST NOT be asserted -- its mc:hasProvenanceKind MUST be mc:Derived, never mc:Asserted." ;
+            sh:path mc:hasProvenanceKind ] ;
+    sh:targetClass mc:CoverageRecord ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:CoverageRecordCompleteShape a sh:NodeShape ;
+    rdfs:label "CoverageRecord completeness shape (section 10.1 five required dimensions + posture + snapshot time)" ;
+    rdfs:comment "Section 10.1: 'Five dimensions are required of every conformant implementation: break — whether a structurally breaking defense (§9.2) is placed on it; liveness — the status of the watching faces (§8.2); grounding — whether a surviving face is spanning or discriminating, naming its component (§7.2.1); assurance — whether a surviving face is falsifiable and validated (§8.7, §8.8); selectivity — whether a surviving face separates the behavior from ordinary authorized activity (§8.9).' Plus 'a record MUST name the posture (§4.3.2) and the evaluation time (§10.2.1) it was computed against'. Section 14.1 places the five dimensions + the posture and time a record names in Required (absent means non-conformant, not unknown -- so a missing framework dimension is a violation, not unknown; the unknown reading is only for an uncarried DECLARED dimension, section 10.1.1). Each of the five + mc:namesPosture + mc:snapshotTime is sh:minCount 1 (Required) sh:maxCount 1 (the best surviving one, section 10.1 -- a single value). A record missing a required dimension slot is a reported violation. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "section 10.1: the break dimension is required (section 14.1 Required); a record missing it is non-conformant." ;
+            sh:minCount 1 ;
+            sh:path mc:breakDimension ],
+        [ sh:maxCount 1 ;
+            sh:message "section 10.1: the liveness dimension is required (section 14.1 Required)." ;
+            sh:minCount 1 ;
+            sh:path mc:livenessDimension ],
+        [ sh:maxCount 1 ;
+            sh:message "section 10.1: the grounding dimension is required (section 14.1 Required)." ;
+            sh:minCount 1 ;
+            sh:path mc:groundingDimension ],
+        [ sh:maxCount 1 ;
+            sh:message "section 10.1: the assurance dimension is required (section 14.1 Required)." ;
+            sh:minCount 1 ;
+            sh:path mc:assuranceDimension ],
+        [ sh:maxCount 1 ;
+            sh:message "section 10.1: the selectivity dimension is required (section 14.1 Required)." ;
+            sh:minCount 1 ;
+            sh:path mc:selectivityDimension ],
+        [ sh:maxCount 1 ;
+            sh:message "section 10.1: a record MUST name the posture (section 4.3.2); a record naming neither posture nor time is not comparable." ;
+            sh:minCount 1 ;
+            sh:path mc:namesPosture ],
+        [ sh:maxCount 1 ;
+            sh:message "section 10.2.1: a record MUST carry the evaluation time it was computed for as a field of the record." ;
+            sh:minCount 1 ;
+            sh:path mc:snapshotTime ] ;
+    sh:targetClass mc:CoverageRecord ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.1" .
+
+mc:CoverageRecordProvenanceShape a sh:NodeShape ;
+    rdfs:label "CoverageRecord provenance shape (PF-1 presence; PF-2 run linkage)" ;
+    rdfs:comment "PF-1 (ratified 2026-08-11): every reified fact node carries an explicit mc:hasProvenanceKind; no unmarked default; absence is a shape violation, never a semantic verdict. A mc:CoverageRecord is a DERIVED fact node (section 10.3: 'The coverage record is derived') -- so it MUST carry mc:hasProvenanceKind (presence here; exactly-one + valid-kind by C1 mc:ProvenanceCarriageShape) and, being derived, MUST reach its closure run mc:libraryRevision one hop via mc:derivedInRun (PF-2, sh:minCount 1). NAME minted on the <Thing>ProvenanceShape idiom (cf. mc:GroundingProvenanceShape); FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (section 2.3): every mc:CoverageRecord (a derived fact node, section 10.3) MUST carry an explicit mc:hasProvenanceKind; no unmarked default." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ],
+        [ sh:message "PF-2 (section 2.5): every mc:CoverageRecord is a derived fact and MUST reach its closure run mc:libraryRevision one hop via mc:derivedInRun." ;
+            sh:minCount 1 ;
+            sh:path mc:derivedInRun ] ;
+    sh:targetClass mc:CoverageRecord ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:DefensiveDesignProfileProvenanceShape a sh:NodeShape ;
+    rdfs:label "DefensiveDesignProfile provenance shape (PF-1 presence; PF-2 run linkage)" ;
+    rdfs:comment "PF-1 (ratified 2026-08-11): every reified fact node carries an explicit mc:hasProvenanceKind; no unmarked default; absence is a shape violation, never a semantic verdict. A mc:DefensiveDesignProfile is a DERIVED fact node (section 10.5: 'The profile is derived (§2.3) from the type library') -- so it MUST carry mc:hasProvenanceKind (presence here; exactly-one + valid-kind by C1 mc:ProvenanceCarriageShape) and, being derived, MUST reach its closure run mc:libraryRevision one hop via mc:derivedInRun (PF-2, sh:minCount 1). NAME minted on the <Thing>ProvenanceShape idiom (cf. mc:GroundingProvenanceShape); FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (section 2.3): every mc:DefensiveDesignProfile (a derived fact node, section 10.5) MUST carry an explicit mc:hasProvenanceKind; no unmarked default." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ],
+        [ sh:message "PF-2 (section 2.5): every mc:DefensiveDesignProfile is a derived fact and MUST reach its closure run mc:libraryRevision one hop via mc:derivedInRun." ;
+            sh:minCount 1 ;
+            sh:path mc:derivedInRun ] ;
+    sh:targetClass mc:DefensiveDesignProfile ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:DeploymentPostureShape a sh:NodeShape ;
+    rdfs:label "DeploymentPosture well-formedness shape (section 4.3.2 / 10.5.3: deployed values are DefenderManeuvers; no cardinality floor)" ;
+    rdfs:comment "Section 10.5.3: 'A placement is deployed.' Each mc:deploysDefender value MUST be a mc:DefenderManeuver (sh:class) -- the value-type of the FIRST property ranging into mc:DefenderManeuver. NO sh:minCount: section 4.3.2 makes an empty posture ('per-entity presence, absence, and configuration values'; 'silence about a control is not a verdict about it') a legitimate state -- a posture deploying no defender is the config-gap-everywhere case, never a well-formedness violation. NAME on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:targetClass mc:DeploymentPosture ;
+    sh:property [ sh:path mc:deploysDefender ;
+            sh:class mc:DefenderManeuver ;
+            sh:nodeKind sh:IRI ;
+            sh:message "section 10.5.3: a deployed placement MUST be a mc:DefenderManeuver (the posture deploys defensive actions, not cells or records)." ] ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.2" ;
+    mc:tracesToClause "4.3.2" .
+
+mc:DerivedVerdictsOrSilenceShape a sh:NodeShape ;
+    rdfs:label "Derived-verdicts-or-silence shape (§11.4: assert only what is forced)" ;
+    rdfs:comment "§11.4 (must): 'A conformant implementation MUST assert as fact only what is forced. Everything short of forced is reported as the surviving fan with plausibility as annotation — or not at all. There is no third mode in which an implementation asserts a preferred explanation.' The TYPE-LAYER limb enforced here: an mc:Explanation is derived annotation (a surviving-fan member), NEVER asserted as a verdict -- so its mc:hasProvenanceKind MUST NOT be mc:Asserted (sh:in {mc:Derived, mc:Measured}), which structurally forbids asserting a preferred explanation as fact. The full 'assert only what is forced' (only an mc:ForcedFact is an assertable reconstruction output) and the reported-fan-carries-plausibility-as-annotation-only limb are rule-provenance (composing §10.4 silence + §12.1 no-new-reasoning + §2.3), deferred to the rule stratum (O-1); the plausibility-never-eliminates half is enforced by mc:PlausibilityReadOnlyShape. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:in ( mc:Derived mc:Measured ) ;
+            sh:message "§11.4 / §2.3: an mc:Explanation is derived annotation, never asserted as a verdict -- its provenance MUST NOT be mc:Asserted (there is no preferred-explanation mode)." ;
+            sh:path mc:hasProvenanceKind ] ;
+    sh:targetClass mc:Explanation ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "11.4" .
+
+mc:DiagnosticObservationProvenanceShape a sh:NodeShape ;
+    rdfs:label "DiagnosticObservation provenance shape (PF-1 presence only)" ;
+    rdfs:comment "PF-1 (ratified 2026-08-11): every reified fact node carries an explicit mc:hasProvenanceKind; no unmarked default; absence is a shape violation, never a semantic verdict. A mc:DiagnosticObservation is a DERIVED, read-only node (§11.2.2 'MAY derive ... eliminates nothing by itself'; F-C8-3(a)) -- so it MUST carry mc:hasProvenanceKind (presence here; exactly-one + valid-kind by C1's mc:ProvenanceCarriageShape). PF-2 (mc:derivedInRun) is NOT required: the sheet does not tie the diagnostic node to a run one-hop (honest scoping, cf. C1 mc:ClauseProvenanceShape). The C6 review killed the authored-node PF-1 exemption -- PF-1 has NO exemptions, so this Defined-optional node still carries it. NAME minted on the <Thing>ProvenanceShape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:DiagnosticObservation (a derived counterfactual node, §11.2.2) MUST carry an explicit mc:hasProvenanceKind; no unmarked default -- no exemption for the Defined-optional node." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ] ;
+    sh:targetClass mc:DiagnosticObservation ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:ElementTierAssignmentShape a sh:NodeShape ;
+    rdfs:label "Element-tier assignment shape (§4.4.3.2 exactly-one-tier; closed vocabulary)" ;
+    rdfs:comment "§4.4.3.2: 'Every element of a record falls into exactly one tier against a stated core' -- an mc:ElementTiering node carries at most one mc:elementTier value (sh:maxCount 1; review F3 item 2, expressible over the type layer now). F5 (cure): the closed three-tier vocabulary is enforced HERE by sh:in ( mc:CoreTier mc:VariationTier mc:IncidentalTier ), replacing the owl:oneOf axiom REMOVED from mc:ElementTier (mc-c2.ttl) for OWL-RL profile cleanliness -- an out-of-vocabulary tier value is a reported violation. minCount is NOT asserted: 'exactly one' also implies presence, but an mc:ElementTiering node without a computed tier is a rule-stratum incompleteness (O-1 tier derivation), not a data violation, so presence is left to O-1. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:in ( mc:CoreTier mc:VariationTier mc:IncidentalTier ) ;
+            sh:maxCount 1 ;
+            sh:message "§4.4.3.2: an element falls into exactly one tier (mc:elementTier sh:maxCount 1), and the tier MUST be one of the three closed values mc:CoreTier / mc:VariationTier / mc:IncidentalTier (sh:in; F5 cure replacing owl:oneOf)." ;
+            sh:path mc:elementTier ] ;
+    sh:targetClass mc:ElementTiering ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "4.4.3.2" .
+
+mc:ElementTieringProvenanceShape a sh:NodeShape ;
+    rdfs:label "ElementTiering provenance shape (PF-1 presence; PF-2 run linkage)" ;
+    rdfs:comment "PF-1: every reified fact node carries an explicit mc:hasProvenanceKind; absence is a shape violation. An mc:ElementTiering carries a DERIVED tier (§4.4.3.2 'the tier MUST be derivable'), always mc:Derived at the ABox -- so it MUST carry mc:hasProvenanceKind (presence here) and, being a derived fact, MUST reach its run's mc:libraryRevision one hop via mc:derivedInRun (PF-2, sh:minCount 1). NAME minted on the <Thing>ProvenanceShape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:ElementTiering (a derived tier fact node, §4.4.3.2) MUST carry an explicit mc:hasProvenanceKind; no unmarked default." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ],
+        [ sh:message "PF-2 (§2.5): every mc:ElementTiering is a derived fact and MUST reach its closure run's mc:libraryRevision one hop via mc:derivedInRun." ;
+            sh:minCount 1 ;
+            sh:path mc:derivedInRun ] ;
+    sh:targetClass mc:ElementTiering ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:EmptyFanDisciplineShape a sh:NodeShape ;
+    rdfs:label "Empty-fan discipline shape (§11.1.2 reporting discipline; fanStatus closure + cardinality coherence)" ;
+    rdfs:comment "§11.1.2 (must): 'an empty fan MUST be reported as such rather than as a conclusion. ... An empty fan MUST NOT be resolved by relaxing evidence until something survives, by widening the bound silently, or by reporting the nearest inconsistent candidate.' The Required reporting discipline. The three prohibited resolutions are RULE-PROVENANCE (a rule must not mutate evidence, silently raise mc:depthBound, or emit a nearest-inconsistent explanation as a conclusion) -- deferred to the rule stratum (O-1). The TYPE-LAYER limb enforced here (F4): when the Defined-optional mc:fanStatus flag is carried, it is CLOSED (sh:in {mc:fanPopulated, mc:fanEmpty}, at most one) and BOUND to mc:hasExplanation cardinality -- mc:fanEmpty iff zero members, mc:fanPopulated iff >= 1 -- so a flag reading 'empty' on a populated fan (or the reverse) is a reported violation. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:and ( [ sh:or ( [ sh:not [ sh:property [ sh:hasValue mc:fanEmpty ;
+                                            sh:path mc:fanStatus ] ] ] [ sh:property [ sh:maxCount 0 ;
+                                    sh:path mc:hasExplanation ] ] ) ] [ sh:or ( [ sh:not [ sh:property [ sh:hasValue mc:fanPopulated ;
+                                            sh:path mc:fanStatus ] ] ] [ sh:property [ sh:minCount 1 ;
+                                    sh:path mc:hasExplanation ] ] ) ] ) ;
+    sh:message "§11.1.2 (F4 coherence): a carried mc:fanStatus MUST agree with mc:hasExplanation cardinality -- mc:fanEmpty iff zero members, mc:fanPopulated iff at least one; a misreported empty/populated fan is a violation." ;
+    sh:property [ sh:class mc:FanStatusValue ;
+            sh:in ( mc:fanPopulated mc:fanEmpty ) ;
+            sh:maxCount 1 ;
+            sh:message "§11.1.2 / §14.1: mc:fanStatus (Defined-optional) is at most one of the closed mc:fanPopulated / mc:fanEmpty (sh:in; replacing owl:oneOf)." ;
+            sh:path mc:fanStatus ] ;
+    sh:targetClass mc:ExplanationFan ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "11.1.2" .
+
+mc:ExplanationFanProvenanceShape a sh:NodeShape ;
+    rdfs:label "ExplanationFan provenance shape (PF-1 presence only; honest scoping)" ;
+    rdfs:comment "PF-1 (ratified 2026-08-11): every reified fact node carries an explicit mc:hasProvenanceKind. An mc:ExplanationFan is a DERIVED node (the solver produces it, §11.1.1) -- so it MUST carry mc:hasProvenanceKind (presence here; exactly-one + valid-kind by C1's mc:ProvenanceCarriageShape). PF-2 (mc:derivedInRun) is DELIBERATELY NOT required: the sheet ties only mc:Explanation and mc:ForcedFact to the run one-hop (F-C8-2(a)); the fan's run linkage rides its member explanations, not a sheet-ruled per-fan mc:derivedInRun. Scoping this shape PF-1-only is the honest treatment (the F1 rider 'where a class is not sheet-tied to a run, scope the shape honestly and say so'; cf. C1 mc:ClauseProvenanceShape). NAME minted on the <Thing>ProvenanceShape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:ExplanationFan (a derived node the solver hands back, §11.1) MUST carry an explicit mc:hasProvenanceKind; no unmarked default. (No mc:derivedInRun requirement -- not sheet-tied to a run one-hop.)" ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ] ;
+    sh:targetClass mc:ExplanationFan ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:ExplanationProvenanceShape a sh:NodeShape ;
+    rdfs:label "Explanation provenance shape (PF-1 presence; PF-2 run linkage)" ;
+    rdfs:comment "PF-1 (ratified 2026-08-11): every reified fact node carries an explicit mc:hasProvenanceKind; no unmarked default; absence is a shape violation, never a semantic verdict. An mc:Explanation is a DERIVED fact node (§11.1.1 'The reference solver ... hands back a fan'; §2.3 'derived (reasoner-produced)') -- so it MUST carry mc:hasProvenanceKind (presence here; exactly-one + valid-kind by C1's mc:ProvenanceCarriageShape) and, being derived and sheet-tied to the run one-hop (F-C8-2(a)), MUST reach its closure run's mc:libraryRevision one hop via mc:derivedInRun (PF-2). NAME minted on the <Thing>ProvenanceShape idiom (cf. C5 mc:GroundingProvenanceShape); FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:Explanation (a derived fan-member fact node, §11.1.1) MUST carry an explicit mc:hasProvenanceKind; no unmarked default." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ],
+        [ sh:message "PF-2 (§2.5): every mc:Explanation is a derived fact and MUST reach its reconstruction run's mc:libraryRevision one hop via mc:derivedInRun (F-C8-2(a))." ;
+            sh:minCount 1 ;
+            sh:path mc:derivedInRun ] ;
+    sh:targetClass mc:Explanation ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:FINAnnotationCarriageShape a sh:NodeShape ;
+    rdfs:label "FIN annotation-carriage shape (trace + §14.1 tier on every FIN-minted term)" ;
+    rdfs:comment "The sheet requires trace + tier annotations everywhere (§14.1 tier line; §16.1/§2.5 corpus/revision provenance). Targets the FIN-minted schema IRIs and value/projection individuals BY IRI (sh:targetNode) and requires mc:tracesToClause + mc:conformanceTier (each sh:minCount 1) -- absence is a reported violation, never a silent gap (cf. C4 mc:C4AnnotationCarriageShape, C6 mc:C6AnnotationCarriageShape). Covers the nine FIN individuals (mc:covered/mc:notCovered, the four lens individuals, mc:ReferenceProjection, mc:designGap/mc:configGap) that the global mc:TraceAnnotationShape does not target. NAME on the <Cluster>AnnotationCarriageShape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "every FIN term MUST carry mc:tracesToClause (trace annotation)." ;
+            sh:minCount 1 ;
+            sh:path mc:tracesToClause ],
+        [ sh:message "every FIN term MUST carry mc:conformanceTier (§14.1 tier annotation)." ;
+            sh:minCount 1 ;
+            sh:path mc:conformanceTier ] ;
+    sh:targetNode mc:CompositeLens,
+        mc:CoverageVerdict,
+        mc:EnvironmentLens,
+        mc:IncidentLens,
+        mc:ManeuverInstance,
+        mc:ManeuverOccurrence,
+        mc:NamedProjection,
+        mc:ReferenceProjection,
+        mc:Tool,
+        mc:ToolLens,
+        mc:binds,
+        mc:collapsesStates,
+        mc:configGap,
+        mc:covered,
+        mc:declaredNarrowing,
+        mc:designGap,
+        mc:emitsVerdict,
+        mc:executedAt,
+        mc:instanceOfOccurrence,
+        mc:instantiatedBy,
+        mc:instantiates,
+        mc:notCovered,
+        mc:onMachine,
+        mc:projectionName,
+        mc:projectionRule,
+        mc:readsRecord,
+        mc:realizesPrimitive,
+        mc:requiresState,
+        mc:stepIndex,
+        mc:uses,
+        mc:yieldsState ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "14.1" .
+
+mc:FaceConditionProvenanceShape a sh:NodeShape ;
+    rdfs:label "FaceCondition provenance shape (PF-1 presence only -- authored, honestly scoped)" ;
+    rdfs:comment "PF-1 (ratified 2026-08-11) requires every reified fact node to carry an explicit mc:hasProvenanceKind; absence is a shape violation, never a semantic verdict -- no authored-node carve-out. F3 cure (W4-s7b): mc:FaceCondition (F-C6-3 (a)) is an AUTHORED declaration (§8.5 'A detection face MUST declare the conditions it requires in order to fire'), NOT a derived fact -- mc:hasProvenanceKind mc:Asserted at the ABox -- so it carries PF-1 presence (required here). PF-2 (mc:derivedInRun) is DELIBERATELY NOT required: a FaceCondition is not a derived fact, and mc:derivedInRun links a derived fact to its closure run (§2.5). This is exactly the authored-node precedent mc:ClauseProvenanceShape (build/shapes.shacl.ttl, an AUTHORED mc:Clause: PF-1 presence, no PF-2), under the F1 rider that where a class can also be non-derived the shape is scoped honestly and says so. The prior C6 exemption (mc:FaceCondition carries NO provenance shape) was an unarbitrated deviation from that precedent and is RETIRED. NAME minted on the <Thing>ProvenanceShape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:FaceCondition (an authored reified declaration node, F-C6-3 (a)) MUST carry an explicit mc:hasProvenanceKind; no unmarked default. (Authored content -> mc:Asserted; no mc:derivedInRun requirement.)" ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ] ;
+    sh:targetClass mc:FaceCondition ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:FaceConditionShape a sh:NodeShape ;
+    rdfs:label "FaceCondition shape (§8.5: pattern + keyed-on required per condition; deadline at most one)" ;
+    rdfs:comment "§8.5: 'A detection face MUST declare the conditions it requires in order to fire, and for each, what that condition is keyed on.' F5 cure (W4-s7b): the ruled reified mc:FaceCondition node (F-C6-3 (a)) had no structural enforcement -- a node with neither pattern nor tether validated (compare mc:SharedCollectionDeclaredShape, which enforces §8.4.2's parallel declared-MUST). This shape enforces, per FaceCondition: mc:conditionPattern sh:minCount 1 (a condition IS a pattern-use; the shared C3 mc:ConditionPattern it wraps, never re-minted) and sh:maxCount 1 (one FaceCondition wraps one pattern-use); mc:conditionKeyedOn sh:minCount 1 ('for each, what that condition is keyed on' -- the C5 mc:Observable tether). mc:firesWithin carries sh:maxCount 1 only (an xsd:dateTime): §8.5 makes the deadline MUST conditional on the condition being a timing condition ('A timing requirement is a face condition like any other ... the face MUST declare the deadline it fires within'), and there is no timing-condition TBox marker, so PRESENCE is not forced structurally (a timing condition missing its declared deadline is a rule-stratum/authoring check, O-1) -- the honest structural floor is at-most-one deadline. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "§8.5: a mc:FaceCondition MUST wrap exactly one mc:conditionPattern (the shared C3 mc:ConditionPattern it is a use of; F-C6-3 (a), never re-minted)." ;
+            sh:minCount 1 ;
+            sh:path mc:conditionPattern ],
+        [ sh:message "§8.5: a mc:FaceCondition MUST declare what it is keyed on (mc:conditionKeyedOn, the C5 mc:Observable tether) -- 'for each, what that condition is keyed on'." ;
+            sh:minCount 1 ;
+            sh:path mc:conditionKeyedOn ],
+        [ sh:maxCount 1 ;
+            sh:message "§8.5: a mc:FaceCondition declares at most one mc:firesWithin deadline (xsd:dateTime); where it is a timing condition the face MUST declare the deadline it fires within (presence is a rule-stratum/authoring check, O-1)." ;
+            sh:path mc:firesWithin ] ;
+    sh:targetClass mc:FaceCondition ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "8.5" .
+
+mc:FaceDependencyAcyclicShape a sh:NodeShape ;
+    rdfs:label "Face-dependency acyclic shape (§8.4; lift deposit AcyclicDependsOnShape)" ;
+    rdfs:comment "§8.4: 'The face dependency graph MUST be acyclic. Acyclicity is what guarantees the status rollup terminates; a cyclic dependency declaration is a modeling defect, not a reasoner problem.' Lift of the deposit mc:AcyclicDependsOnShape (a sh:sparql self-loop check), generalized to the C6 HETEROGENEOUS re-ranged graph: a node MUST NOT reach itself over the dependency edges (mc:triggerSource / mc:enrichmentSource / mc:sharesCollectionVia) -- expressed with a SPARQL property path (oneOrMorePath), NOT owl:TransitiveProperty (DSP-6, F11). A cycle is caught by VALIDATION (reject the declaration), keeping the rule-stratum rollup total and terminating (§8.3 'the statuses MUST be computed through the typed dependencies' -- a computation, not an OWL entailment). Targets faces and sources; vacuous over the TBox-only union (no instances). NAME per the sheet (§S11); the deposit lineage is AcyclicDependsOnShape." ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "§8.4: the face dependency graph MUST be acyclic -- a node reaches itself over mc:triggerSource / mc:enrichmentSource / mc:sharesCollectionVia, so the four-valued health rollup would not terminate (DSP-6: closure is rule-stratum, acyclicity is validation)." ;
+            sh:select "SELECT $this WHERE { $this (<https://maneuvercalculus.org/ontology/core#triggerSource>|<https://maneuvercalculus.org/ontology/core#enrichmentSource>|<https://maneuvercalculus.org/ontology/core#sharesCollectionVia>)+ $this . }" ] ;
+    sh:targetClass mc:DetectionFace,
+        mc:TelemetrySource ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "8.4" .
+
+mc:ForcedFactProvenanceShape a sh:NodeShape ;
+    rdfs:label "ForcedFact provenance shape (PF-1 presence; PF-2 run linkage)" ;
+    rdfs:comment "PF-1 (ratified 2026-08-11): every reified fact node carries an explicit mc:hasProvenanceKind; absence is a shape violation. An mc:ForcedFact is a DERIVED fact (§2.3 'Enablement edges, satisfaction verdicts, invariant cores, health statuses, coverage records, and forced facts are derived and MUST NOT be asserted.') -- so it MUST carry mc:hasProvenanceKind (presence here; exactly-one + valid-kind by C1's mc:ProvenanceCarriageShape) and, being derived and sheet-tied to the run one-hop (F-C8-2(a)), MUST reach its closure run's mc:libraryRevision one hop via mc:derivedInRun (PF-2). F1 cure (§2.3, RULED decision-log 2026-08-12 'C8 cure instruction'): because forced facts 'are derived and MUST NOT be asserted', the provenance kind is additionally VALUE-constrained to exclude mc:Asserted (sh:in {mc:Derived, mc:Measured}), on the mc:DerivedVerdictsOrSilenceShape (§11.4) precedent -- an Asserted-kind mc:ForcedFact is a reported violation. This deliberately tightens the substrate's presence-only provenance idiom exactly where §2.3 NAMES forced facts (an idiom-consistent gap the cure closes with clause authority, not a broken ruling). The three travelling qualifiers (depth bound / revision / claim scope) are enforced separately by mc:ForcedRelativityShape. NAME minted on the <Thing>ProvenanceShape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:ForcedFact (a derived fact, §2.3) MUST carry an explicit mc:hasProvenanceKind; no unmarked default." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ],
+        [ sh:message "PF-2 (§2.5): every mc:ForcedFact is a derived fact and MUST reach its reconstruction run's mc:libraryRevision one hop via mc:derivedInRun (F-C8-2(a))." ;
+            sh:minCount 1 ;
+            sh:path mc:derivedInRun ],
+        [ sh:in ( mc:Derived mc:Measured ) ;
+            sh:message "§2.3 (F1 cure): 'forced facts are derived and MUST NOT be asserted' -- a mc:ForcedFact's mc:hasProvenanceKind MUST NOT be mc:Asserted (sh:in {mc:Derived, mc:Measured}), on the mc:DerivedVerdictsOrSilenceShape (§11.4) precedent." ;
+            sh:path mc:hasProvenanceKind ] ;
+    sh:targetClass mc:ForcedFact ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:ForcedRelativityShape a sh:NodeShape ;
+    rdfs:label "Forced-relativity shape (§11.3: the relativity MUST travel with a forced fact)" ;
+    rdfs:comment "§11.3: 'A forced fact is forced relative to the library it was derived against, and that relativity MUST travel with it alongside the depth bound (§11.1). ... Where the library carries a completeness claim (§4.3.3), the claim is what the qualifier reads; where it carries none, the conclusion is qualified by an unstated scope and SHOULD NOT be relied on.' Under F-C8-2(a) the qualifiers ride the mc:ReconstructionRun one-hop (mc:derivedInRun). Two are MUSTs, enforced here as violations: the depth bound (mc:depthBound, §11.1) and the library revision (mc:libraryRevision, §2.5) MUST travel. The completeness-claim scope (mc:runCompletenessClaim, §4.3.3) is a SHOULD ('SHOULD NOT be relied on' if absent), so it is DELIBERATELY NOT shape-enforced -- a claim-less forced fact stays conformant (a SHOULD is not a hard non-conformance), and no substrate shape uses sh:severity; the SHOULD-NOT-rely flag is an advisory/reporting concern at the deferred rule stratum (O-1). Stated honestly (cf. the F6 discipline): the shape carries the two travelling MUSTs, not the SHOULD. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "§11.3 / §11.1: the depth bound MUST travel with a forced fact -- reporting it as forced without its bound claims a search nobody ran." ;
+            sh:minCount 1 ;
+            sh:path ( mc:derivedInRun mc:depthBound ) ],
+        [ sh:message "§11.3 / §2.5: the library revision MUST travel with a forced fact (PF-2, one hop via its reconstruction run)." ;
+            sh:minCount 1 ;
+            sh:path ( mc:derivedInRun mc:libraryRevision ) ],
+        [ sh:class mc:ReconstructionRun ;
+            sh:message "§11.3 / F-C8-2(a): a forced fact MUST reach a mc:ReconstructionRun (which carries the travelling qualifiers) one hop via mc:derivedInRun." ;
+            sh:minCount 1 ;
+            sh:path mc:derivedInRun ] ;
+    sh:targetClass mc:ForcedFact ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "11.3" .
+
+mc:GridCellWellFormedShape a sh:NodeShape ;
+    rdfs:label "GridCell well-formed shape (section 9.1: exactly one locus + one function per cell)" ;
+    rdfs:comment "Section 9.1: the grid is 'the pair locus × function' crossed. Each reified mc:GridCell (F-C7-1 (a)) carries exactly one mc:cellLocus (one of the three closed loci, DSP-1) and exactly one mc:cellFunction (one of the three spine functions; a section-14.2-declared fourth function is not one of the fixed nine). sh:minCount 1 + sh:maxCount 1 + sh:in (closure replacing owl:oneOf, OWL-RL cleanliness) on each. A grid cell missing a required slot is a reported violation. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:Locus ;
+            sh:in ( mc:preconditionLocus mc:mechanismLocus mc:postconditionLocus ) ;
+            sh:maxCount 1 ;
+            sh:message "section 9.1 / F-C7-1 (a): a mc:GridCell MUST carry exactly one mc:cellLocus, one of the closed three mc:preconditionLocus / mc:mechanismLocus / mc:postconditionLocus." ;
+            sh:minCount 1 ;
+            sh:path mc:cellLocus ],
+        [ sh:class mc:Function ;
+            sh:in ( mc:prevent mc:detect mc:respond ) ;
+            sh:maxCount 1 ;
+            sh:message "section 9.1 / F-C7-1 (a): a mc:GridCell MUST carry exactly one mc:cellFunction, one of the three spine functions mc:prevent / mc:detect / mc:respond." ;
+            sh:minCount 1 ;
+            sh:path mc:cellFunction ] ;
+    sh:targetClass mc:GridCell ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "9.1" .
+
+mc:GroundingComponentPositionShape a sh:NodeShape ;
+    rdfs:label "Grounding component-position shape (§7.2.1 closed three-position vocabulary)" ;
+    rdfs:comment "§7.2.1: 'the grounding MUST name which component it attaches to — the invariant precondition, the invariant mechanism, or the required effect.' A grounding names at most one position (sh:maxCount 1), one of the three closed values (sh:in), replacing owl:oneOf for OWL-RL cleanliness (cf. C2 mc:ElementTierAssignmentShape). Presence (that a USABLE grounding names a component) is NOT asserted here: a component-less grounding is representable (DSP-4) but MUST NOT be graded -- see mc:UngroundedMustNotBeGradedShape. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:in ( mc:invariantPrecondition mc:invariantMechanism mc:requiredEffect ) ;
+            sh:maxCount 1 ;
+            sh:message "§7.2.1: a grounding names at most one component position (sh:maxCount 1), one of mc:invariantPrecondition / mc:invariantMechanism / mc:requiredEffect (sh:in; replacing owl:oneOf)." ;
+            sh:path mc:componentPosition ] ;
+    sh:targetClass mc:Grounding ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "7.2.1" .
+
+mc:GroundingConstitutionShape a sh:NodeShape ;
+    rdfs:label "Grounding-constitution shape (§7.2.2 closed 2-value vocabulary)" ;
+    rdfs:comment "§7.2.2: 'which applies is a fact about the grounding rather than a policy choice' -- a grounding carries at most one mc:groundingConstitution (sh:maxCount 1), one of the two closed values mc:alternative / mc:conjunctive (sh:in), replacing owl:oneOf for OWL-RL cleanliness. FLAG (name arbitration): the property, class, and values are described but unnamed in the sheet; minted on the C2 named-individual FLAG precedent. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:in ( mc:alternative mc:conjunctive ) ;
+            sh:maxCount 1 ;
+            sh:message "§7.2.2: a grounding's constitution is at most one (sh:maxCount 1) of mc:alternative / mc:conjunctive (sh:in; replacing owl:oneOf)." ;
+            sh:path mc:groundingConstitution ] ;
+    sh:targetClass mc:Grounding ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "7.2.2" .
+
+mc:GroundingGradeShape a sh:NodeShape ;
+    rdfs:label "Grounding-grade shape (§7.2.1 F-C5-2 (a) single-valued grades)" ;
+    rdfs:comment "§7.2.1 (F-C5-2 (a)): the two grade values are carried by two distinct properties, so '... MUST NOT overwrite it' is structural. Each is single-valued on a grounding: at most one mc:derivedRobustnessGrade and at most one mc:attestedRobustnessGrade (sh:maxCount 1). Both range over mc:RobustnessLevel; the RobustnessLevel value-range closure is C-crosswalk (align-stp.ttl, R-5), na here. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:RobustnessLevel ;
+            sh:maxCount 1 ;
+            sh:message "§7.2.1: a grounding carries at most one mc:derivedRobustnessGrade, a mc:RobustnessLevel." ;
+            sh:path mc:derivedRobustnessGrade ],
+        [ sh:class mc:RobustnessLevel ;
+            sh:maxCount 1 ;
+            sh:message "§7.2.1: a grounding carries at most one mc:attestedRobustnessGrade (measured, carried beside the derived one, MUST NOT overwrite it)." ;
+            sh:path mc:attestedRobustnessGrade ] ;
+    sh:targetClass mc:Grounding ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "7.2.1" .
+
+mc:GroundingProvenanceShape a sh:NodeShape ;
+    rdfs:label "Grounding provenance shape (PF-1 presence; PF-2 run linkage)" ;
+    rdfs:comment "PF-1 (ratified 2026-08-11): every reified fact node carries an explicit mc:hasProvenanceKind; no unmarked default; absence is a shape violation, never a semantic verdict. A mc:Grounding is a DERIVED fact node (§7.2.1 'An observable’s role follows from what it is grounded in'; F-C5-1 (a)) -- so it MUST carry mc:hasProvenanceKind (presence here; exactly-one + valid-kind by C1's mc:ProvenanceCarriageShape) and, being derived, MUST reach its closure run's mc:libraryRevision one hop via mc:derivedInRun (PF-2, sh:minCount 1). NAME minted on the <Thing>ProvenanceShape idiom (cf. mc:InvariantCoreProvenanceShape); FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:Grounding (a derived fact node, F-C5-1 (a)) MUST carry an explicit mc:hasProvenanceKind; no unmarked default." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ],
+        [ sh:message "PF-2 (§2.5): every mc:Grounding is a derived fact and MUST reach its closure run's mc:libraryRevision one hop via mc:derivedInRun." ;
+            sh:minCount 1 ;
+            sh:path mc:derivedInRun ] ;
+    sh:targetClass mc:Grounding ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:GroundingRoleShape a sh:NodeShape ;
+    rdfs:label "Grounding-role shape (§7.2.1 / DSP-3 closed 2-value vocabulary)" ;
+    rdfs:comment "§7.2.1: the derived role is spanning or discriminating -- a framework-fixed closed 2-value vocabulary (DSP-3), NOT the C3 value-order machinery. A grounding carries at most one derived role (sh:maxCount 1), one of the two closed values (sh:in), replacing owl:oneOf for OWL-RL cleanliness. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:in ( mc:spanning mc:discriminating ) ;
+            sh:maxCount 1 ;
+            sh:message "§7.2.1: a grounding's derived role is at most one (sh:maxCount 1) of mc:spanning / mc:discriminating (sh:in; DSP-3 closed 2-value scheme, replacing owl:oneOf)." ;
+            sh:path mc:groundingRole ] ;
+    sh:targetClass mc:Grounding ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "7.2.1" .
+
+mc:HardeningAbsenceMarkerAgreementShape a sh:NodeShape ;
+    rdfs:label "Hardening-absence marker-vs-derived agreement shape (§4.3.1 'the two MUST agree')" ;
+    rdfs:comment "§4.3.1: 'This states §4.6.2's two-attribute reading at its own clause, and the two MUST agree.' The §4.3.1 classification and the §4.6.2 reading coincide by construction (mc:HardeningAbsenceClause is one derived view over the F-C4-1 booleans, F8). This shape asserts the SEPARATE marker-vs-derived agreement C4 owns: a clause whose C2 authored mc:hardeningAbsence marker is true MUST derive to mc:HardeningAbsenceClause (the derived classification governs; §4.3.1 'The classification is derived, MUST NOT be asserted'). NOTE SD-C4-3: §4.3.1 sentence 2's 'meeting neither test is ambient' mislabels the composable cell; the encoding follows the §4.6.2/§4.6.4 grid. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:message "§4.3.1: a clause whose authored mc:hardeningAbsence marker is true MUST agree with the derived classification -- it MUST be a mc:HardeningAbsenceClause (the derived classification governs; the marker is an input checked against it)." ;
+    sh:or ( [ sh:not [ a sh:PropertyShape ;
+                        sh:hasValue true ;
+                        sh:path mc:hardeningAbsence ] ] [ sh:class mc:HardeningAbsenceClause ] ) ;
+    sh:targetClass mc:Clause ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "4.3.1" .
+
+mc:HealthFactProvenanceShape a sh:NodeShape ;
+    rdfs:label "HealthFact provenance shape (PF-1 presence; PF-2 run linkage)" ;
+    rdfs:comment "PF-1 (ratified 2026-08-11): every reified fact node carries an explicit mc:hasProvenanceKind; no unmarked default; absence is a shape violation, never a semantic verdict. A mc:HealthFact is a DERIVED fact node (§8.2 'Derived by the four-valued rollup rule'; F-C6-2 (a)) -- so it MUST carry mc:hasProvenanceKind (presence here; exactly-one + valid-kind by C1's provenance-carriage shape) and, being derived, MUST reach its closure run's mc:libraryRevision one hop via mc:derivedInRun (PF-2). Note: mc:FaceCondition (F-C6-3 (a)) is an AUTHORED declaration, NOT a derived fact, so it is deliberately NOT targeted here. NAME minted on the <Thing>ProvenanceShape idiom (cf. C5 mc:GroundingProvenanceShape); FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:HealthFact (a derived fact node, F-C6-2 (a)) MUST carry an explicit mc:hasProvenanceKind; no unmarked default." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ],
+        [ sh:message "PF-2 (§2.5): every mc:HealthFact is a derived fact and MUST reach its closure run's mc:libraryRevision one hop via mc:derivedInRun." ;
+            sh:minCount 1 ;
+            sh:path mc:derivedInRun ] ;
+    sh:targetClass mc:HealthFact ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:HealthFactValueShape a sh:NodeShape ;
+    rdfs:label "HealthFact value shape (§8.2 / F-C6-1 (a) closed four-value sh:in)" ;
+    rdfs:comment "§8.2: 'Each face carries a four-valued, Kleene-style status ... The first row whose condition holds is the face's status.' F-C6-1 (a), ballot row 29: the value set is CLOSED sh:in over exactly {blind, degraded, uncertain, live} -- a fifth outcome is not derivable from the combinator (the F-C4-2 'arithmetic, not extension' precedent), and §14.2's 'a graded verdict' is a SEPARATE C7 coverage dimension, not a fifth health value. A mc:HealthFact carries at most one mc:faceHealth (sh:maxCount 1 -- a single status per <face, evaluation context>), one of the four closed values (sh:in), replacing owl:oneOf for OWL-RL cleanliness. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:FaceHealthValue ;
+            sh:in ( mc:blind mc:degraded mc:uncertain mc:live ) ;
+            sh:maxCount 1 ;
+            sh:message "§8.2 / F-C6-1 (a): a mc:HealthFact's mc:faceHealth is at most one (sh:maxCount 1) of the closed four mc:blind / mc:degraded / mc:uncertain / mc:live (sh:in; replacing owl:oneOf) -- no fifth health value; a graded verdict is a C7 coverage dimension." ;
+            sh:path mc:faceHealth ] ;
+    sh:targetClass mc:HealthFact ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "8.2" .
+
+mc:InstanceBridgeProhibitionShape a sh:NodeShape ;
+    rdfs:label "Instance-bridge prohibition shape (F-FIN-1(B): the four bridges stay on the OCCURRENCE, never the instance)" ;
+    rdfs:comment "FORK F-FIN-1 RULED (B) (fin-provisional-ballot-2026-08-12): 'the four bridges and the deferred cost/prior attachment stay on the occurrence.' The §13.1 bridges bind the incident-level type/variant choice, made once per occurrence, NOT re-chosen per impacted machine -- so a machine-local mc:ManeuverInstance MUST NOT carry mc:instantiates / mc:uses / mc:requiresState / mc:yieldsState (each sh:maxCount 0). This is what keeps the ruled occurrence≠instance grain from collapsing (option E, ruled the worst fit). NAME sheet-described-but-unnamed (the pre-ballot sheet left F-FIN-1 open); FLAGGED for orchestrator/Fable arbitration." ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "F-FIN-1(B) / §13.1: a mc:ManeuverInstance MUST NOT carry the bridge mc:instantiates -- the four bridges stay on the occurrence, not the machine-local instance." ;
+            sh:path mc:instantiates ],
+        [ sh:maxCount 0 ;
+            sh:message "F-FIN-1(B) / §13.1: a mc:ManeuverInstance MUST NOT carry the bridge mc:uses -- the four bridges stay on the occurrence." ;
+            sh:path mc:uses ],
+        [ sh:maxCount 0 ;
+            sh:message "F-FIN-1(B) / §13.1: a mc:ManeuverInstance MUST NOT carry the bridge mc:requiresState -- the four bridges stay on the occurrence." ;
+            sh:path mc:requiresState ],
+        [ sh:maxCount 0 ;
+            sh:message "F-FIN-1(B) / §13.1: a mc:ManeuverInstance MUST NOT carry the bridge mc:yieldsState -- the four bridges stay on the occurrence." ;
+            sh:path mc:yieldsState ] ;
+    sh:targetClass mc:ManeuverInstance ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "13.1" .
+
+mc:InvariantCoreProvenanceShape a sh:NodeShape ;
+    rdfs:label "InvariantCore provenance shape (PF-1 presence; PF-2 run linkage)" ;
+    rdfs:comment "PF-1 (RULINGS.md, ratified 2026-08-11): every reified fact node carries an explicit mc:hasProvenanceKind; no unmarked default; absence is a shape violation, never a semantic verdict. An mc:InvariantCore is a DERIVED fact (§2.3 'invariant cores ... are derived and MUST NOT be asserted'; §4.4.4 'The core's content is never authored') -- estimated (mc:Derived) or measured (mc:Measured) -- so it MUST carry mc:hasProvenanceKind (presence here; exactly-one + valid-kind by C1's mc:ProvenanceCarriageShape). PF-2 (ratified same day): a derived fact reaches its closure run's mc:libraryRevision one hop via mc:derivedInRun; BOTH computation paths are revision-relative (§2.5), so mc:derivedInRun is required (sh:minCount 1). Ballot F-C2-3(b) grounds this: 'A core is a DERIVED FACT -- under ruled PF-1/PF-2 it must carry provenance and ride mc:derivedInRun.' NAME minted on the <Thing>ProvenanceShape idiom (cf. mc:OrderKeyProvenanceShape); FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:InvariantCore (a derived fact node) MUST carry an explicit mc:hasProvenanceKind; no unmarked default." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ],
+        [ sh:message "PF-2 (§2.5): every mc:InvariantCore is a derived fact and MUST reach its closure run's mc:libraryRevision one hop via mc:derivedInRun." ;
+            sh:minCount 1 ;
+            sh:path mc:derivedInRun ] ;
+    sh:targetClass mc:InvariantCore ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:MustNotReadPostureShape a sh:NodeShape ;
+    rdfs:label "Profile-must-not-read-posture shape (section 10.5: the profile reads no posture / no occurrence state)" ;
+    rdfs:comment "Section 10.5: 'The profile is derived (§2.3) from the type library and MUST NOT read posture. Where a term of the profile would need to know what is deployed, that term belongs to the coverage record (§10.1) instead, and carrying it here asserts a deployment the type layer cannot see.' A mc:DefensiveDesignProfile MUST NOT carry any posture/occurrence-reading property: mc:namesPosture, mc:snapshotTime, mc:recordForManeuver, the five occurrence dimensions (mc:breakDimension / mc:livenessDimension / mc:groundingDimension / mc:assuranceDimension / mc:selectivityDimension), or a direct C6 mc:faceHealth -- each sh:maxCount 0. The profile structural counterparts (mc:placementAvailability / mc:reach / mc:transferReach / mc:observableSurface) are the type-altitude terms and are NOT forbidden. On the DSP-10 SHACL-prohibition idiom. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "section 10.5: the profile MUST NOT read posture -- no mc:namesPosture (that is a coverage-record field, section 10.1)." ;
+            sh:path mc:namesPosture ],
+        [ sh:maxCount 0 ;
+            sh:message "section 10.5: the profile reads no posture and no evaluation time -- no mc:snapshotTime (a record field, section 10.2.1)." ;
+            sh:path mc:snapshotTime ],
+        [ sh:maxCount 0 ;
+            sh:message "section 10.5: the profile is not an occurrence record -- no mc:recordForManeuver." ;
+            sh:path mc:recordForManeuver ],
+        [ sh:maxCount 0 ;
+            sh:message "section 10.5: break is an occurrence reading (whether something is placed) -- it belongs to the coverage record, not the profile." ;
+            sh:path mc:breakDimension ],
+        [ sh:maxCount 0 ;
+            sh:message "section 10.5 / 10.5.1: liveness reads a deployed face -- MUST NOT be on the profile." ;
+            sh:path mc:livenessDimension ],
+        [ sh:maxCount 0 ;
+            sh:message "section 10.5: the occurrence grounding dimension reads a deployed face -- the profile carries mc:observableSurface (structural) instead." ;
+            sh:path mc:groundingDimension ],
+        [ sh:maxCount 0 ;
+            sh:message "section 10.5 / 10.5.1: assurance reads a deployed face -- MUST NOT be on the profile." ;
+            sh:path mc:assuranceDimension ],
+        [ sh:maxCount 0 ;
+            sh:message "section 10.5 / 10.5.1: selectivity reads a deployed face -- MUST NOT be on the profile." ;
+            sh:path mc:selectivityDimension ],
+        [ sh:maxCount 0 ;
+            sh:message "section 10.5: the profile MUST NOT read a deployed face health (C6 mc:faceHealth) -- that asserts a deployment the type layer cannot see." ;
+            sh:path mc:faceHealth ] ;
+    sh:targetClass mc:DefensiveDesignProfile ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.5" .
+
+mc:NamedInvariantCoreShape a sh:NodeShape ;
+    rdfs:label "Named-invariant-core shape (§4.4.5.3 non-trivial-to-be-named)" ;
+    rdfs:comment "§4.4.5.3: 'A core MUST be non-trivial in at least one component to be named, and the trivial core MUST NOT be reported as a core a record belongs to.' An mc:InvariantCore individual MUST carry at least one non-empty component -- mc:coreRequiresState (P*), mc:invariantComposes (m*), or mc:coreRequiresEffect (Q*). Consistent with §4.4.4.2/§4.4.4.3 (m* and Q* MAY each be empty individually, so long as one component is non-empty). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:message "§4.4.5.3: A core MUST be non-trivial in at least one component (P*, m*, or Q*) to be named; the trivial core MUST NOT be reported as a core a record belongs to." ;
+    sh:or ( [ sh:minCount 1 ;
+                sh:path mc:coreRequiresState ] [ sh:minCount 1 ;
+                sh:path mc:invariantComposes ] [ sh:minCount 1 ;
+                sh:path mc:coreRequiresEffect ] ) ;
+    sh:targetClass mc:InvariantCore ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "4.4.5.3" .
+
+mc:NamesPostureRangeShape a sh:NodeShape ;
+    rdfs:label "namesPosture range shape (section 10.1 / O-5: the named posture is a DeploymentPosture)" ;
+    rdfs:comment "Section 10.1: 'a record MUST name the posture (§4.3.2) ...'. The mandatory-field cardinality (sh:minCount 1 / sh:maxCount 1) is ALREADY enforced by mc:CoverageRecordCompleteShape (build/shapes.shacl.ttl:455-458) and is NOT duplicated here. This shape adds ONLY the value-type the O-5 range closure needs: the mc:namesPosture value MUST be a mc:DeploymentPosture (SHACL does not read rdfs:range). MERGE: MAY be folded into the mc:namesPosture property of mc:CoverageRecordCompleteShape instead of kept separate. NAME on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:targetClass mc:CoverageRecord ;
+    sh:property [ sh:path mc:namesPosture ;
+            sh:class mc:DeploymentPosture ;
+            sh:message "section 10.1 / O-5: the posture a record names MUST be a mc:DeploymentPosture (row 44 (b) range closure)." ] ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.2" ;
+    mc:tracesToClause "10.1" .
+
+mc:NoDeclaredCostPriorDimensionShape a sh:NodeShape ;
+    rdfs:label "No-declared-cost-prior-dimension shape (DSP-11: the section-10.1.1 declared door is not a cost/prior route)" ;
+    rdfs:comment "Section 10.1.1: 'A framework-defined dimension MUST NOT be carried with a meaning other than the one given here; a deployment wanting different semantics declares its own dimension under its own name.' Plus the ratified C2 correction (cost/likelihood are projection-time, off the record at every altitude). A mc:DeclaredDimension -- framework-defined-optional or deployment-declared -- MUST NOT bind a cost/likelihood semantics (mc:adversaryCost / mc:priorLikelihood each sh:maxCount 0): the open door admits new STRUCTURAL dimensions (section 14.2), never a re-admission of the cost/prior the correction removed. Closes the section-10.1.1 smuggling route (F2). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "DSP-11: a declared coverage dimension MUST NOT bind a cost semantics (mc:adversaryCost); the section-10.1.1 open door is not a cost/prior smuggling route." ;
+            sh:path mc:adversaryCost ],
+        [ sh:maxCount 0 ;
+            sh:message "DSP-11: a declared coverage dimension MUST NOT bind a likelihood semantics (mc:priorLikelihood)." ;
+            sh:path mc:priorLikelihood ] ;
+    sh:targetClass mc:DeclaredDimension ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.1.1" .
+
+mc:NoProfileAssuranceShape a sh:NodeShape ;
+    rdfs:label "No-profile-assurance shape (section 10.5.1: assurance has no profile counterpart)" ;
+    rdfs:comment "Section 10.5.1: 'Liveness, assurance and selectivity have no profile counterpart and MUST NOT be given one.' A mc:DefensiveDesignProfile MUST NOT carry an assurance term (mc:assuranceDimension, sh:maxCount 0) -- assurance is a claim about a face that exists and has been run. The bp section-8 axioms to encode. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "section 10.5.1: assurance has no profile counterpart and MUST NOT be given one." ;
+            sh:path mc:assuranceDimension ] ;
+    sh:targetClass mc:DefensiveDesignProfile ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.5.1" .
+
+mc:NoProfileCostPriorShape a sh:NodeShape ;
+    rdfs:label "No-profile-cost-prior shape (DSP-11 type-altitude: the profile MUST NOT carry cost/likelihood)" ;
+    rdfs:comment "The ratified C2 correction: cost/likelihood are off the record at both the type and occurrence altitude. A mc:DefensiveDesignProfile (type altitude) MUST NOT carry cost/likelihood (mc:adversaryCost / mc:priorLikelihood, each sh:maxCount 0) -- the type-altitude sibling of mc:NoRecordCostPriorShape. Distinct in SOURCE (the ratified C2 correction, not section 10.5.1) but the same SHACL-prohibition idiom. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "DSP-11 (C2 correction, type altitude): the profile MUST NOT carry mc:adversaryCost." ;
+            sh:path mc:adversaryCost ],
+        [ sh:maxCount 0 ;
+            sh:message "DSP-11 (C2 correction, type altitude): the profile MUST NOT carry mc:priorLikelihood." ;
+            sh:path mc:priorLikelihood ] ;
+    sh:targetClass mc:DefensiveDesignProfile ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.5" .
+
+mc:NoProfileLivenessShape a sh:NodeShape ;
+    rdfs:label "No-profile-liveness shape (section 10.5.1: liveness has no profile counterpart)" ;
+    rdfs:comment "Section 10.5.1: 'Liveness, assurance and selectivity have no profile counterpart and MUST NOT be given one ... a type-altitude object asserting any of them would be asserting a deployment, which is the failure this split exists to prevent.' A mc:DefensiveDesignProfile MUST NOT carry a liveness term (mc:livenessDimension, sh:maxCount 0) -- liveness is a claim about a face that exists and has been run. The bp section-8 axioms to encode, on the PF-1 shape-enforcement idiom. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "section 10.5.1: liveness has no profile counterpart and MUST NOT be given one (a type-altitude object asserting it would be asserting a deployment)." ;
+            sh:path mc:livenessDimension ] ;
+    sh:targetClass mc:DefensiveDesignProfile ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.5.1" .
+
+mc:NoProfileSelectivityShape a sh:NodeShape ;
+    rdfs:label "No-profile-selectivity shape (section 10.5.1: selectivity has no profile counterpart)" ;
+    rdfs:comment "Section 10.5.1: 'Liveness, assurance and selectivity have no profile counterpart and MUST NOT be given one.' A mc:DefensiveDesignProfile MUST NOT carry a selectivity term (mc:selectivityDimension, sh:maxCount 0) -- selectivity is a claim about a face that exists and has been run. The bp section-8 axioms to encode. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "section 10.5.1: selectivity has no profile counterpart and MUST NOT be given one." ;
+            sh:path mc:selectivityDimension ] ;
+    sh:targetClass mc:DefensiveDesignProfile ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.5.1" .
+
+mc:NoRecordCostPriorShape a sh:NodeShape ;
+    rdfs:label "No-record-cost-prior shape (DSP-11: the record MUST NOT carry cost/likelihood)" ;
+    rdfs:comment "The ratified C2 correction (RULINGS.md rul-0.4.0): cost/likelihood are not part of maneuver identity at either altitude; they are calculated during projection/analysis in a specific env for a specific instance. A mc:CoverageRecord (occurrence altitude) MUST NOT carry cost/likelihood -- the terms the correction removed (mc:adversaryCost / mc:priorLikelihood) are each sh:maxCount 0. A cost/prior-weighted verdict is a section-10.1.2 named projection (na -- FIN). On the DSP-10 SHACL-prohibition precedent (mc:TransferScopeShape); sibling of mc:NoProfileCostPriorShape (type altitude) and mc:NoDeclaredCostPriorDimensionShape (the declared-door guard). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "DSP-11 (C2 correction): the coverage record MUST NOT carry mc:adversaryCost; cost is projection-time per env/instance (na -- FIN)." ;
+            sh:path mc:adversaryCost ],
+        [ sh:maxCount 0 ;
+            sh:message "DSP-11 (C2 correction): the coverage record MUST NOT carry mc:priorLikelihood; likelihood is projection-time per env/instance (na -- FIN)." ;
+            sh:path mc:priorLikelihood ] ;
+    sh:targetClass mc:CoverageRecord ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.1" .
+
+mc:ObservableDisjointnessShape a sh:NodeShape ;
+    rdfs:label "Observable disjointness shape (§S1 candidate lift)" ;
+    rdfs:comment "§S1 candidate lift: the deposit's owl:AllDisjointClasses ( Primitive Maneuver Observable ) is carried as a SHACL shape rather than an OWL axiom -- an mc:Observable MUST NOT also be a mc:Primitive or a mc:ManeuverRecord (the epistemic signal is a different sort from the mechanism filler and the record). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:message "§S1: an mc:Observable (a telemetry-visible signal) MUST NOT also be typed mc:Primitive or mc:ManeuverRecord (deposit owl:AllDisjointClasses lift)." ;
+    sh:not [ sh:class mc:Primitive ],
+        [ sh:class mc:ManeuverRecord ] ;
+    sh:targetClass mc:Observable ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "7.1.1" .
+
+mc:OccurrenceBridgeCardinalityShape a sh:NodeShape ;
+    rdfs:label "Occurrence-bridge cardinality shape (§13.1: exactly one maneuver type, exactly one variant)" ;
+    rdfs:comment "§13.1: 'the occurrence instantiates exactly one maneuver type, uses exactly one implementation variant, and carries its own grounded required and yielded states.' The two 'exactly one' cardinalities as SHACL (sh:minCount 1 sh:maxCount 1) on every mc:ManeuverOccurrence -- NOT owl:FunctionalProperty (ratified F-C2-4: prp-fp would entail owl:sameAs between the two maneuver types, the node-collapse F-C2-4(c) rejects on §2.3; the deposit's own 'Exactly one (SHACL)'). Over-assignment is a reported violation, never a silent merge. NAME on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "§13.1: an occurrence MUST instantiate exactly one maneuver type (mc:instantiates); SHACL cardinality, not owl:FunctionalProperty (F-C2-4)." ;
+            sh:minCount 1 ;
+            sh:path mc:instantiates ],
+        [ sh:maxCount 1 ;
+            sh:message "§13.1: an occurrence MUST use exactly one implementation variant (mc:uses)." ;
+            sh:minCount 1 ;
+            sh:path mc:uses ] ;
+    sh:targetClass mc:ManeuverOccurrence ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "13.1" .
+
+mc:OperatorPresenceShape a sh:NodeShape ;
+    rdfs:label "Operator-presence shape (§3.2 three named operators; F-C3-4 (b) spine-fixed, NOT closed)" ;
+    rdfs:comment "F-C3-4 (b): the three spec-named operators are spine-fixed and tier=Required, so each MUST be present as an mc:Operator -- this shape asserts that presence (mc:opEquals / mc:opDominates / mc:opSubsumes each rdf:type mc:Operator). It is NOT a closure: no sh:in / owl:oneOf constrains the operator SET to be exhaustive (a domain MAY add a fourth by §14.2 declaration). Core SHACL, no SPARQL: sh:targetNode + sh:path rdf:type + sh:hasValue. Closes review F2 (sheet §S4 describes this shape but it was unbuilt). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:hasValue mc:Operator ;
+            sh:message "F-C3-4 (b): a spine-fixed operator (mc:opEquals / mc:opDominates / mc:opSubsumes) MUST be present as an mc:Operator (rdf:type mc:Operator). Presence assertion, not a closed set." ;
+            sh:minCount 1 ;
+            sh:path rdf:type ] ;
+    sh:targetNode mc:opDominates,
+        mc:opEquals,
+        mc:opSubsumes ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "3.2" .
+
+mc:OrderKeyProvenanceShape a sh:NodeShape ;
+    rdfs:label "OrderKey provenance shape (PF-1: reified fact node)" ;
+    rdfs:comment "PF-1 (ratified 2026-08-11, RULINGS.md): every reified fact node carries an explicit mc:hasProvenanceKind; no unmarked default; absence is a shape violation, never a semantic verdict. mc:OrderKey is a reified fact node -- the F-C3-2 (a) grounding makes the reified order key a first-class provenance carrier (C1-P node-carriage idiom) -- so it MUST carry mc:hasProvenanceKind. Presence required here; exactly-one + valid-kind enforced by C1's mc:ProvenanceCarriageShape (sh:targetSubjectsOf mc:hasProvenanceKind). Closes review F5 (the PF-1 seam on OrderKey). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:OrderKey (a reified fact node) MUST carry an explicit mc:hasProvenanceKind; no unmarked default." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ] ;
+    sh:targetClass mc:OrderKey ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:PlausibilityReadOnlyShape a sh:NodeShape ;
+    rdfs:label "Plausibility read-only shape (§11.2 / F6: every elimination is grounded in a HardFact)" ;
+    rdfs:comment "§11.2 (must): 'Plausibility MUST be read-only ranking. It MAY order the fan; it MUST NOT eliminate any member.' F6 structural half (stated honestly): mc:eliminates is typed mc:HardFact -> mc:Explanation and mc:plausibilityScore is a datatype annotation on mc:Explanation, so a plausibility score can NEVER be the subject of an elimination edge. This shape gives the guard a checkable target -- every subject of mc:eliminates MUST be a mc:HardFact (the elimination names its grounding hard fact) -- so an mc:Explanation (or any score-bearing node) used as an eliminator is a reported violation. The RULE-PROVENANCE half ('no elimination edge derives from a plausibility comparison') is not decidable over a marked-derived edge alone and lands at the deferred rule stratum (O-1). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:class mc:HardFact ;
+    sh:message "§11.2 / F6: plausibility is read-only -- every mc:eliminates edge MUST be grounded in a mc:HardFact; a plausibility-scored node (an mc:Explanation) can never be the subject of an elimination edge (§11.3: 'Plausibility annotates the fan but never prunes it')." ;
+    sh:targetSubjectsOf mc:eliminates ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "11.2" .
+
+mc:PopulationOfOneEstimatedCoreShape a sh:NodeShape ;
+    rdfs:label "Population-of-one estimated-core prohibition (§4.4.5.3)" ;
+    rdfs:comment "§4.4.5.3: 'a core estimated over a declared population of one (§4.4.4.4) is the record's own required set relabelled, its identity is provisional (§4.4.3), and it MUST NOT be reported as a core distinct from that record. The exclusion is on the provenance, not on the number.' Keyed on ESTIMATED provenance (mc:hasProvenanceKind mc:Derived) per that clause: a MEASURED support-one core is nameable (§4.4.5.3 'a measured core of support one carries exact content ... and a single record suffices') and is deliberately NOT flagged. The population-of-one case is identified by mc:coreSupport 1 UNDER estimated provenance -- an estimate is an intersection over its declared population and admits that whole population by construction (§4.4.4; §4.4.5.4 'Support -- how many records the core admits' over the declared population §4.4.4.4), so an estimated core of support one is a population of one. The conjunction never fires on a measured core, nor on a legitimate estimate over a larger population (no false positives). Type-layer-expressible bound; the exact 'relabelled required set = that record' identity and any open-world support>1 population-of-one edge are rule-stratum (O-1). Sheet §S3: 'a population-of-one estimated core MUST NOT be reported as distinct from its record (SHACL, keyed on estimated provenance)'. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:message "§4.4.5.3: a core estimated (mc:hasProvenanceKind mc:Derived) over a declared population of one (mc:coreSupport 1) is the record's own required set relabelled and MUST NOT be reported as a core distinct from that record. The exclusion is on the provenance, not on the number." ;
+    sh:not [ a sh:NodeShape ;
+            sh:property [ sh:hasValue mc:Derived ;
+                    sh:path mc:hasProvenanceKind ],
+                [ sh:hasValue 1 ;
+                    sh:path mc:coreSupport ] ] ;
+    sh:targetClass mc:InvariantCore ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "4.4.5.3" .
+
+mc:ProfileBoundsRecordShape a sh:NodeShape ;
+    rdfs:label "Profile-bounds-record shape (section 10.5.2: the record MUST NOT exceed the profile; a check, not a derivation)" ;
+    rdfs:comment "Section 10.5.2: 'The coverage record is the profile evaluated against a posture, and MUST NOT exceed it. A break dimension reading placed at a cell the profile reports as admitting no breaking placement is a defect in one of the two and MUST be resolved rather than reported; a grounding dimension reading spanning for an observable the profile grounds in a variation is the same defect. The two are computed independently and the containment is a check, not a derivation. Producing coverage from the profile alone would read a design as a deployment, which §10.4 forbids everywhere else.' This is a CROSS-OBJECT containment (record vs the linked profile of the same subject) -- NOT expressible in SHACL core, and (following the repo core-only style, cf. mc:canUnlock derivation deferred to O-1 rather than owl:propertyChainAxiom) it is realized in the SPARQL rule/validation stratum (O-1) where the ABox linkage exists: for a subject with record mc:recordForManeuver ?m and profile mc:profileOf ?m, a break placed at a cell whose profile mc:placementAvailability does NOT list it, or a grounding-spanning where the profile grounds in a variation, is a substrate defect to RESOLVE (never reported, never coverage from the profile alone, section 10.4). This NodeShape anchors the check target (mc:CoverageRecord); it carries no core constraint that would false-fire on the two independently-derived objects. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration (including the rule-stratum realization)." ;
+    sh:targetClass mc:CoverageRecord ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.5.2" .
+
+mc:ProfileSubjectShape a sh:NodeShape ;
+    rdfs:label "Profile-subject shape (section 10.5: profiles a maneuver record or an invariant core)" ;
+    rdfs:comment "Section 10.5: 'what a maneuver record or an invariant core admits of defensive placement'. A mc:DefensiveDesignProfile MUST have exactly one mc:profileOf (sh:minCount 1, sh:maxCount 1), and its value MUST be a C2 mc:ManeuverRecord OR mc:InvariantCore (sh:or), both read as individuals (F-C2-3; PROVISIONAL-ON-C2). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "section 10.5: a defensive-design profile MUST be the profile of exactly one subject -- a mc:ManeuverRecord or an mc:InvariantCore (F-C2-3, individuals)." ;
+            sh:minCount 1 ;
+            sh:or ( [ sh:class mc:ManeuverRecord ] [ sh:class mc:InvariantCore ] ) ;
+            sh:path mc:profileOf ] ;
+    sh:targetClass mc:DefensiveDesignProfile ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.5" .
+
+mc:ProjectionNamedShape a sh:NodeShape ;
+    rdfs:label "Projection-named shape (§10.1.2: a projection reading the record MUST be named and its rule stated)" ;
+    rdfs:comment "§10.1.2 (must): 'A projection reading the record MUST be named and its rule stated, so that two deployments reporting \"covered\" can be compared by what each meant. ... An unnamed default is how one deployment’s policy becomes the framework’s opinion, which is why the rule is a MUST.' Every mc:NamedProjection MUST carry mc:projectionName (sh:minCount 1) and mc:projectionRule (sh:minCount 1). NAME on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "§10.1.2: a projection reading the record MUST be named -- it MUST carry mc:projectionName; an unnamed default is a violation." ;
+            sh:minCount 1 ;
+            sh:path mc:projectionName ],
+        [ sh:message "§10.1.2: a projection's rule MUST be stated -- it MUST carry mc:projectionRule, so two deployments reporting \"covered\" can be compared by what each meant." ;
+            sh:minCount 1 ;
+            sh:path mc:projectionRule ] ;
+    sh:targetClass mc:NamedProjection ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.1.2" .
+
+mc:ProjectionNoNewReasoningShape a sh:NodeShape ;
+    rdfs:label "Projection-no-new-reasoning shape (§12.1 / §10.1.2: a projection's output is not a fact node)" ;
+    rdfs:comment "§12.1 (must): 'A projection MUST NOT introduce new reasoning'. §10.1.2: a verdict 'is a projection (§12.1), not a derived fact.' The STRUCTURAL half (the PF-1 asymmetry): a mc:NamedProjection is read-layer annotation, NEITHER asserted NOR derived, so it carries NO mc:hasProvenanceKind at all (sh:maxCount 0) -- a projection marked with a provenance-kind would be masquerading as a fact node. The FULL 'introduces no new REASONING' guarantee (a rule-provenance predicate over what the projection displays vs what the substrate derives) is not SHACL-core-decidable and lands at rule stratum (O-1), exactly the ratified C8 mc:PlausibilityReadOnlyShape split. NAME on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "§12.1 / §10.1.2: a projection's output is not a derived (or asserted) fact -- a mc:NamedProjection MUST NOT carry mc:hasProvenanceKind; the derived facts it READS carry provenance (PF-1), never the projection itself." ;
+            sh:path mc:hasProvenanceKind ] ;
+    sh:targetClass mc:NamedProjection ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "12.1" .
+
+mc:ProjectionNoSilentDropShape a sh:NodeShape ;
+    rdfs:label "Projection-no-silent-drop shape (§12.1 anchor: within its declared scope a projection MUST NOT silently drop derived facts)" ;
+    rdfs:comment "§12.1 (must): 'A projection MUST NOT silently drop derived facts within its declared scope either. A view may narrow — that is what makes it a view — but the narrowing MUST be declared, so a reader can tell what was left out from what was never there.' ANCHOR-ONLY (following the ratified C7 mc:ProfileBoundsRecordShape idiom): whether a projection dropped a derived fact within its declared scope without declaring it is a semantic predicate comparing the projection's output against the substrate's derived facts -- not SHACL-core-decidable; it lands at rule stratum (O-1). The declaration mechanism it composes with is mc:declaredNarrowing (§S3) and the mandatory mc:collapsesStates slot (mc:CollapseDeclaredShape, §S7). This NodeShape anchors the obligation on mc:NamedProjection and carries no core constraint that would false-fire. NAME on the <Thing>Shape idiom; FLAGGED (including the rule-stratum realization)." ;
+    sh:targetClass mc:NamedProjection ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "12.1" .
+
+mc:ProjectionOrderDeclaredShape a sh:NodeShape ;
+    rdfs:label "Projection-order-declared shape (§12.1 anchor: no order the substrate does not support; a reorder MUST be declared)" ;
+    rdfs:comment "§12.1 (must): 'where the facts a projection reads are sequenced, the projection MUST NOT present them in an order the substrate does not support, and a reordering that changes what a reader would infer about sequence MUST be declared exactly as an omission is. A view that silently reorders asserts a chronology nobody derived.' The standing sequenced case is the Incident lens over mc:stepIndex (§S1/§S5). ANCHOR-ONLY: 'an order the substrate does not support' and 'changes what a reader would infer about sequence' are rule-provenance predicates -> rule stratum (O-1); a declared reorder rides mc:declaredNarrowing. This NodeShape anchors the obligation on mc:NamedProjection with no false-firing core constraint. NAME on the <Thing>Shape idiom; FLAGGED (including the rule-stratum realization)." ;
+    sh:targetClass mc:NamedProjection ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "12.1" .
+
+mc:ProvenanceCarriageShape a sh:NodeShape ;
+    rdfs:label "Provenance-carriage shape (PF-1)" ;
+    rdfs:comment "PF-1 (ratified 2026-08-11): every reified fact node MUST carry an explicit mc:hasProvenanceKind; no unmarked default; absence is a shape violation, never a semantic verdict. C1 target is sh:targetSubjectsOf mc:hasProvenanceKind (enforces exactly-one + valid kind on provenance-bearing nodes); the per-reified-fact-class targeting activates when those classes land in later clusters. §2.3: every fact carries explicit provenance." ;
+    sh:property [ sh:class mc:ProvenanceKind ;
+            sh:maxCount 1 ;
+            sh:message "PF-1: a reified fact node MUST carry exactly one mc:hasProvenanceKind, a mc:ProvenanceKind. (§2.3)" ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ] ;
+    sh:targetSubjectsOf mc:hasProvenanceKind ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:RecordNotCollapsedShape a sh:NodeShape ;
+    rdfs:label "Record-not-collapsed shape (section 10.1 / 10.1.2: the record carries no single collapsed verdict)" ;
+    rdfs:comment "Section 10.1: 'the record MUST NOT be collapsed in the substrate.' Section 10.1.2: 'A binary or graded verdict over the record is a projection (§12.1), not a derived fact.' A mc:CoverageRecord MUST NOT carry a single collapsed coverage verdict -- the known collapsed-verdict names (the deposit mc:coverageVerdict / mc:covered / mc:notCovered / mc:coverage) are each sh:maxCount 0. Any single verdict is a section-10.1.2 named projection built at Finalization (na -- FIN). ANTI-COLLAPSE RESIDUAL (F2, named + deferred, see mc-c7.ttl S9): because section 10.1.1 keeps the record open (no sh:closed), a DECLARED dimension smuggling a collapsed scalar verdict is only prose-forbidden here in the general case -- the cost/prior sub-case is closed (mc:NoDeclaredCostPriorDimensionShape); the general collapsed-verdict sub-case is projection-shaped and lands at step-5/FIN when the FIN projection layer can type it. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "section 10.1: the coverage record MUST NOT be collapsed -- no single mc:coverageVerdict edge; a verdict is a section-10.1.2 named projection (na -- FIN)." ;
+            sh:path mc:coverageVerdict ],
+        [ sh:maxCount 0 ;
+            sh:message "section 10.1: no collapsed mc:covered verdict on the record (the deposit CoverageVerdict survives only as a named projection, section 10.3)." ;
+            sh:path mc:covered ],
+        [ sh:maxCount 0 ;
+            sh:message "section 10.1: no collapsed mc:notCovered verdict on the record." ;
+            sh:path mc:notCovered ],
+        [ sh:maxCount 0 ;
+            sh:message "section 10.1: no collapsed mc:coverage verdict edge (the deposit single verdict) on the record." ;
+            sh:path mc:coverage ] ;
+    sh:targetClass mc:CoverageRecord ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.1" .
+
+mc:SelectivityStatusClosureShape a sh:NodeShape ;
+    rdfs:label "Selectivity-status closure shape (§8.9 closed three-value vocabulary)" ;
+    rdfs:comment "§8.9: 'Three values: selective, nonselective, untested.' A face carries at most one mc:selectivity (sh:maxCount 1), one of the three closed values (sh:in; F-C4-2 shape). The §14.2 information-theoretic criterion is a separate Declared MEASURE (DSP-10), NOT a fourth value in this scheme -- so the scheme stays closed. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:SelectivityStatus ;
+            sh:in ( mc:selective mc:nonselective mc:selectivityUntested ) ;
+            sh:maxCount 1 ;
+            sh:message "§8.9: a selectivity status is at most one (sh:maxCount 1) of mc:selective / mc:nonselective / mc:selectivityUntested (sh:in; replacing owl:oneOf)." ;
+            sh:path mc:selectivity ] ;
+    sh:targetSubjectsOf mc:selectivity ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "8.9" .
+
+mc:SharedCollectionDeclaredShape a sh:NodeShape ;
+    rdfs:label "Shared-collection-declared shape (§8.4.2; a shared resource names its kind)" ;
+    rdfs:comment "§8.4.2: 'Two sources that appear independent MAY share a collector, an agent, a pipeline, or a credential. Where they do, the sharing MUST be declared.' A declared mc:CollectionResource MUST name its kind (mc:collectionResourceKind, sh:minCount 1) -- the shared thing carries what it is, so a face reading both sources 'is not redundant against a failure of the thing they share'. The per-deployment completeness-claim carriage (§4.3.3 'what it has checked for shared dependence') is na -- C2. NAME per the sheet (§S12). FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "§8.4.2: a declared shared mc:CollectionResource MUST name its kind (mc:collectionResourceKind) -- the sharing MUST be declared." ;
+            sh:minCount 1 ;
+            sh:path mc:collectionResourceKind ] ;
+    sh:targetClass mc:CollectionResource ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "8.4.2" .
+
+mc:SourceAttributionClosureShape a sh:NodeShape ;
+    rdfs:label "Source-attribution closure shape (§8.2.3 closed three-value vocabulary)" ;
+    rdfs:comment "§8.2.3: 'Telemetry status changes for two reasons and the model MUST NOT record only one' -- adversary vs defensive-change, with unattributed the honest default. A source carries at most one mc:sourceStatusAttribution (sh:maxCount 1), one of the three closed values (sh:in; F-C4-2 shape). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:SourceAttributionValue ;
+            sh:in ( mc:attrAdversary mc:attrDefensiveChange mc:attrUnattributed ) ;
+            sh:maxCount 1 ;
+            sh:message "§8.2.3: a source-down attribution is at most one (sh:maxCount 1) of mc:attrAdversary / mc:attrDefensiveChange / mc:attrUnattributed (sh:in; replacing owl:oneOf)." ;
+            sh:path mc:sourceStatusAttribution ] ;
+    sh:targetSubjectsOf mc:sourceStatusAttribution ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "8.2.3" .
+
+mc:SourceAvailabilityClosureShape a sh:NodeShape ;
+    rdfs:label "Source-availability closure shape (§8.2.1 closed three-value vocabulary)" ;
+    rdfs:comment "§8.2.1: 'A telemetry source carries three statuses, not two: up, down, and unreported'. A source's availability is at most one mc:sourceAvailability (sh:maxCount 1), one of the three closed values (sh:in; F-C4-2 shape). unreported MUST NOT be read as not-down (a rule-stratum discipline, O-1, not a shape). F-C6-2b (W4-s7b): mc:sourceAvailability is re-domiciled onto the reified mc:SourceStatusFact node (per <source, mc:EvaluationContext>; §8.2.4 time-indexing), so sh:targetSubjectsOf mc:sourceAvailability now selects those nodes and this sh:in guard rides the node -- the source-limb parallel of mc:HealthFactValueShape. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:SourceAvailabilityValue ;
+            sh:in ( mc:sourceUp mc:sourceDown mc:sourceUnreported ) ;
+            sh:maxCount 1 ;
+            sh:message "§8.2.1: a source availability is at most one (sh:maxCount 1) of mc:sourceUp / mc:sourceDown / mc:sourceUnreported (sh:in; replacing owl:oneOf)." ;
+            sh:path mc:sourceAvailability ] ;
+    sh:targetSubjectsOf mc:sourceAvailability ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "8.2.1" .
+
+mc:SourceStatusFactProvenanceShape a sh:NodeShape ;
+    rdfs:label "SourceStatusFact provenance shape (PF-1 presence; PF-2 run linkage; F-C6-2b)" ;
+    rdfs:comment "F-C6-2b (2026-08-12 ballot amendment; diff-review finding 2): §8.2.4's first MUST spans 'A face's health and a source's status', so the SOURCE-limb reified node (mc:SourceStatusFact, per <source, mc:EvaluationContext>) gets the same carriage as mc:HealthFact -- the HealthFact pattern, PF-1/PF-2 enforced. PF-1 (ratified 2026-08-11) requires every reified fact node to carry an explicit mc:hasProvenanceKind; absence is a shape violation, never a semantic verdict. PF-2 reaches its run's mc:libraryRevision one hop via mc:derivedInRun. NOTE (surfaced for ratification, NOT worked around): the mc:sourceAvailability payload is an ASSERTED/READ status (unlike the DERIVED mc:faceHealth), so PF-1's kind records that reading and PF-2's mc:derivedInRun links it to the closure run that established it; the amendment enforces both verbatim (PENDING-RATIFICATION row 29). NAME minted on the <Thing>ProvenanceShape idiom (cf. mc:HealthFactProvenanceShape); FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:SourceStatusFact (a reified per-<source, EvaluationContext> node, F-C6-2b) MUST carry an explicit mc:hasProvenanceKind; no unmarked default." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ],
+        [ sh:message "PF-2 (§2.5): every mc:SourceStatusFact reaches its closure run's mc:libraryRevision one hop via mc:derivedInRun (F-C6-2b: the HealthFact pattern, PF-1/PF-2 enforced)." ;
+            sh:minCount 1 ;
+            sh:path mc:derivedInRun ] ;
+    sh:targetClass mc:SourceStatusFact ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:SourceTrustClosureShape a sh:NodeShape ;
+    rdfs:label "Source-trust closure shape (§8.2.2 closed two-value vocabulary)" ;
+    rdfs:comment "§8.2.2: 'A telemetry source carries trust independently of availability.' A source carries at most one mc:sourceTrust (sh:maxCount 1), one of the two closed values (sh:in; F-C4-2 shape). Trust MUST NOT be conflated with availability (two distinct properties) or with C5 mc:fabricability. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:SourceTrustValue ;
+            sh:in ( mc:sourceTrusted mc:sourceUntrusted ) ;
+            sh:maxCount 1 ;
+            sh:message "§8.2.2: a source trust is at most one (sh:maxCount 1) of mc:sourceTrusted / mc:sourceUntrusted (sh:in; replacing owl:oneOf)." ;
+            sh:path mc:sourceTrust ] ;
+    sh:targetSubjectsOf mc:sourceTrust ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "8.2.2" .
+
+mc:StateVariableShape a sh:NodeShape ;
+    rdfs:label "StateVariable shape (§3.1 exactly-one value-order kind; §3.1.1 origin declaration)" ;
+    rdfs:comment "§3.1: each StateVariable declares exactly one value order, of one kind (mc:valueOrderKind, cardinality-1). §3.1.1: Each StateVariable MUST declare which agents can set its value (mc:originDeclaration, exactly one mc:OriginKind). NAME minted on the <Thing>Shape idiom -- the sheet describes but does not name this shape; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:ValueOrderKind ;
+            sh:maxCount 1 ;
+            sh:message "§3.1: a StateVariable MUST declare exactly one value order, of one kind (mc:valueOrderKind -> mc:ValueOrderKind)." ;
+            sh:minCount 1 ;
+            sh:path mc:valueOrderKind ],
+        [ sh:class mc:OriginKind ;
+            sh:maxCount 1 ;
+            sh:message "§3.1.1: a StateVariable MUST declare exactly one origin (mc:originDeclaration -> mc:OriginKind: defender / platform / neither)." ;
+            sh:minCount 1 ;
+            sh:path mc:originDeclaration ] ;
+    sh:targetClass mc:StateVariable ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "3.1.1" .
+
+mc:StatesSeparableShape a sh:NodeShape ;
+    rdfs:label "States-separable shape (§10.5.3 anchor: the three coverage states are separately derivable from ratified C7)" ;
+    rdfs:comment "§10.5.3 (must): 'Three states MUST be separable wherever coverage is reported ... The distinction is derivable — the profile supplies the first, the posture the second'. ANCHOR-ONLY on the C7 mc:CoverageRecord (the reporting locus): the separability substrate is RATIFIED C7 -- mc:designGap reads the C7 mc:DefensiveDesignProfile / mc:GridCell (no breaking cell reachable), mc:configGap reads the posture (candidates present, none deployed), and the third state is the C7 mc:breakDimension; mc:ProfileBoundsRecordShape keeps profile and record comparable. So the three states ARE separately derivable; whether a given PROJECTION re-collapses them without declaring is the semantic match at rule stratum (O-1), enforced-as-declared by mc:CollapseDeclaredShape. This NodeShape anchors the derivable-separability check with no core constraint that would false-fire on the independently-derived objects. NAME on the <Thing>Shape idiom; FLAGGED (including the rule-stratum realization)." ;
+    sh:targetClass mc:CoverageRecord ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "10.5.3" .
+
+mc:TerminologyExclusionShape a sh:NodeShape ;
+    rdfs:label "Terminology-exclusion shape (skeleton)" ;
+    rdfs:comment "SKELETON. Will flag a construct using an excluded (§15.3) or retired (§15.2) term outside its admissible scope, preserving the §15.4 surviving 'Chokepoint' use. Deactivated at C1 -- the active check is a later shapes-wave refinement. §15.3: the six-fork state model MUST NOT appear in MC descriptions." ;
+    sh:deactivated true ;
+    sh:targetNode mc:terminologyRegister ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "15.3" .
+
+mc:TraceAnnotationShape a sh:NodeShape ;
+    rdfs:label "Trace-annotation shape" ;
+    rdfs:comment "§2.1.1: Every class, property, and axiom in the MC ontology MUST trace to a clause here. Targets every mc:-namespace owl:Class / owl:ObjectProperty / owl:DatatypeProperty / owl:AnnotationProperty and requires all three trace annotations. SHACL-AF SPARQL target." ;
+    sh:property [ sh:in ( "0.4.20.1" "0.4.20.2" ) ;
+            sh:minCount 1 ;
+            sh:path mc:ontologyRevision ],
+        [ sh:hasValue "65b2c0f51cf7" ;
+            sh:minCount 1 ;
+            sh:path mc:corpusHash ],
+        [ sh:datatype xsd:string ;
+            sh:message "Every mc: class/property MUST carry mc:tracesToClause (a clause section number). (§2.1.1)" ;
+            sh:minCount 1 ;
+            sh:path mc:tracesToClause ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?this WHERE {
+  ?this a ?type .
+  FILTER(?type IN (owl:Class, owl:ObjectProperty, owl:DatatypeProperty, owl:AnnotationProperty))
+  FILTER(STRSTARTS(STR(?this), "https://maneuvercalculus.org/ontology/core#"))
+}""" ] ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.1.1" .
+
+mc:TransferScopeShape a sh:NodeShape ;
+    rdfs:label "TransferScope shape (§4.7.3 closed scope levels; core-relative)" ;
+    rdfs:comment "§4.7.3: the scope is one of three -- class-wide / record-set / record. Enforces that every mc:transferScope value is one of the three mc:ScopeLevel individuals (sh:in), NOT by owl:oneOf (mirrors C2 mc:ElementTierAssignmentShape). Core-relativity ('a scope claim naming no core names no scope', §4.7.3; 'MUST name which core it is read against', §4.4.4.1): the scope is stated against a core, and that core-naming requirement binds the C7 placement/result SUBJECT -- na -- C7, since C4 leaves the placement subject open (rdfs:domain of mc:transferScope unset, forward-reference idiom). 'Scope MUST NOT be asserted more broadly than membership supports' is discharged structurally (mc:transferScope is derived, never asserted). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:ScopeLevel ;
+            sh:in ( mc:scopeClassWide mc:scopeRecordSet mc:scopeRecord ) ;
+            sh:message "§4.7.3: a transfer scope MUST be one of the closed three -- mc:scopeClassWide / mc:scopeRecordSet / mc:scopeRecord, derived from membership against the mc:coreSubsumes hierarchy and read against a stated core." ;
+            sh:path mc:transferScope ] ;
+    sh:targetSubjectsOf mc:transferScope ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "4.7.3" .
+
+mc:UngroundedMustNotBeGradedShape a sh:NodeShape ;
+    rdfs:label "Ungrounded-must-not-be-graded shape (§7.2.1 DSP-4; the unknown-reading escalation form)" ;
+    rdfs:comment "§7.2.1: 'A grounding that names no component has no default reading. It is unusable: the observable MUST NOT be graded from it, and the grounding dimension of the coverage record (§10.1) reads unknown rather than assuming the mechanism.' Operationalized on the ruled F-C2-1 (b) escalation precedent (DSP-4): a grounding with NO mc:componentPosition MUST NOT carry a grade (mc:derivedRobustnessGrade) or a role (mc:groundingRole) -- this shape flags exactly that conjunction. The §10.1 'unknown' reading is a RULE-STRATUM escalation reading the grounding (O-1), NOT a stored 'unknown' RobustnessLevel value (none is minted; a stored third value would be the §3.4 / F-C2-1 error). This is a well-formed but unusable grounding, structurally distinct from an incidental-keyed observable which carries NO grounding node at all (DSP-10). NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:message "§7.2.1 (DSP-4): a grounding that names no component (no mc:componentPosition) is unusable and MUST NOT be graded -- it MUST NOT carry mc:derivedRobustnessGrade or mc:groundingRole; the §10.1 grounding dimension reads unknown by rule-stratum escalation, never a stored value." ;
+    sh:not [ a sh:NodeShape ;
+            sh:or ( [ sh:minCount 1 ;
+                        sh:path mc:derivedRobustnessGrade ] [ sh:minCount 1 ;
+                        sh:path mc:groundingRole ] ) ;
+            sh:property [ sh:maxCount 0 ;
+                    sh:path mc:componentPosition ] ] ;
+    sh:targetClass mc:Grounding ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "7.2.1" .
+
+mc:ValidationStatusClosureShape a sh:NodeShape ;
+    rdfs:label "Validation-status closure shape (§8.8 closed three-value vocabulary)" ;
+    rdfs:comment "§8.8: 'Three values: validated, failed, never tested.' A face carries at most one mc:validationStatus (sh:maxCount 1), one of the three closed values (sh:in; F-C4-2 shape), replacing owl:oneOf. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:class mc:ValidationStatus ;
+            sh:in ( mc:validated mc:validationFailed mc:neverTested ) ;
+            sh:maxCount 1 ;
+            sh:message "§8.8: a validation status is at most one (sh:maxCount 1) of mc:validated / mc:validationFailed / mc:neverTested (sh:in; replacing owl:oneOf)." ;
+            sh:path mc:validationStatus ] ;
+    sh:targetSubjectsOf mc:validationStatus ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "8.8" .
+
+mc:VariationProvenanceShape a sh:NodeShape ;
+    rdfs:label "Variation provenance shape (PF-1 presence; PF-2 run linkage)" ;
+    rdfs:comment "PF-1: every reified fact node carries an explicit mc:hasProvenanceKind; absence is a shape violation. An mc:Variation is DERIVED content (§4.4.4.1 'They are derived content of the core, not part of its identity'; §4.4.3), always mc:Derived at the ABox -- so it MUST carry mc:hasProvenanceKind (presence here) and, being a derived fact, MUST reach its run's mc:libraryRevision one hop via mc:derivedInRun (PF-2, sh:minCount 1). NAME minted on the <Thing>ProvenanceShape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:property [ sh:message "PF-1 (§2.3): every mc:Variation (derived content of the core, §4.4.4.1) MUST carry an explicit mc:hasProvenanceKind; no unmarked default." ;
+            sh:minCount 1 ;
+            sh:path mc:hasProvenanceKind ],
+        [ sh:message "PF-2 (§2.5): every mc:Variation is a derived fact and MUST reach its closure run's mc:libraryRevision one hop via mc:derivedInRun." ;
+            sh:minCount 1 ;
+            sh:path mc:derivedInRun ] ;
+    sh:targetClass mc:Variation ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "2.3" .
+
+mc:WeightsDeclaredShape a sh:NodeShape ;
+    rdfs:label "Weights-declared shape (§11.2.1: a deployment MUST declare its weights)" ;
+    rdfs:comment "§11.2.1: 'A deployment MUST declare its weights; the quantities themselves MUST NOT be redefined per deployment.' The TYPE-LAYER limb: a mc:plausibilityWeight is a Declared-tier vocabulary item and rides a C1 mc:ExtensionDeclaration (the §14.2 declared-scope door) -- so every subject of mc:plausibilityWeight MUST be a mc:ExtensionDeclaration. The deployment-level obligation 'any deployment that COMPUTES plausibility (carries mc:plausibilityScore) MUST have declared weights' is a cross-node rule-stratum check (O-1/O-6), not expressible over a single node here; stated honestly. NAME minted on the <Thing>Shape idiom; FLAGGED for orchestrator arbitration." ;
+    sh:class mc:ExtensionDeclaration ;
+    sh:message "§11.2.1: a mc:plausibilityWeight (Declared tier) MUST be declared on a C1 mc:ExtensionDeclaration -- a deployment declares its weights and names them in its completeness claim." ;
+    sh:targetSubjectsOf mc:plausibilityWeight ;
+    mc:conformanceTier mc:Required ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "11.2.1" .
+

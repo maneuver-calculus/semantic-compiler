@@ -1,0 +1,624 @@
+{
+  "assembled": "2026-10-20",
+  "edges": [
+    {
+      "evidence": [],
+      "from": "sufficiency",
+      "id": "e:sufficiency:bottleneck",
+      "kind": "conceptual",
+      "label": "Related target-relative reduction",
+      "to": "bottleneck",
+      "why": "Both make retained information relative to a target. This is a conceptual comparison, not a documented citation claim."
+    },
+    {
+      "evidence": [],
+      "from": "abstract",
+      "id": "e:abstract:cegar",
+      "kind": "conceptual",
+      "label": "Supports sound refinement",
+      "to": "cegar",
+      "why": "Both connect coarse reasoning to concrete semantics; CEGAR provides an iterative refinement strategy."
+    },
+    {
+      "evidence": [],
+      "from": "slicing",
+      "id": "e:slicing:task",
+      "kind": "conceptual",
+      "label": "Task-directed dependency selection",
+      "to": "task",
+      "why": "A slicing criterion and a model-analysis task both direct selection; this edge does not assert historical influence."
+    },
+    {
+      "evidence": [],
+      "from": "task",
+      "id": "e:task:simplest",
+      "kind": "conceptual",
+      "label": "Close conceptual predecessor",
+      "to": "simplest",
+      "why": "Task-specific abstraction and query-specific adequate model selection share a direct problem structure; no citation edge is asserted."
+    },
+    {
+      "evidence": [
+        "falk1991"
+      ],
+      "from": "atms",
+      "id": "e:atms:compositional",
+      "kind": "documented",
+      "label": "Used for assumption reasoning",
+      "to": "compositional",
+      "why": "The inspected 1991 report explicitly describes its algorithm in terms of an assumption-based truth maintenance system."
+    },
+    {
+      "evidence": [
+        "iwasaki1993"
+      ],
+      "from": "compositional",
+      "id": "e:compositional:simplest",
+      "kind": "documented",
+      "label": "Cited modeling framework",
+      "to": "simplest",
+      "why": "The QR93 paper explicitly refers to Falkenhainer and Forbus 1991 and describes selecting from model fragments."
+    },
+    {
+      "evidence": [],
+      "from": "tms",
+      "id": "e:tms:atms",
+      "kind": "conceptual",
+      "label": "Related support machinery",
+      "to": "atms",
+      "why": "Both retain support relationships; ATMS tracks multiple assumption environments. This is a conceptual family edge."
+    }
+  ],
+  "groups": [
+    {
+      "id": "information",
+      "question": "What can be discarded?",
+      "symbol": "01",
+      "takeaway": "Sufficiency is always relative to something you intend to infer.",
+      "title": "Information & compression"
+    },
+    {
+      "id": "abstraction",
+      "question": "Which conclusions survive?",
+      "symbol": "02",
+      "takeaway": "A smaller model needs a relationship to the detailed semantics.",
+      "title": "Sound abstraction"
+    },
+    {
+      "id": "modeling",
+      "question": "Which model fits the job?",
+      "symbol": "03",
+      "takeaway": "The closest predecessors already build adequate models for a query.",
+      "title": "Task-driven modeling"
+    },
+    {
+      "id": "queries",
+      "question": "Which questions stay answerable?",
+      "symbol": "04",
+      "takeaway": "Preserve bindings and the promised query fragment, not just visible edges.",
+      "title": "Answer preservation"
+    },
+    {
+      "id": "causality",
+      "question": "What survives a what-if?",
+      "symbol": "05",
+      "takeaway": "Agreement on observations does not guarantee agreement on interventions.",
+      "title": "Causal abstraction"
+    },
+    {
+      "id": "evidence",
+      "question": "Why is it still warranted?",
+      "symbol": "06",
+      "takeaway": "Track support, assumptions and the changes that affect derived results.",
+      "title": "Evidence & revision"
+    },
+    {
+      "id": "compilation",
+      "question": "Does the output honor the task?",
+      "symbol": "07",
+      "takeaway": "Transformation into an executable artifact adds another preservation obligation.",
+      "title": "Meaning through execution"
+    }
+  ],
+  "lenses": {
+    "action": {
+      "question": "Which semantics does an output preserve?",
+      "summary": "Cited compiler results retain their formal-language scope.",
+      "title": "Compilation"
+    },
+    "all": {
+      "question": "How do the retained concepts connect?",
+      "summary": "All records in this bounded publication derivative.",
+      "title": "Public-literature records"
+    },
+    "answers": {
+      "question": "Which distinctions must survive?",
+      "summary": "Retain the scope of each cited result.",
+      "title": "Answer preservation"
+    },
+    "closest": {
+      "question": "Which models are selected for a declared task?",
+      "summary": "Compare adequacy under the original framework assumptions.",
+      "title": "Task-driven predecessors"
+    },
+    "frontier": {
+      "question": "What has not been established by this fixture?",
+      "summary": "Curator mappings are not proofs of general preservation or novelty.",
+      "title": "Open comparison questions"
+    },
+    "interventions": {
+      "question": "Which interventions are preserved?",
+      "summary": "Agreement on observations does not establish intervention equivalence.",
+      "title": "Causal abstraction"
+    },
+    "overview": {
+      "question": "Which scoped ideas inform task-relative representation?",
+      "summary": "A curated comparison, not an exhaustive genealogy.",
+      "title": "Selected public literature"
+    },
+    "warrant": {
+      "question": "What supports a conclusion?",
+      "summary": "Inspect declared dependencies and assumptions.",
+      "title": "Evidence and revision"
+    }
+  },
+  "method": {
+    "admission": "Source changes are local what-if events; they do not refute external literature.",
+    "edgeKinds": {
+      "conceptual": "Curator mapping of a conceptual relationship; not a historical influence claim.",
+      "documented": "The retained curator record claims an explicit reference or framework use; not reverified during release preparation."
+    },
+    "publication_derivation": "Unpublished sources and dependent records were omitted. Public citations were retained without rechecking the research.",
+    "timeline": "Years identify cited versions; they are not claims of first invention."
+  },
+  "nodes": [
+    {
+      "boundary": "Statistical sufficiency does not by itself preserve causal interventions, logical witnesses, or evidence policy.",
+      "carry": "A smaller representation is sufficient relative to an inference target.",
+      "group": "information",
+      "id": "sufficiency",
+      "kind": "literature",
+      "lenses": [
+        "answers"
+      ],
+      "plain": "A statistic can retain the information needed about a model parameter without retaining every sample detail.",
+      "sources": [
+        "fisher1922"
+      ],
+      "technical": "For a sufficient statistic T(X), the conditional distribution of X given T(X) does not depend on the parameter, under the specified statistical model.",
+      "title": "Statistical sufficiency",
+      "year": 1922
+    },
+    {
+      "boundary": "A predictive information objective is not the same contract as exact logical answers or qualified evidence.",
+      "carry": "Make the cost of representation compete with task-relevant information.",
+      "group": "information",
+      "id": "bottleneck",
+      "kind": "literature",
+      "lenses": [
+        "answers"
+      ],
+      "plain": "Compress an input while retaining information relevant to a chosen target.",
+      "sources": [
+        "ib2000"
+      ],
+      "technical": "Minimize I(X;T) − β I(T;Y), for input X, compressed representation T and target Y.",
+      "title": "Information bottleneck",
+      "year": 2000
+    },
+    {
+      "boundary": "Soundness can allow inconclusive answers or false alarms; it does not automatically give exactness or a cheapest abstraction.",
+      "carry": "Specify which conclusions are sound when detail is omitted.",
+      "group": "abstraction",
+      "id": "abstract",
+      "kind": "literature",
+      "lenses": [
+        "answers",
+        "frontier"
+      ],
+      "plain": "Reason with simplified semantics while connecting the result to detailed semantics.",
+      "sources": [
+        "ai1977"
+      ],
+      "technical": "An abstraction and its concretization relate abstract and concrete properties; sound abstract operations overapproximate the represented behaviors.",
+      "title": "Abstract interpretation",
+      "year": 1977
+    },
+    {
+      "boundary": "A program dependency slice is not automatically a minimum world model or a proof about unmodeled inputs.",
+      "carry": "Follow dependencies backward from a criterion rather than keeping everything.",
+      "group": "abstraction",
+      "id": "slicing",
+      "kind": "literature",
+      "lenses": [
+        "answers",
+        "action"
+      ],
+      "plain": "Keep the parts of a program that can affect a selected observation.",
+      "sources": [
+        "slice1981"
+      ],
+      "technical": "The slicing criterion specifies variables and a program point; dependence analysis retains relevant statements.",
+      "title": "Program slicing",
+      "year": 1981
+    },
+    {
+      "boundary": "Not every coarse-model failure is real; refinement is not a promise of global minimality.",
+      "carry": "Use a failed preservation check to direct refinement.",
+      "group": "abstraction",
+      "id": "cegar",
+      "kind": "literature",
+      "lenses": [
+        "answers",
+        "frontier"
+      ],
+      "plain": "Start coarse. If a reported failure is an artifact of simplification, restore the distinctions that caused it.",
+      "sources": [
+        "cegar2000"
+      ],
+      "technical": "Check an abstract counterexample against the concrete model. If spurious, refine the abstraction and repeat.",
+      "title": "Counterexample-guided refinement",
+      "year": 2000
+    },
+    {
+      "boundary": "The studied model classes and preservation properties are not an unrestricted evidence-to-action system.",
+      "carry": "Task relevance and preservation guarantees already appear together here.",
+      "group": "modeling",
+      "id": "task",
+      "kind": "literature",
+      "lenses": [
+        "closest"
+      ],
+      "plain": "Choose an abstraction using the current design, diagnosis or analysis task.",
+      "sources": [
+        "weld1990"
+      ],
+      "technical": "Weld and Addanki analyze downward-solution and downward-failure properties of model abstractions.",
+      "title": "Task-driven model abstraction",
+      "year": 1990
+    },
+    {
+      "boundary": "This is a coherent model-construction predecessor, not merely a bag of similar components. It still has domain and task assumptions.",
+      "carry": "The task can change grain, ontology and approximation choices.",
+      "group": "modeling",
+      "id": "compositional",
+      "kind": "literature",
+      "lenses": [
+        "closest",
+        "warrant"
+      ],
+      "plain": "Assemble a scenario model from reusable fragments and explicit modeling assumptions.",
+      "sources": [
+        "falk1991"
+      ],
+      "technical": "The technical report describes query-driven assumption selection and uses an assumption-based truth maintenance system.",
+      "title": "Compositional modeling",
+      "year": 1991
+    },
+    {
+      "boundary": "Adequacy and simplicity results depend on the declared fragment library, approximation relations and query assumptions.",
+      "carry": "The basic ambition of the smallest adequate task model is already explicit prior art.",
+      "group": "modeling",
+      "id": "simplest",
+      "kind": "literature",
+      "lenses": [
+        "closest",
+        "frontier"
+      ],
+      "plain": "Select a simulation model that can answer the query and is simplest under the framework’s ordering and constraints.",
+      "sources": [
+        "iwasaki1993"
+      ],
+      "technical": "Iwasaki and Levy select fragments by relevance reasoning; the QR93 paper states adequacy and simplicity results for its framework.",
+      "title": "Simplest adequate model",
+      "year": 1993
+    },
+    {
+      "boundary": "A guarantee for one query language or signature does not apply to every question.",
+      "carry": "Define equivalence by answers to a declared query family.",
+      "group": "queries",
+      "id": "inseparability",
+      "kind": "literature",
+      "lenses": [
+        "answers",
+        "frontier"
+      ],
+      "plain": "Two knowledge representations are indistinguishable when the specified queries cannot tell them apart.",
+      "sources": [
+        "query2019"
+      ],
+      "technical": "The cited ALC study proves different decidability and complexity results for conjunctive-query and union-of-conjunctive-query settings.",
+      "title": "Query inseparability",
+      "year": 2019
+    },
+    {
+      "boundary": "Observational agreement alone is insufficient; the intervention mapping must be specified.",
+      "carry": "The permitted actions must be part of the equivalence contract.",
+      "group": "causality",
+      "id": "causal",
+      "kind": "literature",
+      "lenses": [
+        "interventions",
+        "action"
+      ],
+      "plain": "Relate fine and coarse causal models so they agree on the effects of specified interventions.",
+      "sources": [
+        "causal2017"
+      ],
+      "technical": "Rubenstein et al. define exact transformations between structural equation models at different levels of detail.",
+      "title": "Exact causal transformations",
+      "year": 2017
+    },
+    {
+      "boundary": "Recording a justification does not establish that a sensor or premise describes reality correctly.",
+      "carry": "A conclusion should carry its dependencies, not merely its answer text.",
+      "group": "evidence",
+      "id": "tms",
+      "kind": "literature",
+      "lenses": [
+        "warrant"
+      ],
+      "plain": "Keep reasons for beliefs so dependent conclusions can be reconsidered when their support changes.",
+      "sources": [
+        "doyle1979"
+      ],
+      "technical": "Doyle’s TMS maintains justifications and dependent beliefs as assumptions and reasoning change.",
+      "title": "Truth maintenance",
+      "year": 1979
+    },
+    {
+      "boundary": "An environment is a set of assumptions, not an independently verified possible world.",
+      "carry": "Alternative model choices can retain separate support environments.",
+      "group": "evidence",
+      "id": "atms",
+      "kind": "literature",
+      "lenses": [
+        "closest",
+        "warrant"
+      ],
+      "plain": "Track the different sets of assumptions under which a conclusion holds.",
+      "sources": [
+        "atms1986"
+      ],
+      "technical": "An assumption-based TMS labels conclusions with supporting environments and records inconsistent combinations.",
+      "title": "Assumption environments",
+      "year": 1986
+    },
+    {
+      "boundary": "Provenance identifies derivation structure; it is not itself a probability of truth.",
+      "carry": "Distinguish joint dependencies from alternative derivations.",
+      "group": "evidence",
+      "id": "provenance",
+      "kind": "literature",
+      "lenses": [
+        "warrant"
+      ],
+      "plain": "Annotate query results with how source records contributed to them.",
+      "sources": [
+        "prov2007"
+      ],
+      "technical": "Provenance semirings compose annotations through supported query operations.",
+      "title": "Algebraic provenance",
+      "year": 2007
+    },
+    {
+      "boundary": "Freshness of a database view is not the same as validity of its interpretation or source credibility.",
+      "carry": "Track dependencies and make repeated answers less expensive to maintain.",
+      "group": "evidence",
+      "id": "incremental",
+      "kind": "literature",
+      "lenses": [
+        "warrant",
+        "action"
+      ],
+      "plain": "Update derived database views as their inputs change rather than recomputing everything.",
+      "sources": [
+        "ivm2012"
+      ],
+      "technical": "DBToaster compiles query deltas and higher-order deltas into incremental maintenance machinery.",
+      "title": "Incremental view maintenance",
+      "year": 2012
+    },
+    {
+      "boundary": "The proof is relative to formal source/target semantics, not arbitrary natural-language intentions.",
+      "carry": "Each translation step needs a semantic relationship, not merely plausible output.",
+      "group": "compilation",
+      "id": "compcert",
+      "kind": "literature",
+      "lenses": [
+        "action",
+        "frontier"
+      ],
+      "plain": "Prove that a compiler’s target code preserves the specified meaning of its source program.",
+      "sources": [
+        "compcert2009"
+      ],
+      "technical": "The cited CompCert work uses Coq to establish semantic preservation for the described compiler.",
+      "title": "Semantic-preserving compilation",
+      "year": 2009
+    },
+    {
+      "boundary": "Quality optimization is not the same as exact answer preservation, and this comparison does not establish whole-system equivalence to MC.",
+      "carry": "An adjacent end-to-end example of intent-driven AI pipeline compilation.",
+      "group": "compilation",
+      "id": "palimpzest",
+      "kind": "literature",
+      "lenses": [
+        "action"
+      ],
+      "plain": "Turn declarative data-processing intent into a plan optimized for cost, time and output quality.",
+      "sources": [
+        "pal2024"
+      ],
+      "technical": "Palimpzest selects among implementations of AI processing operations under an optimization objective.",
+      "title": "Declarative AI workload planning",
+      "year": 2024
+    }
+  ],
+  "schema": "swss-concept-lineage/1.0",
+  "scope": "Publication derivative containing public-literature citations and their curated conceptual records only. No exhaustive literature review, novelty assessment or implementation verification is claimed.",
+  "sources": {
+    "ai1977": {
+      "authors": "Patrick Cousot, Radhia Cousot",
+      "id": "ai1977",
+      "kind": "primary",
+      "note": "Author-maintained overview and bibliography, including the 1977 POPL paper.",
+      "section": "",
+      "title": "Abstract interpretation: a unified lattice model for static analysis of programs by construction or approximation of fixpoints",
+      "url": "https://www.di.ens.fr/~cousot/AI/",
+      "year": 1977
+    },
+    "atms1986": {
+      "authors": "Johan de Kleer",
+      "id": "atms1986",
+      "kind": "primary",
+      "note": "Assumption-based truth maintenance supports reasoning under alternative assumption environments.",
+      "section": "",
+      "title": "Problem Solving with the ATMS",
+      "url": "https://dekleer.org/Publications/Problem%20Solving%20with%20the%20ATMS.pdf",
+      "year": 1986
+    },
+    "causal2017": {
+      "authors": "Paul K. Rubenstein, Sebastian Weichwald, Stephan Bongers, Joris M. Mooij, Dominik Janzing, Moritz Grosse-Wentrup, Bernhard Schölkopf",
+      "id": "causal2017",
+      "kind": "primary",
+      "note": "Exact transformations between structural equation models; agreement on specified interventions.",
+      "section": "",
+      "title": "Causal Consistency of Structural Equation Models",
+      "url": "https://arxiv.org/abs/1707.00819",
+      "year": 2017
+    },
+    "cegar2000": {
+      "authors": "Edmund Clarke, Orna Grumberg, Somesh Jha, Yuan Lu, Helmut Veith",
+      "id": "cegar2000",
+      "kind": "primary",
+      "note": "CAV 2000; refine abstractions after spurious counterexamples.",
+      "section": "",
+      "title": "Counterexample-Guided Abstraction Refinement",
+      "url": "https://doi.org/10.1007/10722167_15",
+      "year": 2000
+    },
+    "compcert2009": {
+      "authors": "Xavier Leroy",
+      "id": "compcert2009",
+      "kind": "primary",
+      "note": "A semantic-preservation proof for the described CompCert compiler and formal source/target languages.",
+      "section": "",
+      "title": "Formal Verification of a Realistic Compiler",
+      "url": "https://xavierleroy.org/publi/compcert-CACM.pdf",
+      "year": 2009
+    },
+    "doyle1979": {
+      "authors": "Jon Doyle",
+      "id": "doyle1979",
+      "kind": "primary",
+      "note": "Artificial Intelligence 12, 231–272. Tracks reasons for beliefs and revises dependent beliefs.",
+      "section": "",
+      "title": "A Truth Maintenance System",
+      "url": "https://doi.org/10.1016/0004-3702(79)90008-0",
+      "year": 1979
+    },
+    "falk1991": {
+      "authors": "Brian Falkenhainer, Ken Forbus",
+      "id": "falk1991",
+      "kind": "primary",
+      "note": "1991 technical report SSL-91-95. Related journal work: Compositional modeling: Finding the right model for the job (1991). Do not confuse the two titles.",
+      "section": "§§1.3–1.4; modeling assumptions and query analysis",
+      "title": "Composition Modeling of Physical Systems",
+      "url": "https://www.qrg.northwestern.edu/papers/Files/QRG_Dist_Files/QRG_1991/1_38_Falkenhainer_1991_Composition_Modeling_Physical_Systems.pdf",
+      "year": 1991
+    },
+    "fisher1922": {
+      "authors": "R. A. Fisher",
+      "id": "fisher1922",
+      "kind": "primary",
+      "note": "Cited for statistical sufficiency; this date is not a claim that all forms of minimum sufficiency originated here.",
+      "section": "",
+      "title": "On the Mathematical Foundations of Theoretical Statistics",
+      "url": "https://doi.org/10.1098/rsta.1922.0009",
+      "year": 1922
+    },
+    "ib2000": {
+      "authors": "Naftali Tishby, Fernando C. Pereira, William Bialek",
+      "id": "ib2000",
+      "kind": "primary",
+      "note": "Allerton 1999; arXiv version submitted in 2000. The map uses the dated arXiv record.",
+      "section": "",
+      "title": "The Information Bottleneck Method",
+      "url": "https://arxiv.org/abs/physics/0004057",
+      "year": 2000
+    },
+    "ivm2012": {
+      "authors": "Yanif Ahmad, Oliver Kennedy, Christoph Koch, Milos Nikolic",
+      "id": "ivm2012",
+      "kind": "primary",
+      "note": "Incremental maintenance and optimizing compilation for changing database views; SQL/data semantics, not arbitrary epistemic validity.",
+      "section": "",
+      "title": "DBToaster: Higher-order Delta Processing for Dynamic, Frequently Fresh Views",
+      "url": "https://arxiv.org/abs/1207.0137",
+      "year": 2012
+    },
+    "iwasaki1993": {
+      "authors": "Yumi Iwasaki, Alon Y. Levy",
+      "id": "iwasaki1993",
+      "kind": "primary",
+      "note": "QR93 workshop version; later publication versions exist. The stated adequacy and simplicity results have explicit framework assumptions.",
+      "section": "Abstract; §4, properties of the algorithm",
+      "title": "Automated Model Selection for Simulation",
+      "url": "https://www.qrg.northwestern.edu/papers/Files/qr-workshops/QR93/Iwasaki_1993_Automated_Model_Selection_Simulation.pdf",
+      "year": 1993
+    },
+    "pal2024": {
+      "authors": "Chunwei Liu, Matthew Russo, Michael Cafarella, Lei Cao, Peter Baille Chen, Zui Chen, Michael Franklin, Tim Kraska, Samuel Madden, Gerardo Vitagliano",
+      "id": "pal2024",
+      "kind": "primary",
+      "note": "Palimpzest: declarative AI data processing with cost, time, and quality optimization; not a proof of arbitrary semantic faithfulness.",
+      "section": "",
+      "title": "A Declarative System for Optimizing AI Workloads",
+      "url": "https://arxiv.org/abs/2405.14696",
+      "year": 2024
+    },
+    "prov2007": {
+      "authors": "Todd J. Green, Grigoris Karvounarakis, Val Tannen",
+      "id": "prov2007",
+      "kind": "primary",
+      "note": "Algebraic provenance for annotated relations and positive query operations; not a universal measure of truth.",
+      "section": "",
+      "title": "Provenance Semirings",
+      "url": "https://doi.org/10.1145/1265530.1265535",
+      "year": 2007
+    },
+    "query2019": {
+      "authors": "Elena Botoeva, Carsten Lutz, Vladislav Ryzhikov, Frank Wolter, Michael Zakharyaschev",
+      "id": "query2019",
+      "kind": "primary",
+      "note": "Indistinguishability under specified query languages; different fragments have different decidability/complexity results.",
+      "section": "",
+      "title": "Query Inseparability for ALC Ontologies",
+      "url": "https://arxiv.org/abs/1902.00014",
+      "year": 2019
+    },
+    "slice1981": {
+      "authors": "Mark Weiser",
+      "id": "slice1981",
+      "kind": "primary",
+      "note": "ICSE 1981 version; related work includes the 1979 dissertation and 1984 journal article.",
+      "section": "",
+      "title": "Program Slicing",
+      "url": "https://dl.acm.org/doi/10.5555/800078.802557",
+      "year": 1981
+    },
+    "weld1990": {
+      "authors": "Daniel S. Weld, Sanjaya Addanki",
+      "id": "weld1990",
+      "kind": "primary",
+      "note": "Dated February 21, 1990; source text and first page inspected.",
+      "section": "Abstract; downward-solution and downward-failure properties",
+      "title": "Task-Driven Model Abstraction",
+      "url": "https://www.qrg.northwestern.edu/papers/Files/qr-workshops/QP90/Weld_1990_Task-Driven_Model_Abstraction.pdf",
+      "year": 1990
+    }
+  },
+  "title": "Selected public literature on task-relative representation",
+  "version": "1.0.0-public.1"
+}

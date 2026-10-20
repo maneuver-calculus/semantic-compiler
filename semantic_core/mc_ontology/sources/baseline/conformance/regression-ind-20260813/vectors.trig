@@ -1,0 +1,1699 @@
+# vectors.trig — Lane C regression vectors, mc-core 0.4.20.2 repair cycle
+# Source: reviews/independent-test-20260813/bundle/ (independent test of the
+#   FROZEN mc-core-0.4.20.1-deposit.zip, baseline input sha256
+#   2d4179524a0f60dc2ea703a1c466d2a6ccf6a8c2d356920ed7df1714e42f16f1;
+#   170 top-level assertions, 22 FAIL — see
+#   reviews/independent-test-20260813/bundle/results/independent-test-results.json
+#   and .../results/root-causes.json) plus the checklist's per-RC targeted
+#   cases (reviews/independent-test-20260813/bundle/docs/mc-core-0.4.20.1-patch-
+#   acceptance-checklist.md).
+# Machine companion: build/vectors/regression-ind-20260813/expected.json
+# Human companion:   build/vectors/regression-ind-20260813/expected-semantics.md
+# Banner (verbatim, spec_info.py, exit 0):
+#   MC-SPEC 0.4.20 · 141 clauses · sha256 65b2c0f51cf7 · extracted 2026-08-11 · FINAL FOR 0.4.X, VERIFIED
+#
+# CRITICAL FINDING, MOVING TARGET (mechanical, checked repeatedly — see
+# run-log for every timestamped check): Lane B (opus-modeler) is landing rule
+# repairs CONCURRENTLY with this vector family being built, in the SAME
+# working tree. A `diff -q` sweep of all 23 build/rules/*.rq files against the
+# frozen deposit/0.4.20.1/rules/ baseline was run FOUR times over the course
+# of this task and returned a DIFFERENT answer each time as Lane B landed more
+# repairs:
+#   check 1 (task start):   1 of 23 differ  (r-c2-1)
+#   check 2 (mid-task):     6 of 23 differ  (+ r-c2-3, r-c6-1, r-c7-3, r-c8-1, r-c8-2)
+#   check 3 (near end):     9 of 23 differ  (+ r-c8-4, r-fin-2, r-fin-3)
+# A new posture construct also landed mid-task and was NOT part of this task's
+# scope (build/mc-posture.ttl, build/shapes-posture.ttl, build/rules/
+# r-c2-4-canonical-maneuver.rq — untracked, Lane A/B work in progress; not
+# read or relied on by anything in this vector family). FINAL VERIFICATION
+# PASS for this whole file was run at 2026-08-14T03:4x UTC against check-3's
+# rule state (see run-log for the exact command/output); the harness result
+# at that moment was 38/38 PASS. Comments below that say a specific rule is
+# "CONFIRMED still pre-repair" or "byte-identical to the deposit" describe the
+# state AT THE TIME THAT COMMENT WAS WRITTEN, not necessarily the state when
+# this file is next read — re-run `diff -q deposit/0.4.20.1/rules/<name>.rq
+# build/rules/<name>.rq` before trusting any specific repair-state claim in
+# this file. Positive-control demonstrations (task 6, see run-log) therefore
+# deliberately favor the FROZEN deposit/0.4.20.1/rules/ copies where the
+# corresponding build/rules/ file had already moved — frozen files cannot go
+# stale mid-session the way build/rules/ just did three times over.
+#
+# Namespace discipline: `ex:` (https://example.test/mc-independent#) preserves
+# review-disclosed IRIs VERBATIM, unmodified, wherever the review evidence
+# supplied them (task rule: "keep IRIs exactly"). `v:` (this suite's own
+# conformance namespace, matching build/conformance/vectors.trig's existing
+# convention) is used for ALL scaffold this verifier had to add (antecedent
+# triples the rule's WHERE clause needs but the review's evidence dump did not
+# include — see per-vector notes on why), and for every task-3 checklist-
+# derived vector (no review IRIs to preserve there).
+#
+# STATUS VOCABULARY (per-vector, stated in a comment on each block):
+#   ok            — fully transcribed/reconstructed, genuinely exercisable
+#                   through this harness (owl-rl -> rules -> owl-rl -> shacl).
+#   ok-literal    — verbatim transcription of the review's disclosed evidence,
+#                   but that evidence is an OUTPUT snapshot (the wrongly-
+#                   derived fact itself, or a SHACL report), not the rule's
+#                   antecedent input; asserting it directly does not exercise
+#                   the producing rule. Flagged, not silently fixed (never
+#                   invent the missing scaffold).
+#   stub          — STUB-PENDING: review disclosed no usable fixture data at
+#                   all (empty "Evidence" in the .txt note). No triples
+#                   invented; vector graph intentionally empty/near-empty.
+#   blocked-on-posture — the correct post-repair evaluation of this vector
+#                   requires the not-yet-built posture construct (row 44(b),
+#                   wd-3.3.0.md; O-5; Lane A). Posture-side triples are TODO
+#                   placeholders naming Lane A, never invented final vocabulary.
+#
+# =============================================================================
+@prefix mc:   <https://maneuvercalculus.org/ontology/core#> .
+@prefix v:    <https://maneuvercalculus.org/conformance#> .
+@prefix ex:   <https://example.test/mc-independent#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# =============================================================================
+# GROUP RC-01 — C2 state-core membership / satisfies typing (§3.3, §4.4.5.1)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# V-REG-C2-INT-001  (review test_id C2-INT-001, RC-01)
+# Status: ok — TRANSCRIBED VERBATIM from
+#   reviews/.../bundle/evidence/failures/C2-INT-001.ttl (17-43, full "Evidence"
+#   block; every IRI preserved exactly under ex:).
+# Review expected: "alignsToCore derived from type-correct C3 satisfaction facts"
+# Review actual (against the FROZEN deposit rule): "C3 output=2; C2 output=0;
+#   membership=False"
+# Review basis: "The ontology types mc:satisfies as ConditionState→
+#   ConditionPattern, while C2 states membership is decided by satisfaction of P*."
+# FINDING: build/rules/r-c2-1-core-membership.rq is the ONE rule already
+#   repaired (differs from deposit/0.4.20.1/rules/r-c2-1-core-membership.rq).
+#   The repaired STATE limb no longer reads mc:satisfies at all for this join —
+#   it re-applies the §3.3 operator test directly between the record's own
+#   precondition-clause pattern and the core's P* pattern (shared
+#   patternVariable, DSP-6 some-member over requiredValue). Traced by hand
+#   against the live rule text: this exact fixture's record pattern
+#   (ex:p: patternVariable ex:var, patternOperator mc:opEquals, requiredValue
+#   ex:v) and the core's P* (ex:pstar: identical values) satisfy that test, so
+#   alignsToCore(ex:r, ex:c) IS derived under CURRENT build/rules — i.e. this
+#   vector already demonstrates the repair, it is not a live failure today.
+#   Positive-control demonstration (task 6) therefore runs this same graph
+#   against the FROZEN deposit/0.4.20.1/rules/r-c2-1-core-membership.rq
+#   instead, to reproduce the ORIGINAL defect (see run-log / final report).
+# Conforms: not asserted (this vector isolates the STATE limb only; the wider
+#   CoverageRecord/profile shapes are out of scope for it).
+# -----------------------------------------------------------------------------
+v:V-REG-C2-INT-001 {
+  ex:c a mc:InvariantCore ;
+      mc:coreRequiresState ex:pstar .
+
+  ex:held a mc:ConditionState ;
+      mc:atValue ex:v ;
+      mc:onVariable ex:var ;
+      mc:satisfies ex:p, ex:pstar .
+
+  ex:r a mc:ManeuverRecord ;
+      mc:hasPreconditionClause ex:cl .
+
+  ex:cl mc:clausePattern ex:p .
+
+  ex:p a mc:ConditionPattern ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole ex:targetRole ;
+      mc:patternVariable ex:var ;
+      mc:requiredValue ex:v .
+
+  ex:pstar a mc:ConditionPattern ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole ex:targetRole ;
+      mc:patternVariable ex:var ;
+      mc:requiredValue ex:v .
+
+  ex:v a mc:StateValue .
+
+  ex:var a mc:StateVariable .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-X-001  (review test_id X-001, RC-01)
+# Status: stub — STUB-PENDING. evidence/failures/X-001.txt's "Evidence" section
+#   holds only the one-line note "p: ConditionPattern vs ConditionState" (not
+#   RDF, not enough to know which two individuals or which axiom triggered the
+#   1 conflict). The results JSON's "evidence" field for X-001 is character-for
+#   -character the same one-liner. No fixture data disclosed by either source
+#   named in the task. Per instruction: never invent data — left as a stub.
+# Review expected: "No class-disjointness conflict from the input relation
+#   required by C2"
+# Review actual: "1 conflict(s)"
+# Review basis: "mc:satisfies has domain ConditionState, but C2 consumes it
+#   with a ConditionPattern subject; those classes are disjoint."
+# Note: RC-01's repair (already live, see V-REG-C2-INT-001 above) removed the
+#   pattern->pattern mc:satisfies read from r-c2-1 entirely, which is exactly
+#   the mechanism X-001 flags — so the defect this stub names is very likely
+#   already closed structurally. Left as a stub rather than asserted "closed"
+#   because no concrete fixture was ever disclosed to re-run. See
+#   V-REG-RC01-DISJOINTNESS-CLOSURE below for a constructed, running check of
+#   the same concern (RC-01 checklist bullet 3), which is NOT a substitute for
+#   this stub (that vector is verifier-authored data, not review-disclosed).
+# -----------------------------------------------------------------------------
+v:V-REG-X-001 {
+  # Intentionally empty: no fixture triples. STUB-PENDING (see note above).
+  # Placeholder individual only so the named graph is non-empty in TriG parse.
+  v:x001_stub_pending a v:PendingFixtureStub .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-RC01-WRONG-VAR / -WRONG-OP / -INSUFFICIENT-VALUE
+# Status: ok — task-3 checklist-derived negative controls, NOT in the 22.
+# Checklist (RC-01, verbatim): "Wrong variable, wrong operator, and
+#   insufficient held value each block membership."
+# Built against the LIVE (already-repaired) r-c2-1-core-membership.rq STATE
+# limb (see V-REG-C2-INT-001 finding above): the rule shares a StateVariable
+# between the record's own precondition-clause pattern and the core's P*
+# pattern, then applies the core pattern's operator directly (opEquals /
+# opDominates / opSubsumes) over the two requiredValues (DSP-6 some-member;
+# rule text lines 77-93). Same InvariantCore/ManeuverRecord/ConditionPattern
+# idiom as V-REG-C2-INT-001, v: namespace (verifier-authored, not review data).
+# Each vector expects alignsToCore ABSENT.
+# -----------------------------------------------------------------------------
+v:V-REG-RC01-WRONG-VAR {
+  v:rc01wv_c a mc:InvariantCore ;
+      mc:coreRequiresState v:rc01wv_pstar .
+  v:rc01wv_pstar a mc:ConditionPattern ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole v:rc01wv_role ;
+      mc:patternVariable v:rc01wv_varCore ;   # core wants varCore
+      mc:requiredValue v:rc01wv_val .
+
+  v:rc01wv_r a mc:ManeuverRecord ;
+      mc:hasPreconditionClause v:rc01wv_cl .
+  v:rc01wv_cl mc:clausePattern v:rc01wv_p .
+  v:rc01wv_p a mc:ConditionPattern ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole v:rc01wv_role ;
+      mc:patternVariable v:rc01wv_varRecord ; # record's clause carries a DIFFERENT variable
+      mc:requiredValue v:rc01wv_val .         # same value -- only the variable is wrong
+
+  v:rc01wv_varCore   a mc:StateVariable .
+  v:rc01wv_varRecord a mc:StateVariable .
+  v:rc01wv_val       a mc:StateValue .
+}
+
+v:V-REG-RC01-WRONG-OP {
+  v:rc01wo_c a mc:InvariantCore ;
+      mc:coreRequiresState v:rc01wo_pstar .
+  v:rc01wo_pstar a mc:ConditionPattern ;
+      mc:patternOperator v:opUnrecognized ;   # not opEquals/opDominates/opSubsumes
+      mc:patternRole v:rc01wo_role ;
+      mc:patternVariable v:rc01wo_var ;
+      mc:requiredValue v:rc01wo_val .
+
+  v:rc01wo_r a mc:ManeuverRecord ;
+      mc:hasPreconditionClause v:rc01wo_cl .
+  v:rc01wo_cl mc:clausePattern v:rc01wo_p .
+  v:rc01wo_p a mc:ConditionPattern ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole v:rc01wo_role ;
+      mc:patternVariable v:rc01wo_var ;       # shared variable
+      mc:requiredValue v:rc01wo_val .         # IDENTICAL value -- only the core's operator is unrecognized
+
+  v:rc01wo_var a mc:StateVariable .
+  v:rc01wo_val a mc:StateValue .
+}
+
+v:V-REG-RC01-INSUFFICIENT-VALUE {
+  # order: v:rc01iv_valHigh mc:dominates v:rc01iv_valLow (High reaches down to Low)
+  v:rc01iv_valHigh a mc:StateValue .
+  v:rc01iv_valLow  a mc:StateValue .
+  v:rc01iv_valHigh mc:dominates v:rc01iv_valLow .
+
+  v:rc01iv_c a mc:InvariantCore ;
+      mc:coreRequiresState v:rc01iv_pstar .
+  v:rc01iv_pstar a mc:ConditionPattern ;
+      mc:patternOperator mc:opDominates ;
+      mc:patternRole v:rc01iv_role ;
+      mc:patternVariable v:rc01iv_var ;
+      mc:requiredValue v:rc01iv_valHigh .     # core requires reaching High
+
+  v:rc01iv_r a mc:ManeuverRecord ;
+      mc:hasPreconditionClause v:rc01iv_cl .
+  v:rc01iv_cl mc:clausePattern v:rc01iv_p .
+  v:rc01iv_p a mc:ConditionPattern ;
+      mc:patternOperator mc:opDominates ;
+      mc:patternRole v:rc01iv_role ;
+      mc:patternVariable v:rc01iv_var ;
+      mc:requiredValue v:rc01iv_valLow .      # record only holds Low -- Low does NOT dominate+ High (wrong direction) -> insufficient
+
+  v:rc01iv_var a mc:StateVariable .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-RC01-DISJOINTNESS-CLOSURE
+# Status: ok — task-3 checklist-derived (RC-01 bullet 3, verbatim): "RDFS/OWL
+#   closure yields no ConditionPattern/ConditionState disjointness conflict."
+# mc.ttl asserts owl:disjointWith between mc:ConditionPattern and
+#   mc:ConditionState (root-causes.json RC-01 source cites mc.ttl:4617 onward;
+#   confirmed: grep "ConditionPattern" build/mc.ttl | grep disjointWith).
+# This vector types ONE individual as ConditionPattern-only and a SEPARATE
+#   individual as ConditionState-only (never both) -- the intended, correct
+#   shape now that r-c2-1's repaired STATE limb no longer forces a
+#   pattern->pattern mc:satisfies read across the two disjoint classes.
+# Manual verification only (see run-log): the harness's expected.json
+#   derived/absent schema is hard-wired to the mc: namespace and cannot
+#   express an rdf:type check.
+# METHODOLOGY CORRECTION (positive-control-first caught a dead check --
+#   project memory: "absence-checks need a proven detector"): the FIRST
+#   attempt checked for owl:Nothing membership after owlrl.DeductiveClosure.
+#   Proven on a minimal textbook example FIRST (disjoint classes A/B, one
+#   individual typed both): pinned owlrl==7.6.2's OWLRL_Semantics ruleset does
+#   NOT entail `x rdf:type owl:Nothing` from `owl:disjointWith` + dual typing
+#   -- the detector never fires, on the deliberate-conflict case OR the real
+#   one, so a "no owl:Nothing" result would have been meaningless (silent,
+#   not proof of absence). Recorded as an environment finding (see
+#   pinned-engine-env.txt / run-log), not silently worked around. FALLBACK
+#   CHECK (equally valid, proven first the same way): after owl-rl closure,
+#   query directly for any individual bearing BOTH rdf:type
+#   mc:ConditionPattern AND rdf:type mc:ConditionState. Proven to fire on the
+#   deliberate-conflict case, then run clean on this vector -- see run-log.
+# -----------------------------------------------------------------------------
+v:V-REG-RC01-DISJOINTNESS-CLOSURE {
+  v:rc01dc_pattern a mc:ConditionPattern ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternVariable v:rc01dc_var ;
+      mc:patternRole v:rc01dc_role ;
+      mc:requiredValue v:rc01dc_val .
+
+  v:rc01dc_state a mc:ConditionState ;
+      mc:onVariable v:rc01dc_var ;
+      mc:atValue v:rc01dc_val .
+
+  v:rc01dc_var a mc:StateVariable .
+  v:rc01dc_val a mc:StateValue .
+}
+
+# =============================================================================
+# GROUP RC-02 / RC-03 — C2 record identity (r-c2-3-denotes-same-maneuver.rq)
+# STATE AT FIRST WRITE (confirmed byte-identical to deposit/0.4.20.1): the
+# comparison read only mc:patternVariable + mc:patternOperator +
+# mc:requiredValue, per FLATTENED ROW, with no mc:patternRole read and no
+# clause/pattern grouping preserved -- exactly the RC-02 and RC-03 defects.
+# STATE AT FINAL VERIFICATION (Lane B landed the repair DURING this task --
+# see the moving-target note at top of file): re-diffed against the frozen
+# deposit copy and CONFIRMED the rule now matches at PATTERN-NODE granularity
+# (same mc:patternRole + mc:patternVariable + mc:patternOperator + the WHOLE
+# mc:requiredValue SET per pattern node, clause boundaries preserved) --
+# exactly closing both defects these two vectors probe. Both vectors
+# (V-REG-C2-ID-005, V-REG-C2-ID-006) still PASS under the current rule for
+# the correct reason (traced by hand, not just harness-green).
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# V-REG-C2-ID-005  (review test_id C2-ID-005, RC-02)
+# Status: ok (reconstructed). The review's disclosed evidence
+#   (evidence/failures/C2-ID-005.ttl) is OUTPUT-only -- exactly the two
+#   wrongly-derived mc:denotesSameManeuverAs triples, no antecedent
+#   ManeuverRecord/ConditionPattern scaffold. Verbatim-asserting only those two
+#   triples as INPUT would make the "absent" check trivially fail forever
+#   (they'd be asserted, not derived) regardless of any repair -- not a
+#   meaningful regression test. r1/r2's IRIs are preserved EXACTLY (ex:r1,
+#   ex:r2, keeping the review's own subjects); the antecedent
+#   ManeuverRecord/ConditionPattern scaffold r-c2-3 actually reads is added
+#   under v: (mechanical reuse of the same predicate set V-REG-C2-INT-001 and
+#   the frozen build/conformance/vectors.trig vectors already use --
+#   mc:hasPreconditionClause / mc:clausePattern / mc:patternVariable /
+#   mc:patternOperator / mc:requiredValue / mc:patternRole -- no new encoding).
+# Review basis: "A ConditionPattern has four meaning-bearing components,
+#   including mandatory role; different roles state different requirements."
+# Review expected: Triple ABSENT: (r1, denotesSameManeuverAs, r2)
+# Review actual (pre-repair, reproduced -- see run-log positive control):
+#   "Triple present; output triples=2"
+# -----------------------------------------------------------------------------
+v:V-REG-C2-ID-005 {
+  ex:r1 a mc:ManeuverRecord ;
+      mc:hasPreconditionClause v:c2id005_cl1 .
+  v:c2id005_cl1 mc:clausePattern v:c2id005_p1 .
+  v:c2id005_p1 a mc:ConditionPattern ;
+      mc:patternVariable v:c2id005_var ;
+      mc:patternOperator mc:opEquals ;
+      mc:requiredValue v:c2id005_val ;
+      mc:patternRole v:c2id005_roleA .        # role A
+
+  ex:r2 a mc:ManeuverRecord ;
+      mc:hasPreconditionClause v:c2id005_cl2 .
+  v:c2id005_cl2 mc:clausePattern v:c2id005_p2 .
+  v:c2id005_p2 a mc:ConditionPattern ;
+      mc:patternVariable v:c2id005_var ;      # same variable
+      mc:patternOperator mc:opEquals ;        # same operator
+      mc:requiredValue v:c2id005_val ;        # same value -- role is the ONLY difference
+      mc:patternRole v:c2id005_roleB .        # role B (DIFFERENT)
+
+  v:c2id005_var   a mc:StateVariable .
+  v:c2id005_val   a mc:StateValue .
+  v:c2id005_roleA a owl:Thing .
+  v:c2id005_roleB a owl:Thing .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-C2-ID-006  (review test_id C2-ID-006, RC-03)
+# Status: ok (reconstructed, same rationale as C2-ID-005 above -- the review's
+#   evidence is the two OUTPUT denotesSameManeuverAs triples only). r1/r2 IRIs
+#   preserved exactly.
+# r1: ONE precondition clause whose pattern carries TWO mc:requiredValue
+#   triples (some-member/OR semantics per r-c2-1's DSP-6 note and mc.ttl's own
+#   multi-valued requiredValue framing).
+# r2: TWO separate precondition clauses, one requiring 'a', one requiring 'b'
+#   (conjunctive/AND -- two independent clauses must both hold).
+# Same patternRole on every pattern (roleSame) so RC-02's fix is NOT what
+#   distinguishes this vector -- isolates the RC-03 flattening defect alone.
+# Review basis: "The shape defines multi-valued requiredValue as a
+#   some-member alternative, whereas separate clauses are conjunctive
+#   requirements."
+# Review expected: Triple ABSENT: (r1, denotesSameManeuverAs, r2)
+# Review actual (pre-repair, reproduced -- see run-log positive control):
+#   "Triple present; output triples=2"
+# -----------------------------------------------------------------------------
+v:V-REG-C2-ID-006 {
+  ex:r1 a mc:ManeuverRecord ;
+      mc:hasPreconditionClause v:c2id006_cl1 .
+  v:c2id006_cl1 mc:clausePattern v:c2id006_p1 .
+  v:c2id006_p1 a mc:ConditionPattern ;
+      mc:patternVariable v:c2id006_var ;
+      mc:patternOperator mc:opEquals ;
+      mc:requiredValue v:c2id006_a, v:c2id006_b ;   # ONE pattern, TWO values -- some-member
+      mc:patternRole v:c2id006_roleSame .
+
+  ex:r2 a mc:ManeuverRecord ;
+      mc:hasPreconditionClause v:c2id006_cl2a, v:c2id006_cl2b .
+  v:c2id006_cl2a mc:clausePattern v:c2id006_p2a .
+  v:c2id006_p2a a mc:ConditionPattern ;
+      mc:patternVariable v:c2id006_var ;
+      mc:patternOperator mc:opEquals ;
+      mc:requiredValue v:c2id006_a ;                # clause 1 requires 'a'
+      mc:patternRole v:c2id006_roleSame .
+  v:c2id006_cl2b mc:clausePattern v:c2id006_p2b .
+  v:c2id006_p2b a mc:ConditionPattern ;
+      mc:patternVariable v:c2id006_var ;
+      mc:patternOperator mc:opEquals ;
+      mc:requiredValue v:c2id006_b ;                # clause 2 (SEPARATE) requires 'b' -- conjunctive
+      mc:patternRole v:c2id006_roleSame .
+
+  v:c2id006_var      a mc:StateVariable .
+  v:c2id006_a        a mc:StateValue .
+  v:c2id006_b        a mc:StateValue .
+  v:c2id006_roleSame a owl:Thing .
+}
+
+# =============================================================================
+# GROUP RC-04 / RC-05 — C6 health ladder (r-c6-1-health-ladder.rq)
+# STATE AT FIRST WRITE (confirmed byte-identical to deposit/0.4.20.1): line 95
+# `?comb = mc:kOfN, ?nUp >= COALESCE(?k, 1)` -- the RC-04 defect. Lines 63-73:
+# totality guard read only mc:triggerSource, never mc:enrichmentSource -- the
+# RC-05 defect (line 102-108's ?enrichDown only fired on an EXPLICIT
+# sourceDown, never on "no status reported at all").
+# STATE AT FINAL VERIFICATION (Lane B landed the repair DURING this task --
+# see the moving-target note at top of file): re-diffed and CONFIRMED the rule
+# now (a) adds an ENRICHMENT totality-guard FILTER NOT EXISTS block mirroring
+# the trigger one (RC-05 closed) and (b) replaces COALESCE(?k,1) with an
+# explicit `FILTER( ?comb != mc:kOfN || (BOUND(?k) && ?k >= 1 && ?k <= ?nTrig) )`
+# bound+range guard before using ?k directly, unCOALESCEd, in trigSat/
+# atThreshold (RC-04 closed, including the k>n boundary named in the
+# checklist). All of V-REG-C6-011, V-REG-C6-012, V-REG-RC04-K-LT1,
+# V-REG-RC04-K-GTN, V-REG-RC04-K-EQ-N re-traced by hand against the live rule
+# text (not just harness-green) -- see run-log.
+# Reconstructed reusing the EXACT structural idiom of the frozen, untouched
+# build/conformance/vectors.trig V-C6-1/V-C6-2 (TelemetrySource /
+# EvaluationContext / DetectionFace / SourceStatusFact / HealthFact) -- the
+# review's disclosed evidence for C6-011/C6-012 is OUTPUT-only (a bare
+# mc:faceHealth triple with no antecedent DetectionFace/SourceStatusFact
+# scaffold; asserting it directly would make any check trivially pass/fail
+# regardless of the rule). No new predicate or class introduced.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# V-REG-C6-011  (review test_id C6-011, RC-04)
+# Status: ok (reconstructed). Review expected: "No faceHealth derived".
+# Review actual (pre-repair): "uncertain". Review basis: "CombinatorThreshold-
+#   DeclaredShape states that undeclared k makes health non-derivable and
+#   MUST NOT default."
+# combinatorThreshold intentionally OMITTED on the kOfN face. Exactly ONE of
+#   three trigger sources reported up (the other two reported DOWN, not
+#   unreported, so the totality guard still passes) -- chosen so the FROZEN
+#   deposit rule's COALESCE(?k,1) default makes nUp(1) = k-default(1) exactly,
+#   reproducing the review's stated "uncertain" (at-threshold) value
+#   byte-for-byte, not merely "some wrongly-derived value" -- see run-log
+#   positive control.
+# -----------------------------------------------------------------------------
+v:V-REG-C6-011 {
+  v:run_c6011 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  v:src_c6011_a a mc:TelemetrySource .
+  v:src_c6011_b a mc:TelemetrySource .
+  v:src_c6011_c a mc:TelemetrySource .
+
+  v:ec_c6011 a mc:EvaluationContext .
+
+  v:f_c6011 a mc:DetectionFace ;
+      mc:combinator mc:kOfN ;
+      # mc:combinatorThreshold intentionally ABSENT (the RC-04 fixture)
+      mc:triggerSource v:src_c6011_a, v:src_c6011_b, v:src_c6011_c .
+
+  v:ssf_c6011_a a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_c6011 ;
+      mc:statusOfSource v:src_c6011_a ; mc:atEvaluationContext v:ec_c6011 ;
+      mc:sourceAvailability mc:sourceUp .
+  v:ssf_c6011_b a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_c6011 ;
+      mc:statusOfSource v:src_c6011_b ; mc:atEvaluationContext v:ec_c6011 ;
+      mc:sourceAvailability mc:sourceDown .
+  v:ssf_c6011_c a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_c6011 ;
+      mc:statusOfSource v:src_c6011_c ; mc:atEvaluationContext v:ec_c6011 ;
+      mc:sourceAvailability mc:sourceDown .
+
+  v:hf_c6011 a mc:HealthFact ;
+      mc:healthOfFace v:f_c6011 ;
+      mc:atEvaluationContext v:ec_c6011 ;
+      mc:derivedInRun v:run_c6011 .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-C6-012  (review test_id C6-012, RC-05)
+# Status: ok (reconstructed). Review expected: "No faceHealth derived".
+# Review actual (pre-repair): "live". Review basis: "an unresolved/unreported
+#   trigger OR enrichment dependency derives no health."
+# f_c6012 is mc:required on ONE trigger source (reported up) but names an
+# mc:enrichmentSource with NO mc:SourceStatusFact at all (unreported).
+# -----------------------------------------------------------------------------
+v:V-REG-C6-012 {
+  v:run_c6012 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  v:src_c6012_trig a mc:TelemetrySource .
+  v:src_c6012_enr  a mc:TelemetrySource .   # enrichment source -- UNREPORTED (no SourceStatusFact below)
+
+  v:ec_c6012 a mc:EvaluationContext .
+
+  v:f_c6012 a mc:DetectionFace ;
+      mc:combinator mc:required ;
+      mc:triggerSource v:src_c6012_trig ;
+      mc:enrichmentSource v:src_c6012_enr .
+
+  v:ssf_c6012_trig a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_c6012 ;
+      mc:statusOfSource v:src_c6012_trig ; mc:atEvaluationContext v:ec_c6012 ;
+      mc:sourceAvailability mc:sourceUp .
+  # NOTE: no SourceStatusFact for v:src_c6012_enr at v:ec_c6012 -- unreported.
+
+  v:hf_c6012 a mc:HealthFact ;
+      mc:healthOfFace v:f_c6012 ;
+      mc:atEvaluationContext v:ec_c6012 ;
+      mc:derivedInRun v:run_c6012 .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-RC04-K-LT1 / -K-GTN / -K-EQ-N
+# Status: ok — task-3 checklist-derived (RC-04, verbatim): "k=1, k=n, and
+#   every valid 1≤k≤n still match the existing 382-case reference model." /
+#   "k≤0 and k>n are rejected or escalated explicitly." The existing 382-case
+#   C6 combinator suite (build/conformance -- untouched) already covers the
+#   valid interior; these three isolate the two invalid-declaration boundaries
+#   plus the k=n valid edge explicitly.
+# -----------------------------------------------------------------------------
+v:V-REG-RC04-K-LT1 {
+  # k=0 (declared, but < 1 -- invalid per §8.4.1). n=3 trigger sources, all up.
+  v:run_rc04lt1 a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+  v:src_rc04lt1_a a mc:TelemetrySource . v:src_rc04lt1_b a mc:TelemetrySource . v:src_rc04lt1_c a mc:TelemetrySource .
+  v:ec_rc04lt1 a mc:EvaluationContext .
+  v:f_rc04lt1 a mc:DetectionFace ;
+      mc:combinator mc:kOfN ; mc:combinatorThreshold 0 ;
+      mc:triggerSource v:src_rc04lt1_a, v:src_rc04lt1_b, v:src_rc04lt1_c .
+  v:ssf_rc04lt1_a a mc:SourceStatusFact ; mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_rc04lt1 ;
+      mc:statusOfSource v:src_rc04lt1_a ; mc:atEvaluationContext v:ec_rc04lt1 ; mc:sourceAvailability mc:sourceUp .
+  v:ssf_rc04lt1_b a mc:SourceStatusFact ; mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_rc04lt1 ;
+      mc:statusOfSource v:src_rc04lt1_b ; mc:atEvaluationContext v:ec_rc04lt1 ; mc:sourceAvailability mc:sourceUp .
+  v:ssf_rc04lt1_c a mc:SourceStatusFact ; mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_rc04lt1 ;
+      mc:statusOfSource v:src_rc04lt1_c ; mc:atEvaluationContext v:ec_rc04lt1 ; mc:sourceAvailability mc:sourceUp .
+  v:hf_rc04lt1 a mc:HealthFact ; mc:healthOfFace v:f_rc04lt1 ; mc:atEvaluationContext v:ec_rc04lt1 ; mc:derivedInRun v:run_rc04lt1 .
+}
+
+v:V-REG-RC04-K-GTN {
+  # k=5, n=3 trigger sources (all up) -- k > n, structurally unsatisfiable, invalid declaration.
+  v:run_rc04gtn a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+  v:src_rc04gtn_a a mc:TelemetrySource . v:src_rc04gtn_b a mc:TelemetrySource . v:src_rc04gtn_c a mc:TelemetrySource .
+  v:ec_rc04gtn a mc:EvaluationContext .
+  v:f_rc04gtn a mc:DetectionFace ;
+      mc:combinator mc:kOfN ; mc:combinatorThreshold 5 ;
+      mc:triggerSource v:src_rc04gtn_a, v:src_rc04gtn_b, v:src_rc04gtn_c .
+  v:ssf_rc04gtn_a a mc:SourceStatusFact ; mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_rc04gtn ;
+      mc:statusOfSource v:src_rc04gtn_a ; mc:atEvaluationContext v:ec_rc04gtn ; mc:sourceAvailability mc:sourceUp .
+  v:ssf_rc04gtn_b a mc:SourceStatusFact ; mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_rc04gtn ;
+      mc:statusOfSource v:src_rc04gtn_b ; mc:atEvaluationContext v:ec_rc04gtn ; mc:sourceAvailability mc:sourceUp .
+  v:ssf_rc04gtn_c a mc:SourceStatusFact ; mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_rc04gtn ;
+      mc:statusOfSource v:src_rc04gtn_c ; mc:atEvaluationContext v:ec_rc04gtn ; mc:sourceAvailability mc:sourceUp .
+  v:hf_rc04gtn a mc:HealthFact ; mc:healthOfFace v:f_rc04gtn ; mc:atEvaluationContext v:ec_rc04gtn ; mc:derivedInRun v:run_rc04gtn .
+}
+
+v:V-REG-RC04-K-EQ-N {
+  # k=3=n (valid boundary, per the checklist's own worked example); all 3 up -> nUp=k=n -> at threshold -> uncertain.
+  # This is a SANITY case (expected to already pass, pre- and post-repair): the valid edge, not a regression.
+  v:run_rc04eqn a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+  v:src_rc04eqn_a a mc:TelemetrySource . v:src_rc04eqn_b a mc:TelemetrySource . v:src_rc04eqn_c a mc:TelemetrySource .
+  v:ec_rc04eqn a mc:EvaluationContext .
+  v:f_rc04eqn a mc:DetectionFace ;
+      mc:combinator mc:kOfN ; mc:combinatorThreshold 3 ;
+      mc:triggerSource v:src_rc04eqn_a, v:src_rc04eqn_b, v:src_rc04eqn_c .
+  v:ssf_rc04eqn_a a mc:SourceStatusFact ; mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_rc04eqn ;
+      mc:statusOfSource v:src_rc04eqn_a ; mc:atEvaluationContext v:ec_rc04eqn ; mc:sourceAvailability mc:sourceUp .
+  v:ssf_rc04eqn_b a mc:SourceStatusFact ; mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_rc04eqn ;
+      mc:statusOfSource v:src_rc04eqn_b ; mc:atEvaluationContext v:ec_rc04eqn ; mc:sourceAvailability mc:sourceUp .
+  v:ssf_rc04eqn_c a mc:SourceStatusFact ; mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:run_rc04eqn ;
+      mc:statusOfSource v:src_rc04eqn_c ; mc:atEvaluationContext v:ec_rc04eqn ; mc:sourceAvailability mc:sourceUp .
+  v:hf_rc04eqn a mc:HealthFact ; mc:healthOfFace v:f_rc04eqn ; mc:atEvaluationContext v:ec_rc04eqn ; mc:derivedInRun v:run_rc04eqn .
+}
+
+# =============================================================================
+# GROUP RC-06 — C7 coverage gap scope-relativity (r-c7-3-coverage-gap-cell.rq)
+# STATE AT FIRST WRITE (confirmed byte-identical to deposit/0.4.20.1): WHERE
+# clause was `?scope a mc:Scope. ?cell a mc:GridCell. FILTER NOT EXISTS {some
+# DefenderManeuver occupiesCell ?cell}` -- NO join at all between ?scope and
+# ?cell (no mc:includesMember read) -- every scope got the SAME global gap
+# set, the RC-06 defect exactly.
+# STATE AT FINAL VERIFICATION (Lane B landed the repair DURING this task --
+# see the moving-target note at top of file): re-read in full and CONFIRMED
+# the join now reads `?scope mc:includesMember ?action` where ?action is the
+# OCCUPYING mc:DefenderManeuver -- i.e. mc:includesMember here relates Scope
+# to the occupying ACTION, not to the GridCell. This does not match how the
+# generic mc:includesMember property is used elsewhere in this ontology by
+# assumption alone; it required reading the live rule text (and its own
+# explanatory comment) to get right. V-REG-RC06-TWO-SCOPES's FIRST DRAFT
+# assumed scope->cell membership and produced a spurious FAIL against the
+# already-repaired rule; corrected below (see its own note) once this was
+# caught.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# V-REG-C7-005  (review test_id C7-005, RC-06)
+# Status: stub — STUB-PENDING. evidence/failures/C7-005.txt's "Evidence"
+#   section is empty; results JSON's "evidence" field is "\n". No fixture data
+#   disclosed by either instructed source. Never invented. The checklist's own
+#   targeted case for this RC is built separately and honestly below as
+#   V-REG-RC06-TWO-SCOPES (task 3, verifier-authored data -- NOT a substitute
+#   for this stub, which stays pending real review data).
+# Review expected: "s1 has no gap; s2 has the gap"
+# Review actual: "<none>"
+# Review basis: "coverageGapCell is defined as a scope-relative set, and Scope
+#   supports explicit includesMember membership."
+# -----------------------------------------------------------------------------
+v:V-REG-C7-005 {
+  v:c7005_stub_pending a v:PendingFixtureStub .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-RC06-TWO-SCOPES
+# Status: ok — task-3 checklist-derived (RC-06 repair direction, verbatim):
+#   "Test two scopes with opposite occupancy."
+# CORRECTED after a first-draft mismatch (see run-log deviation entry): r-c7-3
+#   is ALREADY REPAIRED (differs from deposit/0.4.20.1, discovered mid-task —
+#   Lane B landed it while this vector family was being built). Read the LIVE
+#   rule text: mc:includesMember there relates a mc:Scope to the OCCUPYING
+#   mc:DefenderManeuver (`?scope mc:includesMember ?action`), NOT to the
+#   mc:GridCell -- the rule's own comment states this explicitly ("its fixture
+#   must add `?scope mc:includesMember ?action`"). First draft had
+#   scope->cell membership, which is the wrong relation for the repaired rule
+#   and produced a spurious FAIL. Rebuilt to match: action1 occupies cellA;
+#   s1 claims action1 (includesMember) -- cellA is NOT a gap for s1; s2 does
+#   NOT claim action1 -- cellA remains a gap for s2 even though it is occupied
+#   (by an action outside s2's scope). cellB is unoccupied -- a gap for both.
+#   This directly exercises "An action in scope A suppresses only A's gap, not
+#   scope B's" AND "An out-of-scope action cannot close an in-scope gap."
+# -----------------------------------------------------------------------------
+v:V-REG-RC06-TWO-SCOPES {
+  v:rc06_action1 a mc:DefenderManeuver ; mc:occupiesCell v:rc06_cellA .
+
+  v:rc06_s1 a mc:Scope ; mc:includesMember v:rc06_action1 .   # s1 claims the occupying action
+  v:rc06_s2 a mc:Scope .                                       # s2 does NOT claim it
+
+  v:rc06_fn a mc:Function . v:rc06_locus a mc:Locus .
+  v:rc06_cellA a mc:GridCell ; mc:cellFunction v:rc06_fn ; mc:cellLocus v:rc06_locus .
+  v:rc06_cellB a mc:GridCell ; mc:cellFunction v:rc06_fn ; mc:cellLocus v:rc06_locus .   # unoccupied
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-C7-006  (review test_id C7-006, RC-07)
+# Status: ok — REBUILT (posture merged, commit 2c6a72c; r-c7-1 cure F1 final).
+#   Antecedent scaffold extracted VERBATIM from the oracle's own source,
+#   reviews/independent-test-20260813/bundle/independent_tests.py:1171-1177
+#   ("C7-006" test, "properly separated DefenderManeuver posture action") --
+#   the evidence/failures/C7-006.txt narrative file was empty, but the
+#   suite's OWN fixture-construction code is the real source and IS the spec
+#   for this fixture (per task instruction). Posture linkage added per
+#   reviews/independent-test-20260813/retest-fixture-amendments-lane-d.md
+#   ("C7-006" row/detail): `ex:rec mc:namesPosture ex:post . ex:post a
+#   mc:DeploymentPosture ; mc:deploysDefender ex:def .` -- the defender node
+#   (ex:def) and its mc:breaksManeuver ex:m tether were ALREADY present in the
+#   oracle fixture (unlike C7-006A, which needed the tether added by the F1
+#   cure amendment); only the posture join was missing.
+# Review expected: "At least one ProfileBoundsRecordShape violation for rec"
+# Review actual (pre-repair / not posture-linked): "0 result(s)"
+# Review basis: "A coverage break at a deployed DefenderManeuver cell outside
+#   the subject profile exceeds the profile."
+# Manual check (schema cannot express "sh:ValidationResult count for
+#   sourceShape X, focusNode Y" -- see expected-semantics.md harness-
+#   limitation note): r-c7-1-profile-bounds-record.rq run in isolation over
+#   {mc.ttl + this graph}; got = nresults(shape=mc:ProfileBoundsRecordShape,
+#   focus=ex:rec) -- see run-log for the command and got=1 result.
+# -----------------------------------------------------------------------------
+v:V-REG-C7-006 {
+  ex:rec a mc:CoverageRecord ;
+      mc:recordForManeuver ex:m ;
+      mc:breakDimension true ;
+      mc:namesPosture ex:post .
+  ex:m a mc:ManeuverRecord .
+  ex:prof a mc:DefensiveDesignProfile ;
+      mc:profileOf ex:m ;
+      mc:placementAvailability ex:allowed .
+  ex:allowed a mc:GridCell .
+  ex:outside a mc:GridCell .
+  ex:post a mc:DeploymentPosture ;
+      mc:deploysDefender ex:def .
+  ex:def a mc:DefenderManeuver ;
+      mc:occupiesCell ex:outside ;
+      mc:breaksManeuver ex:m .
+}
+
+# =============================================================================
+# GROUP RC-10 — C8 elimination / diagnostics ignore the validation gate
+# (r-c8-1-elimination.rq, r-c8-4-diagnostic-counterfactual.rq).
+# STATE AT FIRST WRITE: both confirmed byte-identical to deposit/0.4.20.1.
+# STATE AT FINAL VERIFICATION: both have since been repaired by Lane B (see
+# the moving-target note at top of file). REBUILT (task 2, this pass): the
+# review's own evidence/failures/{C8-005,C8-006,C8-013}.ttl narrative files
+# are still OUTPUT-only, but the antecedent scaffold r-c8-1/r-c8-4 actually
+# read is NOT an invented structure any more -- it is EXTRACTED VERBATIM from
+# the independent suite's own fixture-construction code (the suite source IS
+# the spec for these fixtures, per task instruction):
+#   reviews/independent-test-20260813/bundle/independent_tests.py:1252-1261
+#   (helper `elimination_fragment(validation, health)`, used verbatim by the
+#   suite's own C8-001..C8-006 assert_relation calls) for C8-005/C8-006, and
+#   independent_tests.py:1443-1450 (the C8-013 fixture literal) for C8-013.
+#   No structural detail is invented beyond what the oracle's own code emits.
+# -----------------------------------------------------------------------------
+# V-REG-C8-005  (review test_id C8-005, RC-10)
+# Status: ok — REBUILT. Full HardFact/Grounding/DetectionFace/HealthFact/
+#   Explanation scaffold = independent_tests.py's elimination_fragment(
+#   validation='neverTested') (health defaults 'live') -- byte-identical to
+#   the oracle's own C8-005 assert_relation call. IRIs preserved exact (ex:).
+#   Now genuinely exercisable: r-c8-1-elimination.rq is in run_conformance.py's
+#   DERIVATION_ORDER, so this graph goes through the real derive-then-check
+#   path, not an asserted-triple bypass.
+# Review expected: Triple ABSENT (hf, eliminates, e).
+# Review actual (pre-repair): "Triple present; output triples=1".
+# Review basis: "The eliminates definition explicitly says a never-validated/
+#   never-tested face eliminates nothing."
+# -----------------------------------------------------------------------------
+v:V-REG-C8-005 {
+  ex:hf a mc:HardFact ;
+      mc:hardFactKind mc:factAbsent ;
+      rdfs:seeAlso ex:g .
+  ex:g a mc:Grounding ;
+      mc:groundingRole mc:spanning ;
+      mc:gradedAgainstCore ex:core ;
+      mc:groundingObservable ex:o .
+  ex:face a mc:DetectionFace ;
+      mc:requiresCondition ex:fc ;
+      mc:validationStatus mc:neverTested .
+  ex:fc mc:conditionKeyedOn ex:o .
+  ex:health a mc:HealthFact ;
+      mc:healthOfFace ex:face ;
+      mc:faceHealth mc:live ;
+      mc:atEvaluationContext ex:ctx .
+  ex:e a mc:Explanation ;
+      mc:positsManeuver ex:r .
+  ex:r a mc:ManeuverRecord ;
+      mc:alignsToCore ex:core .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-C8-006  (review test_id C8-006, RC-10)
+# Status: ok — REBUILT, same source as C8-005 (elimination_fragment(
+#   validation='validationFailed')), only the validationStatus value differs.
+# Review expected: Triple ABSENT (hf, eliminates, e).
+# Review actual (pre-repair): "Triple present; output triples=1".
+# Review basis: "The eliminates definition explicitly treats validationFailed
+#   as blind."
+# -----------------------------------------------------------------------------
+v:V-REG-C8-006 {
+  ex:hf a mc:HardFact ;
+      mc:hardFactKind mc:factAbsent ;
+      rdfs:seeAlso ex:g .
+  ex:g a mc:Grounding ;
+      mc:groundingRole mc:spanning ;
+      mc:gradedAgainstCore ex:core ;
+      mc:groundingObservable ex:o .
+  ex:face a mc:DetectionFace ;
+      mc:requiresCondition ex:fc ;
+      mc:validationStatus mc:validationFailed .
+  ex:fc mc:conditionKeyedOn ex:o .
+  ex:health a mc:HealthFact ;
+      mc:healthOfFace ex:face ;
+      mc:faceHealth mc:live ;
+      mc:atEvaluationContext ex:ctx .
+  ex:e a mc:Explanation ;
+      mc:positsManeuver ex:r .
+  ex:r a mc:ManeuverRecord ;
+      mc:alignsToCore ex:core .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-C8-013  (review test_id C8-013, RC-10)
+# Status: ok — REBUILT. Scaffold = independent_tests.py:1443-1450 verbatim
+#   (the r-c8-4-diagnostic-counterfactual.rq fixture: DiagnosticObservation +
+#   Grounding + DetectionFace(neverTested) + HealthFact + Explanation/survives/
+#   positsManeuver). r-c8-4 is in run_conformance.py's DERIVATION_ORDER.
+# Review expected: No eliminatesIfAbsent edge.
+# Review actual (pre-repair): "edge present".
+# Review basis: "A candidate observation depends on the same expected-
+#   observability and validation gate as elimination by absence."
+# -----------------------------------------------------------------------------
+v:V-REG-C8-013 {
+  ex:do a mc:DiagnosticObservation ;
+      mc:candidateObservable ex:o .
+  ex:g a mc:Grounding ;
+      mc:groundingObservable ex:o ;
+      mc:groundingRole mc:spanning ;
+      mc:gradedAgainstCore ex:core .
+  ex:face a mc:DetectionFace ;
+      mc:requiresCondition ex:fc ;
+      mc:validationStatus mc:neverTested .
+  ex:fc mc:conditionKeyedOn ex:o .
+  ex:h a mc:HealthFact ;
+      mc:healthOfFace ex:face ;
+      mc:faceHealth mc:live .
+  ex:e a mc:Explanation ;
+      mc:survives ex:fan ;
+      mc:positsManeuver ex:r .
+  ex:r mc:alignsToCore ex:core .
+}
+
+# =============================================================================
+# GROUP RC-11 / RC-12 — C8 discriminating absence / canonical-identity forced
+# intersection (r-c8-1-elimination.rq §discriminating limb; r-c2-4-canonical-
+# maneuver.rq + r-c8-2-forced-fact-intersection.rq).
+# STATE AT FIRST WRITE: r-c8-1's discriminating limb was na ("HONEST SCOPE"
+# comment, reads the deferred C2 mc:elementTier); r-c2-4 did not exist.
+# STATE AT FINAL VERIFICATION (this pass): BOTH gaps are closed. r-c8-1's
+# discriminating branch is NOW AUTHORED (its current header: "DISCRIMINATING
+# reach (RC-11, now authored) ... keyed on the ratified link
+# groundsInComponent -> variationElement <- Variation -> variationOfRecord",
+# confirmed by reading the live build/rules/r-c8-1-elimination.rq). r-c2-4-
+# canonical-maneuver.rq is authored and on disk (row 45, decision-log
+# 2026-08-14). Both vectors below are REBUILT from stub to ok on that basis.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# V-REG-C8-006B  (review test_id C8-006B, RC-11)
+# Status: ok — REBUILT. The RC-11 discriminating-absence limb is now authored
+#   in build/rules/r-c8-1-elimination.rq (confirmed by reading the live rule
+#   text, header + WHERE-clause UNION branch). Scaffold extracted VERBATIM
+#   from the oracle's own fixture-construction code (the suite source IS the
+#   spec for this fixture): independent_tests.py:1272-1291 ("C8-006B" test).
+#   IRIs preserved exact (ex:). e1 posits r1 (carries the discriminating
+#   grounding's variation component); e2 posits r2 (sibling, no variation) --
+#   e1 is expected eliminated, e2 survives.
+# Review expected: "e1 eliminated; sibling e2 survives"
+# Review actual (pre-repair, discriminating limb na): "<none>"
+# Review basis: "The eliminates definition distinguishes spanning absence (all
+#   aligned routes) from discriminating absence (only the record route
+#   carrying that variation)."
+# -----------------------------------------------------------------------------
+v:V-REG-C8-006B {
+  ex:hf a mc:HardFact ;
+      mc:hardFactKind mc:factAbsent ;
+      rdfs:seeAlso ex:g .
+  ex:g a mc:Grounding ;
+      mc:groundingRole mc:discriminating ;
+      mc:gradedAgainstCore ex:core ;
+      mc:groundsInComponent ex:varEl ;
+      mc:groundingObservable ex:o .
+  ex:variation a mc:Variation ;
+      mc:variationAgainstCore ex:core ;
+      mc:variationOfRecord ex:r1 ;
+      mc:variationElement ex:varEl .
+  ex:face a mc:DetectionFace ;
+      mc:requiresCondition ex:fc ;
+      mc:validationStatus mc:validated .
+  ex:fc mc:conditionKeyedOn ex:o .
+  ex:health a mc:HealthFact ;
+      mc:healthOfFace ex:face ;
+      mc:faceHealth mc:live .
+  ex:e1 a mc:Explanation ;
+      mc:positsManeuver ex:r1 .
+  ex:e2 a mc:Explanation ;
+      mc:positsManeuver ex:r2 .
+  ex:r1 a mc:ManeuverRecord ;
+      mc:alignsToCore ex:core .
+  ex:r2 a mc:ManeuverRecord ;
+      mc:alignsToCore ex:core .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-C8-008  (review test_id C8-008, RC-12)
+# Status: ok — REBUILT. mc:canonicalManeuver's producing rule (r-c2-4-
+#   canonical-maneuver.rq, row 45) is now authored and on disk (confirmed:
+#   `ls build/rules/ | grep c2-4`). NOTE: r-c2-4 is NOT wired into
+#   run_conformance.py's DERIVATION_ORDER (confirmed: grep "r-c2-4"
+#   build/conformance/regression-ind-20260813/run_conformance.py -> no match)
+#   -- this file's own docstring states the DERIVATION_ORDER is kept
+#   byte-identical to the frozen build/conformance/run_conformance.py, so it
+#   is not edited here (out of scope; NEVER touch build/rules/ and this
+#   harness file is treated the same way for DERIVATION_ORDER purposes).
+#   Consistent with how the oracle ITSELF exercises r-c8-2 (independent_tests.
+#   py:1348-1364 runs ONLY run_rule('r-c8-2-forced-fact-intersection', g) on
+#   a graph that ASSERTS mc:canonicalManeuver directly as a given, never
+#   invoking r-c2-4), mc:canonicalManeuver is asserted directly here too --
+#   the SAME convention already used throughout this family for upstream
+#   derived facts a vector's target rule reads but the harness pipeline
+#   doesn't independently produce (e.g. V-REG-C2-INT-001's mc:satisfies,
+#   elimination_fragment's mc:groundingRole/mc:alignsToCore). Scaffold
+#   extracted VERBATIM from independent_tests.py:1349-1357. IRIs preserved
+#   exact (ex:).
+# Review expected: "A forced fact exists for the canonical maneuver shared by
+#   both survivors"
+# Review actual (pre-repair): "0 forced fact(s)"
+# Review basis: "ForcedFact and positsManeuver definitions require
+#   intersection by canonical maneuver identity, not record string."
+# Manual check (existential -- the ForcedFact IRI is a computed SHA-256 digest,
+#   not a fixed value; same treatment as V-REG-C8-009/RC13-* in this family,
+#   which also do not hardcode the digest): r-c8-2-forced-fact-intersection.rq
+#   run in isolation over {mc.ttl + this graph}; len(forcedFact objects of
+#   ex:fan) -- see run-log for the command and result.
+# -----------------------------------------------------------------------------
+v:V-REG-C8-008 {
+  ex:fan a mc:ExplanationFan .
+  ex:e1 a mc:Explanation ;
+      mc:survives ex:fan ;
+      mc:positsManeuver ex:r1 ;
+      mc:derivedInRun ex:run .
+  ex:e2 a mc:Explanation ;
+      mc:survives ex:fan ;
+      mc:positsManeuver ex:r2 ;
+      mc:derivedInRun ex:run .
+  ex:r1 a mc:ManeuverRecord ;
+      mc:canonicalManeuver ex:canon ;
+      mc:denotesSameManeuverAs ex:r2 .
+  ex:r2 a mc:ManeuverRecord ;
+      mc:canonicalManeuver ex:canon ;
+      mc:denotesSameManeuverAs ex:r1 .
+  ex:canon a mc:ManeuverRecord .
+  ex:run a mc:ReconstructionRun .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-RC12-DISTINCT-CANONICAL-NO-INTERSECT
+# Status: ok — task-3 checklist-derived (RC-12 "Required targeted cases",
+#   verbatim): "Different canonical representatives do not intersect."
+#   Verifier-authored negative control pairing V-REG-C8-008 above (same
+#   r-c8-2 mechanism, DIFFERENT canonicalManeuver per survivor this time --
+#   no invented predicate, mirrors the oracle's own C8-007B "no shared
+#   maneuver produces no forced fact" control, independent_tests.py:1333-1346,
+#   generalized to canonical identity rather than raw record identity).
+# Manual check (existential-absence): r-c8-2 run in isolation; forcedFact
+#   objects of v:rc12dc_fan expected empty -- see run-log.
+# -----------------------------------------------------------------------------
+v:V-REG-RC12-DISTINCT-CANONICAL-NO-INTERSECT {
+  v:rc12dc_fan a mc:ExplanationFan .
+  v:rc12dc_e1 a mc:Explanation ;
+      mc:survives v:rc12dc_fan ;
+      mc:positsManeuver v:rc12dc_r1 ;
+      mc:derivedInRun v:rc12dc_run .
+  v:rc12dc_e2 a mc:Explanation ;
+      mc:survives v:rc12dc_fan ;
+      mc:positsManeuver v:rc12dc_r2 ;
+      mc:derivedInRun v:rc12dc_run .
+  v:rc12dc_r1 a mc:ManeuverRecord ;
+      mc:canonicalManeuver v:rc12dc_canonA .
+  v:rc12dc_r2 a mc:ManeuverRecord ;
+      mc:canonicalManeuver v:rc12dc_canonB .
+  v:rc12dc_canonA a mc:ManeuverRecord .
+  v:rc12dc_canonB a mc:ManeuverRecord .
+  v:rc12dc_run a mc:ReconstructionRun .
+}
+
+# =============================================================================
+# GROUP RC-13 — ForcedFact identifier collisions (r-c8-2-forced-fact-
+# intersection.rq).
+# STATE AT FIRST WRITE (confirmed byte-identical to deposit/0.4.20.1): rule
+# minted the ForcedFact IRI from CONCAT(fan, "-forced-", <record's LOCAL NAME
+# ONLY, stripped by REPLACE("^.*[#/]","")>) -- two records whose full IRIs
+# differ only outside the local name collided. Row 47 ruling (wd-3.3.0.md):
+# post-repair mint = fan + SHA-256 digest(fan|full canonical record IRI); at
+# first write this was Lane B's stated DIRECTION, not yet authored code, so no
+# exact post-repair IRI was predicted (that would have been guessing Lane B's
+# encoding).
+# STATE AT FINAL VERIFICATION (Lane B landed the repair DURING this task --
+# see the moving-target note at the top of this file): re-read in full and
+# CONFIRMED the digest scheme is live -- `?ff` is now minted as
+# `IRI(CONCAT(STR(?fan), "-forced-", <SHA-256 hex digest>))`, distinct full
+# record IRIs with the same local name now mint DISTINCT ForcedFact IRIs (the
+# review's original defect is closed), and re-running V-REG-RC13-DETERMINISM
+# twice produced byte-identical output both times (see run-log) -- the
+# checklist's "repeated identical inputs produce byte-identical identifiers"
+# case is directly verified, not just asserted. Positive controls for this
+# group (V-REG-C8-009 and the three edge-case vectors) were run against the
+# FROZEN deposit/0.4.20.1/rules/r-c8-2-forced-fact-intersection.rq copy
+# instead of current build/rules/, specifically because build/rules/ had
+# already moved past the defect by the time this was checked -- see run-log.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# V-REG-C8-009  (review test_id C8-009, RC-13)
+# Status: ok (reconstructed). ex:fan / ex:run / the two full record IRIs
+#   (https://one.example/item, https://two.example/item) preserved EXACTLY
+#   from evidence/failures/C8-009.ttl. Antecedent mc:ExplanationFan /
+#   mc:Explanation / mc:survives / mc:positsManeuver scaffold added under v:
+#   (r-c8-2's WHERE clause needs it; the disclosed evidence was the collided
+#   OUTPUT node only).
+# Review expected: "Two distinct forced facts for two distinct full record IRIs"
+# Review actual (pre-repair, reproduced -- see run-log positive control):
+#   "1 ForcedFact node(s), 2 linked records"
+# Review basis: "Stable identity must preserve full subject identity; equal
+#   local names in different namespaces are distinct records."
+# CORRECTED after a first-draft logic error (see run-log deviation entry): the
+#   FIRST DRAFT used two SEPARATE Explanations, each positing one record only
+#   -- under r-c8-2's "posited by EVERY survivor" test, neither record was
+#   posited by BOTH survivors, so NEITHER was forced (0 output, not the
+#   collision). Traced by hand against the rule text and fixed: ONE surviving
+#   Explanation posits BOTH full record IRIs (representable: a reconstruction
+#   run whose explanation posits multiple maneuvers together) -- each record
+#   is then trivially "posited by every survivor" (there is only one), so
+#   BOTH become forced, and the pre-repair local-name-only IRI mint collides
+#   them onto the SAME ?ff node bearing rdfs:seeAlso to both -- exactly the
+#   disclosed evidence's shape.
+# -----------------------------------------------------------------------------
+v:V-REG-C8-009 {
+  ex:run a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+  ex:fan a mc:ExplanationFan .
+
+  v:c8009_e1 a mc:Explanation ;
+      mc:survives ex:fan ;
+      mc:positsManeuver <https://one.example/item>, <https://two.example/item> ;
+      mc:derivedInRun ex:run .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-RC13-UNICODE-IRI / -FRAGMENT-IRI / -PERCENT-IRI / -DETERMINISM
+# Status: ok — task-3 checklist-derived (RC-13, verbatim): "Test same-local-
+#   name IRIs, Unicode, fragments, and path-normalization edge cases." /
+#   "Repeated identical inputs produce byte-identical identifiers." Same
+#   scaffold idiom as V-REG-C8-009, v: namespace (verifier-authored).
+# -----------------------------------------------------------------------------
+v:V-REG-RC13-UNICODE-IRI {
+  # ONE surviving Explanation posits BOTH records (see V-REG-C8-009 correction
+  # note above for why -- two separate single-record Explanations would make
+  # neither "forced"). Two full IRIs whose local names are Unicode and
+  # identical to each other; distinct base namespaces.
+  v:rc13u_run a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+  v:rc13u_fan a mc:ExplanationFan .
+  v:rc13u_e1 a mc:Explanation ; mc:survives v:rc13u_fan ;
+      mc:positsManeuver <https://one.example/mc-rc13#élément>, <https://two.example/mc-rc13#élément> ;
+      mc:derivedInRun v:rc13u_run .
+}
+
+v:V-REG-RC13-FRAGMENT-IRI {
+  # Same local name, one reached via a fragment (#item), the other via a
+  # trailing path segment (/item) -- both strip to "item" under the current
+  # rule's REPLACE("^.*[#/]",""); distinct full IRIs (distinct base + form).
+  v:rc13f_run a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+  v:rc13f_fan a mc:ExplanationFan .
+  v:rc13f_e1 a mc:Explanation ; mc:survives v:rc13f_fan ;
+      mc:positsManeuver <https://one.example/mc-rc13#item>, <https://two.example/mc-rc13/item> ;
+      mc:derivedInRun v:rc13f_run .
+}
+
+v:V-REG-RC13-PERCENT-IRI {
+  # Same local name once percent-decoded; distinct full IRIs (one raw, one
+  # percent-encoded byte-for-byte in the source string).
+  v:rc13p_run a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+  v:rc13p_fan a mc:ExplanationFan .
+  v:rc13p_e1 a mc:Explanation ; mc:survives v:rc13p_fan ;
+      mc:positsManeuver <https://one.example/mc-rc13#item>, <https://two.example/mc-rc13#it%65m> ;
+      mc:derivedInRun v:rc13p_run .
+}
+
+v:V-REG-RC13-DETERMINISM {
+  # Checklist: "Repeated identical inputs produce byte-identical identifiers."
+  # Two INDEPENDENT fans, each with ONE surviving explanation positing the
+  # SAME full record IRI -- the resulting two ForcedFact IRIs (one per fan)
+  # must be reproducible byte-for-byte given identical (fan, record) inputs.
+  # Verified by re-running the harness twice over this same vector and diffing
+  # the derived mc:forcedFact object IRIs (see run-log; also exercised by the
+  # existing acceptance suite's own "Two clean reruns have identical assertion
+  # signatures" gate, checklist Final Acceptance Record).
+  v:rc13d_run a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+  v:rc13d_fanA a mc:ExplanationFan .
+  v:rc13d_fanB a mc:ExplanationFan .
+  v:rc13d_eA a mc:Explanation ; mc:survives v:rc13d_fanA ;
+      mc:positsManeuver <https://same.example/mc-rc13#record> ; mc:derivedInRun v:rc13d_run .
+  v:rc13d_eB a mc:Explanation ; mc:survives v:rc13d_fanB ;
+      mc:positsManeuver <https://same.example/mc-rc13#record> ; mc:derivedInRun v:rc13d_run .
+}
+
+# =============================================================================
+# GROUP RC-14 — FIN no-drop / no-reorder over-approximate (r-fin-2-projection-
+# no-silent-drop.rq, r-fin-3-projection-order-declared.rq).
+# STATE AT FIRST WRITE (both rules confirmed byte-identical to
+# deposit/0.4.20.1): fired unconditionally whenever a mc:NamedProjection
+# mc:readsRecord a record carrying a derived coverage fact (r-fin-2) / a
+# sequenced fact (r-fin-3) and has no mc:declaredNarrowing -- regardless of
+# whether the projection actually narrowed or reordered anything.
+# STATE AT FINAL VERIFICATION (both rules landed by Lane B DURING this task --
+# see the moving-target note at the top of this file): re-read in full and
+# CONFIRMED to now implement row 43's ruling exactly (wd-3.3.0.md: "(a)
+# proxies to sh:Info | r-fin-2, r-fin-3 advisory until rendered output is
+# modeled") -- both rules still fire on this vector's fixture (still flag a
+# CANDIDATE), but now at sh:Info severity, never sh:Violation (diff'd against
+# the deposit copy: only the severity/message/comment changed, the firing
+# condition did not). Verified directly (see run-log): re-ran both rules over
+# their vectors and confirmed the sh:resultSeverity on every constructed
+# result is sh:Info, none sh:Violation -- exactly the checklist's "produces no
+# no-drop violation" / "no reorder violation" (the checklist asks for no
+# VIOLATION, not no result at all; row 43's advisory-downgrade satisfies it).
+# NOT a posture matter (r-fin-2/r-fin-3 are not in the three posture-gated
+# rules).
+# NOTE (harness limitation, recorded honestly): run_conformance.py's
+# expected.json schema checks only mc:-namespaced derived/absent triples or
+# the coarse boolean "conforms"; it has no way to assert "no sh:Violation-
+# severity ValidationResult with sourceShape X" directly (run_conformance.py's
+# own compute_conforms DOES already treat sh:Info as non-blocking per [E3], so
+# the harness-level PASS on these two vectors is real, just coarse -- it
+# reflects "conforms" being left unset here, not an inspection of severity).
+# "conforms" left UNSET (matching the existing gap-flagged-vector idiom, e.g.
+# frozen V-C2-2/V-C3-1); the severity-specific claim above was verified by
+# direct report-graph inspection instead (see run-log positive control).
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# V-REG-FIN-001  (review test_id FIN-001, RC-14)
+# Status: ok (reconstructed). ex:p (focusNode) / ex:r (value) preserved
+#   exactly from evidence/failures/FIN-001.ttl; the CoverageRecord/
+#   NamedProjection antecedent scaffold r-fin-2 reads is added under v:.
+# Review expected: "No violation for a projection stated to emit all facts"
+# Review actual (pre-repair, reproduced -- see run-log): "2 violation(s)"
+# Review basis: "A no-silent-drop check requires evidence of omission; merely
+#   reading a record with derived facts does not prove an omission."
+# Checklist targeted case: "A full faithful projection without narrowing
+#   produces no no-drop violation." (fixture below: nothing was actually
+#   narrowed -- breakDimension is simply read and passed through -- yet the
+#   pre-repair rule fires anyway because mc:declaredNarrowing is absent.)
+# -----------------------------------------------------------------------------
+v:V-REG-FIN-001 {
+  v:fin001_run a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+
+  ex:p a mc:NamedProjection ;
+      mc:readsRecord ex:r .
+      # no mc:declaredNarrowing -- nothing WAS narrowed (faithful-full), but
+      # the pre-repair rule cannot distinguish that from silent drop.
+
+  ex:r a mc:CoverageRecord ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:fin001_run ;
+      mc:breakDimension true ;
+      mc:groundingDimension v:fin001_grounding .
+      # both r-fin-2 UNION branches (breakDimension / groundingDimension)
+      # populated -- reproduces the review's exact "2 violation(s)" count
+      # (one per branch); see run-log positive control.
+
+  v:fin001_grounding a mc:Grounding .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-FIN-002  (review test_id FIN-002, RC-14)
+# Status: ok (reconstructed). ex:p (focusNode) / ex:occ (value) preserved
+#   exactly from evidence/failures/FIN-002.ttl.
+# Review expected: "No violation when the projection rule explicitly
+#   preserves mc:stepIndex order"
+# Review actual (pre-repair, reproduced -- see run-log): "1 violation(s)"
+# Review basis: "The prohibition is on unsupported or meaning-changing
+#   reordering, not on every projection that reads sequenced facts."
+# Checklist targeted case: "A substrate-order-preserving projection produces
+#   no reorder violation." (fixture below: a single occurrence, order
+#   trivially preserved since there is nothing to reorder -- yet the
+#   pre-repair rule fires because mc:declaredNarrowing is absent.)
+# -----------------------------------------------------------------------------
+v:V-REG-FIN-002 {
+  v:fin002_run a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+
+  ex:p a mc:NamedProjection ;
+      mc:readsRecord v:fin002_rec .
+      # no mc:declaredNarrowing -- order is preserved (one occurrence, nothing
+      # to reorder), but the pre-repair rule fires on any sequenced read.
+
+  v:fin002_rec a mc:CoverageRecord ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:fin002_run ;
+      rdfs:seeAlso ex:occ .
+
+  ex:occ a mc:ManeuverOccurrence ;
+      mc:stepIndex 1 .
+}
+
+# =============================================================================
+# GROUP RC-07 / RC-08 / RC-09 — POSTURE MERGED, REBUILT (task 1, this pass)
+# The three posture-dependent rules named by the task: r-c7-1-profile-bounds-
+# record.rq, r-fin-1-collapse-semantic-match.rq, r-fin-4-states-separable.rq.
+# STATE AT FIRST WRITE (this group's original authoring pass): all three
+# CONFIRMED byte-identical to deposit/0.4.20.1 (pre-repair); wd-3.3.0.md
+# Phase-2 Lane B text stated "r-c7-1, r-fin-1, r-fin-4 WAIT on Lane A" (the
+# O-5 deployment-posture construct, row 44(b)) -- every vector below was a
+# TODO(Lane A) placeholder, no posture vocabulary invented.
+# STATE AT THIS REBUILD (commit 2c6a72c, "POSTURE MERGED: mc.ttl 4279->4298,
+# shapes 1634->1659, registry 453->455; O-5 closed in substrate"): the merged
+# terms are live in build/mc.ttl / build/shapes.shacl.ttl -- mc:DeploymentPosture,
+# mc:deploysDefender (domain mc:DeploymentPosture, range mc:DefenderManeuver),
+# mc:namesPosture (range now closed to mc:DeploymentPosture). All 13 repair-
+# cycle rules (12 modified + r-c2-4 new) are cure-verified PASS-WITH-FINDINGS
+# (commit 47619df). Every vector below is REBUILT with the real merged posture
+# path `?rec mc:namesPosture ?post . ?post mc:deploysDefender ?def` and, where
+# the vector's semantics involve the record's break/profile evaluation, the
+# mc:breaksManeuver tether the cured r-c7-1 (F1) requires -- per
+# reviews/independent-test-20260813/retest-fixture-amendments-lane-d.md, whose
+# per-fixture amendments (C7-006/007/008/009/010/011/012, FIN-005, X-002) are
+# the ruled input convention this rebuild follows, cross-checked against each
+# rule's live WHERE clause (build/rules/r-c7-1*.rq, r-fin-1*.rq, r-fin-4*.rq,
+# read in full above). Antecedent structure not covered by Lane D (the plain
+# design/config C7-011/C7-012 fixtures, which Lane D notes need no amendment)
+# is extracted verbatim from the oracle's own fixture-construction code,
+# independent-test-20260813/bundle/independent_tests.py -- the suite source IS
+# the spec for these fixtures, per task instruction. All TODO(Lane A) markers
+# removed.
+#
+# HARNESS-EXPRESSIBILITY NOTE (unchanged from the family's own documented
+# limitation, expected-semantics.md): run_conformance.py's expected.json
+# schema can assert only the coarse "conforms" boolean or an mc:-namespaced
+# derived/absent (subject,object) pair -- it cannot assert "N sh:Validation-
+# Result at severity X with sourceShape Y" nor an rdf:type membership check.
+# Every vector below whose expected outcome is a specific SHACL check-rule
+# result (r-c7-1 sh:Violation, r-fin-4 sh:Info value set, r-fin-1 violation
+# count) or an rdf:type absence (X-002) is therefore "ok" with a documented
+# MANUAL CHECK -- the same treatment already given to V-REG-FIN-001,
+# V-REG-FIN-002, and V-REG-RC01-DISJOINTNESS-CLOSURE in this family: verified
+# by running the specific rule/closure in isolation over {mc.ttl + this
+# vector's graph} and inspecting the result directly (rdflib), not by an
+# automated expected.json key. "conforms":false is deliberately NOT used for
+# these -- these fixtures are mc:CoverageRecord individuals that do not carry
+# every mc:CoverageRecordCompleteShape-mandatory dimension (liveness/
+# grounding/assurance/selectivity/snapshotTime are out of scope for these
+# isolated checks), so pyshacl's full-shapes conforms would already read False
+# regardless of the specific rule's finding -- an uninformative, over-broad
+# signal the family's own methodology note already flags. See run-log for
+# every manual-check command and its result.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# V-REG-C7-007  (review test_id C7-007, RC-07 + RC-08)
+# Status: ok — REBUILT. Scaffold extracted verbatim from independent_tests.py:
+#   1187-1194 ("C7-007" -- "deployed placement yields deployed/break state").
+#   Posture linkage added per retest-fixture-amendments-lane-d.md "C7-007"
+#   detail: `ex:rec mc:namesPosture ex:post . ex:post a mc:DeploymentPosture ;
+#   mc:deploysDefender ex:def .` -- ex:def (occupies admitted ex:c1, breaks
+#   ex:m) was already present in the oracle fixture; only the posture join was
+#   missing pre-amendment.
+# Review expected: "The record is identified as the deployed/break state, not
+#   designGap or configGap"
+# Review actual (pre-repair / not posture-linked): "values=configGap"
+# Review basis: "§10.5.3 requires three separable states; this fixture has a
+#   candidate placement and a deployed breaking action."
+# Manual check: r-fin-4-states-separable.rq run in isolation; sh:value set for
+#   focus=ex:rec expected {mc:statePlacementDeployed} only (config suppressed
+#   by the aggregate quantifier; the deployed branch fires via BOTH the
+#   occupies-admitted-cell limb and the breaksManeuver limb) -- see run-log.
+# -----------------------------------------------------------------------------
+v:V-REG-C7-007 {
+  ex:rec a mc:CoverageRecord ;
+      mc:recordForManeuver ex:m ;
+      mc:breakDimension true ;
+      mc:namesPosture ex:post .
+  ex:m a mc:ManeuverRecord .
+  ex:prof a mc:DefensiveDesignProfile ;
+      mc:profileOf ex:m ;
+      mc:placementAvailability ex:c1, ex:c2 .
+  ex:c1 a mc:GridCell .
+  ex:c2 a mc:GridCell .
+  ex:post a mc:DeploymentPosture ;
+      mc:deploysDefender ex:def .
+  ex:def a mc:DefenderManeuver ;
+      mc:occupiesCell ex:c1 ;
+      mc:breaksManeuver ex:m .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-C7-008  (review test_id C7-008, RC-08)
+# Status: ok — REBUILT. The oracle's own "gq" fixture (independent_tests.py:
+#   1205-1210) uses the OLD conflation (`ex:m mc:occupiesCell ex:c1`) to
+#   isolate the quantifier alone; retest-fixture-amendments-lane-d.md "C7-008"
+#   amendment replaces that with the posture path carrying the SAME admitted
+#   candidate: `ex:rec mc:namesPosture ex:post . ex:post a mc:DeploymentPosture ;
+#   mc:deploysDefender ex:def . ex:def a mc:DefenderManeuver ; mc:occupiesCell
+#   ex:c1 .` -- no mc:breaksManeuver here (this vector isolates the RC-08
+#   config-gap AGGREGATE quantifier, which reads occupancy only, not break).
+# Review expected: "No configGap result when at least one admitted placement
+#   is deployed"
+# Review actual (pre-repair): "1 configGap result(s)"
+# Review basis: "'Placements are available and none is deployed' is
+#   existential over deployment: one deployed candidate falsifies
+#   none-deployed."
+# Manual check: r-fin-4-states-separable.rq run in isolation; count of
+#   sh:value=mc:statePlacementUnplaced results for focus=ex:rec expected 0
+#   -- see run-log.
+# -----------------------------------------------------------------------------
+v:V-REG-C7-008 {
+  ex:rec a mc:CoverageRecord ;
+      mc:recordForManeuver ex:m ;
+      mc:breakDimension true ;
+      mc:namesPosture ex:post .
+  ex:m a mc:ManeuverRecord .
+  ex:prof a mc:DefensiveDesignProfile ;
+      mc:profileOf ex:m ;
+      mc:placementAvailability ex:c1, ex:c2 .
+  ex:c1 a mc:GridCell .
+  ex:c2 a mc:GridCell .
+  ex:post a mc:DeploymentPosture ;
+      mc:deploysDefender ex:def .
+  ex:def a mc:DefenderManeuver ;
+      mc:occupiesCell ex:c1 .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-C7-011  (review test_id C7-011, RC-09)
+# Status: ok — REBUILT. Lane D: "PASS, no amendment" -- this fixture is
+#   POSTURE-FREE by design (the §10.5.3 design-gap limb reads no posture,
+#   Determination D-5, sheets/ps-1.0.0-posture.md). Scaffold verbatim from
+#   independent_tests.py:1221,1235 ("gd" fixture: bare CoverageRecord +
+#   DefensiveDesignProfile with NO mc:placementAvailability).
+# Review expected: "Every sh:value is typed CoverageStateValue"
+# Review actual (pre-repair, untyped-vocabulary defect): "designGap"
+# Review basis: "The ontology provides stateNoPlacementAvailable as the
+#   CoverageStateValue for the design state."
+# Manual check: r-fin-4-states-separable.rq run in isolation; sh:value for
+#   focus=ex:rd expected exactly {mc:stateNoPlacementAvailable}, and
+#   (mc:stateNoPlacementAvailable, rdf:type, mc:CoverageStateValue) confirmed
+#   present in build/mc.ttl (line ~2749, cited by the rule's own comment) --
+#   see run-log.
+# -----------------------------------------------------------------------------
+v:V-REG-C7-011 {
+  ex:rd a mc:CoverageRecord ;
+      mc:recordForManeuver ex:md .
+  ex:pd a mc:DefensiveDesignProfile ;
+      mc:profileOf ex:md .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-C7-012  (review test_id C7-012, RC-09)
+# Status: ok — REBUILT. Lane D: "PASS, no amendment" (config fixture, no
+#   posture needed for the vocabulary-typing check itself). Scaffold verbatim
+#   from independent_tests.py:1223,1236 ("gc" fixture: CoverageRecord +
+#   DefensiveDesignProfile with ONE mc:placementAvailability candidate, no
+#   posture -- exercises the CONFIG branch via zero deployment, same as the
+#   RC-08 "candidates, zero deployed" case, but the point of THIS vector is
+#   the emitted value's typing, not the quantifier).
+# Review expected: "Every sh:value is typed CoverageStateValue"
+# Review actual (pre-repair, untyped-vocabulary defect): "configGap"
+# Review basis: "The ontology provides statePlacementUnplaced as the
+#   CoverageStateValue for the configuration state."
+# Manual check: r-fin-4-states-separable.rq run in isolation; sh:value for
+#   focus=ex:rc expected exactly {mc:statePlacementUnplaced}, and
+#   (mc:statePlacementUnplaced, rdf:type, mc:CoverageStateValue) confirmed
+#   present in build/mc.ttl (line ~2773) -- see run-log.
+# -----------------------------------------------------------------------------
+v:V-REG-C7-012 {
+  ex:rc a mc:CoverageRecord ;
+      mc:recordForManeuver ex:mc .
+  ex:pc a mc:DefensiveDesignProfile ;
+      mc:profileOf ex:mc ;
+      mc:placementAvailability ex:cell .
+  ex:cell a mc:GridCell .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-FIN-005  (review test_id FIN-005, RC-07)
+# Status: ok — REBUILT. Scaffold extracted verbatim from independent_tests.py:
+#   1529-1537 ("FIN-005" -- "deployed configuration is not treated as a config
+#   gap"). Posture linkage added per retest-fixture-amendments-lane-d.md
+#   "FIN-005" detail: `ex:rc mc:namesPosture ex:post . ex:post a
+#   mc:DeploymentPosture ; mc:deploysDefender ex:def .` -- ex:def (occupies
+#   the admitted ex:cell, breaks ex:mc) was already present; only the posture
+#   join was missing pre-amendment.
+# Review expected: "No collapse mismatch: second record is deployed/break,
+#   not configGap"
+# Review actual (pre-repair / not posture-linked): "1 violation(s)"
+# Review basis: "The configuration-gap limb requires candidate placements and
+#   none deployed; a separate DefenderManeuver occupies the candidate here."
+# Manual check: r-fin-1-collapse-semantic-match.rq run in isolation; count of
+#   sh:ValidationResult (sourceShape mc:CollapseDeclaredShape) for focus=ex:p
+#   expected 0 (the posture-deployed occupancy at ex:cell removes ex:rc from
+#   the CONFIG limb, so the design/config pairing r-fin-1 requires never
+#   matches) -- see run-log.
+# -----------------------------------------------------------------------------
+v:V-REG-FIN-005 {
+  ex:p a mc:NamedProjection ;
+      mc:collapsesStates "declares-none" ;
+      mc:readsRecord ex:rd, ex:rc .
+  ex:rd a mc:CoverageRecord ;
+      mc:recordForManeuver ex:md .
+  ex:pd a mc:DefensiveDesignProfile ;
+      mc:profileOf ex:md .
+  ex:rc a mc:CoverageRecord ;
+      mc:recordForManeuver ex:mc ;
+      mc:breakDimension true ;
+      mc:namesPosture ex:post .
+  ex:pc a mc:DefensiveDesignProfile ;
+      mc:profileOf ex:mc ;
+      mc:placementAvailability ex:cell .
+  ex:cell a mc:GridCell .
+  ex:post a mc:DeploymentPosture ;
+      mc:deploysDefender ex:def .
+  ex:def a mc:DefenderManeuver ;
+      mc:occupiesCell ex:cell ;
+      mc:breaksManeuver ex:mc .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-X-002  (review test_id X-002, RC-07)
+# Status: ok — REBUILT with the real merged posture, per retest-fixture-
+#   amendments-lane-d.md "X-002" detail (full amended fixture quoted there).
+#   The pre-repair conflated fixture (ex:m dual-typed ManeuverRecord AND
+#   DefenderManeuver, occupiesCell on the SAME node) is REPLACED, not kept
+#   alongside, per Lane D: "model the input the ruled ecosystem actually
+#   produces." ex:rec/ex:c/ex:m IRIs preserved from the review's original
+#   evidence/failures/X-002.ttl; ex:post/ex:def are the posture-path additions.
+# Review expected: "ManeuverRecord and DefenderManeuver remain distinct roles"
+# Review actual (pre-repair, conflated fixture): "m inferred DefenderManeuver=True"
+# Review basis: "recordForManeuver names the covered ManeuverRecord;
+#   occupiesCell is explicitly domiciled on DefenderManeuver."
+# Manual check: owlrl.DeductiveClosure(OWLRL_Semantics) run over {mc.ttl +
+#   this graph}; (ex:m, rdf:type, mc:DefenderManeuver) expected NOT in the
+#   closed graph (occupiesCell now rides ex:def, already a DefenderManeuver;
+#   ex:m is never a subject of occupiesCell, so RDFS domain closure has
+#   nothing to retype) -- see run-log. Not expressible via expected.json's
+#   mc:-namespaced derived/absent schema (this is an rdf:type check).
+# -----------------------------------------------------------------------------
+v:V-REG-X-002 {
+  ex:rec a mc:CoverageRecord ;
+      mc:recordForManeuver ex:m ;
+      mc:namesPosture ex:post .
+  ex:m a mc:ManeuverRecord .
+  ex:post a mc:DeploymentPosture ;
+      mc:deploysDefender ex:def .
+  ex:def a mc:DefenderManeuver ;
+      mc:occupiesCell ex:c .
+  ex:c a mc:GridCell .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-RC08-NO-CANDIDATES / -ZERO-DEPLOYED / -ONE-DEPLOYED / -MULTI-DEPLOYED
+# Status: ok — REBUILT. task-3 checklist-derived (RC-08 "Required targeted
+#   cases", verbatim):
+#     "No candidates -> no-placement/design state only."
+#     "Candidates and zero deployed -> unplaced/configuration state only."
+#     "At least one admitted deployed candidate -> deployed state; no
+#      configuration gap."
+#     "Multiple candidates with only one deployed still count as deployed,
+#      not none-deployed."
+#   No review/oracle source names these four combinations directly; each is
+#   verifier-authored (v: namespace) by direct, mechanical exercise of the
+#   cured r-fin-4-states-separable.rq branches read in full above -- no
+#   encoding choice, just selecting antecedent shapes that isolate each named
+#   branch combination.
+# Manual check (all four): r-fin-4-states-separable.rq run in isolation per
+#   vector; sh:value set for the vector's focus record checked against the
+#   single named state below -- see run-log.
+# -----------------------------------------------------------------------------
+v:V-REG-RC08-NO-CANDIDATES {
+  # Zero candidate placements at all -> DESIGN state only (mc:stateNoPlacementAvailable).
+  # No mc:namesPosture at all: the DEPLOYED branch cannot even start matching.
+  v:rc08nc_rec a mc:CoverageRecord ; mc:recordForManeuver v:rc08nc_m .
+  v:rc08nc_prof a mc:DefensiveDesignProfile ; mc:profileOf v:rc08nc_m .
+}
+
+v:V-REG-RC08-ZERO-DEPLOYED {
+  # >=1 admitted candidate, but NO posture/deployed defender at all
+  # -> CONFIG state only (mc:statePlacementUnplaced).
+  v:rc08zd_rec a mc:CoverageRecord ; mc:recordForManeuver v:rc08zd_m .
+  v:rc08zd_prof a mc:DefensiveDesignProfile ; mc:profileOf v:rc08zd_m ;
+      mc:placementAvailability v:rc08zd_cell .
+  v:rc08zd_cell a mc:GridCell .
+}
+
+v:V-REG-RC08-ONE-DEPLOYED {
+  # >=1 admitted candidate, ONE deployed INTO the admitted candidate
+  # -> DEPLOYED state only; CONFIG suppressed (the RC-08 quantifier fix).
+  v:rc08od_rec a mc:CoverageRecord ; mc:recordForManeuver v:rc08od_m ;
+      mc:namesPosture v:rc08od_post .
+  v:rc08od_prof a mc:DefensiveDesignProfile ; mc:profileOf v:rc08od_m ;
+      mc:placementAvailability v:rc08od_cell .
+  v:rc08od_cell a mc:GridCell .
+  v:rc08od_post a mc:DeploymentPosture ; mc:deploysDefender v:rc08od_def .
+  v:rc08od_def a mc:DefenderManeuver ; mc:occupiesCell v:rc08od_cell .
+}
+
+v:V-REG-RC08-MULTI-DEPLOYED {
+  # THREE admitted candidates, only ONE deployed (into one of the three)
+  # -> STILL DEPLOYED state only, not none-deployed; the config-gap AGGREGATE
+  # quantifier over the WHOLE candidate set is falsified by the one deployed
+  # candidate even though two admitted candidates remain undeployed.
+  v:rc08md_rec a mc:CoverageRecord ; mc:recordForManeuver v:rc08md_m ;
+      mc:namesPosture v:rc08md_post .
+  v:rc08md_prof a mc:DefensiveDesignProfile ; mc:profileOf v:rc08md_m ;
+      mc:placementAvailability v:rc08md_c1, v:rc08md_c2, v:rc08md_c3 .
+  v:rc08md_c1 a mc:GridCell . v:rc08md_c2 a mc:GridCell . v:rc08md_c3 a mc:GridCell .
+  v:rc08md_post a mc:DeploymentPosture ; mc:deploysDefender v:rc08md_def .
+  v:rc08md_def a mc:DefenderManeuver ; mc:occupiesCell v:rc08md_c1 .
+}
+
+# =============================================================================
+# GROUP TASK-3 ADDITIONS — checklist "Required targeted cases" not yet built
+# by the family's first pass (expected-semantics.md "Open items"), added this
+# pass per the task's named examples: RC-02 role-identity, RC-03 duplicate-
+# value, RC-05 unreported/sourceUnreported/sourceDown/sourceUp
+# distinguishability, RC-07 in-profile-accepted, RC-10 validated+live
+# eliminates. (RC-11/RC-12 targeted cases are covered above, in place, by
+# rebuilding V-REG-C8-006B / V-REG-C8-008 from stub to ok now that their
+# producing rules are authored, plus the new negative control
+# V-REG-RC12-DISTINCT-CANONICAL-NO-INTERSECT.) Coverage stays intentionally
+# partial beyond these named items (RC-01/RC-04/RC-06/RC-08/RC-09/RC-13/RC-14
+# already fully or mostly covered elsewhere in this family; other bullets of
+# RC-02/03/05/07/10/11/12 beyond the named examples remain open, consistent
+# with the family's own documented partial-coverage discipline).
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# V-REG-RC02-ROLE-IDENTITY
+# Status: ok — task-3 checklist-derived (RC-02 "Required targeted cases",
+#   verbatim): "Identical patterns with identical roles reconcile." Mirrors
+#   V-REG-C2-ID-005's structure exactly (same idiom, same r-c2-3 predicate
+#   set) but with the SAME mc:patternRole on both records instead of
+#   different roles -- isolates the positive case the checklist names
+#   (C2-ID-005 above already covers the negative "different roles remain
+#   distinct" half).
+# -----------------------------------------------------------------------------
+v:V-REG-RC02-ROLE-IDENTITY {
+  v:rc02ri_r1 a mc:ManeuverRecord ;
+      mc:hasPreconditionClause v:rc02ri_cl1 .
+  v:rc02ri_cl1 mc:clausePattern v:rc02ri_p1 .
+  v:rc02ri_p1 a mc:ConditionPattern ;
+      mc:patternVariable v:rc02ri_var ;
+      mc:patternOperator mc:opEquals ;
+      mc:requiredValue v:rc02ri_val ;
+      mc:patternRole v:rc02ri_role .
+
+  v:rc02ri_r2 a mc:ManeuverRecord ;
+      mc:hasPreconditionClause v:rc02ri_cl2 .
+  v:rc02ri_cl2 mc:clausePattern v:rc02ri_p2 .
+  v:rc02ri_p2 a mc:ConditionPattern ;
+      mc:patternVariable v:rc02ri_var ;      # same variable
+      mc:patternOperator mc:opEquals ;       # same operator
+      mc:requiredValue v:rc02ri_val ;        # same value
+      mc:patternRole v:rc02ri_role .         # SAME role (identical, not merely equivalent)
+
+  v:rc02ri_var  a mc:StateVariable .
+  v:rc02ri_val  a mc:StateValue .
+  v:rc02ri_role a owl:Thing .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-RC03-DUPLICATE-VALUES
+# Status: ok — task-3 checklist-derived (RC-03 "Required targeted cases",
+#   verbatim): "Duplicate syntactic values do not create false inequality or
+#   false equality." r1 carries a REDUNDANT clause: two separate clause nodes
+#   whose patterns are structurally IDENTICAL (same role/variable/operator/
+#   value) -- a duplicate at the clause-node granularity, which RDF triple
+#   sets cannot express as a duplicate at the requiredValue-literal
+#   granularity (asserting the same triple twice is a no-op). r2 carries the
+#   single non-duplicated clause. Under r-c2-3's mutual containment (read in
+#   full above), r1's two identical clauses both map to r2's one clause and
+#   vice versa, so the redundant clause does NOT create a false inequality --
+#   r1 and r2 still reconcile.
+# -----------------------------------------------------------------------------
+v:V-REG-RC03-DUPLICATE-VALUES {
+  v:rc03dv_r1 a mc:ManeuverRecord ;
+      mc:hasPreconditionClause v:rc03dv_cl1a, v:rc03dv_cl1b .
+  v:rc03dv_cl1a mc:clausePattern v:rc03dv_p1a .
+  v:rc03dv_p1a a mc:ConditionPattern ;
+      mc:patternVariable v:rc03dv_var ;
+      mc:patternOperator mc:opEquals ;
+      mc:requiredValue v:rc03dv_val ;
+      mc:patternRole v:rc03dv_role .
+  v:rc03dv_cl1b mc:clausePattern v:rc03dv_p1b .
+  v:rc03dv_p1b a mc:ConditionPattern ;         # DUPLICATE clause: identical pattern content, separate node
+      mc:patternVariable v:rc03dv_var ;
+      mc:patternOperator mc:opEquals ;
+      mc:requiredValue v:rc03dv_val ;
+      mc:patternRole v:rc03dv_role .
+
+  v:rc03dv_r2 a mc:ManeuverRecord ;
+      mc:hasPreconditionClause v:rc03dv_cl2 .
+  v:rc03dv_cl2 mc:clausePattern v:rc03dv_p2 .
+  v:rc03dv_p2 a mc:ConditionPattern ;
+      mc:patternVariable v:rc03dv_var ;
+      mc:patternOperator mc:opEquals ;
+      mc:requiredValue v:rc03dv_val ;
+      mc:patternRole v:rc03dv_role .
+
+  v:rc03dv_var  a mc:StateVariable .
+  v:rc03dv_val  a mc:StateValue .
+  v:rc03dv_role a owl:Thing .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-RC05-MISSING-STATUS / -SOURCE-UNREPORTED / -SOURCE-DOWN / -SOURCE-UP
+# Status: ok — task-3 checklist-derived (RC-05 "Required targeted cases",
+#   verbatim): "Missing status, explicit sourceUnreported, sourceDown, and
+#   sourceUp remain distinguishable." Four minimal, otherwise-identical
+#   fixtures (single mc:required trigger source, reusing the exact V-C6-1
+#   idiom already used throughout this family) that vary ONLY the source's
+#   reported mc:sourceAvailability (or its absence). r-c6-1's totality guard
+#   (read in full above) treats "no SourceStatusFact at all" and "an EXPLICIT
+#   mc:sourceUnreported status" the SAME way (neither is mc:sourceUp nor
+#   mc:sourceDown, so both fail the "REPORTED" filter and drop the row -- no
+#   faceHealth, never a default) -- demonstrating mc:sourceUnreported is never
+#   silently promoted to up. mc:sourceDown / mc:sourceUp then diverge to
+#   concrete, distinct health values.
+# -----------------------------------------------------------------------------
+v:V-REG-RC05-MISSING-STATUS {
+  v:rc05ms_run a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+  v:rc05ms_src a mc:TelemetrySource .
+  v:rc05ms_ec a mc:EvaluationContext .
+  v:rc05ms_f a mc:DetectionFace ; mc:combinator mc:required ; mc:triggerSource v:rc05ms_src .
+  v:rc05ms_hf a mc:HealthFact ; mc:healthOfFace v:rc05ms_f ; mc:atEvaluationContext v:rc05ms_ec ;
+      mc:derivedInRun v:rc05ms_run .
+  # NOTE: no mc:SourceStatusFact at all for v:rc05ms_src -- missing status entirely.
+}
+
+v:V-REG-RC05-SOURCE-UNREPORTED {
+  v:rc05su_run a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+  v:rc05su_src a mc:TelemetrySource .
+  v:rc05su_ec a mc:EvaluationContext .
+  v:rc05su_f a mc:DetectionFace ; mc:combinator mc:required ; mc:triggerSource v:rc05su_src .
+  v:rc05su_ssf a mc:SourceStatusFact ; mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:rc05su_run ;
+      mc:statusOfSource v:rc05su_src ; mc:atEvaluationContext v:rc05su_ec ;
+      mc:sourceAvailability mc:sourceUnreported .   # EXPLICIT unreported (distinct from missing status above)
+  v:rc05su_hf a mc:HealthFact ; mc:healthOfFace v:rc05su_f ; mc:atEvaluationContext v:rc05su_ec ;
+      mc:derivedInRun v:rc05su_run .
+}
+
+v:V-REG-RC05-SOURCE-DOWN {
+  v:rc05sd_run a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+  v:rc05sd_src a mc:TelemetrySource .
+  v:rc05sd_ec a mc:EvaluationContext .
+  v:rc05sd_f a mc:DetectionFace ; mc:combinator mc:required ; mc:triggerSource v:rc05sd_src .
+  v:rc05sd_ssf a mc:SourceStatusFact ; mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:rc05sd_run ;
+      mc:statusOfSource v:rc05sd_src ; mc:atEvaluationContext v:rc05sd_ec ;
+      mc:sourceAvailability mc:sourceDown .
+  v:rc05sd_hf a mc:HealthFact ; mc:healthOfFace v:rc05sd_f ; mc:atEvaluationContext v:rc05sd_ec ;
+      mc:derivedInRun v:rc05sd_run .
+}
+
+v:V-REG-RC05-SOURCE-UP {
+  v:rc05up_run a mc:ReconstructionRun ; mc:depthBound 5 ; mc:libraryRevision "lib-test" .
+  v:rc05up_src a mc:TelemetrySource .
+  v:rc05up_ec a mc:EvaluationContext .
+  v:rc05up_f a mc:DetectionFace ; mc:combinator mc:required ; mc:triggerSource v:rc05up_src .
+  v:rc05up_ssf a mc:SourceStatusFact ; mc:hasProvenanceKind mc:Measured ; mc:derivedInRun v:rc05up_run ;
+      mc:statusOfSource v:rc05up_src ; mc:atEvaluationContext v:rc05up_ec ;
+      mc:sourceAvailability mc:sourceUp .
+  v:rc05up_hf a mc:HealthFact ; mc:healthOfFace v:rc05up_f ; mc:atEvaluationContext v:rc05up_ec ;
+      mc:derivedInRun v:rc05up_run .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-RC07-IN-PROFILE-ACCEPTED
+# Status: ok — task-3 checklist-derived (RC-07 "Required targeted cases",
+#   verbatim): "An in-profile deployed action is accepted; an out-of-profile
+#   deployed action is reported." (the out-of-profile half is V-REG-C7-006
+#   above.) Scaffold = the oracle's own "gn" rule-native negative control
+#   (independent_tests.py:1156-1166, "C7-006B"), REBUILT with the posture path
+#   per retest-fixture-amendments-lane-d.md "C7-006B" amendment: "add ex:rec
+#   namesPosture->post deploysDefender->ex:def, ex:def occupiesCell ex:inside
+#   (the admitted cell)" -- plus mc:breaksManeuver (the F1-cure tether) so the
+#   fixture is the minimal pair against V-REG-C7-006 (same shape, only the
+#   occupied cell's profile-admission status differs).
+# Manual check: r-c7-1-profile-bounds-record.rq run in isolation; count of
+#   sh:ValidationResult (sourceShape mc:ProfileBoundsRecordShape) for
+#   focus=ex:rec expected 0 (the FILTER NOT EXISTS placementAvailability at
+#   ex:inside fails, since ex:inside IS admitted -> the WHERE clause does not
+#   match at all) -- see run-log.
+# -----------------------------------------------------------------------------
+v:V-REG-RC07-IN-PROFILE-ACCEPTED {
+  ex:rec a mc:CoverageRecord ;
+      mc:recordForManeuver ex:m ;
+      mc:breakDimension true ;
+      mc:namesPosture ex:post .
+  ex:m a mc:ManeuverRecord .
+  ex:prof a mc:DefensiveDesignProfile ;
+      mc:profileOf ex:m ;
+      mc:placementAvailability ex:inside .
+  ex:inside a mc:GridCell .
+  ex:post a mc:DeploymentPosture ;
+      mc:deploysDefender ex:def .
+  ex:def a mc:DefenderManeuver ;
+      mc:occupiesCell ex:inside ;
+      mc:breaksManeuver ex:m .
+}
+
+# -----------------------------------------------------------------------------
+# V-REG-RC10-VALIDATED-LIVE-ELIMINATES
+# Status: ok — task-3 checklist-derived (RC-10 "Required targeted cases",
+#   verbatim): "validated + live/uncertain can eliminate when all other
+#   conditions hold." Pairs with V-REG-C8-005/C8-006 above (which cover
+#   neverTested/validationFailed -> does NOT eliminate). Scaffold =
+#   independent_tests.py's elimination_fragment() DEFAULT arguments
+#   (validation='validated', health='live') -- the same helper used verbatim
+#   for the oracle's own C8-001 "validated live spanning absence eliminates
+#   route" assert_relation call.
+# -----------------------------------------------------------------------------
+v:V-REG-RC10-VALIDATED-LIVE-ELIMINATES {
+  ex:hf a mc:HardFact ;
+      mc:hardFactKind mc:factAbsent ;
+      rdfs:seeAlso ex:g .
+  ex:g a mc:Grounding ;
+      mc:groundingRole mc:spanning ;
+      mc:gradedAgainstCore ex:core ;
+      mc:groundingObservable ex:o .
+  ex:face a mc:DetectionFace ;
+      mc:requiresCondition ex:fc ;
+      mc:validationStatus mc:validated .
+  ex:fc mc:conditionKeyedOn ex:o .
+  ex:health a mc:HealthFact ;
+      mc:healthOfFace ex:face ;
+      mc:faceHealth mc:live ;
+      mc:atEvaluationContext ex:ctx .
+  ex:e a mc:Explanation ;
+      mc:positsManeuver ex:r .
+  ex:r a mc:ManeuverRecord ;
+      mc:alignsToCore ex:core .
+}

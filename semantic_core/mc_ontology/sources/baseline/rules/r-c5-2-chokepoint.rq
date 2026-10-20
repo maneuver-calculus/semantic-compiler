@@ -1,0 +1,48 @@
+# ============================================================================
+# r-c5-2-chokepoint.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation: C5 §15.4 chokepoint label — V-C5-1 expects the surviving
+#             chokepoint use on gA (invariant-core, mechanism-position grounding).
+# Derives: mc:isChokepointGrounding (mc:Grounding -> xsd:boolean true), the
+#          derived §15.4 label. mc.ttl:1668 (mc:relationProvenance mc:Derived;
+#          "A DERIVED boolean marker ... on a mc:Grounding whose
+#          mc:componentPosition is mc:invariantMechanism (m*). Scope ruled
+#          F-C5-3 (a) m*-only").
+#
+# Operative sentence (byte-verbatim, §15.4):
+#   "“Chokepoint” survives in exactly one place: as a derived label on
+#   invariant-core grounding, naming the part of the mechanism that cannot change
+#   without changing the goal. It MUST NOT be used as a name for the
+#   evasion-resistance axis, which is robustness (§7)."
+#
+# WHAT THIS RULE AUTHORS — the label fires on exactly the one surviving use:
+#   invariant-CORE grounding (mc:groundingRole mc:spanning, i.e. grounded in a
+#   core component — r-c5-1) AT the invariant-MECHANISM position (mc:componentPosition
+#   mc:invariantMechanism = m*). F-C5-3 (a), provisional ballot "PROVISIONAL
+#   RULING: (a) — m*-only" (docs/RULINGS.md / decision-log): a P*- or Q*-keyed
+#   grounding carries NO chokepoint label. mc:ChokepointMStarOnlyShape enforces
+#   the m*-position guard on the derived label; this rule respects it by
+#   construction (never emits the label off invariantMechanism). The §15.4 MUST
+#   NOT (chokepoint not a name for the evasion-resistance axis) is honored
+#   structurally — no C5 axis is named "chokepoint" (that axis is robustness, §7).
+#
+# IDIOM LIMIT (flagged): mc:isChokepointGrounding is an xsd:boolean DatatypeProperty
+#   (literal object), which the deposit's CURIE-pair vector idiom cannot express
+#   (build/vectors/expected-semantics.md V-C5-1) — the label is stated in prose
+#   there and verified by fixture here, not machine-checked in expected.json.
+#
+# Provenance: mc:isChokepointGrounding is a derived EDGE (boolean-valued) on a
+# mc:relationProvenance mc:Derived predicate; provenance is carried by residing in
+# the SEPARATE derived output graph. §2.3: derived, never written into mc.ttl.
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?g mc:isChokepointGrounding true .
+}
+WHERE {
+  ?g a mc:Grounding ;
+     mc:groundingRole     mc:spanning ;         # invariant-core grounding (r-c5-1)
+     mc:componentPosition mc:invariantMechanism . # m*-only (F-C5-3 (a), §15.4)
+}

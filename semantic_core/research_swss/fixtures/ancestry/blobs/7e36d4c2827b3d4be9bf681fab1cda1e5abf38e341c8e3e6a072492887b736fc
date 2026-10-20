@@ -1,0 +1,51 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const C = require('../core.js');
+const D = require('../world.json');
+test('all graph IDs, source references and edge endpoints are valid',()=>{
+ const ids=D.nodes.map(n=>n.id);assert.equal(new Set(ids).size,ids.length);
+ for(const n of D.nodes)for(const s of n.sources||[])assert.ok(D.sources[s],`${n.id}: ${s}`);
+ for(const e of D.edges){assert.ok(ids.includes(e.from));assert.ok(ids.includes(e.to));assert.ok(e.kind&&e.why)}
+});
+test('lenses are different projections of stable canonical IDs',()=>{
+ const a=C.project(D,{lens:'closest',cutoff:2026,events:[]});
+ const b=C.project(D,{lens:'action',cutoff:2026,events:[]});
+ assert.ok(a.nodes.some(n=>n.id==='simplest'));assert.ok(!b.nodes.some(n=>n.id==='simplest'));
+ assert.ok(b.nodes.some(n=>n.id==='compcert'));assert.equal(D.nodes.find(n=>n.id==='simplest').id,'simplest');
+});
+test('cutoff excludes future work, but keeps the target as a present-day question',()=>{
+ const p=C.project(D,{lens:'all',cutoff:1993,events:[]});
+ assert.ok(p.nodes.some(n=>n.id==='simplest'));assert.ok(!p.nodes.some(n=>n.id==='bottleneck'));assert.ok(p.nodes.some(n=>n.id==='target'));
+});
+test('source withdrawal affects admission, restoration is a new event',()=>{
+ const n=D.nodes.find(n=>n.id==='simplest');
+ const ev=[{source:'iwasaki1993',active:false}];
+ assert.equal(C.status(n,D,{events:ev,cutoff:2026}).label,'Support withdrawn');
+ ev.push({source:'iwasaki1993',active:true});
+ assert.equal(C.status(n,D,{events:ev,cutoff:2026}).label,'Source-backed');assert.equal(ev.length,2);
+});
+test('separate existential witnesses cannot establish a same-entity join',()=>{
+ const r=C.evaluateWitness({query:'same',resolution:'unsafe',sameProcess:false,transfer:false,trusted:true});
+ assert.equal(r.reference,'no-witness');assert.equal(r.view,'supported');assert.equal(r.contract,'violated');
+});
+test('safe coarse group declines same-witness conclusion',()=>{
+ const r=C.evaluateWitness({query:'same',resolution:'coarse',sameProcess:false,transfer:false,trusted:true});
+ assert.equal(r.view,'unknown');assert.equal(r.contract,'conservative');
+});
+test('detailed view preserves the join under both identities',()=>{
+ for(const sameProcess of [true,false]){
+ const r=C.evaluateWitness({query:'same',resolution:'detail',sameProcess,transfer:false,trusted:true});
+ assert.equal(r.view,r.reference);assert.equal(r.contract,'exact');}
+});
+test('read and connect do not establish content transfer',()=>{
+ const r=C.evaluateWitness({query:'transfer',resolution:'detail',sameProcess:true,transfer:false,trusted:true});
+ assert.equal(r.reference,'unknown');assert.equal(r.view,'unknown');
+});
+test('admitted direct transfer evidence changes answer; support withdrawal yields unknown',()=>{
+ const r=C.evaluateWitness({query:'transfer',resolution:'detail',sameProcess:true,transfer:true,trusted:true});assert.equal(r.reference,'supported');
+ const x=C.evaluateWitness({query:'transfer',resolution:'detail',sameProcess:true,transfer:true,trusted:false});assert.equal(x.reference,'unknown');assert.equal(x.admitted.length,0);
+});
+test('all lab combinations retain exactness in detailed mode',()=>{
+ for(const query of ['activity','same','transfer'])for(const sameProcess of [true,false])for(const transfer of [true,false])for(const trusted of [true,false]){
+ const r=C.evaluateWitness({query,resolution:'detail',sameProcess,transfer,trusted});assert.equal(r.view,r.reference);}
+});

@@ -1,0 +1,106 @@
+name: Build and test distributions
+
+on:
+  workflow_call:
+    inputs:
+      release-tag:
+        description: Optional release tag that must equal v plus the package version
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and inspect distributions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the triggering commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Check publication content and release guards
+        run: |
+          python -I -B scripts/update_source_manifest.py --check
+          python -I -B scripts/check_publication.py
+          python -I -B -m unittest discover -s scripts -p "test_*.py" -v
+          python -I -B -m unittest discover -s release_tests -p "test_check_publication.py" -v
+      - name: Install release tools
+        run: python -m pip install "build==1.6.1" "twine==7.0.0" "setuptools==84.2.0"
+      - name: Build the sdist, then build the wheel from it
+        run: python -m build --no-isolation --outdir dist
+      - name: Check distribution metadata, content, and release identity
+        env:
+          RELEASE_TAG: ${{ inputs.release-tag }}
+        run: |
+          python -m twine check --strict dist/*
+          python -I -B scripts/check_publication.py dist/*
+          python -I -B scripts/check_release_tag.py --tag "$RELEASE_TAG" --dist dist
+      - name: Retain only the inspected distributions
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  installed:
+    name: Installed wheel / ${{ matrix.os }} / Python ${{ matrix.python }}
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - name: Check out the matching installed verifier
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Download the exact inspected distributions
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-distributions
+          path: ${{ runner.temp }}/distributions
+          digest-mismatch: error
+      - name: Install and verify outside the checkout
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          import shutil
+          import subprocess
+          import venv
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "installed-wheel-check"
+          root.mkdir()
+          venv.create(root / "env", with_pip=True)
+          executable = root / "env" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+          wheel, = (Path(os.environ["RUNNER_TEMP"]) / "distributions").glob("*.whl")
+          verifier = root / "verify_installed.py"
+          shutil.copyfile(Path(os.environ["GITHUB_WORKSPACE"]) / "release_tests/verify_installed.py", verifier)
+          subprocess.run([str(executable), "-m", "pip", "install", str(wheel)], cwd=root, check=True)
+          subprocess.run([str(executable), "-m", "pip", "check"], cwd=root, check=True)
+          subprocess.run(
+              [str(executable), "-I", "-B", "-X", "utf8", str(verifier), "--out", str(root / "result")],
+              cwd=root, check=True,
+          )
+          # Generated worlds and logs remain on this runner; only distributions are uploaded.

@@ -1,0 +1,657 @@
+{
+  "schema_version": "mc-recovered-requirement-reconciliation/1",
+  "inspection_date": "2026-10-19",
+  "scope": "Exactly the original thirty requirements; no new acceptance scores, implementation, full audit rerun, model calls or source ratification.",
+  "recovered_baseline": {
+    "commit": "4cb5e6cef5e017912b9fcebb05ef0113a810c10d",
+    "ontology_runtime": "mc-ontology-core/0.3.1",
+    "native_runtime": "mc-mvp-core/1.0.1",
+    "subsequent_working_tree_changes_included": false
+  },
+  "historical_audit": {
+    "commit": "8cd435c51ad396a82f2322c3706f134dc43fb9fa",
+    "current_local_met": 9,
+    "clean_release_met": 8,
+    "denominator": 30,
+    "archive_sha256": "94ab5e745418be9938a06f6310a41bad42d239b4e24dffc335ff938a4863b3c0"
+  },
+  "full_ontology_acceptance": {
+    "status": "OPEN",
+    "gate": "REQ-SOURCE-GOVERNANCE-05",
+    "source_choices_ratified": false,
+    "note": "Finite runtime evidence is distinct from original source example conformance and the thirty researcher requirements."
+  },
+  "evidence_anchor_document": "REQUIREMENTS_RECONCILIATION.md",
+  "requirements": [
+    {
+      "id": "MC-MVP-01",
+      "name": "Quick usable installation",
+      "requested_behavior": "A new researcher can install MC and reach a working entry point through a short, documented setup.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "MET",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "MET",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Setup path documented; new artifact unverified here. Ontology dependencies and Windows setup exist (E10). Verify the delivered integrated stack in a clean environment; the former native-only setup pass is insufficient evidence for it."
+      }
+    },
+    {
+      "id": "MC-MVP-02",
+      "name": "Callable agent interface",
+      "requested_behavior": "Agentic workloads can submit information and query MC through a documented working interface.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Callable Python boundary present; agent exposure incomplete at baseline. Admission/query/projection are real APIs (E2). Existing broker/CLI do not expose them. Verify the supported update/query round trip and distinguish actual Codex and Claude Code use from imports or scripted calls."
+      }
+    },
+    {
+      "id": "MC-MVP-03",
+      "name": "Small template shared SWSS",
+      "requested_behavior": "Initialize a reusable small world state that holds information and grounds successive agent interactions in the same shared evidence.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "MET",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "MET",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Persistent shared-world foundation present. WorldSession preserves successive source-linked snapshots and reopened state (E2). Verify the small researcher template on the selected integration path."
+      }
+    },
+    {
+      "id": "MC-MVP-04",
+      "name": "Agent-mediated research intake",
+      "requested_behavior": "Accept agent-supplied structured information derived from intelligence and system documentation, with source links.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "MET",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "MET",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Structured source admission present. Turtle/NT plus closed carriers retain source IDs, context and input bytes (E2). Connect agent-authored research inputs to these contracts; MC need not own general NLP or STIX parsing."
+      }
+    },
+    {
+      "id": "MC-MVP-05",
+      "name": "Full ontology enabled",
+      "requested_behavior": "The user explicitly requires the full MC ontology, not an arbitrary undisclosed subset.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "NOT MET",
+          "reason_subtype": "ABSENT"
+        },
+        "clean_release": {
+          "status": "NOT MET",
+          "reason_subtype": "ABSENT"
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Old absence finding superseded for this runtime; full acceptance still open. Actual ontology assets, shapes/rules and semantic producers execute (E1). Preserve represented-only/partial source-map rows and the unratified source-governance gate (E9). Do not call registry coverage, finite tests or candidate source repairs full acceptance."
+      }
+    },
+    {
+      "id": "MC-MVP-06",
+      "name": "Grounded relationships",
+      "requested_behavior": "Unsupported agent-proposed relationships must not silently become established logical results.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Substantial grounding machinery recovered. Derived-only boundaries, explicit premises, role/core support and grade qualifications exist (E1, E4). Structural admission is not empirical establishment. Verify unsupported, conflicting and supported agent proposals through the research boundary (E8)."
+      }
+    },
+    {
+      "id": "MC-MVP-07",
+      "name": "Distinct claim kinds and authority",
+      "requested_behavior": "Observations/source assertions, assumptions, unverified hypotheses, derived conclusions, and human judgments must not be conflated.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "MET",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Ontology distinctions represented; complete application treatment unverified. Authored/derived/analysis outputs and typed claim/warrant/view contracts remain distinct (E1, E2). Verify that agent hypotheses, assumptions and human judgments keep their labels in storage and answers; a StateView type does not apply an override (E7)."
+      }
+    },
+    {
+      "id": "MC-MVP-08",
+      "name": "Defensible TTP and maneuver mapping",
+      "requested_behavior": "Map the supplied research at a level actually supported by its content and modeled constraints.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "NOT MET",
+          "reason_subtype": "ABSENT"
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Formal mapping prerequisites present; source mapping gap remains. Record/core/typing and environment reasoning exist (E3, E5, E6). The inspected kernel does not supply the source-to-TTP/record bridge or prove quote entailment. Validate acceptable alternatives and bounded wrong/over-specific mappings on the original sources (E8)."
+      }
+    },
+    {
+      "id": "MC-MVP-09",
+      "name": "World-state-aware relevance and viability",
+      "requested_behavior": "Deprioritize irrelevant or impossible TTPs using the known environment; distinguish those from unknown or unevidenced possibilities.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Bounded relevance and viability computation present. Reconstruction uses library, roles, applicability, environment and explicit constraints; typing keeps unknown/unmodeled distinctions (E3, E6). Validate Windows/Linux/DC/cloud/unknown-tool distinctions and a relevant environment change through the user-facing path."
+      }
+    },
+    {
+      "id": "MC-MVP-10",
+      "name": "Appropriate specificity and certainty",
+      "requested_behavior": "Keep conclusions at the level the available evidence permits.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Typed and qualified reasoning helps; output fidelity unverified. Source-scoped qualifications, incomplete reconstruction and typing distinctions exist (E1, E3, E6). Verify possible-versus-occurred and mechanism/tool unknowns survive intake, answer and export; structural quote checks alone cannot ensure this (E8)."
+      }
+    },
+    {
+      "id": "MC-MVP-11",
+      "name": "Competing hypotheses",
+      "requested_behavior": "Preserve a living set of plausible TTP/maneuver explanations rather than forcing an early single answer.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Competing explanation engine present. Reconstruction enumerates and returns multiple surviving candidates and separate eliminations; ranking does not delete survivors (E3). Connect retained researcher A/B hypotheses and subsequent source updates to that engine."
+      }
+    },
+    {
+      "id": "MC-MVP-12",
+      "name": "MC-native derivation",
+      "requested_behavior": "MC derives the candidate explanations or consequences it can from its formal knowledge and current state.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "MET",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "MET",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Additional MC-native derivation present. Required-set/core, grounding, lifecycle/typing and reconstruction outputs are computed from declared premises (E3-E6), not merely saved agent conclusions. Verify at least one relevant derivation through the delivered researcher interface."
+      }
+    },
+    {
+      "id": "MC-MVP-13",
+      "name": "Agent-proposed unverified hypotheses",
+      "requested_behavior": "Accept and retain an agent's candidate even when MC cannot independently verify it.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "MET",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "MET",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Candidate/qualification foundations present; intended round trip unverified. Authored claims remain assertions; missing score or grounding information is qualified (E2-E4). Verify a retained agent hypothesis without sufficient independent support returns as unverified rather than established or discarded."
+      }
+    },
+    {
+      "id": "MC-MVP-14",
+      "name": "Report unresolved issues and continue",
+      "requested_behavior": "Unresolved reasoning does not require inventing an answer or stopping otherwise useful processing.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "MET",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "MET",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Qualified continuation present within supported computations. Unknown grades, incomplete fans and missing typing evidence can return qualified outputs (E3, E4, E6). Invalid structural admissions reject atomically (E2); verify useful valid records continue beside unresolved semantic portions in the researcher flow."
+      }
+    },
+    {
+      "id": "MC-MVP-15",
+      "name": "Independent evidence-strength assessment",
+      "requested_behavior": "MC evaluates evidence strength itself, with agent/human input rather than merely accepting a final externally assigned winner.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Computed strength/ranking primitives present; evidence-to-premise integration remains. Grounding aggregates constituent grades; reconstruction computes scores from disclosed weights and five feature quantities, and independently carries evidence risks (E3, E4). Those feature values, weights, grade orders and measured/asserted premises are caller inputs. Show their source basis and computed outcome; do not replace them with an external final winner or claim automatic empirical assessment."
+      }
+    },
+    {
+      "id": "MC-MVP-16",
+      "name": "Equal support preserves equal possibilities",
+      "requested_behavior": "Equally compelling opposing evidence does not produce an arbitrary winner.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "MET",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "MET",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "All survivors retained; equal-score presentation needs validation. The engine retains tied candidates, but uses sequence/identifier ordering for deterministic serialization (E3). The answer layer must not interpret first position as a stronger evidentiary conclusion. Exercise the original equal-support case."
+      }
+    },
+    {
+      "id": "MC-MVP-17",
+      "name": "Prefer stronger support without erasing weaker alternatives",
+      "requested_behavior": "The working view favors better-supported claims while retaining contrary evidence and hypotheses.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "NOT MET",
+          "reason_subtype": "FAILING"
+        },
+        "clean_release": {
+          "status": "NOT MET",
+          "reason_subtype": "FAILING"
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Old missing-preference conclusion no longer applies to the kernel. Different computed scores rank surviving explanations without deleting weaker ones (E3). Verify evidence-derived A/B preference and its reversal through the working view, including ties and incomplete scoring. Scored fixtures alone do not prove the original source workflow."
+      }
+    },
+    {
+      "id": "MC-MVP-18",
+      "name": "Reevaluate connected conclusions",
+      "requested_behavior": "New relevant evidence updates affected hypothesis assessments and downstream conclusions.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Dependent recomputation and lifecycle support recovered. Source withdrawal and remaining support are explicitly handled (E6); new admissions compile snapshots (E2). Validate new evidence, correction/withdrawal and relevant time changes along the integrated assessment path. Do not transfer old native bug outcomes unchanged to this ontology path."
+      }
+    },
+    {
+      "id": "MC-MVP-19",
+      "name": "Judgment input and override provenance",
+      "requested_behavior": "Agents/humans can challenge MC's evidence assessment without silently rewriting underlying evidence or MC's original judgment.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "NOT MET",
+          "reason_subtype": "ABSENT"
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Applied judgment operation not located in baseline surfaces. Carrier registry, WorldSession/broker APIs and projection lenses do not apply a human judgment with actor/rationale to a working result (E2, E7). Reuse existing Windows storage where appropriate, but prove original machine assessment and evidence remain inspectable."
+      }
+    },
+    {
+      "id": "MC-MVP-20",
+      "name": "Human-authoritative working conclusion for this build",
+      "requested_behavior": "A human can select the working conclusion even when MC favors another.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "NOT MET",
+          "reason_subtype": "ABSENT"
+        },
+        "clean_release": {
+          "status": "NOT MET",
+          "reason_subtype": "ABSENT"
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Human-effective conclusion operation not located. No inspected operation makes human B the view's working conclusion while MC favors A (E2, E7). This is application behavior to connect or supply, not a reason to rebuild ontology inference."
+      }
+    },
+    {
+      "id": "MC-MVP-21",
+      "name": "Lightweight per-person/agent views over shared evidence",
+      "requested_behavior": "Conclusions and overrides can differ by perspective without independent world-state branches.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Frames and lenses present; per-person judgment behavior not located. Ontology contexts/projections and represented StateViews do not by themselves implement isolated overrides over common evidence (E2, E7). Verify two views differ in effective judgment while both receive shared evidence updates; independent world branches are not required."
+      }
+    },
+    {
+      "id": "MC-MVP-22",
+      "name": "Traceability of grounding and change",
+      "requested_behavior": "A researcher can inspect what source evidence, assumptions, derivations, and overrides support a returned result.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Rich inference trace recovered; complete application chain unverified. Source events, carriers, scoped premises, output, implementation identity and clause receipts are retained (E1-E5). Receipts seal complete premise scopes, not necessarily minimal per-edge proofs. Connect source mapping and any applied judgment to the same returned drill-down chain."
+      }
+    },
+    {
+      "id": "MC-MVP-23",
+      "name": "Compact targeted responses with drill-down",
+      "requested_behavior": "Default answers provide the requested result, evidentiary status, and a few supporting references; deeper detail is retrieved on demand.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Query/filter foundation present; compact response behavior not supplied by ontology query. Exact RDF filters retain the complete selected frame's computations and qualifications, plus receipts/limits (E2, E7). Build or reuse a targeted answer layer with a few references and drill-down; verify unrelated data does not flood the default answer."
+      }
+    },
+    {
+      "id": "MC-MVP-24",
+      "name": "A brief default \u201cwhy not.\u201d",
+      "requested_behavior": "Include a one-line reason for the leading relevant rejected or deprioritized alternative when one exists.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "NOT MET",
+          "reason_subtype": "ABSENT"
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Reason material present; default one-line response not located. Reconstruction supplies eliminated/surviving records, scores, diagnostics and qualifications (E3). Compose the leading relevant alternative reason without labeling a tie, unknown or merely lower score as logically impossible."
+      }
+    },
+    {
+      "id": "MC-MVP-25",
+      "name": "Machine-readable maneuver records",
+      "requested_behavior": "Export usable records representing the mapped activity, including its preconditions, mechanism, postconditions, grounding, and uncertainty.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "NOT MET",
+          "reason_subtype": "ABSENT"
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "P/m/Q core derivation present; source-derived record export unverified. Core computation starts from authored ManeuverRecords and explicit tests/estimates (E5). It is not a prose-to-record exporter. Connect research mapping to a usable exported record with provenance and unknowns; do not substitute the old eighteen authored TAT2 records."
+      }
+    },
+    {
+      "id": "MC-MVP-26",
+      "name": "Plain-English and formal representations",
+      "requested_behavior": "Every maneuver record exposes a readable representation and a precise formal one without changing its claim strength.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "NOT MET",
+          "reason_subtype": "ABSENT"
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Required paired representation flow not located. Formal RDF/JSON outputs exist (E1-E5), but no inspected operation produces faithful plain/formal renderings of a generated researcher record. Reuse presentation components and verify supported, hypothetical and unresolved records retain identical claim strength."
+      }
+    },
+    {
+      "id": "MC-MVP-27",
+      "name": "Working HTML inspection",
+      "requested_behavior": "Existing/newly supplied record data loads into the maneuver-record HTML template, defaults to plain English, and supports toggling to the formal view.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "NOT MET",
+          "reason_subtype": "ABSENT"
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Generated-record plain/formal HTML flow not located. Saved replayer/architecture pages are not evidence of this behavior; the Windows TAT2 viewer is a separate reuse source (E10). Demonstrate an actual generated record, plain default and formal toggle in the supplied template."
+      }
+    },
+    {
+      "id": "MC-MVP-28",
+      "name": "Representation inconsistency handling",
+      "requested_behavior": "Try to correct discrepancies when justified; flag unresolved portions and continue useful processing without silently strengthening claims.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "NOT MET",
+          "reason_subtype": "FAILING"
+        },
+        "clean_release": {
+          "status": "NOT MET",
+          "reason_subtype": "ABSENT"
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Semantic contract validation present; prose/formal discrepancy handling unverified. Ontology shapes and derived-output restrictions catch formal violations (E1). The extraction boundary checks quote presence, not entailment (E8). Verify justified correction or explicit unresolved flags for the original possible/occurred and ambiguous-binding cases while preserving useful unaffected output."
+      }
+    },
+    {
+      "id": "MC-MVP-29",
+      "name": "Reproducible research computation",
+      "requested_behavior": "Another researcher can reproduce the bounded reasoning from disclosed inputs, settings, and software state.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "MET",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "MET",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Strong reproducibility mechanisms recovered. Locked source assets, explicit time/context/carriers, implementation receipts and immutable snapshots support deterministic replay; maintained tests cover representative replay (E1-E6). Verify the integrated workflow and packaged artifact in a fresh process; inherited test counts are not a current run."
+      }
+    },
+    {
+      "id": "MC-MVP-30",
+      "name": "Independent researcher execution",
+      "requested_behavior": "The selected workflow has enough packaged inputs/examples/instructions that a researcher can run it without the author's help or the website.",
+      "historical_baseline": {
+        "current_local": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        },
+        "clean_release": {
+          "status": "PARTIAL",
+          "reason_subtype": null
+        }
+      },
+      "recovered_inspection": {
+        "method": "Source, API and maintained-test inspection only",
+        "audit_rerun": false,
+        "new_acceptance_status": null,
+        "observation": "Kernel recoverable; complete independent researcher journey unverified. Setup and ordinary-input examples exist (E10), but this baseline lacks the integrated authoring/assessment/judgment/export/HTML route identified above. Package reusable components and exercise both the supplied example and independent authored input. Public obtainability and named live agent harnesses require their own evidence."
+      }
+    }
+  ]
+}

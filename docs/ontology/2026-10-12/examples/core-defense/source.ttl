@@ -1,0 +1,33 @@
+@prefix mc: <https://maneuvercalculus.org/ontology/core#> .
+@prefix ex: <urn:required-set:test:> .
+ex:access a mc:StateVariable ; mc:valueOrderKind mc:dominatesOrder ; mc:originDeclaration mc:originNeither ; mc:admitsValue ex:admin, ex:user, ex:guest .
+ex:admin a mc:StateValue ; mc:assertedDominates ex:user . ex:user a mc:StateValue ; mc:assertedDominates ex:guest . ex:guest a mc:StateValue .
+ex:actor a mc:Role . ex:primitive a mc:Primitive .
+ex:a_p a mc:ConditionPattern ; mc:patternVariable ex:access ; mc:patternRole ex:actor ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:admin .
+ex:a_clause a mc:Clause ; mc:clausePattern ex:a_p ; mc:hasProvenanceKind mc:Asserted .
+ex:a a mc:ManeuverRecord ; mc:hasPreconditionClause ex:a_clause ; mc:composesPrimitive ex:primitive ; mc:hasProvenanceKind mc:Asserted .
+ex:target a mc:ManeuverRecord ; mc:hasProvenanceKind mc:Asserted .
+ex:population a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:a .
+ex:library a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:target .
+@prefix d: <https://maneuvercalculus.org/ontology/detection/> .
+@prefix e: <https://maneuvercalculus.org/ontology/evidence/> .
+@prefix f: <https://maneuvercalculus.org/ontology/defense/> .
+@prefix m: <https://maneuvercalculus.org/ontology/maneuver/> .
+@prefix p: <https://maneuvercalculus.org/ontology/provenance/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:obs a e:Observable .
+ex:primitive m:primitive.manifests_as ex:obs .
+ex:sourceA a d:Source . ex:sourceB a d:Source .
+ex:face a d:Face ; d:face.watches_maneuver ex:a ;
+ d:face.combinator d:combinator.redundant ; d:face.combinator_threshold 1 ;
+ d:face.trigger_source ex:sourceA, ex:sourceB ; d:face.requires_condition ex:condition ;
+ d:face.falsifiable true ; d:face.falsification_method "Independent reference observation" ;
+ d:face.validation_status d:validation.status.validated ;
+ d:face.validation_test "validation-run-1" ; d:face.validation_date "2026-10-11"^^xsd:date ;
+ d:face.selectivity d:selectivity.status.selective ; d:face.selectivity_test "benign-run-1" ;
+ d:face.selectivity_population "authorized control population" ; p:kind p:kind.measured .
+ex:condition a d:FaceCondition ; d:condition.pattern ex:a_p ; d:condition.keyed_on ex:obs ; p:kind p:kind.asserted .
+ex:action a f:Maneuver ; f:maneuver.observes_face ex:face ;
+ f:placement.function f:function.detect ; f:placement.locus f:locus.mechanism .
+ex:posture a f:DeploymentPosture ; f:posture.deploys ex:action ; mc:postureCompletenessClaim ex:posture-claim .
+ex:posture-claim a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:action .

@@ -1,0 +1,18 @@
+{
+  "schema_version": "mc-ontology-inputs/1",
+  "items": [
+    {
+      "kind": "typing_evaluation",
+      "id": "urn:required-set:test:typing",
+      "library_scope": "urn:required-set:test:library",
+      "target_scope": "urn:required-set:test:population",
+      "state_facts": [
+        "urn:required-set:test:fact"
+      ],
+      "coverage_evaluations": [],
+      "role_bindings": {
+        "urn:required-set:test:actor": "urn:required-set:test:entity"
+      }
+    }
+  ]
+}

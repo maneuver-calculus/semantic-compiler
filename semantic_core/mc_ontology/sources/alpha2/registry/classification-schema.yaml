@@ -1,0 +1,37 @@
+version: 0.5.0-alpha.2
+status: proposed-alpha
+contract: >-
+  Classifications are many-valued, non-entailing registry metadata. They organize,
+  filter, and audit concepts but never create subclass, containment, dependency,
+  ownership, equivalence, or identity semantics by themselves.
+axes:
+  module:
+    purpose: Primary namespace/module navigation family.
+    values: [maneuver, state, runtime, context, defense, detection, evidence, coverage, reconstruction, provenance, projection, extension, world, meta, evaluation]
+  layer:
+    purpose: Architectural layer rather than ontology hierarchy.
+    values: [core, foundation, projection, meta, validation-support, integration-extension, application-extension]
+  declaration:
+    purpose: RDF/formal declaration kind.
+    open: true
+  state_family:
+    purpose: Domain-content partition for state-coordinate completeness and supermatrix/tensor projections.
+    values:
+      - identity-topology-lifecycle
+      - software-configuration
+      - principals-credentials-authorization
+      - runtime-execution
+      - memory
+      - data-artifacts-information
+      - network-sessions-services
+      - control-enforcement
+      - telemetry-pipeline
+      - analytics-alert-response
+      - services-protected-objectives
+      - mission-action-progress
+  altitude:
+    purpose: Optional modeling altitude for definitions, concrete instances/occurrences, claims, evaluations, or projections.
+    values: [definition, instance, occurrence, evidence, claim, evaluation, projection]
+  epistemic_role:
+    purpose: Optional knowledge/evidence role; it does not assert truth status.
+    open: true

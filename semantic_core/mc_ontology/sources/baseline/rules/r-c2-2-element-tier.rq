@@ -1,0 +1,74 @@
+# ============================================================================
+# r-c2-2-element-tier.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation: C2 core-relative element tier (§4.4.3.2) — the input r-c5-1
+#             (grounding role) reads, and the tier r-c8-1's DISCRIMINATING limb
+#             (§4.4.5.3, honest-scoped out of r-c8-1) needs.
+# Derives: mc:elementTier (mc:ElementTiering -> mc:ElementTier), the derived
+#          core-relative tier value. mc.ttl:1136 (mc:relationProvenance idiom;
+#          "'The tier MUST be derivable' -- derived from the §4.4.3.1
+#          required-verdicts (rule stratum, O-1)"). Stamps PF-1 + PF-2 on the
+#          ElementTiering node (mc:ElementTieringProvenanceShape requires both).
+#
+# Operative sentence (byte-verbatim, §4.4.3.2):
+#   "Every element of a record falls into exactly one tier against a stated core,
+#   and the tier MUST be derivable: core — required by every record aligned to
+#   that core; variation — required by this record and not held by every other;
+#   incidental — not required by the record carrying it."
+#
+# WHAT THIS RULE AUTHORS — the three-tier assignment on a reified <element, core>
+#   mc:ElementTiering node (mc:tierOfElement ?e, mc:tierAgainstCore ?core), read
+#   STRUCTURALLY off the C2 substrate's own core-component / variation vocabulary
+#   (the substrate exposes exactly these, and §4.4.5.1 makes a core component
+#   "required by every record aligned to that core" by construction):
+#     mc:CoreTier      : ?e is a component of the stated core — a value of the
+#                        core's mc:coreRequiresState (P*) / mc:invariantComposes
+#                        (m*) / mc:coreRequiresEffect (Q*). (§4.4.3.2 "required by
+#                        every record aligned to that core".)
+#     mc:VariationTier : ?e is a mc:variationElement of a mc:Variation whose
+#                        mc:variationAgainstCore is the stated core (§4.4.4.1
+#                        "what that record structurally requires beyond the core")
+#                        and ?e is NOT a component of that core.
+#     mc:IncidentalTier: otherwise — carried by the record but neither core nor
+#                        variation against this core (§4.4.3.2 "not required by
+#                        the record carrying it").
+#   First-match order (core > variation > incidental) via nested IF, so the node
+#   carries exactly one tier (mc:ElementTierAssignmentShape sh:maxCount 1).
+#
+# HONEST SCOPE (flagged): §4.4.3.1's two required-verdict PATHS — perturbation
+#   (measured) vs estimation (derived, "the weaker claim") and the MUST that each
+#   verdict carry its path — are the provenance of the required-verdict INPUT;
+#   this rule reads the settled core-component / variationElement membership the
+#   C2 substrate carries and does NOT re-run perturbation. The perturbation/
+#   estimation verdict machinery (§4.4.3.1, §4.4.4 P*/Q* estimator intersection)
+#   stays DEFERRED (owner: C2 required-verdict sub-wave, INDEX deferred register).
+#
+# Provenance: the ElementTiering node is a DERIVED fact node — PF-1
+# (mc:hasProvenanceKind mc:Derived) and PF-2 (mc:derivedInRun, one hop to the run)
+# per mc:ElementTieringProvenanceShape. SEPARATE derived graph; §2.3.
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+
+CONSTRUCT {
+  ?et mc:elementTier ?tier ;
+      mc:hasProvenanceKind mc:Derived ;      # PF-1
+      mc:derivedInRun ?run .                 # PF-2 (emitted only when the run is linked)
+}
+WHERE {
+  ?et a mc:ElementTiering ;
+      mc:tierOfElement  ?e ;
+      mc:tierAgainstCore ?core .
+  OPTIONAL { ?et mc:derivedInRun ?run . }
+
+  BIND(
+    IF( EXISTS { { ?core mc:coreRequiresState  ?e } UNION
+                { ?core mc:invariantComposes   ?e } UNION
+                { ?core mc:coreRequiresEffect  ?e } },
+        mc:CoreTier,
+    IF( EXISTS { ?v a mc:Variation ;
+                    mc:variationAgainstCore ?core ;
+                    mc:variationElement ?e },
+        mc:VariationTier,
+        mc:IncidentalTier ))
+    AS ?tier )
+}

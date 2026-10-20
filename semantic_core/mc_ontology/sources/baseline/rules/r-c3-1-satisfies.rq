@@ -1,0 +1,68 @@
+# ============================================================================
+# r-c3-1-satisfies.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation: C3 satisfaction (§3.3, §3.3.1) — the lower-layer derived verdict
+#             r-c2-1 (core membership) and r-c3-2 (availability) both read.
+# Derives: mc:satisfies (mc:ConditionState -> mc:ConditionPattern), the derived
+#          §2.3 satisfaction verdict. mc.ttl:2472 (mc:relationProvenance
+#          mc:Derived; "the verdict MUST NOT be asserted"; "Computed in the rule
+#          stratum (§2.2 second stratum, O-1)").
+#
+# Operative sentence (byte-verbatim, §3.3):
+#   "Satisfaction is an ordering question, not an equality one. A held value
+#   satisfies a required value under an operator: exact match for opEquals;
+#   otherwise reflexively (arriving exactly satisfies) or by reachability
+#   downward through the declared order. Satisfaction verdicts are derived —
+#   computed from the orders, never authored per case."
+#
+# Operative sentence (byte-verbatim, §3.3.1 — incomparable values, MUST):
+#   "satisfaction MUST NOT be inferred from both sitting under some common
+#   ancestor."
+#
+# WHAT THIS RULE AUTHORS — the §3.3 operator test, per the pattern's operator:
+#   opEquals    : the held value is EXACTLY the required value.
+#   opDominates : reflexive (held = required) OR the held value reaches the
+#                 required one downward through the declared total order
+#                 (mc:dominates+, transitive).
+#   opSubsumes  : reflexive OR downward through the declared lattice (mc:subsumes+).
+#   The join between state and pattern is the SHARED StateVariable
+#   (?cs mc:onVariable ?var ; ?p mc:patternVariable ?var). §3.3.1 is honored
+#   structurally: satisfaction is only ever derived by the held value dominating
+#   /subsuming the required one DIRECTLY (a downward walk from held to required),
+#   never from a shared ancestor — the rule has no "common ancestor" branch.
+#
+# ORDER-CLOSURE NOTE: mc:dominates / mc:subsumes are owl:TransitiveProperty
+#   (mc.ttl:3727,3772); their downward closure is entailed in the OWL-RL /
+#   monotone stratum. This standalone .rq re-expresses that reach with the SPARQL
+#   transitive path operator (mc:dominates+ / mc:subsumes+) so the verdict is
+#   correct whether or not the closure has been pre-materialised — the two agree
+#   (a single materialised order edge is one path of length 1).
+#
+# Provenance: mc:satisfies is a derived EDGE on a mc:relationProvenance
+# mc:Derived predicate; provenance is carried by residing in the SEPARATE derived
+# output graph (per-edge PF is not part of the ruled idiom). §2.3: derived, never
+# written into mc.ttl.
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+
+CONSTRUCT {
+  ?cs mc:satisfies ?p .
+}
+WHERE {
+  ?cs a mc:ConditionState ;
+      mc:onVariable ?var ;
+      mc:atValue    ?held .
+  ?p  a mc:ConditionPattern ;
+      mc:patternVariable ?var ;
+      mc:patternOperator ?op ;
+      mc:requiredValue   ?req .
+  # The §3.3 operator test, per the pattern's operator. All of ?op/?held/?req are
+  # bound above, so the FILTER (one group, no UNION-before-join hazard) reads them
+  # directly; EXISTS evaluates the transitive downward reach with both endpoints
+  # bound. §3.3.1 honored: only a direct held->required downward walk, no ancestor.
+  FILTER(
+       ( ?op = mc:opEquals    &&   ?held = ?req )
+    || ( ?op = mc:opDominates && ( ?held = ?req || EXISTS { ?held mc:dominates+ ?req } ) )
+    || ( ?op = mc:opSubsumes  && ( ?held = ?req || EXISTS { ?held mc:subsumes+  ?req } ) )
+  )
+}

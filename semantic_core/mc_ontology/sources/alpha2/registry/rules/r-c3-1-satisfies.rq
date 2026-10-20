@@ -1,0 +1,66 @@
+# ============================================================================
+# r-c3-1-satisfies.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation: C3 satisfaction (§3.3, §3.3.1) — the lower-layer derived verdict
+#             r-c2-1 (core membership) and r-c3-2 (availability) both read.
+# Derives: <https://maneuvercalculus.org/ontology/state/condition.satisfies> (<https://maneuvercalculus.org/ontology/state/ConditionState> -> <https://maneuvercalculus.org/ontology/state/ConditionPattern>), the derived
+#          §2.3 satisfaction verdict. mc.ttl:2472 (<https://maneuvercalculus.org/ontology/provenance/relation_kind>
+#          <https://maneuvercalculus.org/ontology/provenance/kind.derived>; "the verdict MUST NOT be asserted"; "Computed in the rule
+#          stratum (§2.2 second stratum, O-1)").
+#
+# Operative sentence (byte-verbatim, §3.3):
+#   "Satisfaction is an ordering question, not an equality one. A held value
+#   satisfies a required value under an operator: exact match for opEquals;
+#   otherwise reflexively (arriving exactly satisfies) or by reachability
+#   downward through the declared order. Satisfaction verdicts are derived —
+#   computed from the orders, never authored per case."
+#
+# Operative sentence (byte-verbatim, §3.3.1 — incomparable values, MUST):
+#   "satisfaction MUST NOT be inferred from both sitting under some common
+#   ancestor."
+#
+# WHAT THIS RULE AUTHORS — the §3.3 operator test, per the pattern's operator:
+#   opEquals    : the held value is EXACTLY the required value.
+#   opDominates : reflexive (held = required) OR the held value reaches the
+#                 required one downward through the declared total order
+#                 (<https://maneuvercalculus.org/ontology/state/order.dominates>+, transitive).
+#   opSubsumes  : reflexive OR downward through the declared lattice (<https://maneuvercalculus.org/ontology/state/order.subsumes>+).
+#   The join between state and pattern is the SHARED StateVariable
+#   (?cs <https://maneuvercalculus.org/ontology/state/condition.variable> ?var ; ?p <https://maneuvercalculus.org/ontology/state/pattern.variable> ?var). §3.3.1 is honored
+#   structurally: satisfaction is only ever derived by the held value dominating
+#   /subsuming the required one DIRECTLY (a downward walk from held to required),
+#   never from a shared ancestor — the rule has no "common ancestor" branch.
+#
+# ORDER-CLOSURE NOTE: <https://maneuvercalculus.org/ontology/state/order.dominates> / <https://maneuvercalculus.org/ontology/state/order.subsumes> are owl:TransitiveProperty
+#   (mc.ttl:3727,3772); their downward closure is entailed in the OWL-RL /
+#   monotone stratum. This standalone .rq re-expresses that reach with the SPARQL
+#   transitive path operator (<https://maneuvercalculus.org/ontology/state/order.dominates>+ / <https://maneuvercalculus.org/ontology/state/order.subsumes>+) so the verdict is
+#   correct whether or not the closure has been pre-materialised — the two agree
+#   (a single materialised order edge is one path of length 1).
+#
+# Provenance: <https://maneuvercalculus.org/ontology/state/condition.satisfies> is a derived EDGE on a <https://maneuvercalculus.org/ontology/provenance/relation_kind>
+# <https://maneuvercalculus.org/ontology/provenance/kind.derived> predicate; provenance is carried by residing in the SEPARATE derived
+# output graph (per-edge PF is not part of the ruled idiom). §2.3: derived, never
+# written into mc.ttl.
+# ============================================================================
+CONSTRUCT {
+  ?cs <https://maneuvercalculus.org/ontology/state/condition.satisfies> ?p .
+}
+WHERE {
+  ?cs a <https://maneuvercalculus.org/ontology/state/ConditionState> ;
+      <https://maneuvercalculus.org/ontology/state/condition.variable> ?var ;
+      <https://maneuvercalculus.org/ontology/state/condition.value>    ?held .
+  ?p  a <https://maneuvercalculus.org/ontology/state/ConditionPattern> ;
+      <https://maneuvercalculus.org/ontology/state/pattern.variable> ?var ;
+      <https://maneuvercalculus.org/ontology/state/pattern.operator> ?op ;
+      <https://maneuvercalculus.org/ontology/state/pattern.required_value>   ?req .
+  # The §3.3 operator test, per the pattern's operator. All of ?op/?held/?req are
+  # bound above, so the FILTER (one group, no UNION-before-join hazard) reads them
+  # directly; EXISTS evaluates the transitive downward reach with both endpoints
+  # bound. §3.3.1 honored: only a direct held->required downward walk, no ancestor.
+  FILTER(
+       ( ?op = <https://maneuvercalculus.org/ontology/state/operator.equals>    &&   ?held = ?req )
+    || ( ?op = <https://maneuvercalculus.org/ontology/state/operator.dominates> && ( ?held = ?req || EXISTS { ?held <https://maneuvercalculus.org/ontology/state/order.dominates>+ ?req } ) )
+    || ( ?op = <https://maneuvercalculus.org/ontology/state/operator.subsumes>  && ( ?held = ?req || EXISTS { ?held <https://maneuvercalculus.org/ontology/state/order.subsumes>+  ?req } ) )
+  )
+}

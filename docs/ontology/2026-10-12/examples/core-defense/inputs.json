@@ -1,0 +1,106 @@
+{
+  "schema_version": "mc-ontology-inputs/1",
+  "items": [
+    {
+      "kind": "perturbation_test",
+      "id": "urn:required-set:test:test_a_precondition",
+      "record": "urn:required-set:test:a",
+      "element_kind": "precondition",
+      "element": "urn:required-set:test:a_clause",
+      "alteration": {
+        "mode": "removed",
+        "replacement": null
+      },
+      "observation": {
+        "postcondition_reached": false,
+        "criterion": "Required effect observation"
+      },
+      "population_scope": "urn:required-set:test:population"
+    },
+    {
+      "kind": "perturbation_test",
+      "id": "urn:required-set:test:test_a_primitive",
+      "record": "urn:required-set:test:a",
+      "element_kind": "primitive",
+      "element": "urn:required-set:test:primitive",
+      "alteration": {
+        "mode": "removed",
+        "replacement": null
+      },
+      "observation": {
+        "postcondition_reached": false,
+        "criterion": "Required effect observation"
+      },
+      "population_scope": "urn:required-set:test:population"
+    },
+    {
+      "kind": "core_computation",
+      "id": "urn:required-set:test:computation",
+      "mode": "measured",
+      "population_scope": "urn:required-set:test:population",
+      "library_scope": "urn:required-set:test:library",
+      "library_revision": "native-core-library/1"
+    },
+    {
+      "kind": "grounding_evidence",
+      "id": "urn:required-set:test:ground-input",
+      "observables": [
+        "urn:required-set:test:obs"
+      ],
+      "component": "urn:required-set:test:primitive",
+      "component_position": "mechanism",
+      "core_computation": "urn:required-set:test:computation",
+      "record": "urn:required-set:test:a",
+      "evidence": [
+        "urn:required-set:test:manifestation-observation"
+      ]
+    },
+    {
+      "kind": "health_evaluation",
+      "id": "urn:required-set:test:health-input",
+      "faces": [
+        "urn:required-set:test:face"
+      ],
+      "at_time": "2026-10-12T12:00:00Z",
+      "source_statuses": [
+        {
+          "source": "urn:required-set:test:sourceA",
+          "availability": "up",
+          "trust": "trusted"
+        },
+        {
+          "source": "urn:required-set:test:sourceB",
+          "availability": "up",
+          "trust": "trusted"
+        }
+      ],
+      "shared_dependency_scope": "Both declared channels reviewed; shared collector dependence remains outside this fixture.",
+      "condition_observations": [
+        {
+          "condition": "urn:required-set:test:condition",
+          "satisfied": true
+        }
+      ]
+    },
+    {
+      "kind": "coverage_evaluation",
+      "id": "urn:required-set:test:coverage-input",
+      "maneuver": "urn:required-set:test:a",
+      "posture": "urn:required-set:test:posture",
+      "at_time": "2026-10-12T12:00:00Z",
+      "core_computation": "urn:required-set:test:computation",
+      "modeled_cells": [
+        "https://maneuvercalculus.org/ontology/defense/cell.prevent.precondition",
+        "https://maneuvercalculus.org/ontology/defense/cell.prevent.mechanism",
+        "https://maneuvercalculus.org/ontology/defense/cell.prevent.postcondition",
+        "https://maneuvercalculus.org/ontology/defense/cell.detect.precondition",
+        "https://maneuvercalculus.org/ontology/defense/cell.detect.mechanism",
+        "https://maneuvercalculus.org/ontology/defense/cell.detect.postcondition",
+        "https://maneuvercalculus.org/ontology/defense/cell.respond.precondition",
+        "https://maneuvercalculus.org/ontology/defense/cell.respond.mechanism",
+        "https://maneuvercalculus.org/ontology/defense/cell.respond.postcondition"
+      ],
+      "projection": "reference"
+    }
+  ]
+}

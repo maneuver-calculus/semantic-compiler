@@ -1,0 +1,1333 @@
+# vectors.trig — acceptance test vectors for mc-core 0.4.20.1
+# Task: W5-acceptance-run · wave 5 · cluster M16
+# Corpus sha256: 65b2c0f51cf7 (MC-SPEC 0.4.20 · 141 clauses)
+# Ontology revision: 0.4.20.2 (legacy 0.4.20.1 acceptance suite, amended to
+#   0.4.20.2 ruled semantics 2026-08-14; see the per-vector "0.4.20.2 AMENDMENT"
+#   notes below and build/vectors/expected-semantics.md)
+# Machine companion: build/vectors/expected.json (bb5cba5ac500)
+# Human companion:  build/vectors/expected-semantics.md (0bf8d46f58c1)
+#
+# Each named graph is self-contained: the runner builds
+#   data = mc.ttl (substrate) ∪ vector-graph
+# and runs owl-rl → derivation rules → check rules → owl-rl → pyshacl.
+#
+# Provenance-field discipline per shapes:
+#   InvariantCore    : hasProvenanceKind mc:Derived + derivedInRun  (fixture)
+#   Clause           : hasProvenanceKind mc:Asserted                (fixture)
+#   ManeuverRecord   : hasProvenanceKind mc:Asserted                (fixture)
+#   HealthFact       : derivedInRun                                 (fixture; r-c6-1 adds hasProvenanceKind)
+#   SourceStatusFact : hasProvenanceKind mc:Measured + derivedInRun (fixture)
+#   Grounding        : hasProvenanceKind mc:Derived + derivedInRun  (fixture)
+#   Explanation      : hasProvenanceKind mc:Derived + derivedInRun  (fixture)
+#   ExplanationFan   : hasProvenanceKind mc:Derived                 (fixture; no PF-2 required)
+#   ElementTiering   : derivedInRun                                 (fixture; r-c2-2 adds hasProvenanceKind)
+#   FaceCondition    : hasProvenanceKind mc:Asserted                (fixture)
+#   ForcedFact       : hasProvenanceKind mc:Derived + derivedInRun  (derived by r-c8-2, not in fixture)
+#   DiagnosticObservation: hasProvenanceKind                        (derived by r-c8-4, not in fixture)
+#   ConditionPattern : patternVariable + patternOperator + patternRole + requiredValue (minCount 1 each)
+#   ConditionState   : orderKey (->OrderKey) + hasProvenanceKind
+#   OrderKey         : hasProvenanceKind
+#   StateVariable    : valueOrderKind + originDeclaration
+
+@prefix mc:   <https://maneuvercalculus.org/ontology/core#> .
+@prefix v:    <https://maneuvercalculus.org/conformance#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# =============================================================================
+# V-C2-1  C2 · M3 and M6 align to one shared non-trivial core
+# Expected: alignsToCore(M3,coreK) + alignsToCore(M6,coreK) derived by r-c2-1
+# Absent:   alignsToCore(M3,coreTriv) (trivial guard) + denotesSameManeuverAs(M3,M6)
+# Conforms: True
+# =============================================================================
+v:V-C2-1 {
+  # --- reconstruction run ---
+  v:run_c2_1 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  # --- shared primitive (the non-trivial core is grounded in this) ---
+  v:mstar_shared a mc:Primitive .
+  # M3-only and M6-only extra primitives make their required-sets distinct
+  v:mstar_m3 a mc:Primitive .
+  v:mstar_m6 a mc:Primitive .
+
+  # --- non-trivial InvariantCore (invariantComposes mstar_shared) ---
+  v:coreK a mc:InvariantCore ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c2_1 ;
+      mc:invariantComposes v:mstar_shared .
+
+  # --- trivial InvariantCore (no requirements -> rule must NOT report) ---
+  # NOTE: NamedInvariantCoreShape prohibits naming a trivial core with no P*/m*/Q*.
+  # coreTriv is intentionally NOT typed as mc:InvariantCore to avoid that shape violation.
+  # The absent check "alignsToCore(M3, coreTriv)" trivially passes since no such triple
+  # exists when coreTriv is not an InvariantCore (r-c2-1 WHERE won't match it).
+  v:coreTriv a owl:Thing .   # NOT mc:InvariantCore -- named node only for absent-check target
+
+  # --- record M3: shares mstar_shared with M6 but has unique mstar_m3 ---
+  v:M3 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:composesPrimitive v:mstar_shared ;
+      mc:composesPrimitive v:mstar_m3 .
+
+  # --- record M6: shares mstar_shared with M3 but has unique mstar_m6 ---
+  v:M6 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:composesPrimitive v:mstar_shared ;
+      mc:composesPrimitive v:mstar_m6 .
+}
+
+# =============================================================================
+# V-C2-2  C2 · incidental-only difference denotes the same maneuver
+# Expected: denotesSameManeuverAs(recH1,recH2) — now LIVE via r-c2-3 (W5-o1b)
+# Absent:   none live
+# Conforms: True
+# Note: pending_derived transition — r-c2-3 fires on identical P/m/Q required-sets
+# =============================================================================
+v:V-C2-2 {
+  v:run_c2_2 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  # StateVariable, StateValue, Role for ConditionPattern shape compliance
+  v:varX a mc:StateVariable ;
+      mc:valueOrderKind mc:dominatesOrder ;
+      mc:originDeclaration mc:originDefender .
+  v:varY a mc:StateVariable ;
+      mc:valueOrderKind mc:dominatesOrder ;
+      mc:originDeclaration mc:originDefender .
+  v:val_u a mc:StateValue .
+  v:val_a a mc:StateValue .
+  v:role_c2_2 a mc:Role .
+
+  # Shared primitive
+  v:mstar_h a mc:Primitive .
+
+  # recH1: pre(varX opEquals val_u) + post(varY opEquals val_a) + mstar_h
+  v:recH1 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:composesPrimitive v:mstar_h ;
+      mc:hasPreconditionClause v:clP_H1 ;
+      mc:hasPostconditionClause v:clQ_H1 .
+  v:clP_H1 a mc:Clause ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:clausePattern v:ppre_H1 .
+  v:ppre_H1 a mc:ConditionPattern ;
+      mc:patternVariable v:varX ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole v:role_c2_2 ;
+      mc:requiredValue v:val_u .
+  v:clQ_H1 a mc:Clause ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:clausePattern v:qpost_H1 .
+  v:qpost_H1 a mc:ConditionPattern ;
+      mc:patternVariable v:varY ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole v:role_c2_2 ;
+      mc:requiredValue v:val_a .
+
+  # recH2: SAME structural P/m/Q as recH1 (different node IRIs, same structure)
+  v:recH2 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:composesPrimitive v:mstar_h ;
+      mc:hasPreconditionClause v:clP_H2 ;
+      mc:hasPostconditionClause v:clQ_H2 .
+  v:clP_H2 a mc:Clause ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:clausePattern v:ppre_H2 .
+  v:ppre_H2 a mc:ConditionPattern ;
+      mc:patternVariable v:varX ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole v:role_c2_2 ;
+      mc:requiredValue v:val_u .
+  v:clQ_H2 a mc:Clause ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:clausePattern v:qpost_H2 .
+  v:qpost_H2 a mc:ConditionPattern ;
+      mc:patternVariable v:varY ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole v:role_c2_2 ;
+      mc:requiredValue v:val_a .
+}
+
+# =============================================================================
+# V-C3-1  C3 · state-threading: M3 blocked at s0, available after M2 opens channel
+# Expected (pending): isAvailableIn(M3,s1) — now LIVE via r-c3-1+r-c3-2 (W5-o1b)
+# Absent (pending):   isAvailableIn(M3,s0)
+# Conforms: True
+# Note: r-c3-1 derives cs1_ch mc:satisfies ppre_M3c3 (val_est=val_est under opDominates)
+#       r-c3-2 derives isAvailableIn(M3,s1) because s1 rdfs:seeAlso cs1_ch satisfies ppre
+#       r-c3-2 does NOT derive isAvailableIn(M3,s0) because cs0_ch (val_none) does not
+#       satisfy ppre_M3c3 (val_est) under opDominates (none does not dominate est)
+# =============================================================================
+v:V-C3-1 {
+  v:run_c3_1 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  # Channel state variable
+  v:varCh a mc:StateVariable ;
+      mc:valueOrderKind mc:dominatesOrder ;
+      mc:originDeclaration mc:originDefender .
+
+  # Channel values: established dominates none (declared order)
+  v:val_est a mc:StateValue .
+  v:val_none_ch a mc:StateValue .
+  v:val_est mc:dominates v:val_none_ch .   # established > none (r-c3-1 reads mc:dominates+)
+
+  v:role_c3_1 a mc:Role .
+
+  # M3: precondition requires channel ⊒ established (opDominates, requiredValue=val_est)
+  v:M3 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:hasPreconditionClause v:clP_M3c3 .
+  v:clP_M3c3 a mc:Clause ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:clausePattern v:ppre_M3c3 .
+  v:ppre_M3c3 a mc:ConditionPattern ;
+      mc:patternVariable v:varCh ;
+      mc:patternOperator mc:opDominates ;
+      mc:patternRole v:role_c3_1 ;
+      mc:requiredValue v:val_est .
+
+  # OrderKeys for ConditionState shape compliance
+  v:ok_s0_c3 a mc:OrderKey ; mc:hasProvenanceKind mc:Measured .
+  v:ok_s1_c3 a mc:OrderKey ; mc:hasProvenanceKind mc:Measured .
+
+  # State s0 = {channel = none}: M3 is blocked here
+  # s0 rdfs:seeAlso cs0_ch; cs0_ch is a ConditionState on varCh with val_none_ch
+  v:s0 rdfs:seeAlso v:cs0_ch .
+  v:cs0_ch a mc:ConditionState ;
+      mc:onVariable v:varCh ;
+      mc:atValue v:val_none_ch ;
+      mc:orderKey v:ok_s0_c3 ;
+      mc:hasProvenanceKind mc:Measured .
+
+  # State s1 = {channel = established}: M3 becomes available here
+  v:s1 rdfs:seeAlso v:cs1_ch .
+  v:cs1_ch a mc:ConditionState ;
+      mc:onVariable v:varCh ;
+      mc:atValue v:val_est ;
+      mc:orderKey v:ok_s1_c3 ;
+      mc:hasProvenanceKind mc:Measured .
+
+  v:ec1_c3 a mc:EvaluationContext .
+}
+
+# =============================================================================
+# V-C4-1  C4 · canUnlock M3→M4 (M3 postcondition admin dominates M4's required admin)
+# Expected (pending): canUnlock(M3,M4) — now LIVE via r-c4-1+r-c4-2 (W5-o1b)
+# Absent:   none live
+# Conforms: True
+# Note: r-c4-1 derives qpost_M3c4 mc:establishes ppre_M4c4 (same var, same val, opDominates)
+#       r-c4-2 derives M3 mc:canUnlock M4 (M3's postcondition clause pattern establishes M4's)
+# =============================================================================
+v:V-C4-1 {
+  v:run_c4_1 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  # Access state variable
+  v:varAcc a mc:StateVariable ;
+      mc:valueOrderKind mc:dominatesOrder ;
+      mc:originDeclaration mc:originDefender .
+  v:val_admin a mc:StateValue .
+  v:role_c4_1 a mc:Role .
+
+  # M3: postcondition yields access = admin (opDominates, val_admin)
+  v:M3 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:hasPostconditionClause v:clQ_M3c4 .
+  v:clQ_M3c4 a mc:Clause ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:clausePattern v:qpost_M3c4 .
+  v:qpost_M3c4 a mc:ConditionPattern ;
+      mc:patternVariable v:varAcc ;
+      mc:patternOperator mc:opDominates ;
+      mc:patternRole v:role_c4_1 ;
+      mc:requiredValue v:val_admin .
+
+  # M4: precondition requires access ⊒ admin (opDominates, val_admin)
+  v:M4 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:hasPreconditionClause v:clP_M4c4 .
+  v:clP_M4c4 a mc:Clause ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:clausePattern v:ppre_M4c4 .
+  v:ppre_M4c4 a mc:ConditionPattern ;
+      mc:patternVariable v:varAcc ;
+      mc:patternOperator mc:opDominates ;
+      mc:patternRole v:role_c4_1 ;
+      mc:requiredValue v:val_admin .
+}
+
+# =============================================================================
+# V-C4-2  C4 · flip M3's postcondition admin→user: the M3→M4 edge vanishes
+# Expected: none live (pending: canUnlock ABSENT)
+# Absent (pending): canUnlock(M3flip,M4)
+# Conforms: True
+# Note: r-c4-1 does NOT fire for qpost_M3flip (val_user) vs ppre_M4c4_2 (val_admin)
+#       because val_user does NOT dominate val_admin (no mc:dominates chain declared)
+#       r-c4-2 therefore does NOT derive canUnlock(M3flip, M4)
+# =============================================================================
+v:V-C4-2 {
+  v:run_c4_2 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  v:varAcc_4_2 a mc:StateVariable ;
+      mc:valueOrderKind mc:dominatesOrder ;
+      mc:originDeclaration mc:originDefender .
+  v:val_admin_4_2 a mc:StateValue .
+  v:val_user a mc:StateValue .
+  # Note: val_admin_4_2 dominates val_user (admin > user), but val_user does NOT
+  # dominate val_admin_4_2 -- we only declare the downward direction
+  v:val_admin_4_2 mc:dominates v:val_user .   # admin > user
+  v:role_c4_2 a mc:Role .
+
+  # M3flip: postcondition yields access = user (NOT admin)
+  v:M3flip a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:hasPostconditionClause v:clQ_M3flip .
+  v:clQ_M3flip a mc:Clause ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:clausePattern v:qpost_M3flip .
+  v:qpost_M3flip a mc:ConditionPattern ;
+      mc:patternVariable v:varAcc_4_2 ;
+      mc:patternOperator mc:opDominates ;
+      mc:patternRole v:role_c4_2 ;
+      mc:requiredValue v:val_user .
+
+  # M4: precondition still requires access ⊒ admin
+  v:M4 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:hasPreconditionClause v:clP_M4c4_2 .
+  v:clP_M4c4_2 a mc:Clause ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:clausePattern v:ppre_M4c4_2 .
+  v:ppre_M4c4_2 a mc:ConditionPattern ;
+      mc:patternVariable v:varAcc_4_2 ;
+      mc:patternOperator mc:opDominates ;
+      mc:patternRole v:role_c4_2 ;
+      mc:requiredValue v:val_admin_4_2 .
+}
+
+# =============================================================================
+# V-C5-1  C5 · grounding fixes the role: spanning (gA core) vs discriminating (gB var)
+# Expected (pending): groundingRole(gA,spanning) + groundingRole(gB,discriminating)
+#                     — now LIVE via r-c2-2+r-c5-1 (W5-o1b)
+# Absent (pending):   groundingRole(gU,spanning) + groundingRole(gU,discriminating)
+# Conforms: True
+# Note: r-c2-2 derives CoreTier for et_core (mstar_c5 is invariantComposes of coreK_c5)
+#       r-c2-2 derives VariationTier for et_var (comp_var is variationElement of coreK_c5)
+#       r-c5-1 derives spanning for gA (reads CoreTier on et_core)
+#       r-c5-1 derives discriminating for gB (reads VariationTier on et_var)
+#       gU has no groundsInComponent -> r-c5-1 WHERE doesn't match -> no role
+# =============================================================================
+v:V-C5-1 {
+  v:run_c5_1 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  # StateVariable, StateValue, Role for the variation element (ConditionPattern)
+  v:varV_c5 a mc:StateVariable ;
+      mc:valueOrderKind mc:dominatesOrder ;
+      mc:originDeclaration mc:originDefender .
+  v:val_v_c5 a mc:StateValue .
+  v:role_c5 a mc:Role .
+
+  # Core primitive
+  v:mstar_c5 a mc:Primitive .
+
+  # Non-trivial InvariantCore
+  v:coreK_c5 a mc:InvariantCore ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c5_1 ;
+      mc:invariantComposes v:mstar_c5 .
+
+  # Variation element: a ConditionPattern used as an additional required element
+  v:comp_var a mc:ConditionPattern ;
+      mc:patternVariable v:varV_c5 ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole v:role_c5 ;
+      mc:requiredValue v:val_v_c5 .
+
+  # Variation that carries comp_var against coreK_c5
+  # PF-1+PF-2: mc:Variation requires hasProvenanceKind + derivedInRun (shapes.shacl.ttl)
+  v:variation_c5 a mc:Variation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c5_1 ;
+      mc:variationAgainstCore v:coreK_c5 ;
+      mc:variationElement v:comp_var .
+
+  # Observables
+  v:obsA_c5 a mc:Observable .
+  v:obsB_c5 a mc:Observable .
+
+  # gA: grounded in mstar_c5 (a CORE component of coreK_c5) -> spanning
+  v:gA a mc:Grounding ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c5_1 ;
+      mc:groundingObservable v:obsA_c5 ;
+      mc:groundsInComponent v:mstar_c5 ;
+      mc:gradedAgainstCore v:coreK_c5 ;
+      mc:componentPosition mc:invariantMechanism .
+
+  # gB: grounded in comp_var (a VARIATION element of coreK_c5) -> discriminating
+  v:gB a mc:Grounding ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c5_1 ;
+      mc:groundingObservable v:obsB_c5 ;
+      mc:groundsInComponent v:comp_var ;
+      mc:gradedAgainstCore v:coreK_c5 ;
+      mc:componentPosition mc:invariantPrecondition .
+
+  # gU: NO groundsInComponent -> r-c5-1 WHERE doesn't match -> no role derived
+  v:gU a mc:Grounding ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c5_1 ;
+      mc:groundingObservable v:obsA_c5 ;
+      mc:gradedAgainstCore v:coreK_c5 .
+
+  # ElementTiering nodes (fixture-supplied; r-c2-2 derives elementTier from them)
+  v:et_core a mc:ElementTiering ;
+      mc:tierOfElement v:mstar_c5 ;
+      mc:tierAgainstCore v:coreK_c5 ;
+      mc:derivedInRun v:run_c5_1 .
+
+  v:et_var a mc:ElementTiering ;
+      mc:tierOfElement v:comp_var ;
+      mc:tierAgainstCore v:coreK_c5 ;
+      mc:derivedInRun v:run_c5_1 .
+}
+
+# =============================================================================
+# V-C6-1  C6 · health cascade BASELINE (C1 up): all three faces live
+# Expected: faceHealth(hf_edr,live) + faceHealth(hf_corr,live) + faceHealth(hf_net,live)
+# Absent:   faceHealth(hf_edr,blind) + faceHealth(hf_corr,blind)
+# Conforms: True
+# Face/combinator design:
+#   f_edr  : required,    triggerSource = src_edr            (1 source; all up -> live)
+#   f_corr : kOfN(k=2),   triggerSource = src_edr+corr1+corr2(3 sources; all up -> live)
+#   f_net  : redundant,   triggerSource = src_edr+net1+net2  (3 sources; all up -> live)
+# =============================================================================
+v:V-C6-1 {
+  v:run_c6_1 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  # TelemetrySources
+  v:src_edr   a mc:TelemetrySource .
+  v:src_corr1 a mc:TelemetrySource .
+  v:src_corr2 a mc:TelemetrySource .
+  v:src_net1  a mc:TelemetrySource .
+  v:src_net2  a mc:TelemetrySource .
+
+  # EvaluationContext
+  v:ec1 a mc:EvaluationContext .
+
+  # DetectionFaces
+  v:f_edr a mc:DetectionFace ;
+      mc:combinator mc:required ;
+      mc:triggerSource v:src_edr .
+
+  v:f_corr a mc:DetectionFace ;
+      mc:combinator mc:kOfN ;
+      mc:combinatorThreshold 2 ;
+      mc:triggerSource v:src_edr, v:src_corr1, v:src_corr2 .
+
+  v:f_net a mc:DetectionFace ;
+      mc:combinator mc:redundant ;
+      mc:triggerSource v:src_edr, v:src_net1, v:src_net2 .
+
+  # SourceStatusFacts: all sources up (C1 up baseline)
+  v:ssf_edr a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c6_1 ;
+      mc:statusOfSource v:src_edr ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:sourceAvailability mc:sourceUp .
+
+  v:ssf_corr1 a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c6_1 ;
+      mc:statusOfSource v:src_corr1 ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:sourceAvailability mc:sourceUp .
+
+  v:ssf_corr2 a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c6_1 ;
+      mc:statusOfSource v:src_corr2 ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:sourceAvailability mc:sourceUp .
+
+  v:ssf_net1 a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c6_1 ;
+      mc:statusOfSource v:src_net1 ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:sourceAvailability mc:sourceUp .
+
+  v:ssf_net2 a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c6_1 ;
+      mc:statusOfSource v:src_net2 ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:sourceAvailability mc:sourceUp .
+
+  # HealthFact nodes (r-c6-1 derives faceHealth; fixture supplies derivedInRun)
+  v:hf_edr a mc:HealthFact ;
+      mc:healthOfFace v:f_edr ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:derivedInRun v:run_c6_1 .
+
+  v:hf_corr a mc:HealthFact ;
+      mc:healthOfFace v:f_corr ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:derivedInRun v:run_c6_1 .
+
+  v:hf_net a mc:HealthFact ;
+      mc:healthOfFace v:f_net ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:derivedInRun v:run_c6_1 .
+}
+
+# =============================================================================
+# V-C6-2  C6 · health cascade ABLATED (kill C1): edr/corr blind, net live
+# Expected: faceHealth(hf_edr,blind) + faceHealth(hf_corr,blind) + faceHealth(hf_net,live)
+# Absent:   faceHealth(hf_net,blind)
+# Conforms: True
+# Source availability changes from V-C6-1:
+#   src_edr  : sourceDown (C1 killed)
+#   src_corr2: sourceDown (edr-dependent source also drops)
+#   src_net1 + src_net2: still up (f_net survives with margin)
+# =============================================================================
+v:V-C6-2 {
+  v:run_c6_2 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  v:src_edr   a mc:TelemetrySource .
+  v:src_corr1 a mc:TelemetrySource .
+  v:src_corr2 a mc:TelemetrySource .
+  v:src_net1  a mc:TelemetrySource .
+  v:src_net2  a mc:TelemetrySource .
+
+  v:ec1 a mc:EvaluationContext .
+
+  v:f_edr a mc:DetectionFace ;
+      mc:combinator mc:required ;
+      mc:triggerSource v:src_edr .
+
+  v:f_corr a mc:DetectionFace ;
+      mc:combinator mc:kOfN ;
+      mc:combinatorThreshold 2 ;
+      mc:triggerSource v:src_edr, v:src_corr1, v:src_corr2 .
+
+  v:f_net a mc:DetectionFace ;
+      mc:combinator mc:redundant ;
+      mc:triggerSource v:src_edr, v:src_net1, v:src_net2 .
+
+  # src_edr DOWN (C1 killed)
+  v:ssf_edr a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c6_2 ;
+      mc:statusOfSource v:src_edr ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:sourceAvailability mc:sourceDown .
+
+  # src_corr1 still up, src_corr2 DOWN -> f_corr: nUp=1 < k=2 -> blind
+  v:ssf_corr1 a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c6_2 ;
+      mc:statusOfSource v:src_corr1 ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:sourceAvailability mc:sourceUp .
+
+  v:ssf_corr2 a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c6_2 ;
+      mc:statusOfSource v:src_corr2 ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:sourceAvailability mc:sourceDown .
+
+  # src_net1 + src_net2 UP -> f_net: nUp=2 >= 1 -> trigSat, atThreshold=(2=1)=FALSE -> live
+  v:ssf_net1 a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c6_2 ;
+      mc:statusOfSource v:src_net1 ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:sourceAvailability mc:sourceUp .
+
+  v:ssf_net2 a mc:SourceStatusFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c6_2 ;
+      mc:statusOfSource v:src_net2 ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:sourceAvailability mc:sourceUp .
+
+  v:hf_edr a mc:HealthFact ;
+      mc:healthOfFace v:f_edr ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:derivedInRun v:run_c6_2 .
+
+  v:hf_corr a mc:HealthFact ;
+      mc:healthOfFace v:f_corr ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:derivedInRun v:run_c6_2 .
+
+  v:hf_net a mc:HealthFact ;
+      mc:healthOfFace v:f_net ;
+      mc:atEvaluationContext v:ec1 ;
+      mc:derivedInRun v:run_c6_2 .
+}
+
+# =============================================================================
+# V-C7-1  C7 · the profile bounds the record: break reading exceeds the profile
+# Expected: sh:Violation from r-c7-1 (record-⊆-profile check)
+# Conforms: False
+#
+# 0.4.20.2 AMENDMENT (RC-07 posture path; r-c7-1 lines 113-127 (§10.5.2 firing
+#   condition), row 44 (b) posture join, decision-log 2026-08-14; Lane D discipline
+#   retest-fixture-amendments-lane-d.md C7-006/C7-006A):
+#   The cured r-c7-1 (F1) fires only through the ruled join path
+#     ?rec recordForManeuver ?m ; namesPosture ?posture .
+#     ?prof profileOf ?m .  ?posture deploysDefender ?dm .
+#     ?dm a DefenderManeuver ; breaksManeuver ?m ; occupiesCell ?cell .
+#   with the profile admitting no ?cell.  The frozen fixture used the OLD conflation
+#   (the covered maneuver was itself the occupiesCell subject / recordForManeuver a
+#   DefenderManeuver) and had no posture, so the cured rule could not fire.  The
+#   assertion is UNCHANGED (a deployed break exceeds the profile -> §10.5.2 defect);
+#   the record now names a posture that deploys a separate DefenderManeuver breaking
+#   the covered ManeuverRecord at an unadmitted cell.  The covered maneuver is NEVER
+#   the subject of occupiesCell (the RC-07 defect this removes).
+# =============================================================================
+v:V-C7-1 {
+  v:run_c7_1 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  # Grid cell the deployed defender occupies
+  v:fn_c71   a mc:Function .
+  v:locus_c71 a mc:Locus .
+  v:cell_c71 a mc:GridCell ;
+      mc:cellFunction v:fn_c71 ;
+      mc:cellLocus v:locus_c71 .
+
+  # The COVERED attacker maneuver (a ManeuverRecord) the coverage record is about
+  v:m_c71 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted .
+
+  # The DEPLOYED defender: atFunction+atLocus -> r-c7-2 derives occupiesCell(def_c71,cell_c71);
+  # it structurally breaks the covered maneuver (mc:breaksManeuver — the record's
+  # break dimension reading, §9.2/§S7; range mc:ManeuverRecord, fixture-supplied input).
+  v:def_c71 a mc:DefenderManeuver ;
+      mc:atFunction v:fn_c71 ;
+      mc:atLocus v:locus_c71 ;
+      mc:breaksManeuver v:m_c71 .
+
+  # Deployment posture the record names (RC-07 join path), deploying the defender
+  v:post_c71 a mc:DeploymentPosture ;
+      mc:deploysDefender v:def_c71 .
+
+  # CoverageRecord of m_c71: names the posture (§10.1 MUST) and reads a break
+  v:rec_c71 a mc:CoverageRecord ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c7_1 ;
+      mc:recordForManeuver v:m_c71 ;
+      mc:namesPosture v:post_c71 ;
+      mc:breakDimension true .
+
+  # DefensiveDesignProfile of m_c71: admits NO cell_c71 placement
+  # -> FILTER NOT EXISTS { prof mc:placementAvailability cell_c71 } -> Violation fires
+  v:prof_c71 a mc:DefensiveDesignProfile ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c7_1 ;
+      mc:profileOf v:m_c71 .
+  # No mc:placementAvailability triples -> the deployed break at cell_c71 exceeds the profile
+}
+
+# =============================================================================
+# V-C7-2  C7 · three §10.5.3 states separable (grid occupancy scenario)
+# Expected: sh:Info from r-fin-4 for designGap + configGap states
+# Pending:  occupiesCell(action1,cellDeployed) + coverageGapCell(env,cellGap)
+# Conforms: UNSET (Info severity, not representable as boolean)
+# Design:
+#   rec_design + prof_design: design-gap branch (profile admits no breaking placement)
+#   rec_config + prof_config: config-gap branch (placement available, none occupied)
+#   action1 + cellDeployed: grid occupancy (r-c7-2 derives occupiesCell)
+#   env + cellGap: coverage gap (r-c7-3 derives coverageGapCell)
+# =============================================================================
+v:V-C7-2 {
+  v:run_c7_2 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  # --- Grid infrastructure for the deployed-cell and gap tracking ---
+  v:fn_c72   a mc:Function .
+  v:locus_c72 a mc:Locus .
+  v:cellDeployed a mc:GridCell ;
+      mc:cellFunction v:fn_c72 ;
+      mc:cellLocus v:locus_c72 .
+
+  # A second cell that is NOT occupied (for coverage gap)
+  v:fn_c72b  a mc:Function .
+  v:locus_c72b a mc:Locus .
+  v:cellGap a mc:GridCell ;
+      mc:cellFunction v:fn_c72b ;
+      mc:cellLocus v:locus_c72b .
+
+  # DefenderManeuver: occupies cellDeployed (r-c7-2 derives this)
+  v:action1 a mc:DefenderManeuver ;
+      mc:atFunction v:fn_c72 ;
+      mc:atLocus v:locus_c72 .
+  # action1 does NOT occupy cellGap (no atFunction/atLocus matching cellGap)
+
+  # Scope for coverage-gap tracking (r-c7-3 uses Scope + GridCell)
+  # 0.4.20.2 AMENDMENT (RC-06 scope-relative gap; r-c7-3 lines 50-56 + header
+  # SCOPE MODE note; INDEX.md 0.4.20.2 "r-c7-3 / C7-004" divergence; row 46-adjacent
+  # RC-06, decision-log 2026-08-14 repair scope): the repaired r-c7-3 joins the
+  # occupier to the evaluated scope via mc:includesMember (enumeration).  env must
+  # enumerate action1 so its occupancy of cellDeployed CLOSES that cell's gap in
+  # THIS scope; cellGap (which nothing occupies) stays a gap.  Without this line
+  # every cell — including the occupied cellDeployed — falsely reads as a gap.
+  v:env a mc:Scope ;
+      mc:includesMember v:action1 .
+
+  # --- Design-gap: rec_design + prof_design (no placementAvailability cells) ---
+  v:action_design a mc:DefenderManeuver .   # abstract maneuver with no occupancy
+  v:rec_design a mc:CoverageRecord ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c7_2 ;
+      mc:recordForManeuver v:action_design .
+  v:prof_design a mc:DefensiveDesignProfile ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c7_2 ;
+      mc:profileOf v:action_design .
+  # No mc:placementAvailability -> design-gap branch of r-fin-4 fires (sh:Info)
+
+  # --- Config-gap: rec_config + prof_config (placement available, none occupied) ---
+  v:action_config a mc:DefenderManeuver .
+  v:rec_config a mc:CoverageRecord ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c7_2 ;
+      mc:recordForManeuver v:action_config .
+  v:prof_config a mc:DefensiveDesignProfile ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c7_2 ;
+      mc:profileOf v:action_config ;
+      mc:placementAvailability v:cellGap .   # profile ADMITS cellGap as a break cell
+  # action_config has no atFunction/atLocus matching cellGap -> occupiesCell not derived
+  # -> config-gap branch of r-fin-4 fires (sh:Info)
+}
+
+# =============================================================================
+# V-C8-1  C8 · elimination-by-absence SPANNING, face healthy -> eliminates the fan
+# Expected: eliminates(hf_absA,explM3) + eliminates(hf_absA,explM6)
+# Absent:   eliminates(hf_absA,explOther)
+# Conforms: True
+# Design: fixture-asserts alignsToCore + faceHealth (C2/C6 rules not needed here)
+#         fixture-asserts groundingRole spanning (C5 rule also derives it but not needed)
+#         r-c8-1 fires: spanning gA + healthy face + M3/M6 use coreK
+#         explOther posits recOther which does NOT align to coreK -> absent ✓
+# =============================================================================
+v:V-C8-1 {
+  v:run_c8_1 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" ;
+      mc:runCompletenessClaim v:scope_c8_1 .
+  v:scope_c8_1 a mc:Scope .
+
+  v:varObs_c8 a mc:StateVariable ;
+      mc:valueOrderKind mc:dominatesOrder ;
+      mc:originDeclaration mc:originDefender .
+  v:val_obs_c8 a mc:StateValue .
+  v:role_c8_1 a mc:Role .
+
+  # The shared core
+  v:coreK a mc:InvariantCore ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_1 ;
+      mc:invariantComposes v:mstar_c8_1 .
+  v:mstar_c8_1 a mc:Primitive .
+
+  # Records M3 and M6: fixture-asserts alignsToCore (derived edge, supplied as input)
+  v:M3 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:alignsToCore v:coreK .
+  v:M6 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:alignsToCore v:coreK .
+  # recOther: does NOT align to coreK
+  v:recOther a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted .
+
+  # Observable and grounding gA (spanning, fixture-asserted groundingRole)
+  v:obsA a mc:Observable .
+  v:gA a mc:Grounding ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_1 ;
+      mc:groundingObservable v:obsA ;
+      mc:groundingRole mc:spanning ;
+      mc:gradedAgainstCore v:coreK ;
+      mc:componentPosition mc:invariantMechanism .
+
+  # Absent hard fact: the silence at gA
+  v:hf_absA a mc:HardFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c8_1 ;
+      mc:hardFactKind mc:factAbsent ;
+      rdfs:seeAlso v:gA .
+
+  # Detection face keying on obsA (observability gate join path)
+  v:ppre_fA a mc:ConditionPattern ;
+      mc:patternVariable v:varObs_c8 ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole v:role_c8_1 ;
+      mc:requiredValue v:val_obs_c8 .
+  v:fc_A a mc:FaceCondition ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:conditionKeyedOn v:obsA ;
+      mc:conditionPattern v:ppre_fA .
+  # 0.4.20.2 AMENDMENT (RC-10 validation gate; r-c8-1 lines 94-96; mc.ttl:1161;
+  # repair-scope "All 14 RCs", pkg-0.8 return row 41, decision-log 2026-08-14):
+  # the repaired r-c8-1 requires the observing face to be mc:validated. Without it
+  # the observability gate fails and the spanning silence eliminates nothing.
+  v:faceA a mc:DetectionFace ;
+      mc:requiresCondition v:fc_A ;
+      mc:validationStatus mc:validated .
+
+  # HealthFact for faceA: fixture-asserts faceHealth live (healthy -> gate passes)
+  v:hfA a mc:HealthFact ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_1 ;
+      mc:healthOfFace v:faceA ;
+      mc:atEvaluationContext v:ec_c8_1 ;
+      mc:faceHealth mc:live .
+  v:ec_c8_1 a mc:EvaluationContext .
+
+  # Explanations
+  v:explM3 a mc:Explanation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_1 ;
+      mc:positsManeuver v:M3 .
+  v:explM6 a mc:Explanation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_1 ;
+      mc:positsManeuver v:M6 .
+  v:explOther a mc:Explanation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_1 ;
+      mc:positsManeuver v:recOther .
+}
+
+# =============================================================================
+# V-C8-2  C8 · same silence, face BLIND -> eliminates nothing (observability gate)
+# Expected: none (gate fails)
+# Absent:   eliminates(hf_absA,explM3) + eliminates(hf_absA,explM6)
+# Conforms: True
+# Design: same as V-C8-1 but hfA.faceHealth = blind -> FILTER(live||uncertain) fails
+# =============================================================================
+v:V-C8-2 {
+  v:run_c8_2 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" ;
+      mc:runCompletenessClaim v:scope_c8_2 .
+  v:scope_c8_2 a mc:Scope .
+
+  v:varObs_c8_2 a mc:StateVariable ;
+      mc:valueOrderKind mc:dominatesOrder ;
+      mc:originDeclaration mc:originDefender .
+  v:val_obs_c8_2 a mc:StateValue .
+  v:role_c8_2 a mc:Role .
+
+  v:coreK a mc:InvariantCore ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_2 ;
+      mc:invariantComposes v:mstar_c8_2 .
+  v:mstar_c8_2 a mc:Primitive .
+
+  v:M3 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:alignsToCore v:coreK .
+  v:M6 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:alignsToCore v:coreK .
+
+  v:obsA a mc:Observable .
+  v:gA a mc:Grounding ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_2 ;
+      mc:groundingObservable v:obsA ;
+      mc:groundingRole mc:spanning ;
+      mc:gradedAgainstCore v:coreK ;
+      mc:componentPosition mc:invariantMechanism .
+
+  v:hf_absA a mc:HardFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c8_2 ;
+      mc:hardFactKind mc:factAbsent ;
+      rdfs:seeAlso v:gA .
+
+  v:ppre_fA_2 a mc:ConditionPattern ;
+      mc:patternVariable v:varObs_c8_2 ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole v:role_c8_2 ;
+      mc:requiredValue v:val_obs_c8_2 .
+  v:fc_A2 a mc:FaceCondition ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:conditionKeyedOn v:obsA ;
+      mc:conditionPattern v:ppre_fA_2 .
+  v:faceA a mc:DetectionFace ;
+      mc:requiresCondition v:fc_A2 .
+
+  # faceHealth BLIND -> observability gate fails -> no eliminates derived
+  v:hfA a mc:HealthFact ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_2 ;
+      mc:healthOfFace v:faceA ;
+      mc:atEvaluationContext v:ec_c8_2 ;
+      mc:faceHealth mc:blind .
+  v:ec_c8_2 a mc:EvaluationContext .
+
+  v:explM3 a mc:Explanation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_2 ;
+      mc:positsManeuver v:M3 .
+  v:explM6 a mc:Explanation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_2 ;
+      mc:positsManeuver v:M6 .
+}
+
+# =============================================================================
+# V-C8-3  C8 · forced facts: backward intersection over the surviving fan
+# Expected: forcedFact(fan, <fan-forced-SHA256(fan|rec_shared)>) — MINTED by r-c8-2
+# Absent:   forcedFact(fan, <fan-forced-SHA256(fan|ffNotShared)>) — not forced
+# Conforms: True
+#
+# 0.4.20.2 AMENDMENT (RC-12 + RC-13; rows 45 + 47, decision-log 2026-08-14):
+#   The repaired r-c8-2 intersects the surviving fan BY CANONICAL MANEUVER IDENTITY
+#   (COALESCE(mc:canonicalManeuver, self); rec_shared is a singleton, so r-c2-4
+#   gives it its own self-canonical) and mints the ForcedFact IRI as
+#     IRI(CONCAT(STR(?fan), "-forced-", SHA256(CONCAT(STR(?fan), "|", STR(?r)))))
+#   (row 47(a), verbatim).  The derived forced-fact node is therefore a
+#   DETERMINISTIC SHA-256 IRI, not the local name v:ff1.  This CLOSES the
+#   contract-precision item flagged 2026-08-13 ("ACCEPTANCE 20/20 PASS": the run
+#   passed via a fixture-asserted edge onto v:ff1).  The vector no longer asserts
+#   that edge: r-c8-2 MINTS the forced fact and expected.json checks the ACTUAL
+#   minted IRI (computed from the formula with hashlib.sha256).  rec_shared is
+#   posited by every survivor (e1, e2) -> forced (positive control); ffNotShared is
+#   posited only by e1 -> NOT forced (the absent control is the IRI that WOULD be
+#   minted for ffNotShared, mirroring the formula).
+#
+#   Digests (SHA-256 over "<fan-IRI>|<record-IRI>", full IRIs, no truncation):
+#     fan|rec_shared  = 635641a37c2308c5b82804bb1a73bcb3bf3e1c6b42aeccf4d406536c224a7a6f
+#     fan|ffNotShared = 19f84be3965ea9dd470e6937c0812ae7316eb8129ea36ea652f3ec45224df620
+# =============================================================================
+v:V-C8-3 {
+  v:run_c8_3 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  # The fan
+  v:fan a mc:ExplanationFan ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:hasExplanation v:e1, v:e2 .
+
+  # Shared record: posited by BOTH e1 and e2 -> r-c8-2 MINTS the forced fact.
+  # r-c2-4 gives rec_shared its self-canonical, COALESCE resolves to rec_shared.
+  v:rec_shared a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted .
+
+  # Not-shared record: posited by e1 ONLY -> NOT forced
+  v:ffNotShared a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted .
+
+  # e1: survives the fan, posits both rec_shared and ffNotShared
+  v:e1 a mc:Explanation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_3 ;
+      mc:survives v:fan ;
+      mc:positsManeuver v:rec_shared ;
+      mc:positsManeuver v:ffNotShared .
+
+  # e2: survives the fan, posits ONLY rec_shared (not ffNotShared)
+  v:e2 a mc:Explanation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_3 ;
+      mc:survives v:fan ;
+      mc:positsManeuver v:rec_shared .
+
+  # 0.4.20.2 AMENDMENT: the fixture-asserted v:ff1 ForcedFact node and the
+  # `v:fan mc:forcedFact v:ff1` edge are REMOVED.  r-c8-2 now DERIVES the forced
+  # fact (the SHA-256 IRI above) with its own PF-1/PF-2 + rdfs:seeAlso rec_shared;
+  # the expectation checks that derived IRI (a real positive control).
+  # ffNotShared stays a ManeuverRecord, never a ForcedFact (the absent control).
+}
+
+# =============================================================================
+# V-C8-4  C8 · plausibility is read-only: orders the fan, eliminates nothing
+# Expected: none (plausibilityScore is a literal, not in machine contract)
+# Absent:   eliminates(hf_absA,explLow) -- plausibility MUST NOT prune survivors
+# Conforms: True
+# Design: hf_absA points to a grounding against coreK_c84; explTop and explLow
+#         posit records NOT aligned to coreK_c84 -> r-c8-1 does NOT derive eliminates
+#         for either (no maneuver in their routes uses coreK_c84) -> absent trivially ✓
+#         r-c8-3 derives plausibilityScore (literal) from the fan structure.
+# =============================================================================
+v:V-C8-4 {
+  v:run_c8_4 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" ;
+      mc:runCompletenessClaim v:scope_c8_4 .
+  v:scope_c8_4 a mc:Scope .
+
+  v:varObs_c84 a mc:StateVariable ;
+      mc:valueOrderKind mc:dominatesOrder ;
+      mc:originDeclaration mc:originDefender .
+  v:val_obs_c84 a mc:StateValue .
+  v:role_c8_4 a mc:Role .
+
+  # A core that the hard fact is grounded against, but NOT aligned by any explanation
+  v:coreK_c84 a mc:InvariantCore ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_4 ;
+      mc:invariantComposes v:mstar_c84 .
+  v:mstar_c84 a mc:Primitive .
+
+  # Grounding against coreK_c84 (spanning, fixture-asserted)
+  v:obsA_c84 a mc:Observable .
+  v:gA_c84 a mc:Grounding ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_4 ;
+      mc:groundingObservable v:obsA_c84 ;
+      mc:groundingRole mc:spanning ;
+      mc:gradedAgainstCore v:coreK_c84 ;
+      mc:componentPosition mc:invariantMechanism .
+
+  # Hard fact (absent, at gA_c84)
+  v:hf_absA a mc:HardFact ;
+      mc:hasProvenanceKind mc:Measured ;
+      mc:derivedInRun v:run_c8_4 ;
+      mc:hardFactKind mc:factAbsent ;
+      rdfs:seeAlso v:gA_c84 .
+
+  # Detection face + health (live) for the observability gate
+  v:ppre_fA_84 a mc:ConditionPattern ;
+      mc:patternVariable v:varObs_c84 ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole v:role_c8_4 ;
+      mc:requiredValue v:val_obs_c84 .
+  v:fc_A84 a mc:FaceCondition ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:conditionKeyedOn v:obsA_c84 ;
+      mc:conditionPattern v:ppre_fA_84 .
+  v:faceA_c84 a mc:DetectionFace ;
+      mc:requiresCondition v:fc_A84 .
+  v:hfA_c84 a mc:HealthFact ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_4 ;
+      mc:healthOfFace v:faceA_c84 ;
+      mc:atEvaluationContext v:ec_c84 ;
+      mc:faceHealth mc:live .
+  v:ec_c84 a mc:EvaluationContext .
+
+  # Records for explTop and explLow: do NOT align to coreK_c84
+  v:recTop a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted .
+  v:recLow a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted .
+  # coreOther: aligned by recTop/recLow but is NOT coreK_c84
+  v:coreOther a mc:InvariantCore ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_4 ;
+      mc:invariantComposes v:mstar_c84_other .
+  v:mstar_c84_other a mc:Primitive .
+  v:recTop mc:alignsToCore v:coreOther .
+  v:recLow mc:alignsToCore v:coreOther .
+
+  # Fan with explTop and explLow (plausibility scores are literals, not in contract)
+  v:fan_c84 a mc:ExplanationFan ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:hasExplanation v:explTop, v:explLow .
+  v:explTop a mc:Explanation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_4 ;
+      mc:survives v:fan_c84 ;
+      mc:positsManeuver v:recTop ;
+      mc:parsimony 2 ;
+      mc:observationConsistency 0.9 .
+  v:explLow a mc:Explanation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_4 ;
+      mc:survives v:fan_c84 ;
+      mc:positsManeuver v:recLow ;
+      mc:parsimony 3 ;
+      mc:observationConsistency 0.6 .
+}
+
+# =============================================================================
+# V-C8-5  C8 · empty fan reported as empty, not resolved to nearest candidate
+# Expected: fanStatus(fanE,fanEmpty)
+# Absent:   fanStatus(fanE,fanPopulated) + forcedFact(fanE,nearestCandidate)
+# Conforms: True
+# Design: fanE has NO mc:hasExplanation members -> r-c8-5 derives fanEmpty
+#         nearestCandidate is a ManeuverRecord that is NOT forced (not a ForcedFact)
+# =============================================================================
+v:V-C8-5 {
+  v:run_c8_5 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  # Empty fan: no hasExplanation members
+  v:fanE a mc:ExplanationFan ;
+      mc:hasProvenanceKind mc:Derived .
+  # No mc:hasExplanation triples -> r-c8-5 FILTER NOT EXISTS branch fires -> fanEmpty
+
+  # Nearest inconsistent candidate: a ManeuverRecord that would be "close"
+  # but MUST NOT be forced (empty fan MUST NOT resolve to it)
+  v:nearestCandidate a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted .
+}
+
+# =============================================================================
+# V-C8-6  C8 · diagnostic counterfactual: which observation would split the fan
+# Expected: eliminatesIfAbsent(diagObs,explToElim)
+# Absent:   eliminatesIfAbsent(diagObsNull,explTop)
+# Conforms: True
+# Design: diagObs.candidateObservable=obsD; gD spanning against coreD; face+health live;
+#         explToElim posits recD which alignsToCore coreD -> r-c8-4 derives eliminatesIfAbsent
+#         diagObsNull.candidateObservable=obsNull; no spanning grounding for obsNull -> rule doesn't fire
+# =============================================================================
+v:V-C8-6 {
+  v:run_c8_6 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" ;
+      mc:runCompletenessClaim v:scope_c8_6 .
+  v:scope_c8_6 a mc:Scope .
+
+  v:varObs_c86 a mc:StateVariable ;
+      mc:valueOrderKind mc:dominatesOrder ;
+      mc:originDeclaration mc:originDefender .
+  v:val_obs_c86 a mc:StateValue .
+  v:role_c8_6 a mc:Role .
+
+  # Core that the spanning grounding is against
+  v:coreD a mc:InvariantCore ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_6 ;
+      mc:invariantComposes v:mstar_c86 .
+  v:mstar_c86 a mc:Primitive .
+
+  # Observable for diagObs
+  v:obsD a mc:Observable .
+
+  # Spanning grounding for obsD against coreD
+  v:gD a mc:Grounding ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_6 ;
+      mc:groundingObservable v:obsD ;
+      mc:groundingRole mc:spanning ;
+      mc:gradedAgainstCore v:coreD ;
+      mc:componentPosition mc:invariantMechanism .
+
+  # Detection face keying on obsD (observability gate)
+  v:ppre_fD a mc:ConditionPattern ;
+      mc:patternVariable v:varObs_c86 ;
+      mc:patternOperator mc:opEquals ;
+      mc:patternRole v:role_c8_6 ;
+      mc:requiredValue v:val_obs_c86 .
+  v:fc_D a mc:FaceCondition ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:conditionKeyedOn v:obsD ;
+      mc:conditionPattern v:ppre_fD .
+  # 0.4.20.2 AMENDMENT (RC-10 validation gate; r-c8-4 lines 71-73; mc.ttl:1161;
+  # repair-scope "All 14 RCs", pkg-0.8 return row 41, decision-log 2026-08-14):
+  # the repaired r-c8-4 requires the observing face to be mc:validated. Without it
+  # r-c8-4 does not fire, diagObs never receives PF-1, and the DiagnosticObservation
+  # provenance shape reports a violation (conforms False).
+  v:faceD a mc:DetectionFace ;
+      mc:requiresCondition v:fc_D ;
+      mc:validationStatus mc:validated .
+  v:hfD a mc:HealthFact ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_6 ;
+      mc:healthOfFace v:faceD ;
+      mc:atEvaluationContext v:ec_c86 ;
+      mc:faceHealth mc:live .
+  v:ec_c86 a mc:EvaluationContext .
+
+  # Candidate diagnostic observation for obsD (WILL split the fan)
+  v:diagObs a mc:DiagnosticObservation ;
+      mc:candidateObservable v:obsD .
+
+  # Record that aligns to coreD -> explToElim posits it -> r-c8-4 fires eliminatesIfAbsent
+  v:recD a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted ;
+      mc:alignsToCore v:coreD .
+
+  # Fan for the diagnostic context
+  v:fan_c86 a mc:ExplanationFan ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:hasExplanation v:explToElim, v:explTop .
+
+  # explToElim: posits recD (uses coreD) -> would be eliminated if obsD absent
+  v:explToElim a mc:Explanation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_6 ;
+      mc:survives v:fan_c86 ;
+      mc:positsManeuver v:recD .
+
+  # explTop: posits a record NOT using coreD -> NOT affected by obsD absence
+  v:recTop_c86 a mc:ManeuverRecord ;
+      mc:hasProvenanceKind mc:Asserted .
+  v:explTop a mc:Explanation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_6 ;
+      mc:survives v:fan_c86 ;
+      mc:positsManeuver v:recTop_c86 .
+
+  # diagObsNull: observable for which there is NO spanning grounding -> rule doesn't fire
+  # PF-1: DiagnosticObservation shape requires hasProvenanceKind on ALL instances.
+  # r-c8-4 does NOT fire for diagObsNull (no spanning grounding for obsNull), so it
+  # never derives hasProvenanceKind for it. Fixture-assert here for shape compliance.
+  v:obsNull a mc:Observable .
+  v:diagObsNull a mc:DiagnosticObservation ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:candidateObservable v:obsNull .
+  # No mc:Grounding with groundingObservable=obsNull and groundingRole=spanning
+  # -> r-c8-4 WHERE doesn't match for diagObsNull -> eliminatesIfAbsent(diagObsNull, explTop) NOT derived
+}
+
+# =============================================================================
+# V-C8-7  C8 · completeness-claim SHOULD: forced fact with no claim -> sh:Info
+# Expected: sh:Info from r-c8-6 (SHOULD-NOT-rely advisory)
+# Conforms: UNSET (Info severity, not representable as boolean)
+# Design: ff1 is a ForcedFact; run_c8_7 has NO mc:runCompletenessClaim
+#         -> r-c8-6 fires: sh:Info on ff1
+# Note: ff1 is fixture-asserted (not derived by r-c8-2) because this vector
+#       only needs the ForcedFact class to exist; its derivation path is V-C8-3.
+# =============================================================================
+v:V-C8-7 {
+  v:run_c8_7 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+  # NO mc:runCompletenessClaim -> r-c8-6 fires sh:Info
+
+  # Forced fact (fixture-asserted, PF-1 required, must be Derived not Asserted)
+  v:ff1 a mc:ForcedFact ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_c8_7 .
+}
+
+# =============================================================================
+# V-FIN-1  FIN · undeclared collapse of §10.5.3 states -> sh:Violation
+# Expected: sh:Violation from r-fin-1 (declares-none over separable states)
+# Conforms: False
+# Design: proj declares collapsesStates "declares-none"; reads rec_design (design gap)
+#         and rec_config (config gap) -> r-fin-1: mismatch between declaration and reality
+# =============================================================================
+v:V-FIN-1 {
+  v:run_fin_1 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  # Design-gap maneuver + record + profile (profile admits NO breaking placement)
+  v:action_fin1_design a mc:DefenderManeuver .
+  v:rec_fin1_design a mc:CoverageRecord ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_fin_1 ;
+      mc:recordForManeuver v:action_fin1_design .
+  v:prof_fin1_design a mc:DefensiveDesignProfile ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_fin_1 ;
+      mc:profileOf v:action_fin1_design .
+  # No mc:placementAvailability -> design-gap condition in r-fin-1
+
+  # Config-gap maneuver + record + profile (profile HAS a placement, none occupied)
+  v:fn_fin1 a mc:Function .
+  v:locus_fin1 a mc:Locus .
+  v:cell_fin1 a mc:GridCell ;
+      mc:cellFunction v:fn_fin1 ;
+      mc:cellLocus v:locus_fin1 .
+  v:action_fin1_config a mc:DefenderManeuver .
+  v:rec_fin1_config a mc:CoverageRecord ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_fin_1 ;
+      mc:recordForManeuver v:action_fin1_config .
+  v:prof_fin1_config a mc:DefensiveDesignProfile ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_fin_1 ;
+      mc:profileOf v:action_fin1_config ;
+      mc:placementAvailability v:cell_fin1 .   # available placement
+  # action_fin1_config has no atFunction/atLocus -> occupiesCell not derived -> config-gap
+
+  # Projection: reads BOTH design-gap and config-gap records but declares "declares-none"
+  v:proj a mc:NamedProjection ;
+      mc:collapsesStates "declares-none" ;
+      mc:readsRecord v:rec_fin1_design ;
+      mc:readsRecord v:rec_fin1_config .
+  # r-fin-1: declares-none while reading both design-gap and config-gap -> Violation
+}
+
+# =============================================================================
+# V-FIN-2  FIN · projection silently drops a derived fact in scope -> sh:Violation
+# Expected: sh:Violation from r-fin-2 (undeclared narrowing)
+# Conforms: False
+# Design: proj2 reads rec_fin2 which has mc:breakDimension; proj2 has no mc:declaredNarrowing
+#         -> r-fin-2: reads derived coverage fact without declaring narrowing -> Violation
+# =============================================================================
+v:V-FIN-2 {
+  v:run_fin_2 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  v:action_fin2 a mc:DefenderManeuver .
+  v:rec_fin2 a mc:CoverageRecord ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_fin_2 ;
+      mc:recordForManeuver v:action_fin2 ;
+      mc:breakDimension true .   # has a derived coverage fact
+
+  # Projection reads rec_fin2 (which has breakDimension) but declares no narrowing
+  v:proj2 a mc:NamedProjection ;
+      mc:collapsesStates "declares-none" ;
+      mc:readsRecord v:rec_fin2 .
+  # No mc:declaredNarrowing -> r-fin-2 fires Violation
+}
+
+# =============================================================================
+# V-FIN-3  FIN · projection reorders sequenced facts undeclared -> sh:Violation
+# Expected: sh:Violation from r-fin-3 (undeclared reorder)
+# Conforms: False
+# Design: proj3 reads rec_fin3; rec_fin3 rdfs:seeAlso seq_fin3; seq_fin3 has mc:stepIndex
+#         proj3 has no mc:declaredNarrowing -> r-fin-3 fires Violation
+# =============================================================================
+v:V-FIN-3 {
+  v:run_fin_3 a mc:ReconstructionRun ;
+      mc:depthBound 5 ;
+      mc:libraryRevision "lib-test" .
+
+  v:action_fin3 a mc:DefenderManeuver .
+  v:rec_fin3 a mc:CoverageRecord ;
+      mc:hasProvenanceKind mc:Derived ;
+      mc:derivedInRun v:run_fin_3 ;
+      mc:recordForManeuver v:action_fin3 .
+
+  # Sequenced node linked via rdfs:seeAlso (the W5-FLAG stand-in)
+  v:seq_fin3 a mc:ManeuverOccurrence ;
+      mc:stepIndex 1 .
+  v:rec_fin3 rdfs:seeAlso v:seq_fin3 .
+
+  # Projection reads rec_fin3 (which rdfs:seeAlso seq_fin3 with stepIndex) but no declaredNarrowing
+  v:proj3 a mc:NamedProjection ;
+      mc:collapsesStates "declares-none" ;
+      mc:readsRecord v:rec_fin3 .
+  # No mc:declaredNarrowing -> r-fin-3 fires Violation
+}

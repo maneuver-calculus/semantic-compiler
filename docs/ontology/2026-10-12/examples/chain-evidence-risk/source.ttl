@@ -1,0 +1,24 @@
+@prefix mc: <https://maneuvercalculus.org/ontology/core#> .
+@prefix ex: <urn:reconstruction:native:> .
+@prefix w: <https://maneuvercalculus.org/ontology/world/> .
+ex:entity a w:Entity . ex:role a mc:Role .
+ex:variable a mc:StateVariable ; mc:valueOrderKind mc:dominatesOrder ; mc:originDeclaration mc:originNeither ; mc:admitsValue ex:a,ex:b,ex:c .
+ex:a a mc:StateValue . ex:b a mc:StateValue . ex:c a mc:StateValue .
+ex:start a mc:ConditionState ; mc:onEntity ex:entity ; mc:onVariable ex:variable ; mc:atValue ex:a ; mc:orderKey ex:key ; mc:hasProvenanceKind mc:Asserted .
+ex:key a mc:OrderKey ; mc:keyValue 1 ; mc:drawnFromOrdering ex:ordering ; mc:writeSource ex:source ; mc:hasProvenanceKind mc:Asserted .
+ex:initial a mc:ConditionPattern ; mc:patternRole ex:role ; mc:patternVariable ex:variable ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:a .
+ex:middle a mc:ConditionPattern ; mc:patternRole ex:role ; mc:patternVariable ex:variable ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:b .
+ex:goal a mc:ConditionPattern ; mc:patternRole ex:role ; mc:patternVariable ex:variable ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:c .
+ex:ca a mc:Clause ; mc:clausePattern ex:initial ; mc:hasProvenanceKind mc:Asserted .
+ex:cb a mc:Clause ; mc:clausePattern ex:middle ; mc:hasProvenanceKind mc:Asserted .
+ex:cc a mc:Clause ; mc:clausePattern ex:goal ; mc:hasProvenanceKind mc:Asserted .
+ex:begin a mc:ManeuverRecord ; mc:hasPreconditionClause ex:ca ; mc:hasPostconditionClause ex:cb ; mc:hasProvenanceKind mc:Asserted .
+ex:finish a mc:ManeuverRecord ; mc:hasPreconditionClause ex:cb ; mc:hasPostconditionClause ex:cc ; mc:hasProvenanceKind mc:Asserted .
+ex:direct a mc:ManeuverRecord ; mc:hasPreconditionClause ex:ca ; mc:hasPostconditionClause ex:cc ; mc:hasProvenanceKind mc:Asserted .
+ex:library a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:begin,ex:finish,ex:direct .
+ex:frame a mc:Scope ; mc:includesMember ex:variable .
+@prefix e: <https://maneuvercalculus.org/ontology/evidence/> .
+ex:loop a mc:ManeuverRecord ; mc:hasPreconditionClause ex:cb ; mc:hasPostconditionClause ex:cb ; mc:hasProvenanceKind mc:Asserted .
+ex:library mc:includesMember ex:loop .
+ex:highEvidence a e:Item . ex:lowEvidence a e:Item . ex:clearEvidence a e:Item .
+ex:unrelatedEvidence a e:Item . ex:classification a e:Item . ex:observable a e:Observable .

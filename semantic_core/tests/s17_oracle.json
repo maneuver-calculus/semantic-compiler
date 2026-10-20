@@ -1,0 +1,121 @@
+{
+  "source_sha256": "182a453853f9aadd4f8665c315e75f7f6e7a4d6e2c11c0fe6e1ace90faa9d563",
+  "source": "Atlas computeLab",
+  "steps": [
+    {
+      "settings": {
+        "corrected": false,
+        "stale": false,
+        "perspective": "defender",
+        "target": "rich"
+      },
+      "statuses": {
+        "E1": "supported",
+        "E2": "supported",
+        "E3": "provisional",
+        "E4": "supported",
+        "C1": "supported",
+        "C2": "provisional",
+        "C3": "supported",
+        "C4": "unknown",
+        "O1": "provisional",
+        "O2": "unchanged",
+        "O3": "provisional",
+        "O4": "provisional"
+      },
+      "blocked": false
+    },
+    {
+      "settings": {
+        "corrected": true,
+        "stale": false,
+        "perspective": "defender",
+        "target": "rich"
+      },
+      "statuses": {
+        "E1": "supported",
+        "E2": "supported",
+        "E3": "withdrawn",
+        "E4": "supported",
+        "C1": "supported",
+        "C2": "withdrawn",
+        "C3": "supported",
+        "C4": "unknown",
+        "O1": "withdrawn",
+        "O2": "unchanged",
+        "O3": "provisional",
+        "O4": "withdrawn"
+      },
+      "blocked": false
+    },
+    {
+      "settings": {
+        "corrected": true,
+        "stale": true,
+        "perspective": "defender",
+        "target": "rich"
+      },
+      "statuses": {
+        "E1": "supported",
+        "E2": "supported",
+        "E3": "withdrawn",
+        "E4": "stale",
+        "C1": "supported",
+        "C2": "withdrawn",
+        "C3": "stale",
+        "C4": "unknown",
+        "O1": "withdrawn",
+        "O2": "unchanged",
+        "O3": "stale",
+        "O4": "withdrawn"
+      },
+      "blocked": false
+    },
+    {
+      "settings": {
+        "corrected": true,
+        "stale": true,
+        "perspective": "developer",
+        "target": "rich"
+      },
+      "statuses": {
+        "E1": "supported",
+        "E2": "supported",
+        "E3": "unavailable",
+        "E4": "unavailable",
+        "C1": "supported",
+        "C2": "unknown",
+        "C3": "unknown",
+        "C4": "unknown",
+        "O1": "unknown",
+        "O2": "unchanged",
+        "O3": "unknown",
+        "O4": "unknown"
+      },
+      "blocked": false
+    },
+    {
+      "settings": {
+        "corrected": true,
+        "stale": false,
+        "perspective": "defender",
+        "target": "flat"
+      },
+      "statuses": {
+        "E1": "supported",
+        "E2": "supported",
+        "E3": "withdrawn",
+        "E4": "supported",
+        "C1": "supported",
+        "C2": "withdrawn",
+        "C3": "supported",
+        "C4": "unknown",
+        "O1": "withdrawn",
+        "O2": "unchanged",
+        "O3": "provisional",
+        "O4": "withdrawn"
+      },
+      "blocked": true
+    }
+  ]
+}

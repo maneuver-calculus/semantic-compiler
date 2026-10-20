@@ -1,0 +1,47 @@
+# ============================================================================
+# r-c8-5-empty-fan-detection.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation O1-C8-e · clause §11.1.2
+# Derives: <https://maneuvercalculus.org/ontology/reconstruction/fan.status> (<https://maneuvercalculus.org/ontology/reconstruction/Fan> -> {<https://maneuvercalculus.org/ontology/reconstruction/fan.status.empty> | <https://maneuvercalculus.org/ontology/reconstruction/fan.status.populated>}).
+#          mc.ttl:1376; shapes EmptyFanDisciplineShape (which checks coherence
+#          but does not derive the flag — this rule derives it).
+#
+# Operative sentence (byte-verbatim, §11.1.2):
+#   "Where no maneuver sequence in the library is consistent with the evidence,
+#   the fan is empty, and an empty fan MUST be reported as such rather than as a
+#   conclusion. ... An empty fan MUST NOT be resolved by relaxing evidence until
+#   something survives, by widening the bound silently, or by reporting the
+#   nearest inconsistent candidate."
+#
+# WHAT THIS RULE AUTHORS — empty-fan DETECTION: a <https://maneuvercalculus.org/ontology/reconstruction/Fan> with zero
+#   <https://maneuvercalculus.org/ontology/reconstruction/fan.explanation> members derives <https://maneuvercalculus.org/ontology/reconstruction/fan.status> <https://maneuvercalculus.org/ontology/reconstruction/fan.status.empty> ("reported as such
+#   rather than as a conclusion"); a fan with >= 1 member derives <https://maneuvercalculus.org/ontology/reconstruction/fan.status.populated>.
+#   The derived flag is then held coherent with cardinality by
+#   <https://maneuvercalculus.org/ontology/validation/shape.empty_fan_discipline> (fanEmpty iff zero members).
+#
+# DISCIPLINE NOTE (no derivation — SOLVER prohibitions, §11.1.2/§11.4): the three
+# forbidden resolutions — relaxing evidence until something survives, silently
+# widening <https://maneuvercalculus.org/ontology/reconstruction/run.depth_bound>, or reporting the nearest inconsistent candidate — are
+# constraints on the SOLVER, not facts to construct. They are rule-provenance
+# prohibitions (no positive triple); an empty fan is emitted honestly as
+# <https://maneuvercalculus.org/ontology/reconstruction/fan.status.empty> and NOTHING else (no substitute conclusion), which is exactly what
+# this rule does.
+#
+# Provenance: <https://maneuvercalculus.org/ontology/reconstruction/fan.status> is a derived edge; the fan node carries PF-1 via
+# <https://maneuvercalculus.org/ontology/validation/shape.explanation_fan_provenance>. Emitted to the SEPARATE derived graph. §2.3.
+# ============================================================================
+CONSTRUCT {
+  ?fan <https://maneuvercalculus.org/ontology/reconstruction/fan.status> ?st .
+}
+WHERE {
+  ?fan a <https://maneuvercalculus.org/ontology/reconstruction/Fan> .
+  {
+    FILTER NOT EXISTS { ?fan <https://maneuvercalculus.org/ontology/reconstruction/fan.explanation> ?any . }
+    BIND( <https://maneuvercalculus.org/ontology/reconstruction/fan.status.empty> AS ?st )
+  }
+  UNION
+  {
+    ?fan <https://maneuvercalculus.org/ontology/reconstruction/fan.explanation> ?member .
+    BIND( <https://maneuvercalculus.org/ontology/reconstruction/fan.status.populated> AS ?st )
+  }
+}

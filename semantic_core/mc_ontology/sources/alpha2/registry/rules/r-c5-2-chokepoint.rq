@@ -1,0 +1,47 @@
+# ============================================================================
+# r-c5-2-chokepoint.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation: C5 §15.4 chokepoint label — V-C5-1 expects the surviving
+#             chokepoint use on gA (invariant-core, mechanism-position grounding).
+# Derives: <https://maneuvercalculus.org/ontology/evidence/grounding.is_chokepoint> (<https://maneuvercalculus.org/ontology/evidence/Grounding> -> xsd:boolean true), the
+#          derived §15.4 label. mc.ttl:1668 (<https://maneuvercalculus.org/ontology/provenance/relation_kind> <https://maneuvercalculus.org/ontology/provenance/kind.derived>;
+#          "A DERIVED boolean marker ... on a <https://maneuvercalculus.org/ontology/evidence/Grounding> whose
+#          <https://maneuvercalculus.org/ontology/evidence/grounding.component_position> is <https://maneuvercalculus.org/ontology/maneuver/core.component_position.invariant_mechanism> (m*). Scope ruled
+#          F-C5-3 (a) m*-only").
+#
+# Operative sentence (byte-verbatim, §15.4):
+#   "“Chokepoint” survives in exactly one place: as a derived label on
+#   invariant-core grounding, naming the part of the mechanism that cannot change
+#   without changing the goal. It MUST NOT be used as a name for the
+#   evasion-resistance axis, which is robustness (§7)."
+#
+# WHAT THIS RULE AUTHORS — the label fires on exactly the one surviving use:
+#   invariant-CORE grounding (<https://maneuvercalculus.org/ontology/evidence/grounding.role> <https://maneuvercalculus.org/ontology/evidence/observable.role.spanning>, i.e. grounded in a
+#   core component — r-c5-1) AT the invariant-MECHANISM position (<https://maneuvercalculus.org/ontology/evidence/grounding.component_position>
+#   <https://maneuvercalculus.org/ontology/maneuver/core.component_position.invariant_mechanism> = m*). F-C5-3 (a), provisional ballot "PROVISIONAL
+#   RULING: (a) — m*-only" (docs/RULINGS.md / decision-log): a P*- or Q*-keyed
+#   grounding carries NO chokepoint label. <https://maneuvercalculus.org/ontology/validation/shape.chokepoint_m_star_only> enforces
+#   the m*-position guard on the derived label; this rule respects it by
+#   construction (never emits the label off invariantMechanism). The §15.4 MUST
+#   NOT (chokepoint not a name for the evasion-resistance axis) is honored
+#   structurally — no C5 axis is named "chokepoint" (that axis is robustness, §7).
+#
+# IDIOM LIMIT (flagged): <https://maneuvercalculus.org/ontology/evidence/grounding.is_chokepoint> is an xsd:boolean DatatypeProperty
+#   (literal object), which the deposit's CURIE-pair vector idiom cannot express
+#   (build/vectors/expected-semantics.md V-C5-1) — the label is stated in prose
+#   there and verified by fixture here, not machine-checked in expected.json.
+#
+# Provenance: <https://maneuvercalculus.org/ontology/evidence/grounding.is_chokepoint> is a derived EDGE (boolean-valued) on a
+# <https://maneuvercalculus.org/ontology/provenance/relation_kind> <https://maneuvercalculus.org/ontology/provenance/kind.derived> predicate; provenance is carried by residing in
+# the SEPARATE derived output graph. §2.3: derived, never written into mc.ttl.
+# ============================================================================
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?g <https://maneuvercalculus.org/ontology/evidence/grounding.is_chokepoint> true .
+}
+WHERE {
+  ?g a <https://maneuvercalculus.org/ontology/evidence/Grounding> ;
+     <https://maneuvercalculus.org/ontology/evidence/grounding.role>     <https://maneuvercalculus.org/ontology/evidence/observable.role.spanning> ;         # invariant-core grounding (r-c5-1)
+     <https://maneuvercalculus.org/ontology/evidence/grounding.component_position> <https://maneuvercalculus.org/ontology/maneuver/core.component_position.invariant_mechanism> . # m*-only (F-C5-3 (a), §15.4)
+}

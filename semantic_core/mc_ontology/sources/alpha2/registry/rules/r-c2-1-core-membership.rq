@@ -1,0 +1,108 @@
+# ============================================================================
+# r-c2-1-core-membership.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation O1-C2-a · clauses §4.4.5.1, §2.3
+# Derives: <https://maneuvercalculus.org/ontology/maneuver/record.aligns_to_core> (<https://maneuvercalculus.org/ontology/maneuver/Record> -> <https://maneuvercalculus.org/ontology/maneuver/Core>), membership
+#          by test. mc.ttl:182 (<https://maneuvercalculus.org/ontology/provenance/relation_kind> <https://maneuvercalculus.org/ontology/provenance/kind.derived>, "Rule stratum
+#          (O-1)"; "membership is ... by test"). §2.3: derived, never asserted.
+#
+# Operative sentence (byte-verbatim, §4.4.5.1):
+#   "A record aligns to a core exactly when the record’s required elements
+#   satisfy the core — its state requirements satisfy P* under §3.3, its required
+#   primitives include m*, and its yielded patterns establish Q*. Membership is
+#   therefore a predicate any record can be put through ... Membership MUST NOT be
+#   an enumerated list, and a core MUST NOT be defined as the set of records that
+#   happen to have been collected."
+#
+# WHAT THIS RULE AUTHORS — membership as a TEST over the three conjuncts (a
+#   predicate, not a roster), universally quantified via NOT-EXISTS-of-a-
+#   counterexample:
+#     (1) STATE  — every core P* pattern (<https://maneuvercalculus.org/ontology/maneuver/core.requires_state>) is satisfied by
+#         some precondition pattern of the record (<https://maneuvercalculus.org/ontology/maneuver/record.precondition_clause> ->
+#         <https://maneuvercalculus.org/ontology/state/clause.pattern>). F7 (ps-1.1.0-c4.md:220): <https://maneuvercalculus.org/ontology/state/condition.satisfies> is typed
+#         ConditionState -> ConditionPattern (mc.ttl:2488/2490) and the two classes
+#         are owl:disjointWith (mc.ttl:4634), so a pattern->pattern satisfies read is
+#         impossible — §3.3's operator test is therefore RE-APPLIED DIRECTLY over the
+#         two patterns' values, exactly as r-c4-1-establishes.rq does: share a
+#         StateVariable, and the record pattern's value satisfies SOME member of P*'s
+#         requiredValue set (DSP-6 some-member) under P*'s patternOperator
+#         (opEquals / opDominates / opSubsumes).
+#     (2) PRIMITIVE — every core m* (<https://maneuvercalculus.org/ontology/maneuver/core.composes>) is among the record's
+#         primitives (<https://maneuvercalculus.org/ontology/maneuver/record.composes_primitive>): "its required primitives include m*".
+#     (3) EFFECT — every core Q* pattern (<https://maneuvercalculus.org/ontology/maneuver/core.requires_effect>) is established by
+#         some postcondition pattern of the record (<https://maneuvercalculus.org/ontology/maneuver/record.postcondition_clause> ->
+#         <https://maneuvercalculus.org/ontology/state/clause.pattern>, <https://maneuvercalculus.org/ontology/state/pattern.establishes> — a deferred C4 derivation read as input).
+#   The trivial core <∅,∅,∅> is excluded (a record MUST NOT be reported as belonging
+#   to it — <https://maneuvercalculus.org/ontology/validation/shape.named_invariant_core>): the core must carry >=1 requirement.
+#
+# LAYERING: the STATE limb does NOT read a materialised <https://maneuvercalculus.org/ontology/state/condition.satisfies> edge (F7:
+#   impossible pattern->pattern — the RC-01 defect and the X-001 disjointness
+#   conflict the deposit's line-67 `?ppre <https://maneuvercalculus.org/ontology/state/condition.satisfies> ?pstar` read triggered). It
+#   re-applies §3.3's operator branch over the C3 value orders (<https://maneuvercalculus.org/ontology/state/order.dominates>+ /
+#   <https://maneuvercalculus.org/ontology/state/order.subsumes>+) directly and self-contained — no C3 rule output is consumed by
+#   this limb. The EFFECT limb DOES read <https://maneuvercalculus.org/ontology/state/pattern.establishes>, a properly-typed C4 derived
+#   edge (ConditionPattern -> ConditionPattern, mc.ttl:1217) that carries no domain
+#   violation and is UNCHANGED; the deferred C4 establishes rule (r-c4-1) feeds it as
+#   before. NOTE on hand-fixtures: a P* pattern carrying no patternVariable/
+#   patternOperator (a componentless stub, e.g. the pre-repair C2-003 fixture) is not
+#   a well-formed §3.2 requirement and is skipped by the STATE test — never matched
+#   through an <https://maneuvercalculus.org/ontology/state/condition.satisfies> edge again.
+#
+# §2.3 discipline: <https://maneuvercalculus.org/ontology/maneuver/record.aligns_to_core> is DERIVED and MUST NOT be asserted; this rule
+# emits it to the SEPARATE derived output graph, never into mc.ttl. Membership is
+# a predicate any record is put through (including records authored later) — not
+# an enumerated roster.
+# ============================================================================
+CONSTRUCT {
+  ?r <https://maneuvercalculus.org/ontology/maneuver/record.aligns_to_core> ?c .
+}
+WHERE {
+  ?r a <https://maneuvercalculus.org/ontology/maneuver/Record> .
+  ?c a <https://maneuvercalculus.org/ontology/maneuver/Core> .
+
+  # the core is non-trivial (excludes the <∅,∅,∅> core, §4.4.5.3 / shape)
+  FILTER EXISTS {
+    { ?c <https://maneuvercalculus.org/ontology/maneuver/core.requires_state> ?anyP } UNION
+    { ?c <https://maneuvercalculus.org/ontology/maneuver/core.composes> ?anyM } UNION
+    { ?c <https://maneuvercalculus.org/ontology/maneuver/core.requires_effect> ?anyQ }
+  }
+
+  # (1) STATE: no well-formed core P* pattern is left unsatisfied by the record's
+  #     requirements. F7: §3.3's operator test is re-applied directly over the two
+  #     patterns (NO pattern->pattern <https://maneuvercalculus.org/ontology/state/condition.satisfies> read — RC-01), mirroring r-c4-1:
+  #     share a StateVariable; the record pattern's value satisfies SOME member of
+  #     P*'s requiredValue set (DSP-6) under P*'s patternOperator.
+  FILTER NOT EXISTS {
+    ?c <https://maneuvercalculus.org/ontology/maneuver/core.requires_state> ?pstar .
+    ?pstar <https://maneuvercalculus.org/ontology/state/pattern.variable> ?pvar ;
+           <https://maneuvercalculus.org/ontology/state/pattern.operator> ?pop .
+    FILTER NOT EXISTS {
+      ?r   <https://maneuvercalculus.org/ontology/maneuver/record.precondition_clause> ?clP .
+      ?clP <https://maneuvercalculus.org/ontology/state/clause.pattern> ?ppre .
+      ?ppre <https://maneuvercalculus.org/ontology/state/pattern.variable> ?pvar ;          # share a StateVariable (§3.3 / §4.4.5.1)
+            <https://maneuvercalculus.org/ontology/state/pattern.required_value>   ?preVal .
+      ?pstar <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?pReqVal .          # some member of P*'s required set (DSP-6)
+      FILTER(
+           ( ?pop = <https://maneuvercalculus.org/ontology/state/operator.equals>    &&   ?preVal = ?pReqVal )
+        || ( ?pop = <https://maneuvercalculus.org/ontology/state/operator.dominates> && ( ?preVal = ?pReqVal || EXISTS { ?preVal <https://maneuvercalculus.org/ontology/state/order.dominates>+ ?pReqVal } ) )
+        || ( ?pop = <https://maneuvercalculus.org/ontology/state/operator.subsumes>  && ( ?preVal = ?pReqVal || EXISTS { ?preVal <https://maneuvercalculus.org/ontology/state/order.subsumes>+  ?pReqVal } ) )
+      )
+    }
+  }
+
+  # (2) PRIMITIVE: no core m* is missing from the record's primitives
+  FILTER NOT EXISTS {
+    ?c <https://maneuvercalculus.org/ontology/maneuver/core.composes> ?mstar .
+    FILTER NOT EXISTS { ?r <https://maneuvercalculus.org/ontology/maneuver/record.composes_primitive> ?mstar . }
+  }
+
+  # (3) EFFECT: no core Q* pattern is left unestablished by the record's yields
+  FILTER NOT EXISTS {
+    ?c <https://maneuvercalculus.org/ontology/maneuver/core.requires_effect> ?qstar .
+    FILTER NOT EXISTS {
+      ?r  <https://maneuvercalculus.org/ontology/maneuver/record.postcondition_clause> ?clQ .
+      ?clQ <https://maneuvercalculus.org/ontology/state/clause.pattern> ?qpost .
+      ?qpost <https://maneuvercalculus.org/ontology/state/pattern.establishes> ?qstar .        # C4 establishment (read as input, §S3)
+    }
+  }
+}

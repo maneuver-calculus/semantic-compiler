@@ -1,0 +1,62 @@
+# ============================================================================
+# r-fin-2-projection-no-silent-drop.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation O1-FIN-b · clause §12.1
+# Emits: sh:ValidationResult (sh:Info ADVISORY — RC-14, row 43) — the no-silent-drop
+#        limb the anchor-only <https://maneuvercalculus.org/ontology/validation/shape.projection_no_silent_drop> (shapes:1157) defers:
+#        "whether a projection dropped a derived fact within its declared scope
+#        without declaring it is a semantic predicate ... not SHACL-core-decidable;
+#        it lands at rule stratum (O-1)." Because the presented output is NOT modeled
+#        as RDF, this rule cannot CONFIRM an omission; it emits an ADVISORY (sh:Info),
+#        never a sh:Violation, until rendered output is modeled (decision-log
+#        2026-08-14 rc14-proxy (a): "r-fin-2 and r-fin-3 downgrade to sh:Info
+#        advisory ... until a rendered-output model exists").
+#
+# Operative sentence (byte-verbatim, §12.1):
+#   "A projection MUST NOT silently drop derived facts within its declared scope
+#   either. A view may narrow — that is what makes it a view — but the narrowing
+#   MUST be declared, so a reader can tell what was left out from what was never
+#   there."
+#
+# WHAT THIS RULE AUTHORS — the undeclared-narrowing detection: a <https://maneuvercalculus.org/ontology/projection/NamedProjection>
+#   that <https://maneuvercalculus.org/ontology/projection/named.reads_record> a record carrying a DERIVED coverage fact within its scope
+#   (<https://maneuvercalculus.org/ontology/coverage/record.break> or <https://maneuvercalculus.org/ontology/coverage/record.grounding> — derived per §2.3) while carrying
+#   NO <https://maneuvercalculus.org/ontology/projection/named.declared_narrowing> declaration is a CANDIDATE silent-drop over derived
+#   facts. Flagged ADVISORY (sh:Info) against the §12.1 MUST ("the narrowing MUST be
+#   declared"): the MUST is NOT decided here — presentation output is unmodeled, so
+#   an actual omission cannot be confirmed (RC-14); the reader gets a candidate to
+#   resolve by declaring the narrowing or modeling the output.
+#
+# HONEST SCOPE (flagged, presentation altitude): the FULL check compares the
+# projection's PRESENTED facts against the derived facts in scope — the presented
+# output is not modeled as RDF (presentation altitude). This rule authors the
+# EXPRESSIBLE proxy — a projection reading derived facts with an absent narrowing
+# declaration — which is the "tell what was left out from what was never there"
+# obligation at the declaration layer. <https://maneuvercalculus.org/ontology/projection/named.collapses_states> is separately mandated
+# present (CollapseDeclaredShape); <https://maneuvercalculus.org/ontology/projection/named.declared_narrowing> (§12.1) is the general
+# omission slot this rule reads.
+#
+# Idiom: check-rule emitting sh:ValidationResult (SHACL vocab, no mc: mint);
+# SEPARATE report graph. §2.3.
+# ============================================================================
+PREFIX sh:  <http://www.w3.org/ns/shacl#>
+
+CONSTRUCT {
+  _:r a sh:ValidationResult ;
+      sh:focusNode      ?p ;
+      sh:resultSeverity sh:Info ;
+      sh:sourceShape    <https://maneuvercalculus.org/ontology/validation/shape.projection_no_silent_drop> ;
+      sh:resultPath     <https://maneuvercalculus.org/ontology/projection/named.declared_narrowing> ;
+      sh:value          ?rec ;
+      sh:resultMessage  "§12.1 (ADVISORY, sh:Info — RC-14): candidate silent-drop. This projection reads a record carrying a derived coverage fact within its scope and declares no narrowing (<https://maneuvercalculus.org/ontology/projection/named.declared_narrowing> absent), but the presented output is not modeled, so an actual omission is not confirmed here. Declare the narrowing, or model the projection output for a decidable check. Advisory until rendered output is modeled." .
+}
+WHERE {
+  ?p a <https://maneuvercalculus.org/ontology/projection/NamedProjection> ;
+     <https://maneuvercalculus.org/ontology/projection/named.reads_record> ?rec .
+  # the record carries a DERIVED coverage fact within the projection's scope
+  { ?rec <https://maneuvercalculus.org/ontology/coverage/record.break> ?bd . }
+  UNION
+  { ?rec <https://maneuvercalculus.org/ontology/coverage/record.grounding> ?gd . }
+  # ... and the projection declares no narrowing
+  FILTER NOT EXISTS { ?p <https://maneuvercalculus.org/ontology/projection/named.declared_narrowing> ?dn . }
+}

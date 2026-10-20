@@ -1,0 +1,8 @@
+{
+  "lost_continuations": [
+    "urn:alpha-independent:target"
+  ],
+  "required_patterns": [
+    "urn:alpha-independent:yielded"
+  ]
+}

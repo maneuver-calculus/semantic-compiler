@@ -1,0 +1,10 @@
+test_profile_direct_denies_without_removing_broad_denies (mc_practitioner.tests.test_interface.SemanticBoundaryTests.test_profile_direct_denies_without_removing_broad_denies) ... ok
+test_continuation_does_not_reuse_previous_compiler_identity (test_ontology_versions.OntologyVersionTests.test_continuation_does_not_reuse_previous_compiler_identity) ... ok
+test_previous_ontology_snapshot_replays_after_new_context (test_ontology_versions.OntologyVersionTests.test_previous_ontology_snapshot_replays_after_new_context) ... ok
+test_versioned_v020_input_replays_after_current_compilation (test_ontology_versions.OntologyVersionTests.test_versioned_v020_input_replays_after_current_compilation) ... ok
+test_versioned_v030_input_replays_after_current_compilation (test_ontology_versions.OntologyVersionTests.test_versioned_v030_input_replays_after_current_compilation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 110.220s
+
+OK

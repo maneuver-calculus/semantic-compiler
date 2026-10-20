@@ -1,0 +1,142 @@
+{
+  "_comment": "M1-M6 expected outcomes for the mc-core 0.4.20.1 acceptance suite (task W5-m16-expected-semantics). Idiom is the frozen deposit's: per vector, 'conforms'=expected SHACL verdict (bool), 'derived'={mc-predicate-localname: [[s,o],...]} facts that MUST be present after the owl-rl/shacl-af/owl-rl stack, 'absent'=facts that MUST NOT be present. Prefixes: v: = https://maneuvercalculus.org/conformance#, mc: = https://maneuvercalculus.org/ontology/core#. Schema cited to deposit/0.2.1/conformance/run_conformance.py:26-29,72,83-95 and deposit/0.2.1/conformance/expected.json. Human companion with byte-verbatim clause grounding: build/vectors/expected-semantics.md.",
+  "_schema": "Contract keys per vector: conforms|derived|absent (deposit idiom). Object of a derived/absent pair is always an IRI (v:/mc:); literal-valued facts (mc:plausibilityScore, mc:collapsesStates, mc:diagnosticValue true) are NOT expressible and are stated in the .md only. '_meta' per vector {clauses,rules,gap,pending_derived,pending_absent,ablation_of} is annotation and is NOT read by the runner (it only reads conforms/derived/absent). Top-level keys beginning '_' are skipped by run_conformance.py:72; '_END' is the append sentinel, not a vector.",
+  "_amendment_0_4_20_2": "Phase 4B-i (agent opus-modeler, cluster legacy-vectors-0.4.20.2): the legacy 20-vector acceptance suite is brought up to the ruled 0.4.20.2 semantics (this key is skipped by run_conformance.py:175). Amendments, each citing its ruling: V-C8-1 + V-C8-6 fixtures add mc:validationStatus mc:validated on the observing face (RC-10 validation gate, pkg-0.8 row 41, mc.ttl:1161); V-C8-3 checks the SHA-256 ForcedFact IRI r-c8-2 now mints (RC-12 + RC-13, rows 45 + 47) instead of a fixture-asserted v:ff1; V-C7-1 fixture restructured to the RC-07 posture join path (row 44 (b)) so r-c7-1 fires the ProfileBoundsRecordShape violation; V-C7-2 adds mc:includesMember and promotes occupiesCell/coverageGapCell to LIVE checks (RC-06); V-FIN-2 + V-FIN-3 conforms left UNSET because r-fin-2 / r-fin-3 were downgraded to sh:Info advisory (RC-14, row 43). run_conformance.py wires r-c2-4-canonical-maneuver.rq into DERIVATION_ORDER between r-c2-3 and r-c8-2. Per-vector detail: build/vectors/expected-semantics.md '0.4.20.2 amendment' notes; all rulings in logs/decision-log.md 2026-08-14.",
+  "V-C2-1": {
+    "conforms": true,
+    "derived": { "alignsToCore": [["v:M3", "v:coreK"], ["v:M6", "v:coreK"]] },
+    "absent": { "alignsToCore": [["v:M3", "v:coreTriv"]], "denotesSameManeuverAs": [["v:M3", "v:M6"]] },
+    "_meta": { "clauses": ["4.4.1", "4.4.2", "4.4.5.3"], "rules": ["r-c2-1-core-membership.rq"], "gap": null }
+  },
+  "V-C2-2": {
+    "conforms": true,
+    "_meta": {
+      "clauses": ["4.4.2", "13.1"],
+      "rules": [],
+      "gap": "canonicalization (mc:denotesSameManeuverAs / mc:canonicalManeuver) is DEFERRED O-2 (build/rules/INDEX.md, C2 canonical-key, 'record-identity, deferred'); no authored rule collapses incidental-only duplicates this wave.",
+      "pending_derived": { "denotesSameManeuverAs": [["v:recH1", "v:recH2"]] }
+    }
+  },
+  "V-C3-1": {
+    "conforms": true,
+    "_meta": {
+      "clauses": ["4.2", "3.4", "3.3"],
+      "rules": [],
+      "gap": "state-threading availability (mc:isAvailableIn via mc:satisfies) is DEFERRED (build/rules/INDEX.md, C3 satisfaction rule); no authored rule computes availability this wave. pending_absent is vacuous until that rule lands (its positive control is the co-pending derived fact).",
+      "pending_derived": { "isAvailableIn": [["v:M3", "v:s1"]] },
+      "pending_absent": { "isAvailableIn": [["v:M3", "v:s0"]] }
+    }
+  },
+  "V-C4-1": {
+    "conforms": true,
+    "_meta": {
+      "clauses": ["6.2", "6.1"],
+      "rules": [],
+      "gap": "mc:canUnlock and mc:establishes are DEFERRED (build/rules/INDEX.md; mc.ttl:388 F-C4-4(b): rule-stratum, NOT owl:propertyChainAxiom, so not OWL-RL derivable). No authored rule produces the edge this wave.",
+      "pending_derived": { "canUnlock": [["v:M3", "v:M4"]] }
+    }
+  },
+  "V-C4-2": {
+    "conforms": true,
+    "ablation_of": "V-C4-1",
+    "_meta": {
+      "clauses": ["6.2"],
+      "rules": [],
+      "gap": "DEFERRED as V-C4-1; pending_absent (edge vanishes) is vacuous until the C4 canUnlock rule lands, positive control is V-C4-1 (also pending).",
+      "pending_absent": { "canUnlock": [["v:M3flip", "v:M4"]] }
+    }
+  },
+  "V-C5-1": {
+    "conforms": true,
+    "_meta": {
+      "clauses": ["7.2.1", "15.4"],
+      "rules": [],
+      "gap": "mc:groundingRole (spanning/discriminating) and mc:isChokepointGrounding are DEFERRED (build/rules/INDEX.md, C5). C5 groundingRole is the INPUT read by authored r-c8-1 (spanning reach) and r-c8-4; V-C8-1/2/6 supply it as fixture input pending this rule.",
+      "pending_derived": { "groundingRole": [["v:gA", "mc:spanning"], ["v:gB", "mc:discriminating"]] },
+      "pending_absent": { "groundingRole": [["v:gU", "mc:spanning"], ["v:gU", "mc:discriminating"]] }
+    }
+  },
+  "V-C6-1": {
+    "conforms": true,
+    "derived": { "faceHealth": [["v:hf_edr", "mc:live"], ["v:hf_corr", "mc:live"], ["v:hf_net", "mc:live"]] },
+    "absent": { "faceHealth": [["v:hf_edr", "mc:blind"], ["v:hf_corr", "mc:blind"]] },
+    "_meta": { "clauses": ["8.2"], "rules": ["r-c6-1-health-ladder.rq"], "gap": null, "note": "positive control for the cascade: proves the ladder can emit mc:live, so V-C6-2's blind is a real detection." }
+  },
+  "V-C6-2": {
+    "conforms": true,
+    "ablation_of": "V-C6-1",
+    "derived": { "faceHealth": [["v:hf_edr", "mc:blind"], ["v:hf_corr", "mc:blind"], ["v:hf_net", "mc:live"]] },
+    "absent": { "faceHealth": [["v:hf_net", "mc:blind"]] },
+    "_meta": { "clauses": ["8.2", "8.3", "8.2.1"], "rules": ["r-c6-1-health-ladder.rq"], "gap": null, "note": "kill C1 -> v:ssf_edr mc:sourceAvailability mc:sourceDown (the SourceStatusFact read). Cascade narration commits f_net only to 'survives' (=not-blind, the ABSENT); the derived mc:live for hf_net is the vector's enrichment-margin setting per the §8.2 live row." }
+  },
+  "V-C7-1": {
+    "conforms": false,
+    "_meta": { "clauses": ["10.5.2"], "rules": ["r-c7-1-profile-bounds-record.rq"], "gap": null, "note": "r-c7-1 emits sh:Violation (record exceeds profile); conforms False. Companion admitted-cell case is Conforms True (the positive control is the violation firing)." }
+  },
+  "V-C7-2": {
+    "derived": { "occupiesCell": [["v:action1", "v:cellDeployed"]], "coverageGapCell": [["v:env", "v:cellGap"]] },
+    "absent": { "coverageGapCell": [["v:env", "v:cellDeployed"]] },
+    "_meta": {
+      "clauses": ["10.5.3", "9.4", "9.2", "9.3"],
+      "rules": ["r-fin-4-states-separable.rq", "r-c7-2-occupies-cell.rq", "r-c7-3-coverage-gap-cell.rq"],
+      "gap": "IDIOM LIMIT: r-fin-4 emits sh:Info (states separable); the deposit boolean 'conforms' cannot represent Info severity -- conforms left unset, verify against harness. 0.4.20.2 AMENDMENT (RC-06 scope-relative gap, r-c7-3, decision-log 2026-08-14 repair scope): mc:occupiesCell (r-c7-2) and scope-relative mc:coverageGapCell (r-c7-3, joined to the scope via mc:includesMember) are now LIVE (promoted from pending). env enumerates action1 (mc:includesMember), so the occupied cellDeployed is NOT a gap (absent control) while cellGap IS (derived control). The mc:coverage covered/notCovered verdict is itself a section 10.1.2 named projection (FIN) and stays out of scope."
+    }
+  },
+  "V-C8-1": {
+    "conforms": true,
+    "derived": { "eliminates": [["v:hf_absA", "v:explM3"], ["v:hf_absA", "v:explM6"]] },
+    "absent": { "eliminates": [["v:hf_absA", "v:explOther"]] },
+    "_meta": { "clauses": ["11.3", "7.2.1", "8.8"], "rules": ["r-c8-1-elimination.rq"], "gap": null, "note": "SPANNING limb only; the discriminating route (Face B eliminates M3, M6 stands) reads deferred C2 element-tier and is not authored (r-c8-1 HONEST SCOPE). v:gA groundingRole/spanning is a fixture input pending the C5 rule (V-C5-1)." }
+  },
+  "V-C8-2": {
+    "conforms": true,
+    "ablation_of": "V-C8-1",
+    "absent": { "eliminates": [["v:hf_absA", "v:explM3"], ["v:hf_absA", "v:explM6"]] },
+    "_meta": { "clauses": ["11.3", "8.8"], "rules": ["r-c8-1-elimination.rq"], "gap": null, "note": "observability gate: v:hfA faceHealth flips to mc:blind; r-c8-1 FILTER(live||uncertain) fails. Positive control is V-C8-1 (healthy -> both edges derived)." }
+  },
+  "V-C8-3": {
+    "conforms": true,
+    "derived": { "forcedFact": [["v:fan", "v:fan-forced-635641a37c2308c5b82804bb1a73bcb3bf3e1c6b42aeccf4d406536c224a7a6f"]] },
+    "absent": { "forcedFact": [["v:fan", "v:fan-forced-19f84be3965ea9dd470e6937c0812ae7316eb8129ea36ea652f3ec45224df620"]] },
+    "_meta": { "clauses": ["11.3", "11.4"], "rules": ["r-c8-2-forced-fact-intersection.rq", "r-c2-4-canonical-maneuver.rq"], "gap": null, "note": "0.4.20.2 AMENDMENT (RC-12 + RC-13, rows 45+47, decision-log 2026-08-14): r-c8-2 mints the ForcedFact IRI = IRI(CONCAT(STR(fan),'-forced-',SHA256(CONCAT(STR(fan),'|',STR(r))))), r = canonical (rec_shared is self-canonical via r-c2-4). derived = the actual minted IRI for the shared record (SHA-256 of 'fan|rec_shared'); absent = the IRI that WOULD be minted for the non-shared ffNotShared (SHA-256 of 'fan|ffNotShared'), which r-c8-2 does NOT mint (ffNotShared is not posited by every survivor). Closes the 2026-08-13 contract-precision item (previously passed via a fixture-asserted v:ff1 edge)." }
+  },
+  "V-C8-4": {
+    "conforms": true,
+    "absent": { "eliminates": [["v:hf_absA", "v:explLow"]] },
+    "_meta": {
+      "clauses": ["11.2", "11.4"],
+      "rules": ["r-c8-3-plausibility-rollup.rq"],
+      "gap": "IDIOM LIMIT: mc:plausibilityScore is a DatatypeProperty (literal object); the CURIE-pair idiom cannot express it. The ordering is stated in the .md and not machine-checked. The absent-eliminates test (plausibility never prunes) IS machine-checkable; positive control is V-C8-1."
+    }
+  },
+  "V-C8-5": {
+    "conforms": true,
+    "derived": { "fanStatus": [["v:fanE", "mc:fanEmpty"]] },
+    "absent": { "fanStatus": [["v:fanE", "mc:fanPopulated"]], "forcedFact": [["v:fanE", "v:nearestCandidate"]] },
+    "_meta": { "clauses": ["11.1.2", "11.4"], "rules": ["r-c8-5-empty-fan-detection.rq"], "gap": null, "note": "positive control for the absent fanPopulated is r-c8-5's populated branch." }
+  },
+  "V-C8-6": {
+    "conforms": true,
+    "derived": { "eliminatesIfAbsent": [["v:diagObs", "v:explToElim"]] },
+    "absent": { "eliminatesIfAbsent": [["v:diagObsNull", "v:explTop"]] },
+    "_meta": { "clauses": ["11.2.2"], "rules": ["r-c8-4-diagnostic-counterfactual.rq"], "gap": "IDIOM LIMIT: the rule also sets mc:diagnosticValue true (literal object), not expressible as a CURIE pair; stated in the .md. The eliminatesIfAbsent edges ARE machine-checkable." }
+  },
+  "V-C8-7": {
+    "_meta": {
+      "clauses": ["11.3", "4.3.3"],
+      "rules": ["r-c8-6-completeness-claim-should.rq"],
+      "gap": "IDIOM LIMIT: r-c8-6 emits sh:Info (SHOULD-NOT-rely); the deposit boolean 'conforms' cannot represent Info severity -- conforms left unset, verify against harness. This is a SHOULD limb, not a MUST verdict."
+    }
+  },
+  "V-FIN-1": {
+    "conforms": false,
+    "_meta": { "clauses": ["10.5.3", "12.1"], "rules": ["r-fin-1-collapse-semantic-match.rq"], "gap": null, "note": "r-fin-1 emits sh:Violation (declares-none over separable design/config gap states). Positive control: declared-collapse companion -> Conforms True." }
+  },
+  "V-FIN-2": {
+    "_meta": { "clauses": ["12.1"], "rules": ["r-fin-2-projection-no-silent-drop.rq"], "gap": "IDIOM LIMIT + 0.4.20.2 AMENDMENT (RC-14, row 43 / rc14-proxy (a), decision-log 2026-08-14): r-fin-2 was DOWNGRADED from sh:Violation to sh:Info advisory ('candidate silent-drop -- presentation not modeled') until a rendered-output model exists. The deposit boolean 'conforms' cannot represent Info severity, so conforms is left UNSET (the V-C8-7 / V-C7-2 sh:Info idiom); the advisory emission is verified against the harness (CHECK-VR sev=Info src=ProjectionNoSilentDropShape focus=proj2), not as a boolean. WAS conforms:false at 0.4.20.1 when r-fin-2 emitted sh:Violation.", "prior_conforms": false }
+  },
+  "V-FIN-3": {
+    "_meta": { "clauses": ["12.1"], "rules": ["r-fin-3-projection-order-declared.rq"], "gap": "IDIOM LIMIT + 0.4.20.2 AMENDMENT (RC-14, row 43 / rc14-proxy (a), decision-log 2026-08-14): r-fin-3 was DOWNGRADED from sh:Violation to sh:Info advisory ('candidate silent-reorder -- presentation not modeled') until a rendered-output model exists. The deposit boolean 'conforms' cannot represent Info severity, so conforms is left UNSET (the V-C8-7 / V-C7-2 sh:Info idiom); the advisory emission is verified against the harness (CHECK-VR sev=Info src=ProjectionOrderDeclaredShape focus=proj3), not as a boolean. WAS conforms:false at 0.4.20.1 when r-fin-3 emitted sh:Violation.", "prior_conforms": false }
+  },
+  "_END": {}
+}

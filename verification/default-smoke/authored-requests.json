@@ -1,0 +1,7 @@
+[
+  {
+    "operation": "required_yields",
+    "record": "urn:alpha-independent:source",
+    "library_scope": "urn:alpha-independent:scope"
+  }
+]

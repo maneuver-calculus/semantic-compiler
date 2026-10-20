@@ -1,0 +1,697 @@
+@prefix mcctx: <https://maneuvercalculus.org/ontology/context/> .
+@prefix mcd: <https://maneuvercalculus.org/ontology/defense/> .
+@prefix mcdet: <https://maneuvercalculus.org/ontology/detection/> .
+@prefix mce: <https://maneuvercalculus.org/ontology/evidence/> .
+@prefix mceval: <https://maneuvercalculus.org/ontology/evaluation/> .
+@prefix mcext: <https://maneuvercalculus.org/ontology/extension/> .
+@prefix mcmeta: <https://maneuvercalculus.org/ontology/meta/> .
+@prefix mcworld: <https://maneuvercalculus.org/ontology/world/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mcext:capability.ScenarioContract a owl:Class ;
+    rdfs:label "Scenario contract" ;
+    rdfs:comment "CapabilityContract describing an exact scenario implementation/revision, the behavior it exercises, applicability, evidence obligations, substitutions/omissions and restoration requirements." ;
+    rdfs:subClassOf mcext:capability.CapabilityContract ;
+    mcmeta:classification "declaration:class",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000579" ;
+    mcmeta:qualified_name "mc.extension.capability.ScenarioContract" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:contract.behavior a owl:ObjectProperty ;
+    rdfs:label "contract behavior" ;
+    rdfs:comment "ManeuverRecord or behavior object addressed by the contract." ;
+    rdfs:domain mcext:capability.CapabilityContract ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000592" ;
+    mcmeta:qualified_name "mc.extension.contract.behavior" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:contract.context a owl:ObjectProperty ;
+    rdfs:label "contract context" ;
+    rdfs:comment "StateContext in which the capability contract is applicable." ;
+    rdfs:domain mcext:capability.CapabilityContract ;
+    rdfs:range mcctx:StateContext ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000591" ;
+    mcmeta:qualified_name "mc.extension.contract.context" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:contract.evidence_obligation a owl:ObjectProperty ;
+    rdfs:label "contract evidence obligation" ;
+    rdfs:comment "Requirement specifying evidence needed to accept a result." ;
+    rdfs:domain mcext:capability.CapabilityContract ;
+    rdfs:range mcext:operation.Requirement ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000594" ;
+    mcmeta:qualified_name "mc.extension.contract.evidence_obligation" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:contract.implementation_ref a owl:DatatypeProperty ;
+    rdfs:label "implementation reference" ;
+    rdfs:comment "Controlled implementation identifier; executable payload is kept outside mc-core." ;
+    rdfs:domain mcext:capability.CapabilityContract ;
+    rdfs:range xsd:string ;
+    mcmeta:classification "declaration:datatype_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000596" ;
+    mcmeta:qualified_name "mc.extension.contract.implementation_ref" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:contract.requirement a owl:ObjectProperty ;
+    rdfs:label "contract requirement" ;
+    rdfs:comment "Operational Requirement attached to a capability contract." ;
+    rdfs:domain mcext:capability.CapabilityContract ;
+    rdfs:range mcext:operation.Requirement ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000593" ;
+    mcmeta:qualified_name "mc.extension.contract.requirement" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:contract.revision a owl:DatatypeProperty ;
+    rdfs:label "contract revision" ;
+    rdfs:comment "Exact implementation/contract revision." ;
+    rdfs:domain mcext:capability.CapabilityContract ;
+    rdfs:range xsd:string ;
+    mcmeta:classification "declaration:datatype_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000595" ;
+    mcmeta:qualified_name "mc.extension.contract.revision" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:control.defender_maneuver a owl:ObjectProperty ;
+    rdfs:label "control defender maneuver" ;
+    rdfs:comment "DefenderManeuver whose intervention semantics are described by a ControlContract." ;
+    rdfs:domain mcext:capability.ControlContract ;
+    rdfs:range mcd:Maneuver ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000625" ;
+    mcmeta:qualified_name "mc.extension.control.defender_maneuver" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:deployment.capability a owl:ObjectProperty ;
+    rdfs:label "deployed capability" ;
+    rdfs:comment "CapabilityContract instantiated by this deployment." ;
+    rdfs:domain mcext:operation.Deployment ;
+    rdfs:range mcext:capability.CapabilityContract ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000614" ;
+    mcmeta:qualified_name "mc.extension.deployment.capability" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:deployment.context a owl:ObjectProperty ;
+    rdfs:label "deployment context" ;
+    rdfs:comment "StateContext of the deployment." ;
+    rdfs:domain mcext:operation.Deployment ;
+    rdfs:range mcctx:StateContext ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000615" ;
+    mcmeta:qualified_name "mc.extension.deployment.context" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:deployment.effective_state a owl:ObjectProperty ;
+    rdfs:label "deployment effective-state claim" ;
+    rdfs:comment "Evidence-qualified Claim describing effective deployment state." ;
+    rdfs:domain mcext:operation.Deployment ;
+    rdfs:range mce:Claim ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000617" ;
+    mcmeta:qualified_name "mc.extension.deployment.effective_state" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:deployment.revision a owl:DatatypeProperty ;
+    rdfs:label "deployment revision" ;
+    rdfs:comment "Pinned configuration/deployment revision." ;
+    rdfs:domain mcext:operation.Deployment ;
+    rdfs:range xsd:string ;
+    mcmeta:classification "declaration:datatype_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000618" ;
+    mcmeta:qualified_name "mc.extension.deployment.revision" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:deployment.target a owl:ObjectProperty ;
+    rdfs:label "deployment target" ;
+    rdfs:comment "Entity or resource targeted by the deployment." ;
+    rdfs:domain mcext:operation.Deployment ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000616" ;
+    mcmeta:qualified_name "mc.extension.deployment.target" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:detector.face a owl:ObjectProperty ;
+    rdfs:label "detector face" ;
+    rdfs:comment "Detection Face semantically implemented by a DetectorContract." ;
+    rdfs:domain mcext:capability.DetectorContract ;
+    rdfs:range mcdet:Face ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000623" ;
+    mcmeta:qualified_name "mc.extension.detector.face" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:integration.mapping_kind.approximate a owl:NamedIndividual,
+        skos:Concept,
+        mcext:integration.MappingKind ;
+    rdfs:label "approximate" ;
+    rdfs:comment "Source and target meanings are similar but not identical; approximation is explicit." ;
+    mcmeta:classification "declaration:named_individual",
+        "layer:integration-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000628" ;
+    mcmeta:qualified_name "mc.extension.integration.mapping_kind.approximate" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:integration.mapping_kind.exact a owl:NamedIndividual,
+        skos:Concept,
+        mcext:integration.MappingKind ;
+    rdfs:label "exact" ;
+    rdfs:comment "Source and target meanings are declared equivalent for the mapping's stated scope." ;
+    mcmeta:classification "declaration:named_individual",
+        "layer:integration-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000627" ;
+    mcmeta:qualified_name "mc.extension.integration.mapping_kind.exact" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:integration.mapping_kind.lossy a owl:NamedIndividual,
+        skos:Concept,
+        mcext:integration.MappingKind ;
+    rdfs:label "lossy" ;
+    rdfs:comment "Material source semantics are intentionally lost in the mapping." ;
+    mcmeta:classification "declaration:named_individual",
+        "layer:integration-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000631" ;
+    mcmeta:qualified_name "mc.extension.integration.mapping_kind.lossy" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:integration.mapping_kind.partial a owl:NamedIndividual,
+        skos:Concept,
+        mcext:integration.MappingKind ;
+    rdfs:label "partial" ;
+    rdfs:comment "Only a subset of the source meaning is represented in the target." ;
+    mcmeta:classification "declaration:named_individual",
+        "layer:integration-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000629" ;
+    mcmeta:qualified_name "mc.extension.integration.mapping_kind.partial" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:integration.mapping_kind.proxy a owl:NamedIndividual,
+        skos:Concept,
+        mcext:integration.MappingKind ;
+    rdfs:label "proxy" ;
+    rdfs:comment "Target is an operational substitute for a stated objective, not a semantic identity claim." ;
+    mcmeta:classification "declaration:named_individual",
+        "layer:integration-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000630" ;
+    mcmeta:qualified_name "mc.extension.integration.mapping_kind.proxy" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:integration.mapping_kind.unresolved a owl:NamedIndividual,
+        skos:Concept,
+        mcext:integration.MappingKind ;
+    rdfs:label "unresolved" ;
+    rdfs:comment "Mapping meaning is not yet determined sufficiently for the dependent operation." ;
+    mcmeta:classification "declaration:named_individual",
+        "layer:integration-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000632" ;
+    mcmeta:qualified_name "mc.extension.integration.mapping_kind.unresolved" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:mapping.kind a owl:ObjectProperty ;
+    rdfs:label "mapping kind" ;
+    rdfs:comment "Declared mapping strength." ;
+    rdfs:domain mcext:integration.MappingContract ;
+    rdfs:range mcext:integration.MappingKind ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000599" ;
+    mcmeta:qualified_name "mc.extension.mapping.kind" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:mapping.loss_note a owl:DatatypeProperty ;
+    rdfs:label "mapping loss note" ;
+    rdfs:comment "Explicit semantic information lost, approximated or unresolved by the mapping." ;
+    rdfs:domain mcext:integration.MappingContract ;
+    rdfs:range xsd:string ;
+    mcmeta:classification "declaration:datatype_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000600" ;
+    mcmeta:qualified_name "mc.extension.mapping.loss_note" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:mapping.source a owl:ObjectProperty ;
+    rdfs:label "mapping source" ;
+    rdfs:comment "Source semantic definition or record." ;
+    rdfs:domain mcext:integration.MappingContract ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000597" ;
+    mcmeta:qualified_name "mc.extension.mapping.source" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:mapping.target a owl:ObjectProperty ;
+    rdfs:label "mapping target" ;
+    rdfs:comment "Target semantic definition or record." ;
+    rdfs:domain mcext:integration.MappingContract ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000598" ;
+    mcmeta:qualified_name "mc.extension.mapping.target" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:mission.context a owl:ObjectProperty ;
+    rdfs:label "mission context" ;
+    rdfs:comment "StateContext of the MissionRun." ;
+    rdfs:domain mcext:operation.MissionRun ;
+    rdfs:range mcctx:StateContext ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000620" ;
+    mcmeta:qualified_name "mc.extension.mission.context" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:mission.plan a owl:ObjectProperty ;
+    rdfs:label "mission plan" ;
+    rdfs:comment "Approved Plan executed by the MissionRun." ;
+    rdfs:domain mcext:operation.MissionRun ;
+    rdfs:range mcext:operation.Plan ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000619" ;
+    mcmeta:qualified_name "mc.extension.mission.plan" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:mission.result a owl:ObjectProperty ;
+    rdfs:label "mission evaluation result" ;
+    rdfs:comment "Independent EvaluationResult produced for a mission obligation." ;
+    rdfs:domain mcext:operation.MissionRun ;
+    rdfs:range mceval:Result ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000621" ;
+    mcmeta:qualified_name "mc.extension.mission.result" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:mission.status a owl:DatatypeProperty ;
+    rdfs:label "mission status" ;
+    rdfs:comment "Product/runtime status such as running, blocked, partial, failed or completed. It does not substitute for EvaluationResult." ;
+    rdfs:domain mcext:operation.MissionRun ;
+    rdfs:range xsd:string ;
+    mcmeta:classification "declaration:datatype_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000622" ;
+    mcmeta:qualified_name "mc.extension.mission.status" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:plan.context a owl:ObjectProperty ;
+    rdfs:label "plan context" ;
+    rdfs:comment "StateContext in which the Plan is intended to execute." ;
+    rdfs:domain mcext:operation.Plan ;
+    rdfs:range mcctx:StateContext ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000605" ;
+    mcmeta:qualified_name "mc.extension.plan.context" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:plan.requirement a owl:ObjectProperty ;
+    rdfs:label "plan requirement" ;
+    rdfs:comment "Requirement the Plan is intended to satisfy." ;
+    rdfs:domain mcext:operation.Plan ;
+    rdfs:range mcext:operation.Requirement ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000606" ;
+    mcmeta:qualified_name "mc.extension.plan.requirement" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:plan.restoration a owl:ObjectProperty ;
+    rdfs:label "plan restoration" ;
+    rdfs:comment "Requirement specifying cleanup/restoration obligations." ;
+    rdfs:domain mcext:operation.Plan ;
+    rdfs:range mcext:operation.Requirement ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000609" ;
+    mcmeta:qualified_name "mc.extension.plan.restoration" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:plan.step a owl:ObjectProperty ;
+    rdfs:label "plan step" ;
+    rdfs:comment "Typed action/tool/scenario step reference. Range intentionally open; external execution implementations remain controlled by the product runtime." ;
+    rdfs:domain mcext:operation.Plan ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000607" ;
+    mcmeta:qualified_name "mc.extension.plan.step" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:plan.verification a owl:ObjectProperty ;
+    rdfs:label "plan verification" ;
+    rdfs:comment "Requirement or EvaluationResult obligation used to verify the Plan's effect." ;
+    rdfs:domain mcext:operation.Plan ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000608" ;
+    mcmeta:qualified_name "mc.extension.plan.verification" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:policy.input a owl:ObjectProperty ;
+    rdfs:label "decision-policy input" ;
+    rdfs:comment "Evidence-qualified technical input consumed by the DecisionPolicy." ;
+    rdfs:domain mcext:operation.DecisionPolicy ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000611" ;
+    mcmeta:qualified_name "mc.extension.policy.input" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:policy.objective a owl:ObjectProperty ;
+    rdfs:label "decision-policy objective" ;
+    rdfs:comment "Objective or Requirement used by the DecisionPolicy." ;
+    rdfs:domain mcext:operation.DecisionPolicy ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000610" ;
+    mcmeta:qualified_name "mc.extension.policy.objective" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:policy.overlap_rule a owl:DatatypeProperty ;
+    rdfs:label "overlap rule" ;
+    rdfs:comment "Named rule preventing duplicated/overlapping findings from being naively double counted." ;
+    rdfs:domain mcext:operation.DecisionPolicy ;
+    rdfs:range xsd:string ;
+    mcmeta:classification "declaration:datatype_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000613" ;
+    mcmeta:qualified_name "mc.extension.policy.overlap_rule" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:policy.uncertainty_rule a owl:DatatypeProperty ;
+    rdfs:label "uncertainty rule" ;
+    rdfs:comment "Named rule describing how unresolved/unknown inputs affect ordering." ;
+    rdfs:domain mcext:operation.DecisionPolicy ;
+    rdfs:range xsd:string ;
+    mcmeta:classification "declaration:datatype_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000612" ;
+    mcmeta:qualified_name "mc.extension.policy.uncertainty_rule" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:requirement.acceptance_warrant a owl:ObjectProperty ;
+    rdfs:label "requirement acceptance warrant" ;
+    rdfs:comment "Warrant defining acceptable evidence for satisfying the Requirement." ;
+    rdfs:domain mcext:operation.Requirement ;
+    rdfs:range mce:Warrant ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000604" ;
+    mcmeta:qualified_name "mc.extension.requirement.acceptance_warrant" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:requirement.condition a owl:ObjectProperty ;
+    rdfs:label "requirement condition" ;
+    rdfs:comment "Condition/pattern/result obligation that must be satisfied." ;
+    rdfs:domain mcext:operation.Requirement ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000602" ;
+    mcmeta:qualified_name "mc.extension.requirement.condition" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:requirement.mandatory a owl:DatatypeProperty ;
+    rdfs:label "requirement mandatory" ;
+    rdfs:comment "Whether mission success requires this requirement to be satisfied." ;
+    rdfs:domain mcext:operation.Requirement ;
+    rdfs:range xsd:boolean ;
+    mcmeta:classification "declaration:datatype_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000603" ;
+    mcmeta:qualified_name "mc.extension.requirement.mandatory" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:requirement.subject a owl:ObjectProperty ;
+    rdfs:label "requirement subject" ;
+    rdfs:comment "Subject/protected objective governed by the Requirement." ;
+    rdfs:domain mcext:operation.Requirement ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000601" ;
+    mcmeta:qualified_name "mc.extension.requirement.subject" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:sensor.source a owl:ObjectProperty ;
+    rdfs:label "sensor telemetry source" ;
+    rdfs:comment "Telemetry Source represented by a SensorContract." ;
+    rdfs:domain mcext:capability.SensorContract ;
+    rdfs:range mcdet:Source ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000624" ;
+    mcmeta:qualified_name "mc.extension.sensor.source" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:tool.tool a owl:ObjectProperty ;
+    rdfs:label "tool grouping" ;
+    rdfs:comment "mc.world.Tool associated with a ToolContract, when applicable." ;
+    rdfs:domain mcext:capability.ToolContract ;
+    rdfs:range mcworld:Tool ;
+    mcmeta:classification "declaration:object_property",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000626" ;
+    mcmeta:qualified_name "mc.extension.tool.tool" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:capability.ControlContract a owl:Class ;
+    rdfs:label "Control contract" ;
+    rdfs:comment "CapabilityContract describing expected defensive intervention, enforcement conditions, residual alternatives and evidence obligations for a control." ;
+    rdfs:subClassOf mcext:capability.CapabilityContract ;
+    mcmeta:classification "declaration:class",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000582" ;
+    mcmeta:qualified_name "mc.extension.capability.ControlContract" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:capability.DetectorContract a owl:Class ;
+    rdfs:label "Detector contract" ;
+    rdfs:comment "CapabilityContract connecting behavior, observables, telemetry dependencies, analytic logic and deployment requirements without treating tags or rule titles as proof of coverage." ;
+    rdfs:subClassOf mcext:capability.CapabilityContract ;
+    mcmeta:classification "declaration:class",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000581" ;
+    mcmeta:qualified_name "mc.extension.capability.DetectorContract" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:capability.SensorContract a owl:Class ;
+    rdfs:label "Sensor contract" ;
+    rdfs:comment "CapabilityContract describing how a sensor/collection path produces evidence for declared observables under explicit health and field requirements." ;
+    rdfs:subClassOf mcext:capability.CapabilityContract ;
+    mcmeta:classification "declaration:class",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000580" ;
+    mcmeta:qualified_name "mc.extension.capability.SensorContract" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:capability.ToolContract a owl:Class ;
+    rdfs:label "Tool contract" ;
+    rdfs:comment "CapabilityContract describing a typed external operation, its inputs/outputs, effect footprint, authorization dependencies, retry/reconciliation and restoration obligations." ;
+    rdfs:subClassOf mcext:capability.CapabilityContract ;
+    mcmeta:classification "declaration:class",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000583" ;
+    mcmeta:qualified_name "mc.extension.capability.ToolContract" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:integration.MappingContract a owl:Class ;
+    rdfs:label "Mapping contract" ;
+    rdfs:comment "Versioned semantic mapping between source and target definitions that explicitly records exact, approximate, partial, proxy, lossy or unresolved correspondence and mapping loss." ;
+    mcmeta:classification "declaration:class",
+        "layer:integration-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000584" ;
+    mcmeta:qualified_name "mc.extension.integration.MappingContract" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:operation.DecisionPolicy a owl:Class ;
+    rdfs:label "Decision policy" ;
+    rdfs:comment "Named and versioned decision layer over technical MC conclusions; customer priorities and tradeoffs live here rather than in maneuver identity." ;
+    mcmeta:classification "declaration:class",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000588" ;
+    mcmeta:qualified_name "mc.extension.operation.DecisionPolicy" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:operation.MissionRun a owl:Class ;
+    rdfs:label "Mission run" ;
+    rdfs:comment "Durable execution record for an approved Plan in a StateContext, linked to independent EvaluationResults. Tool success is not mission success." ;
+    mcmeta:classification "declaration:class",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000590" ;
+    mcmeta:qualified_name "mc.extension.operation.MissionRun" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:operation.Deployment a owl:Class ;
+    rdfs:label "Capability deployment" ;
+    rdfs:comment "Concrete deployment of a CapabilityContract into a StateContext with targets, revision and evidence-qualified effective state. Catalog presence and effective deployment remain distinct." ;
+    mcmeta:classification "declaration:class",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000589" ;
+    mcmeta:qualified_name "mc.extension.operation.Deployment" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:operation.Plan a owl:Class ;
+    rdfs:label "Operational plan" ;
+    rdfs:comment "A versioned set of intended steps/actions bound to context, requirements, verification and restoration obligations. A plan is not evidence that any step occurred." ;
+    mcmeta:classification "declaration:class",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000587" ;
+    mcmeta:qualified_name "mc.extension.operation.Plan" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:integration.MappingKind a owl:Class ;
+    rdfs:label "Mapping kind" ;
+    rdfs:comment "Baseline vocabulary of mapping-strength classifications for MappingContract." ;
+    mcmeta:classification "declaration:class",
+        "layer:integration-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000585" ;
+    mcmeta:qualified_name "mc.extension.integration.MappingKind" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:operation.Requirement a owl:Class ;
+    rdfs:label "Operational requirement" ;
+    rdfs:comment "An explicit mission/customer/protected-objective condition with acceptance evidence and mandatory status. It is distinct from mc.maneuver.Objective." ;
+    mcmeta:classification "declaration:class",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000586" ;
+    mcmeta:qualified_name "mc.extension.operation.Requirement" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+
+mcext:capability.CapabilityContract a owl:Class ;
+    rdfs:label "Capability contract" ;
+    rdfs:comment "Operational extension contract binding a product capability to MC behavior, context, requirements and evidence obligations. It is not part of the constitutive maneuver kernel." ;
+    mcmeta:classification "declaration:class",
+        "layer:application-extension",
+        "module:extension" ;
+    mcmeta:concept_id "MC5-000578" ;
+    mcmeta:qualified_name "mc.extension.capability.CapabilityContract" ;
+    mcmeta:semantic_decision "SD-008" ;
+    mcmeta:target_release "0.5.0-alpha.2" .
+

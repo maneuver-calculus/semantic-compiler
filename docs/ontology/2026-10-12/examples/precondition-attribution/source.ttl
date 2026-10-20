@@ -1,0 +1,13 @@
+@prefix mc: <https://maneuvercalculus.org/ontology/core#> .
+@prefix ex: <urn:required-set:test:> .
+ex:access a mc:StateVariable ; mc:valueOrderKind mc:dominatesOrder ; mc:originDeclaration mc:originNeither ; mc:admitsValue ex:admin, ex:user, ex:guest .
+ex:admin a mc:StateValue ; mc:assertedDominates ex:user . ex:user a mc:StateValue ; mc:assertedDominates ex:guest . ex:guest a mc:StateValue .
+ex:actor a mc:Role . ex:primitive a mc:Primitive .
+ex:a_p a mc:ConditionPattern ; mc:patternVariable ex:access ; mc:patternRole ex:actor ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:admin .
+ex:a_clause a mc:Clause ; mc:clausePattern ex:a_p ; mc:hasProvenanceKind mc:Asserted .
+ex:a a mc:ManeuverRecord ; mc:hasPreconditionClause ex:a_clause ; mc:composesPrimitive ex:primitive ; mc:hasProvenanceKind mc:Asserted .
+ex:target a mc:ManeuverRecord ; mc:hasProvenanceKind mc:Asserted .
+ex:population a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:a .
+ex:library a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:target .ex:entity a <https://maneuvercalculus.org/ontology/world/Entity> .
+ex:key a mc:OrderKey ; mc:hasProvenanceKind mc:Asserted .
+ex:fact a mc:ConditionState ; mc:onEntity ex:entity ; mc:onVariable ex:access ; mc:atValue ex:guest ; mc:orderKey ex:key ; mc:hasProvenanceKind mc:Asserted .

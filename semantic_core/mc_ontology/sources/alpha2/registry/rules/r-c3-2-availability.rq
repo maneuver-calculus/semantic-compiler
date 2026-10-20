@@ -1,0 +1,70 @@
+# ============================================================================
+# r-c3-2-availability.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation: C3/C2 availability (§4.2) — the state-threading verdict V-C3-1
+#             requires (<https://maneuvercalculus.org/ontology/maneuver/record.available_in> M3 s1 derived; M3 s0 absent).
+# Derives: <https://maneuvercalculus.org/ontology/maneuver/record.available_in> (<https://maneuvercalculus.org/ontology/maneuver/Record> -> a state referent), the derived
+#          §2.3 availability verdict. mc.ttl:1657 (<https://maneuvercalculus.org/ontology/provenance/relation_kind>
+#          <https://maneuvercalculus.org/ontology/provenance/kind.derived>; "the edge holds iff the record's P is satisfied ... Reads
+#          C3 <https://maneuvercalculus.org/ontology/state/condition.satisfies> ... computed in the rule stratum (O-1). Range left
+#          open").
+#
+# Operative sentence (byte-verbatim, §4.2):
+#   "A maneuver is available in state s exactly when s satisfies P (§3.3).
+#   Availability is computed, not judged"
+#
+# Operative sentence (byte-verbatim, §3.4 — what a state reads):
+#   "Running a maneuver threads its postcondition into the state: each yielded
+#   pattern sets its variable to its value, and the updated state is what the
+#   next availability check reads."
+#
+# WHAT THIS RULE AUTHORS — availability over the WHOLE precondition: a record is
+#   available in a state referent exactly when NO precondition clause pattern of
+#   the record is left unsatisfied by the state (§4.2 "s satisfies P"; P is the
+#   set of the record's <https://maneuvercalculus.org/ontology/maneuver/record.precondition_clause> -> <https://maneuvercalculus.org/ontology/state/clause.pattern>). Each
+#   pattern is satisfied by SOME held ConditionState of the state, read through
+#   the C3 satisfaction relation (<https://maneuvercalculus.org/ontology/state/condition.satisfies>, r-c3-1). This is §3.3's question
+#   over the whole precondition, exactly the HARD separation §6.2 draws from a
+#   single canUnlock edge ("Availability is §4.2's question and reads the whole
+#   precondition").
+#
+# FLAG (occurrence/world-state altitude, na — W5 §13.1): <https://maneuvercalculus.org/ontology/maneuver/record.available_in>'s range
+#   is left OPEN in the substrate ("the world-state/context referent is a C3/
+#   rule-stratum concern, forward-reference idiom", mc.ttl:1659). A "state s" in
+#   §3.4 is a total assignment — a SET of single-node <https://maneuvercalculus.org/ontology/state/ConditionState> facts
+#   (§3.4: "A state assigns StateValues to the declared StateVariables"; §3.4.1:
+#   "A condition state is a single node") — but the substrate carries no
+#   first-class world-state container tying a state referent to its member held
+#   facts. This rule reads that state->held-fact membership via rdfs:seeAlso
+#   (standard RDF, no mc: mint) as a FLAGGED stand-in supplied by the fixture,
+#   exactly the r-c8-1 evidence-tie precedent. CANDIDATE SPEC ITEM: a first-class
+#   world-state / state-membership node (owner: C3 world-state sub-wave).
+#
+# Provenance: <https://maneuvercalculus.org/ontology/maneuver/record.available_in> is a derived EDGE on a <https://maneuvercalculus.org/ontology/provenance/relation_kind>
+# <https://maneuvercalculus.org/ontology/provenance/kind.derived> predicate; provenance is carried by residing in the SEPARATE derived
+# output graph. §2.3: derived, never written into mc.ttl.
+# ============================================================================
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?rec <https://maneuvercalculus.org/ontology/maneuver/record.available_in> ?s .
+}
+WHERE {
+  ?rec a <https://maneuvercalculus.org/ontology/maneuver/Record> .
+
+  # -- the state referent: a node with >=1 held ConditionState [W5-FLAG membership]
+  ?s rdfs:seeAlso ?anyHeld .
+  ?anyHeld a <https://maneuvercalculus.org/ontology/state/ConditionState> .
+
+  # -- availability over the WHOLE precondition (§4.2): no required clause pattern
+  #    of the record is left unsatisfied by the state ------------------------
+  FILTER NOT EXISTS {
+    ?rec <https://maneuvercalculus.org/ontology/maneuver/record.precondition_clause> ?cl .
+    ?cl  <https://maneuvercalculus.org/ontology/state/clause.pattern> ?pp .
+    FILTER NOT EXISTS {
+      ?s   rdfs:seeAlso ?held .            # some held fact of the state ...
+      ?held a <https://maneuvercalculus.org/ontology/state/ConditionState> ;
+            <https://maneuvercalculus.org/ontology/state/condition.satisfies> ?pp .             # ... satisfies the pattern (C3, r-c3-1)
+    }
+  }
+}

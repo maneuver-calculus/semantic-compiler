@@ -1,0 +1,293 @@
+{
+  "release": "0.5.0-alpha.2",
+  "status": "PASS_WITH_EXTERNAL_GATE",
+  "summary": {
+    "pass": 39,
+    "fail": 0,
+    "not_run": 1,
+    "total": 40
+  },
+  "results": [
+    {
+      "id": "REG-001",
+      "name": "Semantic registry count",
+      "status": "PASS",
+      "detail": "632 semantic registry entries present",
+      "evidence": null
+    },
+    {
+      "id": "REG-002",
+      "name": "Support registry count",
+      "status": "PASS",
+      "detail": "103 validation/support entries present",
+      "evidence": null
+    },
+    {
+      "id": "REG-003",
+      "name": "Unique concept_id",
+      "status": "PASS",
+      "detail": "all 632 values are unique",
+      "evidence": null
+    },
+    {
+      "id": "REG-004",
+      "name": "Unique qualified_name",
+      "status": "PASS",
+      "detail": "all 632 values are unique",
+      "evidence": null
+    },
+    {
+      "id": "REG-005",
+      "name": "Unique canonical_iri",
+      "status": "PASS",
+      "detail": "all 632 values are unique",
+      "evidence": null
+    },
+    {
+      "id": "REG-006",
+      "name": "Registry record completeness",
+      "status": "PASS",
+      "detail": "all semantic entries carry identity, naming, classification, documentation, formal and provenance fields",
+      "evidence": null
+    },
+    {
+      "id": "REG-007",
+      "name": "Definition coverage",
+      "status": "PASS",
+      "detail": "all semantic entries carry a non-empty definition",
+      "evidence": null
+    },
+    {
+      "id": "REG-008",
+      "name": "Orthogonal classifications",
+      "status": "PASS",
+      "detail": "all semantic entries carry multiple non-entailing classifications",
+      "evidence": null
+    },
+    {
+      "id": "REG-009",
+      "name": "Rich definition records",
+      "status": "PASS",
+      "detail": "key new semantic concepts include includes/excludes/examples/counterexamples",
+      "evidence": null
+    },
+    {
+      "id": "BASE-001",
+      "name": "Complete rc2 semantic mapping",
+      "status": "PASS",
+      "detail": "all 452 rc2 semantic IRIs have registry mappings",
+      "evidence": null
+    },
+    {
+      "id": "BASE-002",
+      "name": "rc2 preservation with declared domain broadening",
+      "status": "PASS",
+      "detail": "all rc2 axioms preserved except the two explicitly broadened CoordinatePattern domains; 4171 additive triples",
+      "evidence": null
+    },
+    {
+      "id": "BASE-003",
+      "name": "rc2 posture reconciliation",
+      "status": "PASS",
+      "detail": "DeploymentPosture and deploysDefender semantics are carried into 0.5",
+      "evidence": null
+    },
+    {
+      "id": "BASE-004",
+      "name": "alpha.1 EvaluationContext compatibility",
+      "status": "PASS",
+      "detail": "alpha.1 mc.context.Evaluation maps explicitly to mc.context.EvaluationContext",
+      "evidence": null
+    },
+    {
+      "id": "SEM-001",
+      "name": "Requested semantic concepts present",
+      "status": "PASS",
+      "detail": "all requested core/foundation/projection/CAPABILITY-extension concepts are registered",
+      "evidence": null
+    },
+    {
+      "id": "SEM-002",
+      "name": "Legacy unary bridge",
+      "status": "PASS",
+      "detail": "legacy StateVariable/ConditionState/ConditionPattern remain valid specializations/projections into the generalized coordinate model",
+      "evidence": null
+    },
+    {
+      "id": "SEM-003A",
+      "name": "Graph-native source",
+      "status": "PASS",
+      "detail": "mc.evidence.item.source is an ObjectProperty to Entity",
+      "evidence": null
+    },
+    {
+      "id": "SEM-003B",
+      "name": "Graph-native producer",
+      "status": "PASS",
+      "detail": "mc.evidence.item.producer is an ObjectProperty to Entity",
+      "evidence": null
+    },
+    {
+      "id": "SEM-004",
+      "name": "Operational extension boundary",
+      "status": "PASS",
+      "detail": "CAPABILITY/integration/operation concepts live outside mc-core formal axioms",
+      "evidence": null
+    },
+    {
+      "id": "SEM-005",
+      "name": "StateView projection placement",
+      "status": "PASS",
+      "detail": "StateView is a NamedProjection specialization",
+      "evidence": null
+    },
+    {
+      "id": "GEN-001",
+      "name": "Core generated from authoritative formal registry",
+      "status": "PASS",
+      "detail": "generated core RDF is graph-isomorphic to registry/formal-axioms.nt",
+      "evidence": null
+    },
+    {
+      "id": "GEN-002",
+      "name": "Extension generated from authoritative formal registry",
+      "status": "PASS",
+      "detail": "generated extension RDF is graph-isomorphic to registry/extension-axioms.nt",
+      "evidence": null
+    },
+    {
+      "id": "GEN-003",
+      "name": "SHACL generated from validation registry",
+      "status": "PASS",
+      "detail": "generated SHACL is graph-isomorphic to registry/validation-axioms.nt",
+      "evidence": null
+    },
+    {
+      "id": "GEN-004",
+      "name": "Rules generated from rule registry",
+      "status": "PASS",
+      "detail": "all authoritative SPARQL rule bytes match generated rule bytes",
+      "evidence": null
+    },
+    {
+      "id": "GEN-005",
+      "name": "Registry-only regeneration stability",
+      "status": "PASS",
+      "detail": "registry-only regeneration reproduces core, extension and SHACL graphs without changing semantic registry",
+      "evidence": null
+    },
+    {
+      "id": "GEN-006",
+      "name": "Full builder idempotency",
+      "status": "PASS",
+      "detail": "authoritative registry bundle is byte-identical after a full rebuild",
+      "evidence": null
+    },
+    {
+      "id": "EXEC-001",
+      "name": "No legacy namespace URI nodes in active artifacts",
+      "status": "PASS",
+      "detail": "active core/extension/SHACL graphs contain no core# URI nodes",
+      "evidence": null
+    },
+    {
+      "id": "EXEC-002",
+      "name": "No legacy namespace in executable SHACL",
+      "status": "PASS",
+      "detail": "all executable SHACL query literals use 0.5 structured IRIs",
+      "evidence": null
+    },
+    {
+      "id": "EXEC-003",
+      "name": "0.5 identity/provenance SHACL target",
+      "status": "PASS",
+      "detail": "TraceAnnotationShape targets structured 0.5 declarations and every target has ID/qname/release plus clause or semantic decision",
+      "evidence": null
+    },
+    {
+      "id": "EXEC-004",
+      "name": "SPARQL rule parse",
+      "status": "PASS",
+      "detail": "all 24 migrated rules parse with RDFLib SPARQL parser",
+      "evidence": null
+    },
+    {
+      "id": "EXEC-005",
+      "name": "SPARQL rule namespace migration",
+      "status": "PASS",
+      "detail": "all executable rule IRIs are explicit structured 0.5 IRIs; no live core# prefix or unresolved mc: terms",
+      "evidence": null
+    },
+    {
+      "id": "EXEC-006",
+      "name": "Standalone RDF/SHACL migration tool",
+      "status": "PASS",
+      "detail": "migrate_0_4_to_0_5.py rewrites executable SHACL query literals as well as RDF URI nodes",
+      "evidence": null
+    },
+    {
+      "id": "FIX-001",
+      "name": "Generalized-state positive fixture",
+      "status": "PASS",
+      "detail": "generalized coordinate/evidence/context/evaluation fixture satisfies the local contract checks",
+      "evidence": null
+    },
+    {
+      "id": "FIX-002",
+      "name": "Generalized-state negative fixture",
+      "status": "PASS",
+      "detail": "negative fixture exposes 7 independent contract violations",
+      "evidence": null
+    },
+    {
+      "id": "FIX-003",
+      "name": "CAPABILITY extension positive fixture",
+      "status": "PASS",
+      "detail": "CAPABILITY Requirement/Plan/Deployment/MissionRun fixture satisfies local contract checks",
+      "evidence": null
+    },
+    {
+      "id": "FIX-004",
+      "name": "Explicit unary promotion",
+      "status": "PASS",
+      "detail": "legacy ConditionState/ConditionPattern fixture explicitly promotes to generalized facts/patterns without deleting legacy triples",
+      "evidence": null
+    },
+    {
+      "id": "DOM-001",
+      "name": "Twelve state-family classification boundary",
+      "status": "PASS",
+      "detail": "classification schema contains exactly the 12 non-entailing state-family values",
+      "evidence": null
+    },
+    {
+      "id": "DOM-002",
+      "name": "CAPABILITY minimum domain-pack obligations",
+      "status": "PASS",
+      "detail": "CAPABILITY domain-pack requirements manifest covers all 12 state families exactly once",
+      "evidence": null
+    },
+    {
+      "id": "GEN-007",
+      "name": "Registry-generated docs/Lean/encoding surfaces",
+      "status": "PASS",
+      "detail": "catalog, Lean symbol module and encoding registry exist and carry all semantic registry entries",
+      "evidence": null
+    },
+    {
+      "id": "VIEW-001",
+      "name": "Standalone ontology inspector",
+      "status": "PASS",
+      "detail": "standalone alpha.2 viewer embeds the final registry and CoordinateDefinition concept",
+      "evidence": null
+    },
+    {
+      "id": "EXT-001",
+      "name": "Full OWL-RL + pySHACL conformance dependencies",
+      "status": "NOT_RUN",
+      "detail": "build environment lacks: ['pyshacl', 'owlrl']; no full-engine acceptance claim is made",
+      "evidence": null
+    }
+  ],
+  "external_gate": "Full OWL-RL + pySHACL execution remains required before a stamped/final release; local audit does not substitute for that engine-level acceptance."
+}

@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mc-mvp:world-ir:1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "mc-world-ir/1.0.0"
+    },
+    "history_prefix": {
+      "type": "integer"
+    },
+    "history_head": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluation_time": {
+      "type": "integer"
+    },
+    "versions": {
+      "type": "object",
+      "properties": {
+        "contract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spec": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ontology": {
+          "type": "string",
+          "minLength": 1
+        },
+        "library": {
+          "type": "string",
+          "minLength": 1
+        },
+        "core": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mapping": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visibility": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "contract",
+        "spec",
+        "ontology",
+        "library",
+        "core",
+        "mapping",
+        "visibility",
+        "policy"
+      ]
+    },
+    "completeness": {
+      "type": "object"
+    },
+    "assessments": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {},
+          "provenance": {
+            "enum": [
+              "derived",
+              "measured"
+            ]
+          },
+          "dimensions": {
+            "type": "object",
+            "properties": {
+              "availability": {
+                "enum": [
+                  "down",
+                  "unreported",
+                  "up"
+                ]
+              },
+              "trust": {
+                "enum": [
+                  "untrusted",
+                  "unreported",
+                  "trusted"
+                ]
+              },
+              "freshness": {
+                "enum": [
+                  "stale",
+                  "unknown",
+                  "fresh"
+                ]
+              },
+              "conflict": {
+                "enum": [
+                  "contested",
+                  "clear"
+                ]
+              },
+              "observability": {
+                "enum": [
+                  "not-observable",
+                  "unknown",
+                  "observable"
+                ]
+              },
+              "validation": {
+                "enum": [
+                  "failed",
+                  "unknown",
+                  "provisional",
+                  "validated"
+                ]
+              },
+              "support": {
+                "enum": [
+                  "withdrawn",
+                  "unknown",
+                  "active"
+                ]
+              }
+            },
+            "required": [
+              "availability",
+              "trust",
+              "freshness",
+              "conflict",
+              "observability",
+              "validation",
+              "support"
+            ]
+          },
+          "established": {
+            "type": "boolean"
+          },
+          "support_environments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "assertions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "valid_time": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "dimensions": {
+                  "type": "object",
+                  "properties": {
+                    "availability": {
+                      "enum": [
+                        "down",
+                        "unreported",
+                        "up"
+                      ]
+                    },
+                    "trust": {
+                      "enum": [
+                        "untrusted",
+                        "unreported",
+                        "trusted"
+                      ]
+                    },
+                    "freshness": {
+                      "enum": [
+                        "stale",
+                        "unknown",
+                        "fresh"
+                      ]
+                    },
+                    "conflict": {
+                      "enum": [
+                        "contested",
+                        "clear"
+                      ]
+                    },
+                    "observability": {
+                      "enum": [
+                        "not-observable",
+                        "unknown",
+                        "observable"
+                      ]
+                    },
+                    "validation": {
+                      "enum": [
+                        "failed",
+                        "unknown",
+                        "provisional",
+                        "validated"
+                      ]
+                    },
+                    "support": {
+                      "enum": [
+                        "withdrawn",
+                        "unknown",
+                        "active"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "availability",
+                    "trust",
+                    "freshness",
+                    "conflict",
+                    "observability",
+                    "validation",
+                    "support"
+                  ]
+                },
+                "provenance": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "assertions",
+                "valid_time",
+                "dimensions",
+                "provenance"
+              ]
+            }
+          },
+          "valid_intervals": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "receipt": {
+            "type": "object"
+          },
+          "annotations": {
+            "type": "object"
+          },
+          "test_receipts": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "scope",
+          "value",
+          "provenance",
+          "dimensions",
+          "established",
+          "support_environments",
+          "valid_intervals",
+          "receipt",
+          "annotations",
+          "test_receipts"
+        ]
+      }
+    },
+    "dependencies": {
+      "type": "object"
+    },
+    "typed_visibility": {
+      "type": "array"
+    },
+    "semantic_digest": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "history_prefix",
+    "history_head",
+    "context_id",
+    "evaluation_time",
+    "versions",
+    "completeness",
+    "assessments",
+    "dependencies",
+    "typed_visibility",
+    "semantic_digest"
+  ]
+}

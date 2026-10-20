@@ -1,0 +1,98 @@
+# Source identity and package closure
+
+This public repository has the derivative identity
+**mc-research-alpha-2026-10-20-r5-public-repository**. The Python distribution
+remains **maneuver-calculus 0.1.0a2**. Its immediate source is the reviewed r5
+candidate, identified by source-manifest SHA-256
+`42a72bd50188145364da698a6babcb5342a26a8abee69d8cb232d7dd47cad99a`.
+
+The repository changes public documentation, package project links, release
+configuration, and publication checks. The reviewed current runtime, 140 ontology
+source assets, Research SWSS fixtures, nine dependency pins, and semantic
+component identities are preserved. Public repository files and newly built
+wheel/sdist metadata are not byte-identical to the original candidate.
+New artifacts require their own recorded hashes and verification results.
+
+## Original evidence and current inventory
+
+The original candidate's inventories are preserved without modification:
+
+- [provenance/r5/MANIFEST.json](provenance/r5/MANIFEST.json) identifies the reviewed
+  r5 source payload. Its SHA-256 is the immediate-source identity above.
+- [provenance/r5/CHANGES.json](provenance/r5/CHANGES.json) retains the r5 change
+  inventory and its recorded parent provenance.
+
+These historical inventories describe their original release; paths within them
+are original release-relative paths, not paths relative to `provenance/r5/`.
+They must not be regenerated to describe this repository.
+
+The root [MANIFEST.json](MANIFEST.json) identifies the public derivative's current
+source inventory. The root [CHANGES.json](CHANGES.json) records differences from
+the preserved r5 candidate. The wheel has its standard `RECORD` inventory, and the
+sdist also contains standard build-generated metadata.
+
+For maintained repository changes, stage the intended tracked files, run
+`python -I -B scripts/update_source_manifest.py`, and stage its updated root
+manifest/change record. Review those changes with the implementation or
+publication update. This process updates only the public derivative inventory;
+it preserves the r5 evidence. The exact source verifier needs a clean Git archive
+export because Git metadata and local build outputs are outside that inventory.
+See [SETUP.md](SETUP.md).
+
+## Semantic component identities
+
+| Component | Identity |
+| --- | --- |
+| Python distribution | `maneuver-calculus/0.1.0a2` |
+| Native compiler | `mc-mvp-core/1.0.1` |
+| Current ontology compiler | `mc-ontology-core/0.3.1-public.2` |
+| Ontology source profile | `MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2` |
+
+The ontology source manifest remains
+`f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec`.
+The current runtime and source pins preserve current snapshot and replay identity.
+The native compiler's current-only ontology dispatch is retained from r5.
+
+The three pre-publication ontology runtimes `0.1.0-public.2`, `0.2.0-public.2`,
+and `0.3.0-public.2` were removed in r5. Those and other unsupported ontology
+identities receive an explicit error before execution. Archived r3 or r4 packages
+are needed for those three identities; `-public.1` identities require r2, and
+original unsuffixed identities require r1. Older snapshots are never silently
+assigned the current compiler.
+
+## Retained research provenance
+
+The r5 candidate removed 495 historical runtime files while retaining 350 files
+under seven runtime package roots. Its change record describes that reduction
+and its r4 parent. The earlier r3 publication derivative neutralized private
+source-file references and personal annotations while retaining source decision
+qualifications. The current runtime's
+[PUBLIC_DERIVATION.json](semantic_core/mc_ontology/PUBLIC_DERIVATION.json) preserves
+that source provenance. Pins do not retrospectively approve source decisions or
+establish broader ontology conformance.
+
+The repository research corpus contains invented repositories and synthetic
+source records. The separate ancestry fixture contains retained public-literature
+material. These reviewed fixture bytes remain unchanged. No personal workspace
+inventory or private research document capture is added to this repository.
+
+[verification/README.md](verification/README.md) labels retained r3 evidence.
+It does not certify later packaging, dispatch changes, or a new machine. Public
+repository build and installed-check results come from the corresponding workflow
+run or newly recorded local verification. The recovered implementation's upstream
+commit is retained in the historical provenance; this repository has its own Git
+history.
+
+## Release status and limits
+
+The public source repository and a PyPI release have separate publication states.
+PyPI account registration is left to the owner. No pending-publisher registration
+or PyPI upload is established by adding the workflow. See
+[PUBLISHING.md](PUBLISHING.md) for the exact configuration and release trigger.
+
+The Apache 2.0 [license](LICENSE) and [NOTICE](NOTICE) are preserved. Known
+ontology defects, native limitations, source-governance decisions, and unqualified
+historical adapter gates remain as described in
+[KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) and [RELEASE_NOTES.md](RELEASE_NOTES.md).
+Documentation, packaging, installation, and finite replay checks do not resolve
+those limitations.

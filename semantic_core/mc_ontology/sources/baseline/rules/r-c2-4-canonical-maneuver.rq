@@ -1,0 +1,78 @@
+# ============================================================================
+# r-c2-4-canonical-maneuver.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# NEW this repair cycle (RC-12 / row 45). Obligation: the deterministic C2
+#          canonical-representative pick (§4.4.2, F-C2-4(c)), the O-2 computation
+#          left DEFERRED at the 0.4.20.1 deposit (INDEX.md deferred register).
+# Derives: mc:canonicalManeuver (mc:ManeuverRecord -> mc:ManeuverRecord), the
+#          deterministic within-group representative. mc.ttl:421 (mc:relationProvenance
+#          mc:Derived; "the DERIVED deterministic canonical representative of a
+#          same-maneuver group -- at most one per record ... Deterministic per §2.2
+#          ('identical inputs MUST yield identical derived facts, including stable
+#          ordering')"). Reads the r-c2-3 GROUPING edge (mc:denotesSameManeuverAs).
+#
+# GOVERNING RULING (row 45, decision-log 2026-08-14, verbatim option (a)):
+#   "canonical representative = the record with the lowest full-IRI string under
+#    SPARQL codepoint order (STR <) within the denotesSameManeuverAs closure group;
+#    new rule r-c2-4 authors mc:canonicalManeuver; C8 normalizes through it. The
+#    O-2 deferral CLOSES."
+#   (ballot pkg-0.8 rc12-tiebreak choice "a"; recorded as ratified in the parent source.)
+#
+# Operative sentence (byte-verbatim, §4.4.2, the individuation the group rests on):
+#   "A maneuver record is individuated by what it structurally requires (§4.4.3.1).
+#   Two records requiring different things are distinct maneuvers. Two records
+#   requiring the same things are the same maneuver, however their incidental
+#   elements differ."
+#
+# WHAT THIS RULE AUTHORS — for EVERY mc:ManeuverRecord, its canonical representative
+#   = the member of its mc:denotesSameManeuverAs closure group whose FULL IRI string
+#   is lowest under SPARQL codepoint order (STR <), computed as MIN(STR(?member)):
+#     * closure group = the connected component under the SYMMETRIC edge
+#       mc:denotesSameManeuverAs (owl:SymmetricProperty, mc.ttl:996). Walked with the
+#       reflexive-transitive bidirectional property path
+#       (mc:denotesSameManeuverAs|^mc:denotesSameManeuverAs)* so the component is the
+#       same whichever direction(s) r-c2-3 materialised; the property is symmetric,
+#       so the inverse limb adds no members it should not. r-c2-3 emits both
+#       directions and this rule does not assume transitivity is materialised (the
+#       property is NOT owl:TransitiveProperty) — the path supplies the transitive
+#       closure. The reflexive step (`*`) makes each record a member of its own group.
+#     * canonical pick = MIN over the members' full-IRI strings (STR(<iri>) is the
+#       full IRI; MIN over xsd:string is SPARQL codepoint order, i.e. STR <), then
+#       IRI(minStr) reconstructs the winning record IRI. Deterministic (§2.2): every
+#       member of one group computes MIN over the SAME member set -> the SAME winner,
+#       so the whole group agrees on one representative.
+#
+# SINGLETONS (FLAGGED INTERPRETATION): a record in no same-maneuver group is its OWN
+#   canonical — the reflexive `*` step makes {?rec} its own group, MIN = STR(?rec),
+#   canon = ?rec. This reads F-C2-4(c)/mc:positsManeuver's "range ... read as its
+#   mc:canonicalManeuver" (mc.ttl:2138) as: EVERY record has a canonical (its own
+#   when un-aliased). This reading is REQUIRED by the downstream C8 consumer: the
+#   repaired r-c8-2 normalizes each posited record COALESCE(canonicalManeuver, self)
+#   and a self-canonical singleton is exactly that self — so aliased records
+#   collapse to their shared representative while un-aliased records keep their own
+#   identity. Stated here as a flagged interpretation, not an independent choice.
+#
+# Provenance: mc:canonicalManeuver is a derived EDGE on a mc:relationProvenance
+# mc:Derived predicate; provenance is carried by residing in the SEPARATE derived
+# output graph (per-edge PF is not part of the ruled idiom). §2.3: derived, never
+# written into mc.ttl. NO owl:sameAs / node collapse — both records persist
+# (mc:CanonicalManeuverShape sh:maxCount 1 turns over-assignment into a report).
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+
+CONSTRUCT {
+  ?rec mc:canonicalManeuver ?canon .
+}
+WHERE {
+  {
+    SELECT ?rec (MIN(?memberStr) AS ?minStr)
+    WHERE {
+      ?rec a mc:ManeuverRecord .
+      # reflexive-transitive symmetric closure: the same-maneuver group of ?rec
+      ?rec (mc:denotesSameManeuverAs|^mc:denotesSameManeuverAs)* ?member .
+      BIND( STR(?member) AS ?memberStr )      # full IRI string; MIN = codepoint order
+    }
+    GROUP BY ?rec
+  }
+  BIND( IRI(?minStr) AS ?canon )
+}

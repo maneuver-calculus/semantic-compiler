@@ -1,0 +1,59 @@
+# ============================================================================
+# r-c4-1-establishes.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation: C4 establishment (§6.1) — the pattern-level enablement edge
+#             r-c4-2 (canUnlock) composes; r-c2-1 (core membership) reads it.
+# Derives: mc:establishes (mc:ConditionPattern -> mc:ConditionPattern), the
+#          derived §2.3 yields->requires edge. mc.ttl:1205 (mc:relationProvenance
+#          mc:Derived; "DERIVED ... mc:ConditionPattern -> mc:ConditionPattern
+#          ... its O-1 rule RE-APPLIES §3.3's operator test directly over the two
+#          patterns' values").
+#
+# Operative sentence (byte-verbatim, §6.1):
+#   "A yields-pattern p_Y establishes a requires-pattern p_R exactly when the two
+#   share a StateVariable and p_Y's value satisfies p_R's under p_R's operator
+#   (§3.3). Derived from the value orders — never authored."
+#
+# WHAT THIS RULE AUTHORS — the §6.1 test over TWO patterns, re-applying §3.3's
+#   operator test (mc.ttl:1208 F7: establishes CANNOT join on a materialised
+#   mc:satisfies edge — that relates a ConditionState to a pattern, not two
+#   patterns — so the operator test is re-applied directly):
+#     share a StateVariable : ?pY mc:patternVariable ?var , ?pR mc:patternVariable ?var
+#     p_Y's value satisfies p_R's under p_R's operator :
+#       opEquals    -> p_Y's mc:requiredValue = p_R's mc:requiredValue
+#       opDominates -> reflexive OR reachability downward through mc:dominates+
+#       opSubsumes  -> reflexive OR reachability downward through mc:subsumes+
+#   "p_Y's value" is the yields-pattern's mc:requiredValue slot (the value the
+#   pattern carries, §3.2). NOT owl:TransitiveProperty (DSP-E, mc.ttl:1207): the
+#   transitivity that matters lives on the C3 value orders, walked here by the
+#   SPARQL transitive path.
+#
+# Provenance: mc:establishes is a derived EDGE on a mc:relationProvenance
+# mc:Derived predicate; provenance is carried by residing in the SEPARATE derived
+# output graph. §2.3: derived, never written into mc.ttl.
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+
+CONSTRUCT {
+  ?pY mc:establishes ?pR .
+}
+WHERE {
+  ?pY a mc:ConditionPattern ;
+      mc:patternVariable ?var ;
+      mc:requiredValue   ?yVal .
+  ?pR a mc:ConditionPattern ;
+      mc:patternVariable ?var ;          # share a StateVariable (§6.1)
+      mc:patternOperator ?op ;
+      mc:requiredValue   ?rVal .
+  FILTER( ?pY != ?pR )                   # §6.1 "the two [patterns]" — distinct yields/
+                                         # requires patterns; excludes the vacuous
+                                         # self-edge (a pattern trivially satisfies its
+                                         # own requirement). Self-canUnlock (§6.2.1)
+                                         # stays reachable via DISTINCT post/pre patterns.
+  # p_Y's value satisfies p_R's under p_R's operator (§3.3 re-applied over patterns)
+  FILTER(
+       ( ?op = mc:opEquals    &&   ?yVal = ?rVal )
+    || ( ?op = mc:opDominates && ( ?yVal = ?rVal || EXISTS { ?yVal mc:dominates+ ?rVal } ) )
+    || ( ?op = mc:opSubsumes  && ( ?yVal = ?rVal || EXISTS { ?yVal mc:subsumes+  ?rVal } ) )
+  )
+}

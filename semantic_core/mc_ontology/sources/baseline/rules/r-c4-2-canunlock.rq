@@ -1,0 +1,50 @@
+# ============================================================================
+# r-c4-2-canunlock.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation: C4 enablement graph (§6.2) — V-C4-1 requires mc:canUnlock(M3,M4);
+#             V-C4-2 (flip admin->user) requires the edge ABSENT.
+# Derives: mc:canUnlock (mc:ManeuverRecord -> mc:ManeuverRecord), the derived
+#          §2.3 enablement edge. mc.ttl:385 (mc:relationProvenance mc:Derived;
+#          F-C4-4(b) "realized in the SPARQL rule stratum (O-1), NOT
+#          owl:propertyChainAxiom"; "edges MUST NOT be asserted").
+#
+# Operative sentence (byte-verbatim, §6.2):
+#   "A canUnlock B exactly when some pattern A yields establishes some pattern B
+#   requires. canUnlock is the property chain yields ∘ establishes ∘ requires.
+#   The induced enablement graph is computed and MUST recompute when any triple
+#   or value order changes; edges MUST NOT be asserted."
+#
+# Operative sentence (byte-verbatim, §6.2 — the flip, V-C4-2):
+#   "Flip M3's postcondition from admin to user and the M3→M4 edge vanishes,
+#   because user no longer dominates M4's required admin."
+#
+# WHAT THIS RULE AUTHORS — the property chain yields ∘ establishes ∘ requires as
+#   the COMPOSITION SEMANTICS of one CONSTRUCT (§6.2's "property chain" preserved,
+#   F-C4-4(b), not a DL chain which cannot complete over rule-stratum establishes
+#   in the monotone stratum). On the C2 substrate (mc.ttl:388): "A yields" = A's
+#   mc:hasPostconditionClause -> mc:clausePattern; "B requires" = B's
+#   mc:hasPreconditionClause -> mc:clausePattern; composed through mc:establishes
+#   (r-c4-1). §6.2.1 self-loops/cycles are LEGAL — NO acyclicity guard; a record
+#   may canUnlock itself. The §6.2 "partial contribution" caveat is honored by a
+#   HARD separation: this edge is NOT availability (that is §4.2 / r-c3-2 over the
+#   WHOLE precondition) — composition must gate on mc:isAvailableIn, never on
+#   canUnlock alone (mc.ttl:387).
+#
+# Provenance: mc:canUnlock is a derived EDGE on a mc:relationProvenance
+# mc:Derived predicate; provenance is carried by residing in the SEPARATE derived
+# output graph. §2.3: derived, never written into mc.ttl.
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+
+CONSTRUCT {
+  ?a mc:canUnlock ?b .
+}
+WHERE {
+  ?a a mc:ManeuverRecord ;
+     mc:hasPostconditionClause ?clY .
+  ?clY mc:clausePattern ?pY .                 # A yields p_Y
+  ?b a mc:ManeuverRecord ;
+     mc:hasPreconditionClause ?clR .
+  ?clR mc:clausePattern ?pR .                 # B requires p_R
+  ?pY mc:establishes ?pR .                    # composed through establishes (r-c4-1)
+}

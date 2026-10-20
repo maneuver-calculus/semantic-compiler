@@ -1,0 +1,168 @@
+# ============================================================================
+# r-fin-4-states-separable.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation O1-FIN-d · clause §10.5.3
+# 0.4.20.2 REPAIR CYCLE — Lane D (posture-dependent rules). Repairs RC-07,
+# RC-08, RC-09 (reviews/independent-test-20260813/rc-verification-sweep.md).
+# Emits: sh:ValidationResult (sh:Info) naming each §10.5.3 coverage state
+#        DERIVABLE for a coverage record — realizing the anchor-only
+#        mc:StatesSeparableShape (shapes:1312), whose comment defers the
+#        separability derivation to the rule stratum (O-1).
+#
+# Operative sentence (byte-verbatim, §10.5.3):
+#   "Three states MUST be separable wherever coverage is reported, and a single
+#   not covered collapses them. No placement is available. The profile reports
+#   no breaking cell whose defeating value is reachable (§10.5.1). ... Placements
+#   are available and none is deployed. The profile reports candidates and the
+#   posture carries none. ... A placement is deployed. The break dimension of the
+#   coverage record reads it (§10.1). ... The distinction is derivable — the
+#   profile supplies the first, the posture the second ..."
+#
+# THREE GOVERNING RULINGS (built verbatim; authorship gate — no improvisation):
+#
+#  RC-08 (three-state MUST, ratified; sheets/ps-1.1.0-c7.md:470-478 §S17): the
+#   rule emits ALL THREE branches, each derivable from a DIFFERENT source —
+#   "'the profile supplies the first, the posture the second', the record the
+#   third". §S17 verbatim: state 1 "No placement is available" = design finding
+#   (profile only); state 2 "Placements are available and none is deployed. The
+#   profile reports candidates and the posture carries none" = configuration
+#   finding; state 3 "A placement is deployed. The break dimension of the
+#   coverage record reads it (§10.1)" — §S2/§S7. The config quantifier is
+#   AGGREGATE, not per-cell: §10.5.3 "none is deployed" is existential over the
+#   whole candidate set — one deployed candidate falsifies "none deployed".
+#
+#  RC-07 (row 44 / rc7-carriage choice "b", pkg-0.8 return decision-log
+#   2026-08-14): "Mint the first-class posture object now — close O-5. New
+#   deployment-posture class, namesPosture gets its range, a posture->
+#   DefenderManeuver membership edge; rules join through the posture." The
+#   deployed/config limbs traverse the POSTURE, never asking the covered
+#   mc:ManeuverRecord to mc:occupiesCell (the RC-07 conflation). Join spine
+#   (sheets/ps-1.0.0-posture.md §Join sketch, staged build/mc-posture.ttl):
+#     ?rec mc:namesPosture ?posture . ?posture mc:deploysDefender ?dm .
+#     ?dm a mc:DefenderManeuver ; mc:occupiesCell ?cell .   (occupiesCell's
+#     rdfs:domain IS mc:DefenderManeuver — build/mc.ttl:1878 — so this is the
+#     type-legal placement read; the covered ManeuverRecord ?m is NEVER a
+#     subject of mc:occupiesCell.)
+#
+#  RC-09 (row 42 / rc9-vocab choice "a", decision-log 2026-08-14): every emitted
+#   state value is the TYPED mc:CoverageStateValue individual —
+#   mc:stateNoPlacementAvailable (design, build/mc.ttl:2749),
+#   mc:statePlacementUnplaced (config, 2773), mc:statePlacementDeployed
+#   (deployed, 2761) — NEVER mc:designGap / mc:configGap. Those two are now
+#   finding-label aliases, mc:designGap skos:exactMatch mc:stateNoPlacementAvailable
+#   (build/mc.ttl:1054) and mc:configGap skos:exactMatch mc:statePlacementUnplaced
+#   (700-709), added by Lane B; they stay untyped SKOS labels, not emitted here.
+#
+# WHAT THIS RULE AUTHORS — the three §10.5.3 states, SEPARATELY DERIVABLE for a
+#   mc:CoverageRecord, so the separability MUST holds substrate-side and a
+#   projection collapsing them (R-FIN-1) is detectable:
+#     (i)   DESIGN — mc:stateNoPlacementAvailable — the profile admits NO breaking
+#           placement at all (mc:profileOf ?m, no mc:placementAvailability):
+#           "No placement is available." POSTURE-FREE — §10.5.3 "Nothing a
+#           deployment does changes this"; §13.1 the profile "reads no posture"
+#           (Determination D-5, sheets/ps-1.0.0-posture.md).
+#     (ii)  CONFIG — mc:statePlacementUnplaced — candidates EXIST and NO deployed
+#           defender (via the posture path) occupies ANY admitted candidate cell:
+#           "Placements are available and none is deployed ... the posture carries
+#           none." AGGREGATE NOT EXISTS over the whole candidate set (RC-08
+#           quantifier fix) — one deployed candidate blocks this branch.
+#     (iii) DEPLOYED — mc:statePlacementDeployed — a deployed defender (posture
+#           path) occupies an admitted candidate cell, OR structurally breaks the
+#           covered record (mc:breaksManeuver ?m, the break evidence): "A placement
+#           is deployed. The break dimension of the coverage record reads it
+#           (§10.1)." §S2 (§9.2): the record's break dimension "reads" mc:breaksManeuver
+#           (mc:DefenderManeuver -> mc:ManeuverRecord, build/mc.ttl:373-378).
+#   Each is a distinct sh:Info result carrying its typed mc:CoverageStateValue,
+#   keeping the three separable rather than collapsed into one "not covered."
+#
+# HONEST SCOPE (flagged): (a) §10.5.3/§10.5.1 conditions the design gap on the
+#   defeating value being REACHABLE ("no breaking cell whose defeating value is
+#   reachable"); reachability reads the deferred C3 default-open reachable range
+#   (§3.1.2). This rule approximates it by the profile admitting no breaking cell;
+#   the reachability refinement is an input-end deferral. (b) The deployed branch
+#   may emit mc:statePlacementDeployed via BOTH evidence limbs (occupies-admitted
+#   AND breaks) when both hold — two identical-value sh:Info results, harmless
+#   (each says "deployed"; the separability is preserved). (c) A defender that
+#   BREAKS the record but occupies NO admitted candidate cell makes BOTH the config
+#   and the deployed states derivable at once: the RC-08 config negation is defined
+#   over OCCUPANCY of admitted candidates only ("none is deployed" = none occupies a
+#   candidate), not over break evidence, so this rule builds exactly that quantifier
+#   (authorship gate — no extra guard improvised). [CORRECTED 0.4.20.2 / F2:] the
+#   cured r-c7-1 (F1) flags this input ONLY when the breaking defender OCCUPIES a
+#   cell the profile does not admit (r-c7-1 requires an mc:occupiesCell triple);
+#   the sub-case where the breaking defender occupies NO cell at all is NOT flagged
+#   by r-c7-1 (verified: break+non-admitted-occupied → r-c7-1 fires; break+no-cell
+#   → r-c7-1 emits nothing) — the earlier "which r-c7-1 flags" over-claimed that
+#   sub-case. The same co-fire also arises design+deployed when the profile admits
+#   no cell and a break edge exists. No fixture exercises it; whether to GUARD the
+#   co-fire is a pkg-0.9 ballot candidate, not authored here (a guard would exceed
+#   the ruled RC-08 occupancy quantifier). RULED (a) tolerate, documented (row 53,
+#   pkg-0.9 return 2026-08-14): the co-fire is tolerated and this honest-scope note
+#   stands; no rule edit. (d) Posture vocab (mc:DeploymentPosture,
+#   mc:deploysDefender) is STAGED in build/mc-posture.ttl, UNMERGED; this rule reads
+#   the IRIs directly (SPARQL over data — no TBox needed).
+#
+# Idiom: check/derive-rule emitting sh:ValidationResult (SHACL vocab, no mc: mint);
+# SEPARATE derived/report graph. §10.4: coverage is never produced from the
+# profile alone — the config/deployed limbs read the posture independently.
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+PREFIX sh:  <http://www.w3.org/ns/shacl#>
+
+CONSTRUCT {
+  _:r a sh:ValidationResult ;
+      sh:focusNode      ?rec ;
+      sh:resultSeverity sh:Info ;
+      sh:sourceShape    mc:StatesSeparableShape ;
+      sh:value          ?state ;
+      sh:resultMessage  ?msg .
+}
+WHERE {
+  ?rec a mc:CoverageRecord ;
+       mc:recordForManeuver ?m .
+  ?prof a mc:DefensiveDesignProfile ;
+        mc:profileOf ?m .
+  {
+    # (i) DESIGN state — the profile admits no breaking placement at all.
+    # §10.5.3 "No placement is available." Posture-free (D-5).
+    FILTER NOT EXISTS { ?prof mc:placementAvailability ?anyCell . }
+    BIND( mc:stateNoPlacementAvailable AS ?state )
+    BIND( "§10.5.3 (no placement available — design finding): the profile reports no breaking placement; nothing a deployment does changes this, the finding is about the behavior and the declared value orders. Typed mc:stateNoPlacementAvailable (row 42). Keep separable from the configuration state." AS ?msg )
+  }
+  UNION
+  {
+    # (ii) CONFIG state — candidates exist AND no deployed defender occupies ANY
+    # admitted candidate cell (AGGREGATE, RC-08). §10.5.3 "Placements are available
+    # and none is deployed ... the posture carries none."
+    FILTER EXISTS { ?prof mc:placementAvailability ?cand . }
+    FILTER NOT EXISTS {
+      ?rec mc:namesPosture ?posture .
+      ?posture mc:deploysDefender ?dm .
+      ?dm a mc:DefenderManeuver ;
+          mc:occupiesCell ?occ .
+      ?prof mc:placementAvailability ?occ .
+    }
+    BIND( mc:statePlacementUnplaced AS ?state )
+    BIND( "§10.5.3 (placements available, none deployed — configuration finding): the profile reports candidate breaking placements and no defender the posture deploys occupies any of them. Aggregate over the whole candidate set — one deployed candidate would make this the deployed state. Typed mc:statePlacementUnplaced (row 42). Keep separable from the design state." AS ?msg )
+  }
+  UNION
+  {
+    # (iii) DEPLOYED state — a deployed defender (posture path) occupies an
+    # admitted candidate cell, OR structurally breaks the covered record.
+    # §10.5.3 "A placement is deployed. The break dimension of the coverage record
+    # reads it (§10.1)." §S2: the break dimension reads mc:breaksManeuver.
+    ?rec mc:namesPosture ?posture .
+    ?posture mc:deploysDefender ?dm .
+    ?dm a mc:DefenderManeuver .
+    {
+      ?dm mc:occupiesCell ?occ .
+      ?prof mc:placementAvailability ?occ .
+    }
+    UNION
+    {
+      ?dm mc:breaksManeuver ?m .
+    }
+    BIND( mc:statePlacementDeployed AS ?state )
+    BIND( "§10.5.3 (a placement is deployed): the posture deploys a defender that occupies an admitted candidate cell or structurally breaks the covered record (the break dimension reads it, §10.1/§9.2). Typed mc:statePlacementDeployed (row 42). Traversed via mc:namesPosture -> mc:deploysDefender -> mc:DefenderManeuver (the RC-07 repair; the covered ManeuverRecord is never a subject of mc:occupiesCell)." AS ?msg )
+  }
+}

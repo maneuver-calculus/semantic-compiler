@@ -1,0 +1,38 @@
+pack: mc-domain-capability-minimum
+version: 0.1.0-alpha
+requires_mc: 0.5.0-alpha.2
+status: requirements-manifest
+semantics: >-
+  This manifest specifies domain-coordinate coverage obligations for the CAPABILITY use cases.
+  It is not a ratified universal IT ontology and does not mint the representative
+  coordinate names below into mc-core.
+state_families:
+  - id: identity-topology-lifecycle
+    representative_obligations: [exists, located_on, parent, contained_by, lifetime]
+  - id: software-configuration
+    representative_obligations: [installed, build, effective_setting, configuration_revision]
+  - id: principals-credentials-authorization
+    representative_obligations: [member_of, possesses_credential, effective_permission, delegation]
+  - id: runtime-execution
+    representative_obligations: [running, runs_as, handle_targets, handle_access, loaded_module]
+  - id: memory
+    representative_obligations: [region_in, region_size, protection, mapped_backing, address_space_membership]
+  - id: data-artifacts-information
+    representative_obligations: [content_revision, contains_information, possesses_information, classification, location]
+  - id: network-sessions-services
+    representative_obligations: [listens, session_between, session_state, reachable, route]
+  - id: control-enforcement
+    representative_obligations: [enabled, enforcement_mode, effective_config, applies_to, exception]
+  - id: telemetry-pipeline
+    representative_obligations: [generated, collected, forwarded, searchable, field_available, sampling, loss, retention]
+  - id: analytics-alert-response
+    representative_obligations: [evaluated, alert_for, routed_to, acknowledged, contained, recovered]
+  - id: services-protected-objectives
+    representative_obligations: [supports, depends_on, available, satisfies_objective, criticality]
+  - id: mission-action-progress
+    representative_obligations: [step_status, applied, verified, restored, checkpoint]
+acceptance_boundary:
+  - Every operational coordinate must be a registered CoordinateDefinition with explicit argument roles, value domain, applicability, and persistence semantics where relevant.
+  - Relational coordinates use the n-ary argument grammar rather than inventing a second relation-state model.
+  - Unknown or unsupported domain content must remain explicit and must block conclusions that require it.
+  - Domain content must not be inferred merely from a qualified-name path or a state-family classification.

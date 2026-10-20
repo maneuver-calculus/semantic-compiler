@@ -1,0 +1,147 @@
+# ============================================================================
+# r-c6-1-health-ladder.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation O1-C6-a · clause §8.2
+# Derives: <https://maneuvercalculus.org/ontology/detection/health_fact.value> (<https://maneuvercalculus.org/ontology/detection/HealthFact> -> <https://maneuvercalculus.org/ontology/detection/Health>), the four-valued
+#          Kleene status, first-matching-row-wins. mc.ttl:1294 (<https://maneuvercalculus.org/ontology/provenance/relation_kind>
+#          <https://maneuvercalculus.org/ontology/provenance/kind.derived>, "an ordered rule ladder (first-matching-row-wins, rule
+#          stratum O-1)"). Stamps PF-1 + PF-2 on the derived HealthFact node.
+#
+# Operative sentence (byte-verbatim, §8.2):
+#   "Each face carries a four-valued, Kleene-style status, evaluated in order:
+#   ... The first row whose condition holds is the face’s status. blind the
+#   trigger requirement is unsatisfied under the combinator degraded trigger
+#   satisfied, but at least one enrichment source is down uncertain trigger
+#   satisfied exactly at threshold (surviving, but marginal) live trigger
+#   satisfied with margin and all enrichment up"
+#
+# WHAT THIS RULE AUTHORS — the ordered four-row ladder, evaluated at the
+#   HealthFact's evaluation context (§8.2.4 time-indexing):
+#     blind      : trigger requirement UNSATISFIED under the combinator
+#     degraded   : trigger satisfied AND >=1 enrichment source down
+#     uncertain  : trigger satisfied, no enrichment down, AND at threshold (marginal)
+#     live       : trigger satisfied, no enrichment down, AND with margin
+#   Trigger satisfaction is computed per combinator over the trigger sources'
+#   time-indexed availability (<https://maneuvercalculus.org/ontology/detection/SourceStatus> / <https://maneuvercalculus.org/ontology/detection/source_status.availability> at the
+#   same <https://maneuvercalculus.org/ontology/context/at_evaluation_context>):
+#     <https://maneuvercalculus.org/ontology/detection/combinator.required>  -> all trigger sources up          (threshold N/A: binary)
+#     <https://maneuvercalculus.org/ontology/detection/combinator.redundant> -> >=1 up; at threshold iff exactly 1 up
+#     <https://maneuvercalculus.org/ontology/detection/combinator.k_of_n>      -> >= <https://maneuvercalculus.org/ontology/detection/face.combinator_threshold> up; at threshold iff exactly k up
+#   The four rows are mutually exclusive by construction (first-matching-row-wins).
+#
+# ESCALATION / TOTALITY (<https://maneuvercalculus.org/ontology/detection/health_fact.value>'s own declared text, mc.ttl:1294, verbatim):
+#   "PROVISIONAL-ON-SD-C6-1 (F1): the ladder's rows are total only over REPORTED
+#   (up/down) depended-on sources; an unresolved-unreported dependency (trigger OR
+#   the unnamed enrichment limb) derives NO <https://maneuvercalculus.org/ontology/detection/health_fact.value> and fires the rule-stratum
+#   escalation (§4.3.3 + §10.4), never a stored gap value."
+#   Per that text the totality guard requires REPORTED (up/down) status for every
+#   <https://maneuvercalculus.org/ontology/detection/face.trigger_source> AND every <https://maneuvercalculus.org/ontology/detection/face.enrichment_source> (RC-05; row 46, decision-log
+#   2026-08-14 rc5-disposition (a): "the r-c6-1 totality guard extends to enrichment
+#   sources per <https://maneuvercalculus.org/ontology/detection/health_fact.value>'s own declared text"). Any unreported depended-on
+#   source (trigger OR enrichment) drops the row -> NO <https://maneuvercalculus.org/ontology/detection/health_fact.value> (never a gap
+#   value); the §4.3.3+§10.4 escalation stays a deferred input-end rule.
+#
+# THRESHOLD (RC-04): the kOfN combinator requires a DECLARED, in-range threshold —
+#   1 <= <https://maneuvercalculus.org/ontology/detection/face.combinator_threshold> <= n (n = trigger-source count). An undeclared OR
+#   out-of-range k is NOT defaulted (the deposit's COALESCE(?k,1) is REMOVED): the
+#   row is dropped, no <https://maneuvercalculus.org/ontology/detection/health_fact.value>, falling to the same escalation as an unreported
+#   dependency (mc.ttl:634: "Where the threshold is undeclared the face's health is
+#   not derivable and MUST NOT default to the permissive reading"; F-C2-1(b)).
+#
+# HONEST SCOPE (flagged): <https://maneuvercalculus.org/ontology/detection/combinator.trigger_plus_enrichment> (trigger from one source set,
+#   enrichment from another) stays undispositioned by §8's text; SD-C6-1's SPEC-TEXT
+#   generalization stays batch work (row 46: ontology-only). This rule covers
+#   required / redundant / kOfN over trigger AND enrichment totality.
+#
+# Provenance: the derived HealthFact node carries PF-1 (<https://maneuvercalculus.org/ontology/provenance/kind>
+# <https://maneuvercalculus.org/ontology/provenance/kind.derived>) and PF-2 (<https://maneuvercalculus.org/ontology/provenance/derived_in_run>, one hop to the run) per
+# <https://maneuvercalculus.org/ontology/validation/shape.health_fact_provenance>; the run linkage is the derivation-run context
+# (fixture-supplied). SEPARATE derived graph; §2.3.
+# ============================================================================
+CONSTRUCT {
+  ?hf <https://maneuvercalculus.org/ontology/detection/health_fact.value> ?val ;
+      <https://maneuvercalculus.org/ontology/provenance/kind> <https://maneuvercalculus.org/ontology/provenance/kind.derived> ;      # PF-1
+      <https://maneuvercalculus.org/ontology/provenance/derived_in_run> ?run .                 # PF-2 (emitted only when the run is linked)
+}
+WHERE {
+  ?hf a <https://maneuvercalculus.org/ontology/detection/HealthFact> ;
+      <https://maneuvercalculus.org/ontology/detection/health_fact.face> ?face ;
+      <https://maneuvercalculus.org/ontology/context/at_evaluation_context> ?ec .
+  ?face <https://maneuvercalculus.org/ontology/detection/face.combinator> ?comb .
+  OPTIONAL { ?hf <https://maneuvercalculus.org/ontology/provenance/derived_in_run> ?run . }
+  OPTIONAL { ?face <https://maneuvercalculus.org/ontology/detection/face.combinator_threshold> ?k . }
+
+  # -- totality guard (§8.2.1): every trigger source has a REPORTED status ----
+  FILTER NOT EXISTS {
+    ?face <https://maneuvercalculus.org/ontology/detection/face.trigger_source> ?tsG .
+    FILTER NOT EXISTS {
+      ?ssfG a <https://maneuvercalculus.org/ontology/detection/SourceStatus> ;
+            <https://maneuvercalculus.org/ontology/detection/source_status.source> ?tsG ;
+            <https://maneuvercalculus.org/ontology/context/at_evaluation_context> ?ec ;
+            <https://maneuvercalculus.org/ontology/detection/source_status.availability> ?avG .
+      FILTER( ?avG = <https://maneuvercalculus.org/ontology/detection/source.availability.up> || ?avG = <https://maneuvercalculus.org/ontology/detection/source.availability.down> )
+    }
+  }
+
+  # -- totality guard, ENRICHMENT limb (RC-05, row 46): every enrichment source
+  #    likewise has a REPORTED status; an unreported enrichment source drops the
+  #    row (no faceHealth), per <https://maneuvercalculus.org/ontology/detection/health_fact.value>'s declared text (mc.ttl:1294).
+  FILTER NOT EXISTS {
+    ?face <https://maneuvercalculus.org/ontology/detection/face.enrichment_source> ?esG .
+    FILTER NOT EXISTS {
+      ?essfG a <https://maneuvercalculus.org/ontology/detection/SourceStatus> ;
+             <https://maneuvercalculus.org/ontology/detection/source_status.source> ?esG ;
+             <https://maneuvercalculus.org/ontology/context/at_evaluation_context> ?ec ;
+             <https://maneuvercalculus.org/ontology/detection/source_status.availability> ?eavG .
+      FILTER( ?eavG = <https://maneuvercalculus.org/ontology/detection/source.availability.up> || ?eavG = <https://maneuvercalculus.org/ontology/detection/source.availability.down> )
+    }
+  }
+
+  # -- trigger-source counts at the evaluation context -----------------------
+  {
+    SELECT ?hf (COUNT(DISTINCT ?tsrc) AS ?nTrig) (COUNT(DISTINCT ?up) AS ?nUp)
+    WHERE {
+      ?hf   <https://maneuvercalculus.org/ontology/detection/health_fact.face> ?f2 ; <https://maneuvercalculus.org/ontology/context/at_evaluation_context> ?ecx .
+      ?f2   <https://maneuvercalculus.org/ontology/detection/face.trigger_source> ?tsrc .
+      OPTIONAL {
+        ?ssf a <https://maneuvercalculus.org/ontology/detection/SourceStatus> ;
+             <https://maneuvercalculus.org/ontology/detection/source_status.source> ?tsrc ;
+             <https://maneuvercalculus.org/ontology/context/at_evaluation_context> ?ecx ;
+             <https://maneuvercalculus.org/ontology/detection/source_status.availability> <https://maneuvercalculus.org/ontology/detection/source.availability.up> .
+        BIND( ?tsrc AS ?up )
+      }
+    }
+    GROUP BY ?hf
+  }
+
+  # -- kOfN threshold bound + range guard (RC-04): declared, and 1 <= k <= n; an
+  #    undeclared or out-of-range k drops the row (no default). Non-kOfN combinators
+  #    ignore k. Guaranteeing BOUND(?k) here also keeps the kOfN branches below from
+  #    ever evaluating an unbound ?k.
+  FILTER( ?comb != <https://maneuvercalculus.org/ontology/detection/combinator.k_of_n> || ( BOUND(?k) && ?k >= 1 && ?k <= ?nTrig ) )
+
+  # -- per-combinator trigger satisfaction + threshold -----------------------
+  #    kOfN uses the DECLARED ?k directly (no COALESCE default — RC-04).
+  BIND( IF(?comb = <https://maneuvercalculus.org/ontology/detection/combinator.required>,  ?nUp = ?nTrig,
+        IF(?comb = <https://maneuvercalculus.org/ontology/detection/combinator.redundant>, ?nUp >= 1,
+        IF(?comb = <https://maneuvercalculus.org/ontology/detection/combinator.k_of_n>,      ?nUp >= ?k,
+        false))) AS ?trigSat )
+  BIND( IF(?comb = <https://maneuvercalculus.org/ontology/detection/combinator.redundant>, ?nUp = 1,
+        IF(?comb = <https://maneuvercalculus.org/ontology/detection/combinator.k_of_n>,      ?nUp = ?k,
+        false)) AS ?atThreshold )
+
+  # -- any enrichment source down at the evaluation context ------------------
+  BIND( EXISTS {
+          ?face <https://maneuvercalculus.org/ontology/detection/face.enrichment_source> ?esrc .
+          ?essf a <https://maneuvercalculus.org/ontology/detection/SourceStatus> ;
+                <https://maneuvercalculus.org/ontology/detection/source_status.source> ?esrc ;
+                <https://maneuvercalculus.org/ontology/context/at_evaluation_context> ?ec ;
+                <https://maneuvercalculus.org/ontology/detection/source_status.availability> <https://maneuvercalculus.org/ontology/detection/source.availability.down> .
+        } AS ?enrichDown )
+
+  # -- the ordered ladder (first-matching-row-wins) --------------------------
+  BIND( IF(!(?trigSat),   <https://maneuvercalculus.org/ontology/detection/health.blind>,
+        IF(?enrichDown,   <https://maneuvercalculus.org/ontology/detection/health.degraded>,
+        IF(?atThreshold,  <https://maneuvercalculus.org/ontology/detection/health.uncertain>,
+        <https://maneuvercalculus.org/ontology/detection/health.live>))) AS ?val )
+}

@@ -1,0 +1,102 @@
+{
+  "distribution": "mc-research-alpha-2026-10-20-r3",
+  "independent_verifier_read": "No material blocker identified within alpha scope.",
+  "limits": [
+    "No complete broad MC suite was run for r3.",
+    "POSIX timeout descendant cleanup was tested; Windows taskkill cleanup was not exercised.",
+    "Known ontology and native semantic limitations remain open.",
+    "Runtime log/report paths are normalized with <PACKAGE>, <OUTPUT> and <ENV_PYTHON>; authored inputs/queries/snapshots/replay/history bytes are unchanged."
+  ],
+  "platform": "Linux",
+  "privacy": {
+    "captured_inventory_replaced": true,
+    "legal_copyright_retained": true,
+    "original_repository_blobs_retained": 0,
+    "private_ancestry_inputs_removed": true
+  },
+  "python": "3.12.14",
+  "smoke": {
+    "budget": {
+      "cleanup_incomplete": false,
+      "exhausted": false,
+      "overrun_seconds": 0,
+      "policy": "One shared wall-clock budget, including process cleanup. Final integrity and report writing are always attempted after admission and may add a small finalization overrun.",
+      "remaining_seconds": 90.732,
+      "timeout_seconds": 60,
+      "total_timeout_seconds": 120
+    },
+    "checks": [
+      {
+        "elapsed_seconds": 0.196,
+        "name": "payload-before",
+        "reason": "Manifest membership, path safety and all payload hashes match",
+        "status": "PASS"
+      },
+      {
+        "elapsed_seconds": 0.667,
+        "name": "runtime",
+        "reason": "Process exited successfully",
+        "status": "PASS"
+      },
+      {
+        "elapsed_seconds": 14.162,
+        "name": "independent-authoring",
+        "reason": "Process exited successfully",
+        "status": "PASS"
+      },
+      {
+        "elapsed_seconds": 0.0,
+        "name": "independent-computation",
+        "reason": "Check completed",
+        "status": "PASS"
+      },
+      {
+        "elapsed_seconds": 14.06,
+        "name": "independent-replay",
+        "reason": "Process exited successfully",
+        "status": "PASS"
+      },
+      {
+        "elapsed_seconds": 0.176,
+        "name": "payload-after",
+        "reason": "Check completed",
+        "status": "PASS"
+      },
+      {
+        "elapsed_seconds": 0,
+        "name": "ordinary-examples",
+        "reason": "Not selected; opt in with --examples, --tests, --source-conformance or --full",
+        "status": "SKIPPED"
+      },
+      {
+        "elapsed_seconds": 0,
+        "name": "native-tests",
+        "reason": "Not selected; opt in with --examples, --tests, --source-conformance or --full",
+        "status": "SKIPPED"
+      },
+      {
+        "elapsed_seconds": 0,
+        "name": "ontology-world-tests",
+        "reason": "Not selected; opt in with --examples, --tests, --source-conformance or --full",
+        "status": "SKIPPED"
+      },
+      {
+        "elapsed_seconds": 0,
+        "name": "research-swss-tests",
+        "reason": "Not selected; opt in with --examples, --tests, --source-conformance or --full",
+        "status": "SKIPPED"
+      },
+      {
+        "elapsed_seconds": 0,
+        "name": "source-conformance",
+        "reason": "Not selected; opt in with --examples, --tests, --source-conformance or --full",
+        "status": "SKIPPED"
+      }
+    ],
+    "elapsed_seconds": 29.268,
+    "exit_code": 0,
+    "non_evidence_payload_files": 930,
+    "status": "completed",
+    "tested_manifest_sha256": "310db4c8608dd1efb7b4fef3949c06f8b43724629b4c5f52ebd15e596e9432e8"
+  }
+}

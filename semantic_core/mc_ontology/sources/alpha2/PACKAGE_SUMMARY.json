@@ -1,0 +1,50 @@
+{
+  "release": "0.5.0-alpha.2-public.2",
+  "status": "ALPHA_COMPLETE_WITH_EXTERNAL_ENGINE_GATE",
+  "source_baseline": "mc-core 0.4.20.2-rc2",
+  "semantic_terms": 632,
+  "support_terms": 103,
+  "audit": {
+    "pass": 39,
+    "fail": 0,
+    "not_run": 1,
+    "total": 40,
+    "status": "PASS_WITH_EXTERNAL_GATE"
+  },
+  "authoritative_registry": [
+    "registry/term-registry.yaml",
+    "registry/formal-axioms.nt",
+    "registry/extension-axioms.nt",
+    "registry/support-registry.json",
+    "registry/validation-axioms.nt",
+    "registry/rules/",
+    "registry/classification-schema.yaml"
+  ],
+  "semantic_decisions": [
+    "SD-001",
+    "SD-002",
+    "SD-003",
+    "SD-004",
+    "SD-005",
+    "SD-006",
+    "SD-007",
+    "SD-008",
+    "SD-009",
+    "SD-010"
+  ],
+  "key_concepts": {
+    "mc.world.Entity": "MC5-000458",
+    "mc.state.CoordinateDefinition": "MC5-000459",
+    "mc.state.CoordinateFact": "MC5-000461",
+    "mc.state.CoordinatePattern": "MC5-000462",
+    "mc.evidence.Claim": "MC5-000490",
+    "mc.evidence.ObservationWindow": "MC5-000493",
+    "mc.context.StateContext": "MC5-000533",
+    "mc.evaluation.Result": "MC5-000549",
+    "mc.projection.StateView": "MC5-000571"
+  },
+  "external_gate": "Full staged OWL-RL + pySHACL execution remains required before stamped/final release.",
+  "parent_release": "0.5.0-alpha.2-public.1",
+  "public_derivative": "Personal ballot attribution removed; pending and ratified qualifications retained. Vendor-neutral namespaces and inference algorithms retain parent behavior.",
+  "parent_manifest_sha256": "da7705bb4f68c15b1b84dd59030abfad6ff4a4a7884e5dc1f85293a164c012ea"
+}

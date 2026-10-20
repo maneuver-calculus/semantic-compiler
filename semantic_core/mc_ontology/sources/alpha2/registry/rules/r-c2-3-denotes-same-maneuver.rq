@@ -1,0 +1,155 @@
+# ============================================================================
+# r-c2-3-denotes-same-maneuver.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation: C2 record identity / duplicate reconciliation (§4.4.2.1) — V-C2-2
+#             requires <https://maneuvercalculus.org/ontology/maneuver/record.same_maneuver_as>(recH1, recH2). Disposition O-2
+#             (record-identity), authored here for the vector.
+# Derives: <https://maneuvercalculus.org/ontology/maneuver/record.same_maneuver_as> (<https://maneuvercalculus.org/ontology/maneuver/Record> <-> <https://maneuvercalculus.org/ontology/maneuver/Record>), the
+#          derived, SYMMETRIC, NON-COLLAPSING reconciliation edge. mc.ttl:996
+#          (owl:SymmetricProperty; <https://maneuvercalculus.org/ontology/provenance/relation_kind> <https://maneuvercalculus.org/ontology/provenance/kind.derived>; "a DERIVED,
+#          symmetric, NON-COLLAPSING edge between two record nodes whose
+#          required-sets coincide ... both record nodes persist"; NO owl:sameAs).
+#
+# Operative sentence (byte-verbatim, §4.4.2.1):
+#   "Where two authored records are found to require the same things, they denote
+#   one maneuver (§4.4.2), and an implementation MUST reconcile them rather than
+#   carry both as distinct maneuvers. Distinct identifiers do not make distinct
+#   maneuvers, and identifier inequality MUST NOT be reported as semantic
+#   inequality."
+#
+# Operative sentence (byte-verbatim, §4.4.2 — what "the same things" means):
+#   "A maneuver record is individuated by what it structurally requires
+#   (§4.4.3.1). Two records requiring different things are distinct maneuvers. Two
+#   records requiring the same things are the same maneuver, however their
+#   incidental elements differ."
+#
+# ROW-37 INDEPENDENCE (stated explicitly, per task): this rule does NOT read the
+#   <https://maneuvercalculus.org/ontology/context/scope.membership_comprehension> expression language (row-37 fork, mc.ttl:1775 —
+#   a property on <https://maneuvercalculus.org/ontology/context/Scope> for §14.2 scope membership-by-comprehension). Record
+#   identity is EXTENSIONAL required-set coincidence (§4.4.2 "individuated by what
+#   it structurally requires"), compared structurally over the record's own P/m/Q,
+#   never an intensional comprehension expression. The fork is orthogonal and its
+#   resolution is not needed to author this rule.
+#
+# WHAT THIS RULE AUTHORS — required-set coincidence as MUTUAL CONTAINMENT over the
+#   three required-element families (the type-layer P/m/Q ARE the required set;
+#   incidental elements — a hash, a path, a tool name — live at the occurrence
+#   altitude §13.1, not as P/m/Q, so comparing P/m/Q compares required-sets):
+#     m (primitives)   : by NODE IDENTITY (a <https://maneuvercalculus.org/ontology/maneuver/Primitive> is an atomic individual)
+#                        — every m of r1 is an m of r2, and conversely.
+#     P (precondition) : by STRUCTURAL equality at PATTERN-NODE granularity — a
+#                        precondition pattern of r1 matches a precondition pattern of
+#                        r2 with the SAME <https://maneuvercalculus.org/ontology/state/pattern.role> (RC-02; §3.2.1 mandatory role,
+#                        mc.ttl:2058 — plain node identity, no role-equivalence
+#                        relation exists), SAME <https://maneuvercalculus.org/ontology/state/pattern.variable>, SAME
+#                        <https://maneuvercalculus.org/ontology/state/pattern.operator>, AND the SAME <https://maneuvercalculus.org/ontology/state/pattern.required_value> SET (RC-03;
+#                        DSP-6 some-member, mc.ttl:2340). Matching whole pattern NODES
+#                        with full value-set coincidence keeps a {a,b} some-member
+#                        pattern DISTINCT from two single-value clauses {a},{b}: clause
+#                        boundaries and the per-pattern value set are preserved, while
+#                        clause ORDER is irrelevant (existential match). Two
+#                        INDEPENDENTLY authored records (§4.4.2.1) carry DISTINCT
+#                        pattern nodes that are structurally equal at this granularity.
+#     Q (postcondition): by STRUCTURAL equality at pattern-node granularity, as P
+#                        (P-vs-Q position kept distinct — the P and Q blocks are
+#                        separate, never cross-matched).
+#   Non-empty guard: r1 must carry >=1 required element, so two contentless
+#   records are not spuriously merged (the trivial fixpoint, §4.4.5.3, is not a
+#   reported identity). Emitted BOTH directions (owl:SymmetricProperty realized in
+#   the CONSTRUCT; the WHERE is symmetric in ?r1/?r2). NON-COLLAPSING: this is an
+#   edge, never owl:sameAs — both authoring provenances persist (§4.4.2.1, §2.3).
+#
+# LIMITATION (F6, reviews/repair-0.4.20.2-20260814.md): the "clause boundaries and
+#   the per-pattern value set are preserved" claim above (and the body comment
+#   "clause boundaries and value sets do" below) holds on WELL-FORMED data and is
+#   CONDITIONAL on the <https://maneuvercalculus.org/ontology/state/clause.pattern> discipline "a <https://maneuvercalculus.org/ontology/state/clause.Clause> wraps exactly the C3
+#   <https://maneuvercalculus.org/ontology/state/ConditionPattern> it reifies" (build/mc.ttl:590). NO shape enforces
+#   <https://maneuvercalculus.org/ontology/state/clause.pattern> cardinality (grep clausePattern build/shapes.shacl.ttl -> 0
+#   hits), so a MALFORMED clause carrying TWO patterns can reconcile against two
+#   one-pattern clauses (2 edges emitted). A <https://maneuvercalculus.org/ontology/state/clause.pattern>-cardinality shape is a
+#   pkg-0.9 candidate merge obligation — NOT authored here (a new enforcement shape
+#   would exceed the ruled state; the reviewer does not fix, and neither does this
+#   cure).
+#
+# CANONICAL PICK (no longer deferred): the deterministic within-group canonical
+#   representative (<https://maneuvercalculus.org/ontology/maneuver/record.canonical_representative>) is authored by r-c2-4-canonical-maneuver.rq
+#   (row 45, decision-log 2026-08-14: the lowest full-IRI string under SPARQL
+#   codepoint order within the <https://maneuvercalculus.org/ontology/maneuver/record.same_maneuver_as> closure group), which READS
+#   the grouping edge this rule emits. This rule authors the same-maneuver GROUPING
+#   edge; r-c2-4 authors the pick over it.
+#
+# Provenance: <https://maneuvercalculus.org/ontology/maneuver/record.same_maneuver_as> is a derived EDGE on a <https://maneuvercalculus.org/ontology/provenance/relation_kind>
+# <https://maneuvercalculus.org/ontology/provenance/kind.derived> predicate; provenance is carried by residing in the SEPARATE derived
+# output graph. §2.3: derived, never written into mc.ttl.
+# ============================================================================
+CONSTRUCT {
+  ?r1 <https://maneuvercalculus.org/ontology/maneuver/record.same_maneuver_as> ?r2 .
+}
+WHERE {
+  ?r1 a <https://maneuvercalculus.org/ontology/maneuver/Record> .
+  ?r2 a <https://maneuvercalculus.org/ontology/maneuver/Record> .
+  FILTER( ?r1 != ?r2 )
+
+  # non-empty required-set guard (do not merge two contentless records)
+  FILTER EXISTS {
+    { ?r1 <https://maneuvercalculus.org/ontology/maneuver/record.composes_primitive>     ?g } UNION
+    { ?r1 <https://maneuvercalculus.org/ontology/maneuver/record.precondition_clause> ?g } UNION
+    { ?r1 <https://maneuvercalculus.org/ontology/maneuver/record.postcondition_clause> ?g }
+  }
+
+  # m — same primitives (node identity), mutual containment
+  FILTER NOT EXISTS { ?r1 <https://maneuvercalculus.org/ontology/maneuver/record.composes_primitive> ?m1 . FILTER NOT EXISTS { ?r2 <https://maneuvercalculus.org/ontology/maneuver/record.composes_primitive> ?m1 } }
+  FILTER NOT EXISTS { ?r2 <https://maneuvercalculus.org/ontology/maneuver/record.composes_primitive> ?m2 . FILTER NOT EXISTS { ?r1 <https://maneuvercalculus.org/ontology/maneuver/record.composes_primitive> ?m2 } }
+
+  # P — same precondition patterns, MUTUAL CONTAINMENT at PATTERN-NODE granularity:
+  #     every precondition pattern of one record is matched by a precondition pattern
+  #     of the other with the SAME (patternRole, patternVariable, patternOperator) AND
+  #     the SAME requiredValue SET (mutual value containment over the two nodes). A
+  #     value-set match keeps a {a,b} some-member pattern distinct from two {a},{b}
+  #     clauses (RC-03); the patternRole join keeps different-role records distinct
+  #     (RC-02). Clause order does not matter; clause boundaries and value sets do.
+  FILTER NOT EXISTS {                                   # r1's P patterns ⊆ r2's P patterns
+    ?r1 <https://maneuvercalculus.org/ontology/maneuver/record.precondition_clause> ?pa . ?pa <https://maneuvercalculus.org/ontology/state/clause.pattern> ?pp1 .
+    ?pp1 <https://maneuvercalculus.org/ontology/state/pattern.role> ?prole ; <https://maneuvercalculus.org/ontology/state/pattern.variable> ?pv ; <https://maneuvercalculus.org/ontology/state/pattern.operator> ?po .
+    FILTER NOT EXISTS {
+      ?r2 <https://maneuvercalculus.org/ontology/maneuver/record.precondition_clause> ?pb . ?pb <https://maneuvercalculus.org/ontology/state/clause.pattern> ?pp2 .
+      ?pp2 <https://maneuvercalculus.org/ontology/state/pattern.role> ?prole ; <https://maneuvercalculus.org/ontology/state/pattern.variable> ?pv ; <https://maneuvercalculus.org/ontology/state/pattern.operator> ?po .
+      FILTER NOT EXISTS { ?pp1 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?v1 . FILTER NOT EXISTS { ?pp2 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?v1 } }
+      FILTER NOT EXISTS { ?pp2 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?v2 . FILTER NOT EXISTS { ?pp1 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?v2 } }
+    }
+  }
+  FILTER NOT EXISTS {                                   # r2's P patterns ⊆ r1's P patterns
+    ?r2 <https://maneuvercalculus.org/ontology/maneuver/record.precondition_clause> ?pc . ?pc <https://maneuvercalculus.org/ontology/state/clause.pattern> ?pp3 .
+    ?pp3 <https://maneuvercalculus.org/ontology/state/pattern.role> ?prole2 ; <https://maneuvercalculus.org/ontology/state/pattern.variable> ?pv2 ; <https://maneuvercalculus.org/ontology/state/pattern.operator> ?po2 .
+    FILTER NOT EXISTS {
+      ?r1 <https://maneuvercalculus.org/ontology/maneuver/record.precondition_clause> ?pd . ?pd <https://maneuvercalculus.org/ontology/state/clause.pattern> ?pp4 .
+      ?pp4 <https://maneuvercalculus.org/ontology/state/pattern.role> ?prole2 ; <https://maneuvercalculus.org/ontology/state/pattern.variable> ?pv2 ; <https://maneuvercalculus.org/ontology/state/pattern.operator> ?po2 .
+      FILTER NOT EXISTS { ?pp3 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?v3 . FILTER NOT EXISTS { ?pp4 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?v3 } }
+      FILTER NOT EXISTS { ?pp4 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?v4 . FILTER NOT EXISTS { ?pp3 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?v4 } }
+    }
+  }
+
+  # Q — same postcondition patterns, mutual containment at pattern-node granularity
+  #     (identical machinery to P; P and Q blocks are separate so P-vs-Q position is
+  #     preserved — a P pattern never reconciles against a Q pattern).
+  FILTER NOT EXISTS {                                   # r1's Q patterns ⊆ r2's Q patterns
+    ?r1 <https://maneuvercalculus.org/ontology/maneuver/record.postcondition_clause> ?qa . ?qa <https://maneuvercalculus.org/ontology/state/clause.pattern> ?qp1 .
+    ?qp1 <https://maneuvercalculus.org/ontology/state/pattern.role> ?qrole ; <https://maneuvercalculus.org/ontology/state/pattern.variable> ?qv ; <https://maneuvercalculus.org/ontology/state/pattern.operator> ?qo .
+    FILTER NOT EXISTS {
+      ?r2 <https://maneuvercalculus.org/ontology/maneuver/record.postcondition_clause> ?qb . ?qb <https://maneuvercalculus.org/ontology/state/clause.pattern> ?qp2 .
+      ?qp2 <https://maneuvercalculus.org/ontology/state/pattern.role> ?qrole ; <https://maneuvercalculus.org/ontology/state/pattern.variable> ?qv ; <https://maneuvercalculus.org/ontology/state/pattern.operator> ?qo .
+      FILTER NOT EXISTS { ?qp1 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?qv1 . FILTER NOT EXISTS { ?qp2 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?qv1 } }
+      FILTER NOT EXISTS { ?qp2 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?qv2 . FILTER NOT EXISTS { ?qp1 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?qv2 } }
+    }
+  }
+  FILTER NOT EXISTS {                                   # r2's Q patterns ⊆ r1's Q patterns
+    ?r2 <https://maneuvercalculus.org/ontology/maneuver/record.postcondition_clause> ?qc . ?qc <https://maneuvercalculus.org/ontology/state/clause.pattern> ?qp3 .
+    ?qp3 <https://maneuvercalculus.org/ontology/state/pattern.role> ?qrole2 ; <https://maneuvercalculus.org/ontology/state/pattern.variable> ?qv2b ; <https://maneuvercalculus.org/ontology/state/pattern.operator> ?qo2 .
+    FILTER NOT EXISTS {
+      ?r1 <https://maneuvercalculus.org/ontology/maneuver/record.postcondition_clause> ?qd . ?qd <https://maneuvercalculus.org/ontology/state/clause.pattern> ?qp4 .
+      ?qp4 <https://maneuvercalculus.org/ontology/state/pattern.role> ?qrole2 ; <https://maneuvercalculus.org/ontology/state/pattern.variable> ?qv2b ; <https://maneuvercalculus.org/ontology/state/pattern.operator> ?qo2 .
+      FILTER NOT EXISTS { ?qp3 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?qv3 . FILTER NOT EXISTS { ?qp4 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?qv3 } }
+      FILTER NOT EXISTS { ?qp4 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?qv4 . FILTER NOT EXISTS { ?qp3 <https://maneuvercalculus.org/ontology/state/pattern.required_value> ?qv4 } }
+    }
+  }
+}

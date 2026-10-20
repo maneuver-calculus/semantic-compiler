@@ -1,0 +1,56 @@
+# ============================================================================
+# r-c7-3-coverage-gap-cell.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation: C7 coverage gap (§9.4, §9.5) — V-C7-2 requires
+#             <https://maneuvercalculus.org/ontology/coverage/gap.cell>(env, cellGap) (input-end grid derivation).
+# Derives: <https://maneuvercalculus.org/ontology/coverage/gap.cell> (<https://maneuvercalculus.org/ontology/context/Scope> -> <https://maneuvercalculus.org/ontology/defense/GridCell>), the scope-relative set of
+#          empty cells. mc.ttl:861 (<https://maneuvercalculus.org/ontology/provenance/relation_kind> <https://maneuvercalculus.org/ontology/provenance/kind.derived>; "DERIVED ...
+#          over a stated corpus/library scope (section 9.5). Domain <https://maneuvercalculus.org/ontology/context/Scope> ...
+#          range <https://maneuvercalculus.org/ontology/defense/GridCell> -- the empty cells are the first-class reified cells
+#          ... NOT an OWL closed-world complement").
+#
+# Operative sentence (byte-verbatim, §9.4):
+#   "A coverage gap is correspondingly a set of cells no action occupies, which
+#   preserves what exhaustiveness was for — a gap remains nameable as specific
+#   empty cells — without asserting a partition the model cannot check."
+#
+# WHAT THIS RULE AUTHORS — a cell is a gap for a scope exactly when NO
+#   <https://maneuvercalculus.org/ontology/defense/Maneuver> THAT IS A MEMBER OF THAT SCOPE occupies it. The occupancy
+#   edge (<https://maneuvercalculus.org/ontology/defense/placement.occupies_cell>, r-c7-2) is JOINED to the evaluated scope through
+#   <https://maneuvercalculus.org/ontology/context/scope.member> (domain <https://maneuvercalculus.org/ontology/context/Scope>, enumeration mode, mc.ttl:1579-1587) — the
+#   RC-06 fix: occupancy in one scope no longer suppresses the gap in another. The
+#   gap is named as the specific empty reified <https://maneuvercalculus.org/ontology/defense/GridCell> (F-C7-1(a)), scope-relative
+#   (§9.5): the <https://maneuvercalculus.org/ontology/context/Scope> is the completeness-claim corpus the gap is claimed over.
+#   Scoped closed-world negation-as-failure over the IN-SCOPE occupancy edges, NOT an
+#   OWL open-world complement — specific empty cells, never a partition (§9.4).
+#
+# SCOPE MODE (task-directed): ENUMERATION only — <https://maneuvercalculus.org/ontology/context/scope.member>. Comprehension
+#   (<https://maneuvercalculus.org/ontology/context/scope.membership_comprehension>, §14.2) stays row-37(c) DEFERRED and is NOT read.
+#   CONSEQUENCE (flagged): a scope whose membership is purely comprehension-based
+#   (no includesMember enumeration) has no in-scope occupier here and therefore
+#   yields a gap for every cell — the frozen oracle's C7-004 (an occupied cell with
+#   NO includesMember declared, expected NOT-a-gap under the pre-fix GLOBAL reading)
+#   diverges from this ratified scope-relative rule and from the acceptance
+#   checklist's own RC-06 direction ("an out-of-scope action cannot close an in-scope
+#   gap"); its fixture must add `?scope <https://maneuvercalculus.org/ontology/context/scope.member> ?action` to keep its
+#   NOT-a-gap verdict. Recorded, not silently worked around.
+#
+# Provenance: <https://maneuvercalculus.org/ontology/coverage/gap.cell> is a derived EDGE on a <https://maneuvercalculus.org/ontology/provenance/relation_kind>
+# <https://maneuvercalculus.org/ontology/provenance/kind.derived> predicate; provenance is carried by residing in the SEPARATE derived
+# output graph. §2.3: derived, never written into mc.ttl.
+# ============================================================================
+CONSTRUCT {
+  ?scope <https://maneuvercalculus.org/ontology/coverage/gap.cell> ?cell .
+}
+WHERE {
+  ?scope a <https://maneuvercalculus.org/ontology/context/Scope> .
+  ?cell  a <https://maneuvercalculus.org/ontology/defense/GridCell> .
+  # RC-06: gap for ?scope at ?cell only when NO DefenderManeuver that is a MEMBER of
+  # ?scope (<https://maneuvercalculus.org/ontology/context/scope.member>, enumeration) occupies ?cell — the occupier is joined
+  # to the evaluated scope, so an out-of-scope occupier does not close the gap.
+  FILTER NOT EXISTS {
+    ?action a <https://maneuvercalculus.org/ontology/defense/Maneuver> ;
+            <https://maneuvercalculus.org/ontology/defense/placement.occupies_cell> ?cell .
+    ?scope <https://maneuvercalculus.org/ontology/context/scope.member> ?action .        # the occupying action is IN this scope
+  }
+}

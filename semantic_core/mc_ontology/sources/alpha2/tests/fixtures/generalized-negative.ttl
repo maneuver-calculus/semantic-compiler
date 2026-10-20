@@ -1,0 +1,21 @@
+@prefix ex: <urn:mc:test:negative:> .
+@prefix mcs: <https://maneuvercalculus.org/ontology/state/> .
+@prefix mcworld: <https://maneuvercalculus.org/ontology/world/> .
+@prefix mcctx: <https://maneuvercalculus.org/ontology/context/> .
+@prefix mce: <https://maneuvercalculus.org/ontology/evidence/> .
+@prefix mceval: <https://maneuvercalculus.org/ontology/evaluation/> .
+
+ex:e a mcworld:Entity .
+ex:r a mcs:Role .
+ex:a a mcs:coordinate.Argument .
+ex:c a mcs:CoordinateDefinition ; mcs:coordinate.argument ex:a .
+# Invalid: fact has no binding or value.
+ex:f a mcs:CoordinateFact ; mcs:fact.coordinate ex:c .
+# Invalid: binding simultaneously binds an entity and a role.
+ex:b a mcs:coordinate.ArgumentBinding ; mcs:binding.argument ex:a ; mcs:binding.entity ex:e ; mcs:binding.role ex:r .
+# Invalid: claim has no claim basis.
+ex:cl a mce:Claim ; mce:claim.proposition ex:f .
+# Invalid: observation window lacks context/status.
+ex:w a mce:ObservationWindow ; mce:window.starts_at "2026-09-19T00:00:00Z" ; mce:window.ends_at "2026-09-19T01:00:00Z" .
+# Invalid: evaluation result lacks context and status.
+ex:er a mceval:Result ; mceval:result.subject ex:cl .

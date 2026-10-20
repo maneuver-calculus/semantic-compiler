@@ -1,0 +1,1311 @@
+{
+  "capture": {
+    "frozen": true,
+    "meaning": "Exact compiled snapshot supplied by the caller; no live refresh or latest-state substitution.",
+    "snapshot_id": "ffe90728dab268bf9efb921a193276f12458e34f26cf3765f7a624275c25d86d"
+  },
+  "context": "urn:alpha:independent-context",
+  "coverage": [],
+  "evidence": {
+    "analyses": [
+      {
+        "derived": [],
+        "evaluation_time": 10,
+        "premise_chain_digest": "e20615bf19b6c3b6f3d51f00508675098bbc2e99810844cbba99044c427c104e",
+        "profile": {
+          "digest": "f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec",
+          "id": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2"
+        },
+        "request": {
+          "library_scope": "urn:alpha-independent:scope",
+          "operation": "required_yields",
+          "record": "urn:alpha-independent:source"
+        },
+        "request_id": "3718f18d317347858f551b1263c14e74bcc44b70b2ca6d36cbe7fc79c4589430",
+        "requested_by": "a10c50818663e6d58ce0b50fe3a17dd418300f3d9e7c61baef7ad93e673202f9",
+        "result": {
+          "input_graph_digest": "99404cb17e14b42ef03eae195956f6f571573f0d2e71da5279aaf27a7e5927fa",
+          "library_revisions": [],
+          "operation": "required_yields",
+          "patterns": [
+            {
+              "lost_continuations": [
+                "urn:alpha-independent:target"
+              ],
+              "pattern": "urn:alpha-independent:yielded",
+              "required": true
+            }
+          ],
+          "proof_graph_digest": "4afd4fd22073111acea58b1c3bc80c30d6b3461cef6c786a00232e64fb1c5d5d",
+          "proof_triples": [
+            [
+              "<urn:alpha-independent:post>",
+              "<https://maneuvercalculus.org/ontology/state/clause.pattern>",
+              "<urn:alpha-independent:yielded>"
+            ],
+            [
+              "<urn:alpha-independent:pre>",
+              "<https://maneuvercalculus.org/ontology/state/clause.pattern>",
+              "<urn:alpha-independent:required>"
+            ],
+            [
+              "<urn:alpha-independent:required>",
+              "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+              "<https://maneuvercalculus.org/ontology/state/ConditionPattern>"
+            ],
+            [
+              "<urn:alpha-independent:scope>",
+              "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+              "<https://maneuvercalculus.org/ontology/context/Scope>"
+            ],
+            [
+              "<urn:alpha-independent:scope>",
+              "<https://maneuvercalculus.org/ontology/context/scope.kind>",
+              "<https://maneuvercalculus.org/ontology/context/scope.kind.completeness_claim>"
+            ],
+            [
+              "<urn:alpha-independent:scope>",
+              "<https://maneuvercalculus.org/ontology/context/scope.member>",
+              "<urn:alpha-independent:target>"
+            ],
+            [
+              "<urn:alpha-independent:source>",
+              "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+              "<https://maneuvercalculus.org/ontology/maneuver/Record>"
+            ],
+            [
+              "<urn:alpha-independent:source>",
+              "<https://maneuvercalculus.org/ontology/maneuver/record.postcondition_clause>",
+              "<urn:alpha-independent:post>"
+            ],
+            [
+              "<urn:alpha-independent:target>",
+              "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+              "<https://maneuvercalculus.org/ontology/maneuver/Record>"
+            ],
+            [
+              "<urn:alpha-independent:target>",
+              "<https://maneuvercalculus.org/ontology/maneuver/record.precondition_clause>",
+              "<urn:alpha-independent:pre>"
+            ],
+            [
+              "<urn:alpha-independent:yielded>",
+              "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+              "<https://maneuvercalculus.org/ontology/state/ConditionPattern>"
+            ],
+            [
+              "<urn:alpha-independent:yielded>",
+              "<https://maneuvercalculus.org/ontology/state/pattern.establishes>",
+              "<urn:alpha-independent:required>"
+            ]
+          ],
+          "provenance": "derived-analysis",
+          "qualifications": [
+            {
+              "code": "library-relative-required-yields",
+              "detail": "Requiredness is relative to this explicitly enumerated library. A canUnlock contribution does not establish whole-precondition availability or actual occurrence.",
+              "source_clause": "4.4.5.2"
+            }
+          ],
+          "record": "urn:alpha-independent:source",
+          "request": {
+            "library_scope": "urn:alpha-independent:scope",
+            "operation": "required_yields",
+            "record": "urn:alpha-independent:source"
+          },
+          "required_patterns": [
+            "urn:alpha-independent:yielded"
+          ],
+          "scope": "urn:alpha-independent:scope",
+          "scope_members": [
+            "urn:alpha-independent:target"
+          ],
+          "unlocked_continuations": [
+            "urn:alpha-independent:target"
+          ]
+        },
+        "source_clauses": [
+          "2.3",
+          "2.5",
+          "4.4.4.3",
+          "4.4.5.2",
+          "6.1",
+          "6.2",
+          "6.2.1"
+        ],
+        "source_events": [
+          "a10c50818663e6d58ce0b50fe3a17dd418300f3d9e7c61baef7ad93e673202f9"
+        ]
+      }
+    ],
+    "asserted": [
+      [
+        "<urn:alpha-independent:post>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/state/clause.Clause>"
+      ],
+      [
+        "<urn:alpha-independent:post>",
+        "<https://maneuvercalculus.org/ontology/provenance/kind>",
+        "<https://maneuvercalculus.org/ontology/provenance/kind.asserted>"
+      ],
+      [
+        "<urn:alpha-independent:post>",
+        "<https://maneuvercalculus.org/ontology/state/clause.pattern>",
+        "<urn:alpha-independent:yielded>"
+      ],
+      [
+        "<urn:alpha-independent:pre>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/state/clause.Clause>"
+      ],
+      [
+        "<urn:alpha-independent:pre>",
+        "<https://maneuvercalculus.org/ontology/provenance/kind>",
+        "<https://maneuvercalculus.org/ontology/provenance/kind.asserted>"
+      ],
+      [
+        "<urn:alpha-independent:pre>",
+        "<https://maneuvercalculus.org/ontology/state/clause.pattern>",
+        "<urn:alpha-independent:required>"
+      ],
+      [
+        "<urn:alpha-independent:required>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/state/ConditionPattern>"
+      ],
+      [
+        "<urn:alpha-independent:required>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.operator>",
+        "<https://maneuvercalculus.org/ontology/state/operator.equals>"
+      ],
+      [
+        "<urn:alpha-independent:required>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.required_value>",
+        "<urn:alpha-independent:value>"
+      ],
+      [
+        "<urn:alpha-independent:required>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.role>",
+        "<urn:alpha-independent:role>"
+      ],
+      [
+        "<urn:alpha-independent:required>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.variable>",
+        "<urn:alpha-independent:variable>"
+      ],
+      [
+        "<urn:alpha-independent:role>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/state/Role>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/context/Scope>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<https://maneuvercalculus.org/ontology/context/scope.kind>",
+        "<https://maneuvercalculus.org/ontology/context/scope.kind.completeness_claim>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<https://maneuvercalculus.org/ontology/context/scope.member>",
+        "<urn:alpha-independent:target>"
+      ],
+      [
+        "<urn:alpha-independent:source>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/maneuver/Record>"
+      ],
+      [
+        "<urn:alpha-independent:source>",
+        "<https://maneuvercalculus.org/ontology/maneuver/record.postcondition_clause>",
+        "<urn:alpha-independent:post>"
+      ],
+      [
+        "<urn:alpha-independent:source>",
+        "<https://maneuvercalculus.org/ontology/provenance/kind>",
+        "<https://maneuvercalculus.org/ontology/provenance/kind.asserted>"
+      ],
+      [
+        "<urn:alpha-independent:target>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/maneuver/Record>"
+      ],
+      [
+        "<urn:alpha-independent:target>",
+        "<https://maneuvercalculus.org/ontology/maneuver/record.precondition_clause>",
+        "<urn:alpha-independent:pre>"
+      ],
+      [
+        "<urn:alpha-independent:target>",
+        "<https://maneuvercalculus.org/ontology/provenance/kind>",
+        "<https://maneuvercalculus.org/ontology/provenance/kind.asserted>"
+      ],
+      [
+        "<urn:alpha-independent:value>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/state/Value>"
+      ],
+      [
+        "<urn:alpha-independent:variable>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/state/Variable>"
+      ],
+      [
+        "<urn:alpha-independent:variable>",
+        "<https://maneuvercalculus.org/ontology/state/variable.order_kind>",
+        "<https://maneuvercalculus.org/ontology/state/order.kind.dominates>"
+      ],
+      [
+        "<urn:alpha-independent:variable>",
+        "<https://maneuvercalculus.org/ontology/state/variable.origin>",
+        "<https://maneuvercalculus.org/ontology/state/origin.defender>"
+      ],
+      [
+        "<urn:alpha-independent:yielded>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/state/ConditionPattern>"
+      ],
+      [
+        "<urn:alpha-independent:yielded>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.operator>",
+        "<https://maneuvercalculus.org/ontology/state/operator.equals>"
+      ],
+      [
+        "<urn:alpha-independent:yielded>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.required_value>",
+        "<urn:alpha-independent:value>"
+      ],
+      [
+        "<urn:alpha-independent:yielded>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.role>",
+        "<urn:alpha-independent:role>"
+      ],
+      [
+        "<urn:alpha-independent:yielded>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.variable>",
+        "<urn:alpha-independent:variable>"
+      ]
+    ],
+    "computations": [],
+    "context": "urn:alpha:independent-context",
+    "derived": [
+      [
+        "\"0.4.20.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"0.4.20.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"1.5\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"10.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"10.1.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"10.1.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"10.1.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"10.2.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"10.5\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"10.5.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"10.5.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"11.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"11.1.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"11.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"11.2.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"11.2.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"11.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"12.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"12.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"13.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"14.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"14.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"14.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"15.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"15.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"15.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"15.4\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"16.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"16.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"2.1.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"2.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"2.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"2.5\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"3.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"3.1.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"3.1.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"3.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"3.2.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"3.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"3.4\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"3.4.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"3.4.1.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"3.4.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.3.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.3.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.4.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.4.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.4.2.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.4.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.4.3.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.4.4\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.4.4.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.4.5\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.4.5.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.4.5.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.4.5.4\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.4.5.5\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.5.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.6.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.6.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.6.4\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.7.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"4.7.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"5.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"5.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"6.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"6.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"6.2.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"6.4\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"65b2c0f51cf7\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"7.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"7.1.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"7.1.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"7.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"7.2.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"7.2.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"7.2.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"7.4\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.2.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.2.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.2.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.2.4\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.4.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.4.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.5\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.6\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.7\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.8\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"8.9\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"9.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"9.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"9.3\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"9.4\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"9.4.1\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"9.4.2\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"COLLAPSES: \u00a710.1.3 -- 'it collapses five dimensions to one bit and loses every distinction \u00a710.2 exists to preserve.' Per \u00a710.5.3 a projection that collapses the three coverage states MUST declare that it does; the reference projection declares here that it collapses the five \u00a710.1 dimensions (and thereby the \u00a710.5.3 no-placement-available / available-none-deployed / placed states) into a single covered/not-covered bit.\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"Composite\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"Environment\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"Incident\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"Tool\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"declares-none: a capture-time snapshot grouping of occurrences; collapses none of the \u00a710.5.3 three states.\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"declares-none: a chain-completeness reading over already-derived per-link coverage; collapses none of the \u00a710.5.3 three states.\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"declares-none: the Environment lens keeps the \u00a710.5.3 design-gap and config-gap states separable (mc:designGap / mc:configGap) and collapses nothing.\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"declares-none: the Tool lens regroups already-derived per-maneuver coverage by realizing tool and collapses none of the \u00a710.5.3 three coverage states.\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"false\"^^<http://www.w3.org/2001/XMLSchema#boolean>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"reference projection\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"\u00a710.1.3: collapses the five \u00a710.1 dimensions to one bit; a reader loses grounding/support/liveness/assurance/selectivity as separate readings (\u00a710.2). The record still carries them separately for a reader who needs them.\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"\u00a710.1.3: reads the five \u00a710.1 dimensions and returns covered exactly when EITHER a structurally breaking defense is placed (\u00a79.2), OR some surviving face is validated, selective, and either spanning or discriminating against a core no other record is known to align to (\u00a77.2.3); anything else, and any dimension reading unknown, returns not covered (\u00a710.4). One option, not a default (\u00a710.1.2). The five-dimension->one-bit computation is rule stratum (O-1).\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"\u00a712.2: 'Composite \u2014 read coverage along one chain; intact only if every link is covered.' Reads the \u00a76.3 canUnlock composition (C2 mc:occurrenceEnables at the occurrence altitude, \u00a7S8; or the type-altitude mc:canUnlock). NOTE: this completeness rule SUPERSEDES the deposit cut-set (covered iff >=1 link covered); the spec governs the reference lens (DSP-7). The chain-coverage rollup is rule stratum (O-1).\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"\u00a712.2: 'Environment \u2014 the standing-posture gap map: every catalog face not fully live is a config gap. A cell the profile (\u00a710.5) reports as admitting no placement at all is a design gap and not one this lens can close; the lens reads which of the two it is holding.' Reads the C7 mc:CoverageRecord / mc:DefensiveDesignProfile / mc:GridCell; distinguishes mc:configGap ('not fully live') from mc:designGap ('admitting no placement at all') -- the \u00a710.5.3 separability (\u00a7S7). The 'not fully live' config-gap set is stable over the ratified \u00a78.2 four-value health set (rul-0.8.0 row 32: \u00a78.2 'uncertain' text STANDS). The gap-map rollup is rule stratum (O-1).\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"\u00a712.2: 'Incident \u2014 freeze the snapshot at capture.' Groups mc:ManeuverOccurrence nodes (\u00a7S1) and reads each occurrence's coverage at its capture-time C7 record (mc:snapshotTime); the incident SEQUENCE it presents is the mc:stepIndex order, subject to \u00a712.1's no-silent-reorder MUST (a reorder that changes inferred chronology MUST be declared, mc:ProjectionOrderDeclaredShape). The capture-time health read rides the ratified F-C6-2/2b encodings; the \u00a78.2.4 receipt-time limb (mc:lastReceivedAt) arrives at the amendment re-baseline (rul-0.8.0, row 33), NOT here.\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "\"\u00a712.2: 'Tool \u2014 group by realizing tool; a tool is a gap if any maneuver it realizes is uncovered (and it lists distinct records aligned to one core side by side, the two sorts of \u00a74.4.1 made visible).' Groups by C2 mc:realizedByTool (range closed onto mc:Tool, \u00a7S8); reads the same per-maneuver coverage the reasoner already computed (introduces no reasoning, \u00a712.1); the tool-gap rollup is rule stratum (O-1).\"",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2000/01/rdf-schema#Datatype>"
+      ],
+      [
+        "<http://www.w3.org/2001/XMLSchema#boolean>",
+        "<http://www.w3.org/2002/07/owl#disjointWith>",
+        "<http://www.w3.org/2001/XMLSchema#string>"
+      ],
+      [
+        "<urn:alpha-independent:post>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2002/07/owl#Thing>"
+      ],
+      [
+        "<urn:alpha-independent:post>",
+        "<http://www.w3.org/2002/07/owl#sameAs>",
+        "<urn:alpha-independent:post>"
+      ],
+      [
+        "<urn:alpha-independent:pre>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2002/07/owl#Thing>"
+      ],
+      [
+        "<urn:alpha-independent:pre>",
+        "<http://www.w3.org/2002/07/owl#sameAs>",
+        "<urn:alpha-independent:pre>"
+      ],
+      [
+        "<urn:alpha-independent:required>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2002/07/owl#Thing>"
+      ],
+      [
+        "<urn:alpha-independent:required>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/state/CoordinatePattern>"
+      ],
+      [
+        "<urn:alpha-independent:required>",
+        "<http://www.w3.org/2002/07/owl#sameAs>",
+        "<urn:alpha-independent:required>"
+      ],
+      [
+        "<urn:alpha-independent:required>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.coordinate>",
+        "<urn:alpha-independent:variable>"
+      ],
+      [
+        "<urn:alpha-independent:required>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.establishes>",
+        "<urn:alpha-independent:required>"
+      ],
+      [
+        "<urn:alpha-independent:required>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.establishes>",
+        "<urn:alpha-independent:yielded>"
+      ],
+      [
+        "<urn:alpha-independent:role>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2002/07/owl#Thing>"
+      ],
+      [
+        "<urn:alpha-independent:role>",
+        "<http://www.w3.org/2002/07/owl#sameAs>",
+        "<urn:alpha-independent:role>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2002/07/owl#Thing>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<http://www.w3.org/2002/07/owl#sameAs>",
+        "<urn:alpha-independent:scope>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+        "<https://maneuvercalculus.org/ontology/defense/cell.detect.mechanism>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+        "<https://maneuvercalculus.org/ontology/defense/cell.detect.postcondition>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+        "<https://maneuvercalculus.org/ontology/defense/cell.detect.precondition>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+        "<https://maneuvercalculus.org/ontology/defense/cell.prevent.mechanism>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+        "<https://maneuvercalculus.org/ontology/defense/cell.prevent.postcondition>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+        "<https://maneuvercalculus.org/ontology/defense/cell.prevent.precondition>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+        "<https://maneuvercalculus.org/ontology/defense/cell.respond.mechanism>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+        "<https://maneuvercalculus.org/ontology/defense/cell.respond.postcondition>"
+      ],
+      [
+        "<urn:alpha-independent:scope>",
+        "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+        "<https://maneuvercalculus.org/ontology/defense/cell.respond.precondition>"
+      ],
+      [
+        "<urn:alpha-independent:source>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2002/07/owl#Thing>"
+      ],
+      [
+        "<urn:alpha-independent:source>",
+        "<http://www.w3.org/2002/07/owl#sameAs>",
+        "<urn:alpha-independent:source>"
+      ],
+      [
+        "<urn:alpha-independent:source>",
+        "<https://maneuvercalculus.org/ontology/maneuver/record.can_unlock>",
+        "<urn:alpha-independent:target>"
+      ],
+      [
+        "<urn:alpha-independent:source>",
+        "<https://maneuvercalculus.org/ontology/maneuver/record.canonical_representative>",
+        "<urn:alpha-independent:source>"
+      ],
+      [
+        "<urn:alpha-independent:target>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2002/07/owl#Thing>"
+      ],
+      [
+        "<urn:alpha-independent:target>",
+        "<http://www.w3.org/2002/07/owl#sameAs>",
+        "<urn:alpha-independent:target>"
+      ],
+      [
+        "<urn:alpha-independent:target>",
+        "<https://maneuvercalculus.org/ontology/maneuver/record.canonical_representative>",
+        "<urn:alpha-independent:target>"
+      ],
+      [
+        "<urn:alpha-independent:value>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2002/07/owl#Thing>"
+      ],
+      [
+        "<urn:alpha-independent:value>",
+        "<http://www.w3.org/2002/07/owl#sameAs>",
+        "<urn:alpha-independent:value>"
+      ],
+      [
+        "<urn:alpha-independent:variable>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2002/07/owl#Thing>"
+      ],
+      [
+        "<urn:alpha-independent:variable>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/state/CoordinateDefinition>"
+      ],
+      [
+        "<urn:alpha-independent:variable>",
+        "<http://www.w3.org/2002/07/owl#sameAs>",
+        "<urn:alpha-independent:variable>"
+      ],
+      [
+        "<urn:alpha-independent:yielded>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<http://www.w3.org/2002/07/owl#Thing>"
+      ],
+      [
+        "<urn:alpha-independent:yielded>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/state/CoordinatePattern>"
+      ],
+      [
+        "<urn:alpha-independent:yielded>",
+        "<http://www.w3.org/2002/07/owl#sameAs>",
+        "<urn:alpha-independent:yielded>"
+      ],
+      [
+        "<urn:alpha-independent:yielded>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.coordinate>",
+        "<urn:alpha-independent:variable>"
+      ],
+      [
+        "<urn:alpha-independent:yielded>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.establishes>",
+        "<urn:alpha-independent:required>"
+      ],
+      [
+        "<urn:alpha-independent:yielded>",
+        "<https://maneuvercalculus.org/ontology/state/pattern.establishes>",
+        "<urn:alpha-independent:yielded>"
+      ]
+    ],
+    "qualifications": [],
+    "receipts": [
+      {
+        "context": "urn:alpha:independent-context",
+        "input_graph_digest": "54b0eb710d76b3bda409ff2ca3e35af4a473258b51e12a1a399463c2a8b82dd8",
+        "profile": {
+          "digest": "f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec",
+          "id": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2"
+        },
+        "rule": "owl-rl-and-source-shacl",
+        "source_events": [
+          "a10c50818663e6d58ce0b50fe3a17dd418300f3d9e7c61baef7ad93e673202f9"
+        ],
+        "support_scope": "complete authored context graph"
+      },
+      {
+        "context": "urn:alpha:independent-context",
+        "output": [
+          [
+            "<urn:alpha-independent:required>",
+            "<https://maneuvercalculus.org/ontology/state/pattern.establishes>",
+            "<urn:alpha-independent:yielded>"
+          ],
+          [
+            "<urn:alpha-independent:yielded>",
+            "<https://maneuvercalculus.org/ontology/state/pattern.establishes>",
+            "<urn:alpha-independent:required>"
+          ]
+        ],
+        "premise_chain_digest": "0ded6322d79b17b1ffc3cb16fc069abe60f359e167ff9b3aed6619e1276d8907",
+        "rule": "r-c4-1-establishes",
+        "rule_sha256": "575ea856dabbe1ce584de3049e0c1919f8ba445767afd0a20561df7964ea92bc",
+        "source": "alpha2/registry/rules/r-c4-1-establishes.rq",
+        "source_events": [
+          "a10c50818663e6d58ce0b50fe3a17dd418300f3d9e7c61baef7ad93e673202f9"
+        ]
+      },
+      {
+        "context": "urn:alpha:independent-context",
+        "implementation_sha256": "4b50906276da03ef65c59c526ab82a5d9a1dafe76ede6353fa7b0d0607bdd078",
+        "output": [
+          [
+            "<urn:alpha-independent:required>",
+            "<https://maneuvercalculus.org/ontology/state/pattern.establishes>",
+            "<urn:alpha-independent:required>"
+          ],
+          [
+            "<urn:alpha-independent:yielded>",
+            "<https://maneuvercalculus.org/ontology/state/pattern.establishes>",
+            "<urn:alpha-independent:yielded>"
+          ]
+        ],
+        "premise_chain_digest": "a5e97d511ab7a435a0db99a9f06881d7546393cdb6d3a1dc77b02638ca9844ee",
+        "rule": "spec-6.1-reflexive-establishment",
+        "source": "mc_ontology/establishment.py",
+        "source_clauses": [
+          "3.3",
+          "6.1",
+          "6.2.1"
+        ],
+        "source_events": [
+          "a10c50818663e6d58ce0b50fe3a17dd418300f3d9e7c61baef7ad93e673202f9"
+        ]
+      },
+      {
+        "context": "urn:alpha:independent-context",
+        "output": [
+          [
+            "<urn:alpha-independent:source>",
+            "<https://maneuvercalculus.org/ontology/maneuver/record.canonical_representative>",
+            "<urn:alpha-independent:source>"
+          ],
+          [
+            "<urn:alpha-independent:target>",
+            "<https://maneuvercalculus.org/ontology/maneuver/record.canonical_representative>",
+            "<urn:alpha-independent:target>"
+          ]
+        ],
+        "premise_chain_digest": "8aa4d0a022357e89410d5e97d49dd9c50f60092d8176a75114aed990bc2c90f3",
+        "rule": "r-c2-4-canonical-maneuver",
+        "rule_sha256": "7a90a52d4b24bd13e5a51d3fab2055504f3e986d2fd3b515d1b3e3a692b7777e",
+        "source": "alpha2/registry/rules/r-c2-4-canonical-maneuver.rq",
+        "source_events": [
+          "a10c50818663e6d58ce0b50fe3a17dd418300f3d9e7c61baef7ad93e673202f9"
+        ]
+      },
+      {
+        "context": "urn:alpha:independent-context",
+        "output": [
+          [
+            "<urn:alpha-independent:source>",
+            "<https://maneuvercalculus.org/ontology/maneuver/record.can_unlock>",
+            "<urn:alpha-independent:target>"
+          ]
+        ],
+        "premise_chain_digest": "848f92403e184c2b82d41496326047d270c4ad744634d80173de5021a458fc5e",
+        "rule": "r-c4-2-canunlock",
+        "rule_sha256": "e2b934411f782ee5baa12e3c59fec352cf3152650224af725f17f96c660e0260",
+        "source": "alpha2/registry/rules/r-c4-2-canunlock.rq",
+        "source_events": [
+          "a10c50818663e6d58ce0b50fe3a17dd418300f3d9e7c61baef7ad93e673202f9"
+        ]
+      },
+      {
+        "context": "urn:alpha:independent-context",
+        "output": [
+          [
+            "<urn:alpha-independent:scope>",
+            "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+            "<https://maneuvercalculus.org/ontology/defense/cell.detect.mechanism>"
+          ],
+          [
+            "<urn:alpha-independent:scope>",
+            "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+            "<https://maneuvercalculus.org/ontology/defense/cell.detect.postcondition>"
+          ],
+          [
+            "<urn:alpha-independent:scope>",
+            "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+            "<https://maneuvercalculus.org/ontology/defense/cell.detect.precondition>"
+          ],
+          [
+            "<urn:alpha-independent:scope>",
+            "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+            "<https://maneuvercalculus.org/ontology/defense/cell.prevent.mechanism>"
+          ],
+          [
+            "<urn:alpha-independent:scope>",
+            "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+            "<https://maneuvercalculus.org/ontology/defense/cell.prevent.postcondition>"
+          ],
+          [
+            "<urn:alpha-independent:scope>",
+            "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+            "<https://maneuvercalculus.org/ontology/defense/cell.prevent.precondition>"
+          ],
+          [
+            "<urn:alpha-independent:scope>",
+            "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+            "<https://maneuvercalculus.org/ontology/defense/cell.respond.mechanism>"
+          ],
+          [
+            "<urn:alpha-independent:scope>",
+            "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+            "<https://maneuvercalculus.org/ontology/defense/cell.respond.postcondition>"
+          ],
+          [
+            "<urn:alpha-independent:scope>",
+            "<https://maneuvercalculus.org/ontology/coverage/gap.cell>",
+            "<https://maneuvercalculus.org/ontology/defense/cell.respond.precondition>"
+          ]
+        ],
+        "premise_chain_digest": "bf345cf1152466d4d81f73d6a2f42332de111ab993b46442ca31b81c8696375a",
+        "rule": "r-c7-3-coverage-gap-cell",
+        "rule_sha256": "f08010da90c32584944fe1916bda64e047e97014b428814a080b8809e72395b4",
+        "source": "alpha2/registry/rules/r-c7-3-coverage-gap-cell.rq",
+        "source_events": [
+          "a10c50818663e6d58ce0b50fe3a17dd418300f3d9e7c61baef7ad93e673202f9"
+        ]
+      }
+    ],
+    "validation": {
+      "conforms": true,
+      "owl_inconsistencies": [],
+      "results": []
+    },
+    "withdrawals": []
+  },
+  "lens": "incident",
+  "limits": [
+    "Authored graph statements remain source assertions; structural conformance is not empirical truth.",
+    "Contexts compile independently; transfers and scope claims are read against an explicitly stated core inside their source frame.",
+    "Membership-comprehension expression language is unresolved in governing sources (O-1, row 37).",
+    "Source rules are supplemented by versioned producers; the behavioral map separates executable evidence from source limitations and unverified branches.",
+    "Alpha.2 defines coordinate structure but supplies no generalized n-ary satisfaction rule.",
+    "Ordering, clock binding, threading, consumption and source withdrawal require explicit carriers; exact interval endpoints remain unresolved.",
+    "Receipts retain the complete scoped premise graph, not minimal per-edge justification sets."
+  ],
+  "ordering": {
+    "claims_chronology": false,
+    "keys": [
+      "at_time",
+      "posture",
+      "maneuver",
+      "input_id"
+    ],
+    "kind": "lexical-display",
+    "source_computation_order_preserved_in_evidence": true
+  },
+  "profile": {
+    "digest": "f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec",
+    "id": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2"
+  },
+  "qualifications": [],
+  "request": {
+    "context": "urn:alpha:independent-context",
+    "lens": "incident"
+  },
+  "schema_version": "mc-ontology-projection/1",
+  "selection": {
+    "context": "urn:alpha:independent-context",
+    "excluded_contexts": [],
+    "excluded_coverage_inputs": [],
+    "narrowing": {
+      "context": "urn:alpha:independent-context"
+    },
+    "source_evidence_retained": "entire selected context, including omitted readouts"
+  },
+  "snapshot_id": "ffe90728dab268bf9efb921a193276f12458e34f26cf3765f7a624275c25d86d",
+  "source_clauses": [
+    "12.1",
+    "12.2"
+  ],
+  "source_snapshot_digest": "ea9d7579dec35602c4c41420e6b88e8d3e459da4d87cd4913e996132aaa49783"
+}

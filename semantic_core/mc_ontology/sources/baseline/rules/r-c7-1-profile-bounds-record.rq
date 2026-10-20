@@ -1,0 +1,128 @@
+# ============================================================================
+# r-c7-1-profile-bounds-record.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation O1-C7-a · clause §10.5.2
+# 0.4.20.2 REPAIR CYCLE — Lane D (posture-dependent rules). Repairs RC-07.
+# 0.4.20.2 CURE (repair-cures, F1): the firing condition is re-authored to the
+#   form the ruled state DETERMINES (record⊆profile break-containment WITH the
+#   record↔defender tether §10.5.2 requires); the prior cure improvised the
+#   condition beyond the row-44 ruling and false-fired on multi-maneuver
+#   environments (reviews/repair-0.4.20.2-20260814.md, Finding 1).
+# Emits: a sh:ValidationResult (sh:Violation) — the cross-object containment
+#        CHECK the anchor-only mc:ProfileBoundsRecordShape (shapes:1107) defers
+#        to the rule stratum ("NOT expressible in SHACL core ... realized in the
+#        SPARQL rule/validation stratum (O-1)").
+#
+# Operative sentence (byte-verbatim, §10.5.2):
+#   "The coverage record is the profile evaluated against a posture, and MUST NOT
+#   exceed it. A break dimension reading placed at a cell the profile reports as
+#   admitting no breaking placement is a defect in one of the two and MUST be
+#   resolved rather than reported ... The two are computed independently and the
+#   containment is a check, not a derivation."
+#
+# GOVERNING RULING (built verbatim; authorship gate — no improvisation):
+#
+#  RC-07 (row 44 / rc7-carriage choice "b", pkg-0.8 return, decision-log
+#   2026-08-14:781-787, VERBATIM): "Mint the first-class posture object now —
+#   close O-5. New deployment-posture class, namesPosture gets its range, a
+#   posture->DefenderManeuver membership edge; rules join through the posture."
+#   The ruling rules the JOIN PATH only (namesPosture -> deploysDefender ->
+#   DefenderManeuver); it does NOT rule the record⊆profile firing condition. The
+#   firing condition below is DETERMINED — not by row 44, but by §10.5.2 read
+#   with §10.1/§9.2 and the ratified break-dimension TBox — as follows.
+#
+# WHAT DETERMINES THE FIRING CONDITION (the §10.5.2 defect + its record tether):
+#   §10.5.2's defect is "A break dimension reading placed at a cell the profile
+#   reports as admitting no breaking placement." Its subject is the RECORD's
+#   break dimension reading (of THIS record's maneuver ?m), not bare occupancy:
+#    - §10.1 (byte-verbatim): "break — whether a structurally breaking defense
+#      (§9.2) is placed on it" — the break dimension reads a break placed on the
+#      record's own maneuver.
+#    - §10.5.3 (byte-verbatim): "A placement is deployed. The break dimension of
+#      the coverage record reads it (§10.1)."
+#    - mc:breakDimension (build/mc.ttl:363, ratified): "DERIVED ... reading
+#      mc:breaksManeuver (S2)."  mc:breaksManeuver (build/mc.ttl:373-378,
+#      ratified): rdfs:domain mc:DefenderManeuver, rdfs:range mc:ManeuverRecord;
+#      §9.2 "the coverage record’s break dimension (§10.1) reads this clause."
+#      mc:breaksManeuver is the ONLY DefenderManeuver->ManeuverRecord relation in
+#      the ontology (RC-07 sweep, ps-1.0.0-posture.md:51) — the unique tie a
+#      deployed defender has to the covered record.
+#    - C7 sheet §S16 (sheets/ps-1.1.0-c7.md:452): the check is "break dimension ⊆
+#      profile placement availability"; §S7 (:277): "break — reads §S2's
+#      mc:breaksManeuver."
+#    - posture Join sketch (ps-1.0.0-posture.md:230-231): "the record's break
+#      reading at ?cell traces to a defender the posture actually deploys";
+#      "Through the posture it becomes: ?posture mc:deploysDefender ?def .
+#      ?def mc:breaksManeuver ?m ⇒ break dimension true."
+#   Therefore the §10.5.2 defect for record ?rec (of maneuver ?m) fires exactly
+#   when a defender the record's named posture deploys (namesPosture ->
+#   deploysDefender, the ruled join path) STRUCTURALLY BREAKS ?m
+#   (mc:breaksManeuver ?m — the record's break dimension reading) at a cell it
+#   occupies (mc:occupiesCell, domain mc:DefenderManeuver, build/mc.ttl:1878)
+#   that the maneuver's design profile does NOT admit (FILTER NOT EXISTS the
+#   mc:placementAvailability). The mc:breaksManeuver ?m conjunct is the record
+#   tether: without it, one shared §4.3.2 aggregate posture over two maneuvers
+#   false-fires a defender deployed against maneuver A onto record B's bounds
+#   (Finding 1's demonstrated defect). The covered mc:ManeuverRecord (?m, via
+#   mc:recordForManeuver) is NEVER the subject of mc:occupiesCell — that
+#   conflation (which under RDFS domain closure would retype the ManeuverRecord
+#   as a DefenderManeuver) was the RC-07 defect this repair removes.
+#
+# WHAT THIS RULE AUTHORS — the record ⊆ profile break-containment CHECK: for a
+#   mc:CoverageRecord ?rec of maneuver ?m (mc:recordForManeuver) and the maneuver's
+#   design profile ?prof (mc:profileOf ?m), if the record's named posture
+#   (mc:namesPosture) deploys a defender (mc:deploysDefender) that structurally
+#   breaks ?m (mc:breaksManeuver — the record's break dimension reading, §S7) at a
+#   cell (mc:occupiesCell) ?cell the profile does NOT list among its admitted
+#   breaking placements (mc:placementAvailability), the record's break dimension
+#   reading EXCEEDS the profile — "a defect in one of the two ... MUST be resolved
+#   rather than reported." Emitted as sh:Violation (a MUST), a defect to RESOLVE,
+#   not coverage output. The two objects are read independently (containment is a
+#   check, not a derivation) — this rule derives NO coverage from the profile
+#   (§10.4). The finding rides sh:resultPath mc:breakDimension: §10.5.2's "break
+#   dimension reading" is what the record's break dimension reads (mc:breaksManeuver,
+#   §9.2/§S7) at the out-of-profile cell.
+#
+# HONEST SCOPE (flagged): occupancy alone, absent a break reading of THIS record,
+#   is not a §10.5.2 defect (the tether above); the rule keys on the break, not on
+#   bare occupancy. The grounding-dimension limb of §10.5.2 ("a grounding dimension
+#   reading spanning for an observable the profile grounds in a variation is the
+#   same defect") reads the C2 element-tier — a deferred input-end derivation, not
+#   authored here. mc:breaksManeuver is itself DERIVED (rule stratum, O-1, §9.2 from
+#   §9.3 function definitions; build/mc.ttl:375) and read here as an input, per the
+#   ratified §S2/§S7 "one derivation, no double-book". Posture vocab
+#   (mc:DeploymentPosture, mc:deploysDefender) is STAGED/UNMERGED
+#   (build/mc-posture.ttl); the IRIs are read directly (SPARQL over data).
+#
+# Idiom: check-rule emitting sh:ValidationResult (SHACL vocabulary, no mc: mint);
+# lands in the SEPARATE derived/report graph. §10.5.2 is a check, never a fact
+# written into mc.ttl (§2.3).
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+PREFIX sh:  <http://www.w3.org/ns/shacl#>
+
+CONSTRUCT {
+  _:r a sh:ValidationResult ;
+      sh:focusNode        ?rec ;
+      sh:resultSeverity   sh:Violation ;
+      sh:sourceShape      mc:ProfileBoundsRecordShape ;
+      sh:resultPath       mc:breakDimension ;
+      sh:value            ?cell ;
+      sh:resultMessage    "§10.5.2: the record's named posture deploys a defender that structurally breaks the record's maneuver (mc:breaksManeuver) at a cell the design profile admits no breaking placement at — the record's break dimension reading exceeds the profile. A defect in one of the two; it MUST be resolved rather than reported." .
+}
+WHERE {
+  ?rec  a mc:CoverageRecord ;
+        mc:recordForManeuver ?m ;
+        mc:namesPosture      ?posture .
+  ?prof a mc:DefensiveDesignProfile ;
+        mc:profileOf ?m .
+  # the DEPLOYED action via the posture (RC-07 ruled join path): the covered
+  # mc:ManeuverRecord ?m is NEVER the subject of mc:occupiesCell.
+  ?posture mc:deploysDefender ?dm .
+  ?dm a mc:DefenderManeuver ;
+      mc:breaksManeuver ?m ;      # RECORD TETHER (§10.5.2/§10.1/§9.2, mc.ttl:363/373-378):
+                                  # this deployed defender IS the record's break dimension reading.
+      mc:occupiesCell ?cell .     # the cell the break is placed at (occupiesCell domain=DefenderManeuver)
+  # the profile admits NO breaking placement at ?cell -> the break reading exceeds it
+  FILTER NOT EXISTS { ?prof mc:placementAvailability ?cell . }
+}

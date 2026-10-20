@@ -1,0 +1,54 @@
+# ============================================================================
+# r-c7-2-occupies-cell.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation: C7 grid occupancy (§9.3, §9.4) — V-C7-2 requires
+#             mc:occupiesCell(action1, cellDeployed) (input-end grid derivation).
+# Derives: mc:occupiesCell (mc:DefenderManeuver -> mc:GridCell), multi-valued
+#          (§9.4 set). mc.ttl:1866 (mc:relationProvenance mc:Derived; "DERIVED ...
+#          each of which fixes a locus-function pair and so a cell. Rule stratum
+#          (O-1)").
+#
+# Operative sentence (byte-verbatim, §9.4):
+#   "A defensive action occupies a non-empty set of the nine cells, not
+#   necessarily one. An action acting at two loci occupies two cells and MUST NOT
+#   be forced into one. A coverage gap is correspondingly a set of cells no action
+#   occupies"
+#
+# Operative sentence (byte-verbatim, §9.3):
+#   "Crossing those with the three loci gives nine cells, each with content"
+#
+# WHAT THIS RULE AUTHORS — the (function, locus) -> cell match. The addressable
+#   inputs the occupancy derivation reads are mc:atFunction + mc:atLocus, which
+#   "RECORD the same datum the [structural placement] edges determine, not a
+#   second base" (mc.ttl:256,267,1868). A placement occupies the reified nine-grid
+#   mc:GridCell whose mc:cellFunction and mc:cellLocus are the function and locus
+#   it performs. Set-valued (NO forcing into one, §9.4): each recorded (function,
+#   locus) it performs contributes its cell.
+#
+# HONEST SCOPE (flagged): mc:atFunction / mc:atLocus are each set-valued (§9.4).
+#   Where a placement records MULTIPLE functions AND MULTIPLE loci that are not
+#   all performed together, this (function x locus) join is an over-approximation;
+#   the structural-edge base (mc:invalidates=prevent@P, mc:evicts=respond@Q,
+#   mc:observesFace=detect) pins each pair exactly and is the refinement (owner:
+#   C7 occupancy sub-wave, INDEX deferred register). Well-formed single-pair
+#   placements (the vector, the fixtures) are exact. Deception (§9.4 "fits none")
+#   records no matched (function, locus) and occupies the EMPTY set — never forced
+#   into a nearest cell.
+#
+# Provenance: mc:occupiesCell is a derived EDGE on a mc:relationProvenance
+# mc:Derived predicate; provenance is carried by residing in the SEPARATE derived
+# output graph. §2.3: derived, never written into mc.ttl.
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+
+CONSTRUCT {
+  ?action mc:occupiesCell ?cell .
+}
+WHERE {
+  ?action a mc:DefenderManeuver ;
+          mc:atFunction ?f ;
+          mc:atLocus    ?l .
+  ?cell a mc:GridCell ;
+        mc:cellFunction ?f ;
+        mc:cellLocus    ?l .
+}

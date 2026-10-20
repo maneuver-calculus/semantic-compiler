@@ -1,0 +1,32 @@
+@prefix ex: <urn:mc:test:capability:> .
+@prefix mcext: <https://maneuvercalculus.org/ontology/extension/> .
+@prefix mcctx: <https://maneuvercalculus.org/ontology/context/> .
+@prefix mce: <https://maneuvercalculus.org/ontology/evidence/> .
+@prefix mceval: <https://maneuvercalculus.org/ontology/evaluation/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:world a mcctx:World ; mcctx:world.kind mcctx:world.kind.lab .
+ex:ctx a mcctx:StateContext ; mcctx:state.world ex:world .
+ex:warrant a mce:Warrant .
+ex:req a mcext:operation.Requirement ;
+  mcext:requirement.condition ex:condition ;
+  mcext:requirement.mandatory true ;
+  mcext:requirement.acceptance_warrant ex:warrant .
+ex:scenario a mcext:capability.ScenarioContract ;
+  mcext:contract.context ex:ctx ;
+  mcext:contract.requirement ex:req ;
+  mcext:contract.revision "17" .
+ex:plan a mcext:operation.Plan ;
+  mcext:plan.context ex:ctx ;
+  mcext:plan.requirement ex:req ;
+  mcext:plan.step ex:scenario .
+ex:deployment a mcext:operation.Deployment ;
+  mcext:deployment.capability ex:scenario ;
+  mcext:deployment.context ex:ctx ;
+  mcext:deployment.revision "17" .
+ex:result a mceval:Result ; mceval:result.subject ex:req ; mceval:result.context ex:ctx ; mceval:result.status mceval:status.supported .
+ex:mission a mcext:operation.MissionRun ;
+  mcext:mission.plan ex:plan ;
+  mcext:mission.context ex:ctx ;
+  mcext:mission.result ex:result ;
+  mcext:mission.status "completed" .

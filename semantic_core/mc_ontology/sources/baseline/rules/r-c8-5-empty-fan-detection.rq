@@ -1,0 +1,49 @@
+# ============================================================================
+# r-c8-5-empty-fan-detection.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation O1-C8-e · clause §11.1.2
+# Derives: mc:fanStatus (mc:ExplanationFan -> {mc:fanEmpty | mc:fanPopulated}).
+#          mc.ttl:1376; shapes EmptyFanDisciplineShape (which checks coherence
+#          but does not derive the flag — this rule derives it).
+#
+# Operative sentence (byte-verbatim, §11.1.2):
+#   "Where no maneuver sequence in the library is consistent with the evidence,
+#   the fan is empty, and an empty fan MUST be reported as such rather than as a
+#   conclusion. ... An empty fan MUST NOT be resolved by relaxing evidence until
+#   something survives, by widening the bound silently, or by reporting the
+#   nearest inconsistent candidate."
+#
+# WHAT THIS RULE AUTHORS — empty-fan DETECTION: a mc:ExplanationFan with zero
+#   mc:hasExplanation members derives mc:fanStatus mc:fanEmpty ("reported as such
+#   rather than as a conclusion"); a fan with >= 1 member derives mc:fanPopulated.
+#   The derived flag is then held coherent with cardinality by
+#   mc:EmptyFanDisciplineShape (fanEmpty iff zero members).
+#
+# DISCIPLINE NOTE (no derivation — SOLVER prohibitions, §11.1.2/§11.4): the three
+# forbidden resolutions — relaxing evidence until something survives, silently
+# widening mc:depthBound, or reporting the nearest inconsistent candidate — are
+# constraints on the SOLVER, not facts to construct. They are rule-provenance
+# prohibitions (no positive triple); an empty fan is emitted honestly as
+# mc:fanEmpty and NOTHING else (no substitute conclusion), which is exactly what
+# this rule does.
+#
+# Provenance: mc:fanStatus is a derived edge; the fan node carries PF-1 via
+# mc:ExplanationFanProvenanceShape. Emitted to the SEPARATE derived graph. §2.3.
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+
+CONSTRUCT {
+  ?fan mc:fanStatus ?st .
+}
+WHERE {
+  ?fan a mc:ExplanationFan .
+  {
+    FILTER NOT EXISTS { ?fan mc:hasExplanation ?any . }
+    BIND( mc:fanEmpty AS ?st )
+  }
+  UNION
+  {
+    ?fan mc:hasExplanation ?member .
+    BIND( mc:fanPopulated AS ?st )
+  }
+}

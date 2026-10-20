@@ -1,0 +1,105 @@
+{
+  "authority": "Derived publication inventory; original acceptance authority is not transferred by this manifest.",
+  "contract": "admission-clauses/0.2.0",
+  "derivation": {
+    "changes": "Remove dispatch to the three pre-publication ontology runtimes and explicitly reject unsupported ontology identities. Native inference rules, current ontology bytes, and historical adapter authority gates are unchanged.",
+    "kind": "publication-derivative",
+    "parent_distribution": "mc-research-alpha-2026-10-20-r4",
+    "parent_inventory_distribution": "mc-research-alpha-2026-10-20-r3",
+    "parent_manifest_sha256": "4b0141b1f5124d618b17764cd31c982f49cea2f65c59ecd1bfbfd21fae97a267"
+  },
+  "distribution": "mc-research-alpha-2026-10-20-r5",
+  "files": [
+    {
+      "path": "API.md",
+      "sha256": "c94f23b541cc70a0942615ae1ae94a6e915db23ca378c7b9edff149e31757be1"
+    },
+    {
+      "path": "IMPLEMENTATION_GAPS.md",
+      "sha256": "40a2633ca87a7c11d247810c078ca6c25e2f7954c62f845a8f1d0626ce486755"
+    },
+    {
+      "path": "mc_mvp/__init__.py",
+      "sha256": "e340996e58a6b75d0f0303acba12aa6b926636f91f702ac6b3d08cc64ffae480"
+    },
+    {
+      "path": "mc_mvp/__main__.py",
+      "sha256": "207debb52557c49315b099cef48e066dc5a1bcf5bd67ffddbbdc33b6da2042ef"
+    },
+    {
+      "path": "mc_mvp/cli.py",
+      "sha256": "a189309d47ed8cedba3b1e767782588cec24cf15aad15143f423d2774095c438"
+    },
+    {
+      "path": "mc_mvp/engine.py",
+      "sha256": "d2d5fb06a4073df064a6a7fd3fab5d04a73ba202a571a0b734210c6dc50d9744"
+    },
+    {
+      "path": "mc_mvp/fixtures.py",
+      "sha256": "660a973f55111d0b1082bf81f9942759041038aff37fe6cfaa7b67196c4c3653"
+    },
+    {
+      "path": "mc_mvp/history.py",
+      "sha256": "8e57e63d2548870448707c4c7954888d76edfa5bf975b26dc3f9c67e0322fb24"
+    },
+    {
+      "path": "mc_rules_visibility/__init__.py",
+      "sha256": "39894ef30b97a46b12268544a823ff3f52ca73c9dcb5b89aa06180f485020683"
+    },
+    {
+      "path": "README.md",
+      "sha256": "776d980e876e162b5bb0a66e4af6f1009051b2ad00221d689ea4eafe5d8364c2"
+    },
+    {
+      "path": "schemas/extension-signatures.json",
+      "sha256": "0a62c0a58005db3d279f2c38fe92dce6f00a2d3282fea85d17c52e7472dedc78"
+    },
+    {
+      "path": "schemas/history.schema.json",
+      "sha256": "c21606373db6aa7c839e425d6b87e9aec919a137ba66c7ff27657ab853254bcb"
+    },
+    {
+      "path": "schemas/world-ir.schema.json",
+      "sha256": "509af591345fdde6c50b3f62a9f6130988b9f3e7d822182a59ba927900db5f8c"
+    },
+    {
+      "path": "scripts/build_schemas.py",
+      "sha256": "faa5d58f962f9a195a8f2a41051033452c809c89eeb8e068ee57aca6ed44d2f0"
+    },
+    {
+      "path": "scripts/extract_s17_oracle.py",
+      "sha256": "c53ad217ba73eda36082ceff286647425537e284d0c9132501ddc0f66a69db1b"
+    },
+    {
+      "path": "scripts/rebind_contract.py",
+      "sha256": "0101752c6da0284c5a69d93278f325ae70404699cab25f72ace1bcd941da7fb9"
+    },
+    {
+      "path": "scripts/recheck_ws2.py",
+      "sha256": "fa4cbaa4eb9a2bd64baabceae78747c63428a29c09905843430dfeb3ac1eace5"
+    },
+    {
+      "path": "scripts/verify.py",
+      "sha256": "0553ad7b743e1fb9b49a1fb432e3f4859394903de8c9ce7d32539c7dabdb43e8"
+    },
+    {
+      "path": "tests/s17_oracle.json",
+      "sha256": "c95b162b6394741744a828e947e9d432087b5b0e1ef30c0c8702049b50d7c1b6"
+    },
+    {
+      "path": "tests/test_contract.py",
+      "sha256": "06983f2e419d1447554cd4a5db932ebe7e7dc4018711480a7e2d565c8a9d10ac"
+    },
+    {
+      "path": "tests/test_repairs.py",
+      "sha256": "a4b684763e74d4e8c47983a86cc27ad54982e2a2d13f7ab1692acf7721dae40b"
+    }
+  ],
+  "implementation": "mc-mvp-core/1.0.1",
+  "mapping": "mc-mapping-mvp/1.0.1",
+  "ontology": "mc-core/0.4.20.2",
+  "policy": "mc-policy-mvp/1.0.1",
+  "source_pins_status": "Historical external source inputs are excluded from this publication package.",
+  "spec": "MC-SPEC/0.4.20",
+  "visibility": "mc-rules-visibility/1.0.1"
+}

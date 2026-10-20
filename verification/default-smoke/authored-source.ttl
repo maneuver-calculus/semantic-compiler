@@ -1,0 +1,11 @@
+@prefix mc: <https://maneuvercalculus.org/ontology/core#> .
+@prefix ex: <urn:alpha-independent:> .
+ex:variable a mc:StateVariable ; mc:valueOrderKind mc:dominatesOrder ; mc:originDeclaration mc:originDefender .
+ex:value a mc:StateValue . ex:role a mc:Role .
+ex:yielded a mc:ConditionPattern ; mc:patternVariable ex:variable ; mc:patternRole ex:role ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:value .
+ex:required a mc:ConditionPattern ; mc:patternVariable ex:variable ; mc:patternRole ex:role ; mc:patternOperator mc:opEquals ; mc:requiredValue ex:value .
+ex:post a mc:Clause ; mc:clausePattern ex:yielded ; mc:hasProvenanceKind mc:Asserted .
+ex:pre a mc:Clause ; mc:clausePattern ex:required ; mc:hasProvenanceKind mc:Asserted .
+ex:source a mc:ManeuverRecord ; mc:hasPostconditionClause ex:post ; mc:hasProvenanceKind mc:Asserted .
+ex:target a mc:ManeuverRecord ; mc:hasPreconditionClause ex:pre ; mc:hasProvenanceKind mc:Asserted .
+ex:scope a mc:Scope ; mc:scopeKind mc:completenessClaimKind ; mc:includesMember ex:target .

@@ -1,0 +1,71 @@
+{
+  "schema_version": "mc-ontology-inputs/1",
+  "items": [
+    {
+      "kind": "reconstruction",
+      "id": "urn:reconstruction:native:request",
+      "library_scope": "urn:reconstruction:native:library",
+      "library_revision": "native-library/1",
+      "depth_bound": 3,
+      "start_facts": [
+        "urn:reconstruction:native:start"
+      ],
+      "required_end": [
+        "urn:reconstruction:native:goal"
+      ],
+      "frame_scope": "urn:reconstruction:native:frame",
+      "role_bindings": {
+        "urn:reconstruction:native:role": "urn:reconstruction:native:entity"
+      },
+      "hard_observations": [],
+      "score_weights": {
+        "adversary_cost": -1,
+        "prior_likelihood": 1,
+        "parsimony": -1,
+        "observation_consistency": 1,
+        "fabricability": -1
+      },
+      "score_features": [
+        {
+          "sequence": [
+            "urn:reconstruction:native:direct"
+          ],
+          "features": {
+            "adversary_cost": 3,
+            "prior_likelihood": 2,
+            "parsimony": 1,
+            "observation_consistency": 1,
+            "fabricability": 10
+          }
+        },
+        {
+          "sequence": [
+            "urn:reconstruction:native:begin",
+            "urn:reconstruction:native:finish"
+          ],
+          "features": {
+            "adversary_cost": 3,
+            "prior_likelihood": 2,
+            "parsimony": 2,
+            "observation_consistency": 1,
+            "fabricability": 0
+          }
+        },
+        {
+          "sequence": [
+            "urn:reconstruction:native:begin",
+            "urn:reconstruction:native:loop",
+            "urn:reconstruction:native:finish"
+          ],
+          "features": {
+            "adversary_cost": 3,
+            "prior_likelihood": 2,
+            "parsimony": 3,
+            "observation_consistency": 1,
+            "fabricability": 0
+          }
+        }
+      ]
+    }
+  ]
+}

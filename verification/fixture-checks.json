@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "corpus": {
+    "repositories": 4,
+    "source_occurrences": 5,
+    "unique_blobs": 4,
+    "concepts": 6,
+    "assertion_members": 15,
+    "facet_memberships": 21,
+    "catalog_sha256": "cfb4d9edc3b9cabd409b7c361baa890d5cd452975828493fd97bc950c88ea287",
+    "rebuilds_byte_identical": true,
+    "fixture_kind": "synthetic_research_examples"
+  },
+  "ancestry": {
+    "namespace": "Ancestry/1.0.0-public.1",
+    "nodes": 16,
+    "edges": 7,
+    "public_citations": 16,
+    "archive_sha256": "c4680e1d54bf7417faa785d5415d3a756d0d4382eb0c4306e7eee294f90cc539",
+    "world_sha256": "a4d0de5410f91f5d6717ad669cfea2cd4d294c5e140730fdaa57b132c37ff1d3",
+    "archive_identity_rebuilt": true
+  },
+  "witness": {
+    "cases": 24,
+    "evaluator_sha256_verified": true,
+    "unchanged_case_outputs_rechecked_with_node": true
+  },
+  "privacy_scan": {
+    "root": "semantic_core/research_swss",
+    "actual_personal_identifier_hits": []
+  },
+  "limitations": [
+    "Only focused corpus/migration/preparation tests and finite witness evaluator checks were run. No full browser or live-provider run is claimed.",
+    "Public ancestry citations were retained, not independently reverified."
+  ],
+  "focused_tests": {
+    "module": "research_swss.tests.test_corpus",
+    "count": 15,
+    "passed": 15,
+    "seconds": 1.014,
+    "exit_code": 0
+  },
+  "initialization": {
+    "status": "accepted",
+    "records": 89,
+    "seconds": 0.437
+  }
+}

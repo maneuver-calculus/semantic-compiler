@@ -1,0 +1,629 @@
+<https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> <http://www.w3.org/2000/01/rdf-schema#comment> "Operational extension contract binding a product capability to MC behavior, context, requirements and evidence obligations. It is not part of the constitutive maneuver kernel." .
+<https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> <http://www.w3.org/2000/01/rdf-schema#label> "Capability contract" .
+<https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000578" .
+<https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.capability.CapabilityContract" .
+<https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/capability.ControlContract> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/capability.ControlContract> <http://www.w3.org/2000/01/rdf-schema#comment> "CapabilityContract describing expected defensive intervention, enforcement conditions, residual alternatives and evidence obligations for a control." .
+<https://maneuvercalculus.org/ontology/extension/capability.ControlContract> <http://www.w3.org/2000/01/rdf-schema#label> "Control contract" .
+<https://maneuvercalculus.org/ontology/extension/capability.ControlContract> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> .
+<https://maneuvercalculus.org/ontology/extension/capability.ControlContract> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/capability.ControlContract> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/capability.ControlContract> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/capability.ControlContract> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000582" .
+<https://maneuvercalculus.org/ontology/extension/capability.ControlContract> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.capability.ControlContract" .
+<https://maneuvercalculus.org/ontology/extension/capability.ControlContract> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/capability.ControlContract> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/capability.DetectorContract> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/capability.DetectorContract> <http://www.w3.org/2000/01/rdf-schema#comment> "CapabilityContract connecting behavior, observables, telemetry dependencies, analytic logic and deployment requirements without treating tags or rule titles as proof of coverage." .
+<https://maneuvercalculus.org/ontology/extension/capability.DetectorContract> <http://www.w3.org/2000/01/rdf-schema#label> "Detector contract" .
+<https://maneuvercalculus.org/ontology/extension/capability.DetectorContract> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> .
+<https://maneuvercalculus.org/ontology/extension/capability.DetectorContract> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/capability.DetectorContract> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/capability.DetectorContract> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/capability.DetectorContract> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000581" .
+<https://maneuvercalculus.org/ontology/extension/capability.DetectorContract> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.capability.DetectorContract" .
+<https://maneuvercalculus.org/ontology/extension/capability.DetectorContract> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/capability.DetectorContract> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/capability.ScenarioContract> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/capability.ScenarioContract> <http://www.w3.org/2000/01/rdf-schema#comment> "CapabilityContract describing an exact scenario implementation/revision, the behavior it exercises, applicability, evidence obligations, substitutions/omissions and restoration requirements." .
+<https://maneuvercalculus.org/ontology/extension/capability.ScenarioContract> <http://www.w3.org/2000/01/rdf-schema#label> "Scenario contract" .
+<https://maneuvercalculus.org/ontology/extension/capability.ScenarioContract> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> .
+<https://maneuvercalculus.org/ontology/extension/capability.ScenarioContract> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/capability.ScenarioContract> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/capability.ScenarioContract> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/capability.ScenarioContract> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000579" .
+<https://maneuvercalculus.org/ontology/extension/capability.ScenarioContract> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.capability.ScenarioContract" .
+<https://maneuvercalculus.org/ontology/extension/capability.ScenarioContract> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/capability.ScenarioContract> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/capability.SensorContract> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/capability.SensorContract> <http://www.w3.org/2000/01/rdf-schema#comment> "CapabilityContract describing how a sensor/collection path produces evidence for declared observables under explicit health and field requirements." .
+<https://maneuvercalculus.org/ontology/extension/capability.SensorContract> <http://www.w3.org/2000/01/rdf-schema#label> "Sensor contract" .
+<https://maneuvercalculus.org/ontology/extension/capability.SensorContract> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> .
+<https://maneuvercalculus.org/ontology/extension/capability.SensorContract> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/capability.SensorContract> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/capability.SensorContract> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/capability.SensorContract> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000580" .
+<https://maneuvercalculus.org/ontology/extension/capability.SensorContract> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.capability.SensorContract" .
+<https://maneuvercalculus.org/ontology/extension/capability.SensorContract> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/capability.SensorContract> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/capability.ToolContract> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/capability.ToolContract> <http://www.w3.org/2000/01/rdf-schema#comment> "CapabilityContract describing a typed external operation, its inputs/outputs, effect footprint, authorization dependencies, retry/reconciliation and restoration obligations." .
+<https://maneuvercalculus.org/ontology/extension/capability.ToolContract> <http://www.w3.org/2000/01/rdf-schema#label> "Tool contract" .
+<https://maneuvercalculus.org/ontology/extension/capability.ToolContract> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> .
+<https://maneuvercalculus.org/ontology/extension/capability.ToolContract> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/capability.ToolContract> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/capability.ToolContract> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/capability.ToolContract> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000583" .
+<https://maneuvercalculus.org/ontology/extension/capability.ToolContract> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.capability.ToolContract" .
+<https://maneuvercalculus.org/ontology/extension/capability.ToolContract> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/capability.ToolContract> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/contract.behavior> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/contract.behavior> <http://www.w3.org/2000/01/rdf-schema#comment> "ManeuverRecord or behavior object addressed by the contract." .
+<https://maneuvercalculus.org/ontology/extension/contract.behavior> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> .
+<https://maneuvercalculus.org/ontology/extension/contract.behavior> <http://www.w3.org/2000/01/rdf-schema#label> "contract behavior" .
+<https://maneuvercalculus.org/ontology/extension/contract.behavior> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/contract.behavior> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/contract.behavior> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/contract.behavior> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000592" .
+<https://maneuvercalculus.org/ontology/extension/contract.behavior> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.contract.behavior" .
+<https://maneuvercalculus.org/ontology/extension/contract.behavior> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/contract.behavior> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/contract.context> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/contract.context> <http://www.w3.org/2000/01/rdf-schema#comment> "StateContext in which the capability contract is applicable." .
+<https://maneuvercalculus.org/ontology/extension/contract.context> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> .
+<https://maneuvercalculus.org/ontology/extension/contract.context> <http://www.w3.org/2000/01/rdf-schema#label> "contract context" .
+<https://maneuvercalculus.org/ontology/extension/contract.context> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/context/StateContext> .
+<https://maneuvercalculus.org/ontology/extension/contract.context> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/contract.context> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/contract.context> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/contract.context> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000591" .
+<https://maneuvercalculus.org/ontology/extension/contract.context> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.contract.context" .
+<https://maneuvercalculus.org/ontology/extension/contract.context> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/contract.context> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/contract.evidence_obligation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/contract.evidence_obligation> <http://www.w3.org/2000/01/rdf-schema#comment> "Requirement specifying evidence needed to accept a result." .
+<https://maneuvercalculus.org/ontology/extension/contract.evidence_obligation> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> .
+<https://maneuvercalculus.org/ontology/extension/contract.evidence_obligation> <http://www.w3.org/2000/01/rdf-schema#label> "contract evidence obligation" .
+<https://maneuvercalculus.org/ontology/extension/contract.evidence_obligation> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/extension/operation.Requirement> .
+<https://maneuvercalculus.org/ontology/extension/contract.evidence_obligation> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/contract.evidence_obligation> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/contract.evidence_obligation> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/contract.evidence_obligation> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000594" .
+<https://maneuvercalculus.org/ontology/extension/contract.evidence_obligation> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.contract.evidence_obligation" .
+<https://maneuvercalculus.org/ontology/extension/contract.evidence_obligation> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/contract.evidence_obligation> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/contract.implementation_ref> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://maneuvercalculus.org/ontology/extension/contract.implementation_ref> <http://www.w3.org/2000/01/rdf-schema#comment> "Controlled implementation identifier; executable payload is kept outside mc-core." .
+<https://maneuvercalculus.org/ontology/extension/contract.implementation_ref> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> .
+<https://maneuvercalculus.org/ontology/extension/contract.implementation_ref> <http://www.w3.org/2000/01/rdf-schema#label> "implementation reference" .
+<https://maneuvercalculus.org/ontology/extension/contract.implementation_ref> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://maneuvercalculus.org/ontology/extension/contract.implementation_ref> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:datatype_property" .
+<https://maneuvercalculus.org/ontology/extension/contract.implementation_ref> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/contract.implementation_ref> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/contract.implementation_ref> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000596" .
+<https://maneuvercalculus.org/ontology/extension/contract.implementation_ref> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.contract.implementation_ref" .
+<https://maneuvercalculus.org/ontology/extension/contract.implementation_ref> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/contract.implementation_ref> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/contract.requirement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/contract.requirement> <http://www.w3.org/2000/01/rdf-schema#comment> "Operational Requirement attached to a capability contract." .
+<https://maneuvercalculus.org/ontology/extension/contract.requirement> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> .
+<https://maneuvercalculus.org/ontology/extension/contract.requirement> <http://www.w3.org/2000/01/rdf-schema#label> "contract requirement" .
+<https://maneuvercalculus.org/ontology/extension/contract.requirement> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/extension/operation.Requirement> .
+<https://maneuvercalculus.org/ontology/extension/contract.requirement> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/contract.requirement> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/contract.requirement> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/contract.requirement> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000593" .
+<https://maneuvercalculus.org/ontology/extension/contract.requirement> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.contract.requirement" .
+<https://maneuvercalculus.org/ontology/extension/contract.requirement> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/contract.requirement> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/contract.revision> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://maneuvercalculus.org/ontology/extension/contract.revision> <http://www.w3.org/2000/01/rdf-schema#comment> "Exact implementation/contract revision." .
+<https://maneuvercalculus.org/ontology/extension/contract.revision> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> .
+<https://maneuvercalculus.org/ontology/extension/contract.revision> <http://www.w3.org/2000/01/rdf-schema#label> "contract revision" .
+<https://maneuvercalculus.org/ontology/extension/contract.revision> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://maneuvercalculus.org/ontology/extension/contract.revision> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:datatype_property" .
+<https://maneuvercalculus.org/ontology/extension/contract.revision> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/contract.revision> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/contract.revision> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000595" .
+<https://maneuvercalculus.org/ontology/extension/contract.revision> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.contract.revision" .
+<https://maneuvercalculus.org/ontology/extension/contract.revision> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/contract.revision> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/control.defender_maneuver> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/control.defender_maneuver> <http://www.w3.org/2000/01/rdf-schema#comment> "DefenderManeuver whose intervention semantics are described by a ControlContract." .
+<https://maneuvercalculus.org/ontology/extension/control.defender_maneuver> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/capability.ControlContract> .
+<https://maneuvercalculus.org/ontology/extension/control.defender_maneuver> <http://www.w3.org/2000/01/rdf-schema#label> "control defender maneuver" .
+<https://maneuvercalculus.org/ontology/extension/control.defender_maneuver> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/defense/Maneuver> .
+<https://maneuvercalculus.org/ontology/extension/control.defender_maneuver> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/control.defender_maneuver> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/control.defender_maneuver> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/control.defender_maneuver> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000625" .
+<https://maneuvercalculus.org/ontology/extension/control.defender_maneuver> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.control.defender_maneuver" .
+<https://maneuvercalculus.org/ontology/extension/control.defender_maneuver> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/control.defender_maneuver> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/deployment.capability> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/deployment.capability> <http://www.w3.org/2000/01/rdf-schema#comment> "CapabilityContract instantiated by this deployment." .
+<https://maneuvercalculus.org/ontology/extension/deployment.capability> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Deployment> .
+<https://maneuvercalculus.org/ontology/extension/deployment.capability> <http://www.w3.org/2000/01/rdf-schema#label> "deployed capability" .
+<https://maneuvercalculus.org/ontology/extension/deployment.capability> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/extension/capability.CapabilityContract> .
+<https://maneuvercalculus.org/ontology/extension/deployment.capability> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/deployment.capability> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/deployment.capability> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/deployment.capability> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000614" .
+<https://maneuvercalculus.org/ontology/extension/deployment.capability> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.deployment.capability" .
+<https://maneuvercalculus.org/ontology/extension/deployment.capability> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/deployment.capability> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/deployment.context> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/deployment.context> <http://www.w3.org/2000/01/rdf-schema#comment> "StateContext of the deployment." .
+<https://maneuvercalculus.org/ontology/extension/deployment.context> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Deployment> .
+<https://maneuvercalculus.org/ontology/extension/deployment.context> <http://www.w3.org/2000/01/rdf-schema#label> "deployment context" .
+<https://maneuvercalculus.org/ontology/extension/deployment.context> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/context/StateContext> .
+<https://maneuvercalculus.org/ontology/extension/deployment.context> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/deployment.context> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/deployment.context> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/deployment.context> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000615" .
+<https://maneuvercalculus.org/ontology/extension/deployment.context> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.deployment.context" .
+<https://maneuvercalculus.org/ontology/extension/deployment.context> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/deployment.context> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/deployment.effective_state> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/deployment.effective_state> <http://www.w3.org/2000/01/rdf-schema#comment> "Evidence-qualified Claim describing effective deployment state." .
+<https://maneuvercalculus.org/ontology/extension/deployment.effective_state> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Deployment> .
+<https://maneuvercalculus.org/ontology/extension/deployment.effective_state> <http://www.w3.org/2000/01/rdf-schema#label> "deployment effective-state claim" .
+<https://maneuvercalculus.org/ontology/extension/deployment.effective_state> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/evidence/Claim> .
+<https://maneuvercalculus.org/ontology/extension/deployment.effective_state> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/deployment.effective_state> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/deployment.effective_state> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/deployment.effective_state> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000617" .
+<https://maneuvercalculus.org/ontology/extension/deployment.effective_state> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.deployment.effective_state" .
+<https://maneuvercalculus.org/ontology/extension/deployment.effective_state> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/deployment.effective_state> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/deployment.revision> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://maneuvercalculus.org/ontology/extension/deployment.revision> <http://www.w3.org/2000/01/rdf-schema#comment> "Pinned configuration/deployment revision." .
+<https://maneuvercalculus.org/ontology/extension/deployment.revision> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Deployment> .
+<https://maneuvercalculus.org/ontology/extension/deployment.revision> <http://www.w3.org/2000/01/rdf-schema#label> "deployment revision" .
+<https://maneuvercalculus.org/ontology/extension/deployment.revision> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://maneuvercalculus.org/ontology/extension/deployment.revision> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:datatype_property" .
+<https://maneuvercalculus.org/ontology/extension/deployment.revision> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/deployment.revision> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/deployment.revision> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000618" .
+<https://maneuvercalculus.org/ontology/extension/deployment.revision> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.deployment.revision" .
+<https://maneuvercalculus.org/ontology/extension/deployment.revision> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/deployment.revision> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/deployment.target> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/deployment.target> <http://www.w3.org/2000/01/rdf-schema#comment> "Entity or resource targeted by the deployment." .
+<https://maneuvercalculus.org/ontology/extension/deployment.target> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Deployment> .
+<https://maneuvercalculus.org/ontology/extension/deployment.target> <http://www.w3.org/2000/01/rdf-schema#label> "deployment target" .
+<https://maneuvercalculus.org/ontology/extension/deployment.target> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/deployment.target> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/deployment.target> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/deployment.target> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000616" .
+<https://maneuvercalculus.org/ontology/extension/deployment.target> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.deployment.target" .
+<https://maneuvercalculus.org/ontology/extension/deployment.target> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/deployment.target> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/detector.face> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/detector.face> <http://www.w3.org/2000/01/rdf-schema#comment> "Detection Face semantically implemented by a DetectorContract." .
+<https://maneuvercalculus.org/ontology/extension/detector.face> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/capability.DetectorContract> .
+<https://maneuvercalculus.org/ontology/extension/detector.face> <http://www.w3.org/2000/01/rdf-schema#label> "detector face" .
+<https://maneuvercalculus.org/ontology/extension/detector.face> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/detection/Face> .
+<https://maneuvercalculus.org/ontology/extension/detector.face> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/detector.face> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/detector.face> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/detector.face> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000623" .
+<https://maneuvercalculus.org/ontology/extension/detector.face> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.detector.face" .
+<https://maneuvercalculus.org/ontology/extension/detector.face> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/detector.face> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingContract> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingContract> <http://www.w3.org/2000/01/rdf-schema#comment> "Versioned semantic mapping between source and target definitions that explicitly records exact, approximate, partial, proxy, lossy or unresolved correspondence and mapping loss." .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingContract> <http://www.w3.org/2000/01/rdf-schema#label> "Mapping contract" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingContract> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingContract> <https://maneuvercalculus.org/ontology/meta/classification> "layer:integration-extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingContract> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingContract> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000584" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingContract> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.integration.MappingContract" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingContract> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingContract> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingKind> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingKind> <http://www.w3.org/2000/01/rdf-schema#comment> "Baseline vocabulary of mapping-strength classifications for MappingContract." .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingKind> <http://www.w3.org/2000/01/rdf-schema#label> "Mapping kind" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingKind> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingKind> <https://maneuvercalculus.org/ontology/meta/classification> "layer:integration-extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingKind> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingKind> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000585" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingKind> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.integration.MappingKind" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingKind> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/integration.MappingKind> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.approximate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.approximate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.approximate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://maneuvercalculus.org/ontology/extension/integration.MappingKind> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.approximate> <http://www.w3.org/2000/01/rdf-schema#comment> "Source and target meanings are similar but not identical; approximation is explicit." .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.approximate> <http://www.w3.org/2000/01/rdf-schema#label> "approximate" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.approximate> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:named_individual" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.approximate> <https://maneuvercalculus.org/ontology/meta/classification> "layer:integration-extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.approximate> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.approximate> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000628" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.approximate> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.integration.mapping_kind.approximate" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.approximate> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.approximate> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.exact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.exact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.exact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://maneuvercalculus.org/ontology/extension/integration.MappingKind> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.exact> <http://www.w3.org/2000/01/rdf-schema#comment> "Source and target meanings are declared equivalent for the mapping's stated scope." .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.exact> <http://www.w3.org/2000/01/rdf-schema#label> "exact" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.exact> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:named_individual" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.exact> <https://maneuvercalculus.org/ontology/meta/classification> "layer:integration-extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.exact> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.exact> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000627" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.exact> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.integration.mapping_kind.exact" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.exact> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.exact> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.lossy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.lossy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.lossy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://maneuvercalculus.org/ontology/extension/integration.MappingKind> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.lossy> <http://www.w3.org/2000/01/rdf-schema#comment> "Material source semantics are intentionally lost in the mapping." .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.lossy> <http://www.w3.org/2000/01/rdf-schema#label> "lossy" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.lossy> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:named_individual" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.lossy> <https://maneuvercalculus.org/ontology/meta/classification> "layer:integration-extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.lossy> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.lossy> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000631" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.lossy> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.integration.mapping_kind.lossy" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.lossy> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.lossy> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.partial> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.partial> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.partial> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://maneuvercalculus.org/ontology/extension/integration.MappingKind> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.partial> <http://www.w3.org/2000/01/rdf-schema#comment> "Only a subset of the source meaning is represented in the target." .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.partial> <http://www.w3.org/2000/01/rdf-schema#label> "partial" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.partial> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:named_individual" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.partial> <https://maneuvercalculus.org/ontology/meta/classification> "layer:integration-extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.partial> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.partial> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000629" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.partial> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.integration.mapping_kind.partial" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.partial> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.partial> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.proxy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.proxy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.proxy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://maneuvercalculus.org/ontology/extension/integration.MappingKind> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.proxy> <http://www.w3.org/2000/01/rdf-schema#comment> "Target is an operational substitute for a stated objective, not a semantic identity claim." .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.proxy> <http://www.w3.org/2000/01/rdf-schema#label> "proxy" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.proxy> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:named_individual" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.proxy> <https://maneuvercalculus.org/ontology/meta/classification> "layer:integration-extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.proxy> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.proxy> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000630" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.proxy> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.integration.mapping_kind.proxy" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.proxy> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.proxy> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.unresolved> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.unresolved> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.unresolved> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://maneuvercalculus.org/ontology/extension/integration.MappingKind> .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.unresolved> <http://www.w3.org/2000/01/rdf-schema#comment> "Mapping meaning is not yet determined sufficiently for the dependent operation." .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.unresolved> <http://www.w3.org/2000/01/rdf-schema#label> "unresolved" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.unresolved> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:named_individual" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.unresolved> <https://maneuvercalculus.org/ontology/meta/classification> "layer:integration-extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.unresolved> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.unresolved> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000632" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.unresolved> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.integration.mapping_kind.unresolved" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.unresolved> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/integration.mapping_kind.unresolved> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/mapping.kind> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/mapping.kind> <http://www.w3.org/2000/01/rdf-schema#comment> "Declared mapping strength." .
+<https://maneuvercalculus.org/ontology/extension/mapping.kind> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/integration.MappingContract> .
+<https://maneuvercalculus.org/ontology/extension/mapping.kind> <http://www.w3.org/2000/01/rdf-schema#label> "mapping kind" .
+<https://maneuvercalculus.org/ontology/extension/mapping.kind> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/extension/integration.MappingKind> .
+<https://maneuvercalculus.org/ontology/extension/mapping.kind> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/mapping.kind> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/mapping.kind> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/mapping.kind> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000599" .
+<https://maneuvercalculus.org/ontology/extension/mapping.kind> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.mapping.kind" .
+<https://maneuvercalculus.org/ontology/extension/mapping.kind> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/mapping.kind> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/mapping.loss_note> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://maneuvercalculus.org/ontology/extension/mapping.loss_note> <http://www.w3.org/2000/01/rdf-schema#comment> "Explicit semantic information lost, approximated or unresolved by the mapping." .
+<https://maneuvercalculus.org/ontology/extension/mapping.loss_note> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/integration.MappingContract> .
+<https://maneuvercalculus.org/ontology/extension/mapping.loss_note> <http://www.w3.org/2000/01/rdf-schema#label> "mapping loss note" .
+<https://maneuvercalculus.org/ontology/extension/mapping.loss_note> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://maneuvercalculus.org/ontology/extension/mapping.loss_note> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:datatype_property" .
+<https://maneuvercalculus.org/ontology/extension/mapping.loss_note> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/mapping.loss_note> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/mapping.loss_note> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000600" .
+<https://maneuvercalculus.org/ontology/extension/mapping.loss_note> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.mapping.loss_note" .
+<https://maneuvercalculus.org/ontology/extension/mapping.loss_note> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/mapping.loss_note> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/mapping.source> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/mapping.source> <http://www.w3.org/2000/01/rdf-schema#comment> "Source semantic definition or record." .
+<https://maneuvercalculus.org/ontology/extension/mapping.source> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/integration.MappingContract> .
+<https://maneuvercalculus.org/ontology/extension/mapping.source> <http://www.w3.org/2000/01/rdf-schema#label> "mapping source" .
+<https://maneuvercalculus.org/ontology/extension/mapping.source> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/mapping.source> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/mapping.source> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/mapping.source> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000597" .
+<https://maneuvercalculus.org/ontology/extension/mapping.source> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.mapping.source" .
+<https://maneuvercalculus.org/ontology/extension/mapping.source> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/mapping.source> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/mapping.target> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/mapping.target> <http://www.w3.org/2000/01/rdf-schema#comment> "Target semantic definition or record." .
+<https://maneuvercalculus.org/ontology/extension/mapping.target> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/integration.MappingContract> .
+<https://maneuvercalculus.org/ontology/extension/mapping.target> <http://www.w3.org/2000/01/rdf-schema#label> "mapping target" .
+<https://maneuvercalculus.org/ontology/extension/mapping.target> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/mapping.target> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/mapping.target> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/mapping.target> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000598" .
+<https://maneuvercalculus.org/ontology/extension/mapping.target> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.mapping.target" .
+<https://maneuvercalculus.org/ontology/extension/mapping.target> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/mapping.target> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/mission.context> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/mission.context> <http://www.w3.org/2000/01/rdf-schema#comment> "StateContext of the MissionRun." .
+<https://maneuvercalculus.org/ontology/extension/mission.context> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.MissionRun> .
+<https://maneuvercalculus.org/ontology/extension/mission.context> <http://www.w3.org/2000/01/rdf-schema#label> "mission context" .
+<https://maneuvercalculus.org/ontology/extension/mission.context> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/context/StateContext> .
+<https://maneuvercalculus.org/ontology/extension/mission.context> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/mission.context> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/mission.context> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/mission.context> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000620" .
+<https://maneuvercalculus.org/ontology/extension/mission.context> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.mission.context" .
+<https://maneuvercalculus.org/ontology/extension/mission.context> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/mission.context> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/mission.plan> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/mission.plan> <http://www.w3.org/2000/01/rdf-schema#comment> "Approved Plan executed by the MissionRun." .
+<https://maneuvercalculus.org/ontology/extension/mission.plan> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.MissionRun> .
+<https://maneuvercalculus.org/ontology/extension/mission.plan> <http://www.w3.org/2000/01/rdf-schema#label> "mission plan" .
+<https://maneuvercalculus.org/ontology/extension/mission.plan> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/extension/operation.Plan> .
+<https://maneuvercalculus.org/ontology/extension/mission.plan> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/mission.plan> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/mission.plan> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/mission.plan> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000619" .
+<https://maneuvercalculus.org/ontology/extension/mission.plan> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.mission.plan" .
+<https://maneuvercalculus.org/ontology/extension/mission.plan> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/mission.plan> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/mission.result> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/mission.result> <http://www.w3.org/2000/01/rdf-schema#comment> "Independent EvaluationResult produced for a mission obligation." .
+<https://maneuvercalculus.org/ontology/extension/mission.result> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.MissionRun> .
+<https://maneuvercalculus.org/ontology/extension/mission.result> <http://www.w3.org/2000/01/rdf-schema#label> "mission evaluation result" .
+<https://maneuvercalculus.org/ontology/extension/mission.result> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/evaluation/Result> .
+<https://maneuvercalculus.org/ontology/extension/mission.result> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/mission.result> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/mission.result> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/mission.result> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000621" .
+<https://maneuvercalculus.org/ontology/extension/mission.result> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.mission.result" .
+<https://maneuvercalculus.org/ontology/extension/mission.result> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/mission.result> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/mission.status> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://maneuvercalculus.org/ontology/extension/mission.status> <http://www.w3.org/2000/01/rdf-schema#comment> "Product/runtime status such as running, blocked, partial, failed or completed. It does not substitute for EvaluationResult." .
+<https://maneuvercalculus.org/ontology/extension/mission.status> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.MissionRun> .
+<https://maneuvercalculus.org/ontology/extension/mission.status> <http://www.w3.org/2000/01/rdf-schema#label> "mission status" .
+<https://maneuvercalculus.org/ontology/extension/mission.status> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://maneuvercalculus.org/ontology/extension/mission.status> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:datatype_property" .
+<https://maneuvercalculus.org/ontology/extension/mission.status> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/mission.status> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/mission.status> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000622" .
+<https://maneuvercalculus.org/ontology/extension/mission.status> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.mission.status" .
+<https://maneuvercalculus.org/ontology/extension/mission.status> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/mission.status> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> <http://www.w3.org/2000/01/rdf-schema#comment> "Named and versioned decision layer over technical MC conclusions; customer priorities and tradeoffs live here rather than in maneuver identity." .
+<https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> <http://www.w3.org/2000/01/rdf-schema#label> "Decision policy" .
+<https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000588" .
+<https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.operation.DecisionPolicy" .
+<https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/operation.Deployment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/operation.Deployment> <http://www.w3.org/2000/01/rdf-schema#comment> "Concrete deployment of a CapabilityContract into a StateContext with targets, revision and evidence-qualified effective state. Catalog presence and effective deployment remain distinct." .
+<https://maneuvercalculus.org/ontology/extension/operation.Deployment> <http://www.w3.org/2000/01/rdf-schema#label> "Capability deployment" .
+<https://maneuvercalculus.org/ontology/extension/operation.Deployment> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/operation.Deployment> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/operation.Deployment> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/operation.Deployment> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000589" .
+<https://maneuvercalculus.org/ontology/extension/operation.Deployment> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.operation.Deployment" .
+<https://maneuvercalculus.org/ontology/extension/operation.Deployment> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/operation.Deployment> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/operation.MissionRun> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/operation.MissionRun> <http://www.w3.org/2000/01/rdf-schema#comment> "Durable execution record for an approved Plan in a StateContext, linked to independent EvaluationResults. Tool success is not mission success." .
+<https://maneuvercalculus.org/ontology/extension/operation.MissionRun> <http://www.w3.org/2000/01/rdf-schema#label> "Mission run" .
+<https://maneuvercalculus.org/ontology/extension/operation.MissionRun> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/operation.MissionRun> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/operation.MissionRun> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/operation.MissionRun> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000590" .
+<https://maneuvercalculus.org/ontology/extension/operation.MissionRun> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.operation.MissionRun" .
+<https://maneuvercalculus.org/ontology/extension/operation.MissionRun> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/operation.MissionRun> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/operation.Plan> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/operation.Plan> <http://www.w3.org/2000/01/rdf-schema#comment> "A versioned set of intended steps/actions bound to context, requirements, verification and restoration obligations. A plan is not evidence that any step occurred." .
+<https://maneuvercalculus.org/ontology/extension/operation.Plan> <http://www.w3.org/2000/01/rdf-schema#label> "Operational plan" .
+<https://maneuvercalculus.org/ontology/extension/operation.Plan> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/operation.Plan> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/operation.Plan> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/operation.Plan> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000587" .
+<https://maneuvercalculus.org/ontology/extension/operation.Plan> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.operation.Plan" .
+<https://maneuvercalculus.org/ontology/extension/operation.Plan> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/operation.Plan> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/operation.Requirement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://maneuvercalculus.org/ontology/extension/operation.Requirement> <http://www.w3.org/2000/01/rdf-schema#comment> "An explicit mission/customer/protected-objective condition with acceptance evidence and mandatory status. It is distinct from mc.maneuver.Objective." .
+<https://maneuvercalculus.org/ontology/extension/operation.Requirement> <http://www.w3.org/2000/01/rdf-schema#label> "Operational requirement" .
+<https://maneuvercalculus.org/ontology/extension/operation.Requirement> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:class" .
+<https://maneuvercalculus.org/ontology/extension/operation.Requirement> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/operation.Requirement> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/operation.Requirement> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000586" .
+<https://maneuvercalculus.org/ontology/extension/operation.Requirement> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.operation.Requirement" .
+<https://maneuvercalculus.org/ontology/extension/operation.Requirement> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/operation.Requirement> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/plan.context> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/plan.context> <http://www.w3.org/2000/01/rdf-schema#comment> "StateContext in which the Plan is intended to execute." .
+<https://maneuvercalculus.org/ontology/extension/plan.context> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Plan> .
+<https://maneuvercalculus.org/ontology/extension/plan.context> <http://www.w3.org/2000/01/rdf-schema#label> "plan context" .
+<https://maneuvercalculus.org/ontology/extension/plan.context> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/context/StateContext> .
+<https://maneuvercalculus.org/ontology/extension/plan.context> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/plan.context> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/plan.context> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/plan.context> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000605" .
+<https://maneuvercalculus.org/ontology/extension/plan.context> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.plan.context" .
+<https://maneuvercalculus.org/ontology/extension/plan.context> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/plan.context> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/plan.requirement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/plan.requirement> <http://www.w3.org/2000/01/rdf-schema#comment> "Requirement the Plan is intended to satisfy." .
+<https://maneuvercalculus.org/ontology/extension/plan.requirement> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Plan> .
+<https://maneuvercalculus.org/ontology/extension/plan.requirement> <http://www.w3.org/2000/01/rdf-schema#label> "plan requirement" .
+<https://maneuvercalculus.org/ontology/extension/plan.requirement> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/extension/operation.Requirement> .
+<https://maneuvercalculus.org/ontology/extension/plan.requirement> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/plan.requirement> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/plan.requirement> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/plan.requirement> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000606" .
+<https://maneuvercalculus.org/ontology/extension/plan.requirement> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.plan.requirement" .
+<https://maneuvercalculus.org/ontology/extension/plan.requirement> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/plan.requirement> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/plan.restoration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/plan.restoration> <http://www.w3.org/2000/01/rdf-schema#comment> "Requirement specifying cleanup/restoration obligations." .
+<https://maneuvercalculus.org/ontology/extension/plan.restoration> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Plan> .
+<https://maneuvercalculus.org/ontology/extension/plan.restoration> <http://www.w3.org/2000/01/rdf-schema#label> "plan restoration" .
+<https://maneuvercalculus.org/ontology/extension/plan.restoration> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/extension/operation.Requirement> .
+<https://maneuvercalculus.org/ontology/extension/plan.restoration> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/plan.restoration> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/plan.restoration> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/plan.restoration> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000609" .
+<https://maneuvercalculus.org/ontology/extension/plan.restoration> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.plan.restoration" .
+<https://maneuvercalculus.org/ontology/extension/plan.restoration> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/plan.restoration> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/plan.step> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/plan.step> <http://www.w3.org/2000/01/rdf-schema#comment> "Typed action/tool/scenario step reference. Range intentionally open; external execution implementations remain controlled by the product runtime." .
+<https://maneuvercalculus.org/ontology/extension/plan.step> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Plan> .
+<https://maneuvercalculus.org/ontology/extension/plan.step> <http://www.w3.org/2000/01/rdf-schema#label> "plan step" .
+<https://maneuvercalculus.org/ontology/extension/plan.step> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/plan.step> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/plan.step> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/plan.step> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000607" .
+<https://maneuvercalculus.org/ontology/extension/plan.step> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.plan.step" .
+<https://maneuvercalculus.org/ontology/extension/plan.step> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/plan.step> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/plan.verification> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/plan.verification> <http://www.w3.org/2000/01/rdf-schema#comment> "Requirement or EvaluationResult obligation used to verify the Plan's effect." .
+<https://maneuvercalculus.org/ontology/extension/plan.verification> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Plan> .
+<https://maneuvercalculus.org/ontology/extension/plan.verification> <http://www.w3.org/2000/01/rdf-schema#label> "plan verification" .
+<https://maneuvercalculus.org/ontology/extension/plan.verification> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/plan.verification> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/plan.verification> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/plan.verification> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000608" .
+<https://maneuvercalculus.org/ontology/extension/plan.verification> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.plan.verification" .
+<https://maneuvercalculus.org/ontology/extension/plan.verification> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/plan.verification> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/policy.input> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/policy.input> <http://www.w3.org/2000/01/rdf-schema#comment> "Evidence-qualified technical input consumed by the DecisionPolicy." .
+<https://maneuvercalculus.org/ontology/extension/policy.input> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> .
+<https://maneuvercalculus.org/ontology/extension/policy.input> <http://www.w3.org/2000/01/rdf-schema#label> "decision-policy input" .
+<https://maneuvercalculus.org/ontology/extension/policy.input> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/policy.input> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/policy.input> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/policy.input> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000611" .
+<https://maneuvercalculus.org/ontology/extension/policy.input> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.policy.input" .
+<https://maneuvercalculus.org/ontology/extension/policy.input> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/policy.input> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/policy.objective> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/policy.objective> <http://www.w3.org/2000/01/rdf-schema#comment> "Objective or Requirement used by the DecisionPolicy." .
+<https://maneuvercalculus.org/ontology/extension/policy.objective> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> .
+<https://maneuvercalculus.org/ontology/extension/policy.objective> <http://www.w3.org/2000/01/rdf-schema#label> "decision-policy objective" .
+<https://maneuvercalculus.org/ontology/extension/policy.objective> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/policy.objective> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/policy.objective> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/policy.objective> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000610" .
+<https://maneuvercalculus.org/ontology/extension/policy.objective> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.policy.objective" .
+<https://maneuvercalculus.org/ontology/extension/policy.objective> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/policy.objective> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/policy.overlap_rule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://maneuvercalculus.org/ontology/extension/policy.overlap_rule> <http://www.w3.org/2000/01/rdf-schema#comment> "Named rule preventing duplicated/overlapping findings from being naively double counted." .
+<https://maneuvercalculus.org/ontology/extension/policy.overlap_rule> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> .
+<https://maneuvercalculus.org/ontology/extension/policy.overlap_rule> <http://www.w3.org/2000/01/rdf-schema#label> "overlap rule" .
+<https://maneuvercalculus.org/ontology/extension/policy.overlap_rule> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://maneuvercalculus.org/ontology/extension/policy.overlap_rule> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:datatype_property" .
+<https://maneuvercalculus.org/ontology/extension/policy.overlap_rule> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/policy.overlap_rule> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/policy.overlap_rule> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000613" .
+<https://maneuvercalculus.org/ontology/extension/policy.overlap_rule> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.policy.overlap_rule" .
+<https://maneuvercalculus.org/ontology/extension/policy.overlap_rule> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/policy.overlap_rule> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/policy.uncertainty_rule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://maneuvercalculus.org/ontology/extension/policy.uncertainty_rule> <http://www.w3.org/2000/01/rdf-schema#comment> "Named rule describing how unresolved/unknown inputs affect ordering." .
+<https://maneuvercalculus.org/ontology/extension/policy.uncertainty_rule> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.DecisionPolicy> .
+<https://maneuvercalculus.org/ontology/extension/policy.uncertainty_rule> <http://www.w3.org/2000/01/rdf-schema#label> "uncertainty rule" .
+<https://maneuvercalculus.org/ontology/extension/policy.uncertainty_rule> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://maneuvercalculus.org/ontology/extension/policy.uncertainty_rule> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:datatype_property" .
+<https://maneuvercalculus.org/ontology/extension/policy.uncertainty_rule> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/policy.uncertainty_rule> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/policy.uncertainty_rule> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000612" .
+<https://maneuvercalculus.org/ontology/extension/policy.uncertainty_rule> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.policy.uncertainty_rule" .
+<https://maneuvercalculus.org/ontology/extension/policy.uncertainty_rule> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/policy.uncertainty_rule> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/requirement.acceptance_warrant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/requirement.acceptance_warrant> <http://www.w3.org/2000/01/rdf-schema#comment> "Warrant defining acceptable evidence for satisfying the Requirement." .
+<https://maneuvercalculus.org/ontology/extension/requirement.acceptance_warrant> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Requirement> .
+<https://maneuvercalculus.org/ontology/extension/requirement.acceptance_warrant> <http://www.w3.org/2000/01/rdf-schema#label> "requirement acceptance warrant" .
+<https://maneuvercalculus.org/ontology/extension/requirement.acceptance_warrant> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/evidence/Warrant> .
+<https://maneuvercalculus.org/ontology/extension/requirement.acceptance_warrant> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/requirement.acceptance_warrant> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/requirement.acceptance_warrant> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/requirement.acceptance_warrant> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000604" .
+<https://maneuvercalculus.org/ontology/extension/requirement.acceptance_warrant> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.requirement.acceptance_warrant" .
+<https://maneuvercalculus.org/ontology/extension/requirement.acceptance_warrant> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/requirement.acceptance_warrant> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/requirement.condition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/requirement.condition> <http://www.w3.org/2000/01/rdf-schema#comment> "Condition/pattern/result obligation that must be satisfied." .
+<https://maneuvercalculus.org/ontology/extension/requirement.condition> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Requirement> .
+<https://maneuvercalculus.org/ontology/extension/requirement.condition> <http://www.w3.org/2000/01/rdf-schema#label> "requirement condition" .
+<https://maneuvercalculus.org/ontology/extension/requirement.condition> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/requirement.condition> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/requirement.condition> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/requirement.condition> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000602" .
+<https://maneuvercalculus.org/ontology/extension/requirement.condition> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.requirement.condition" .
+<https://maneuvercalculus.org/ontology/extension/requirement.condition> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/requirement.condition> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/requirement.mandatory> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://maneuvercalculus.org/ontology/extension/requirement.mandatory> <http://www.w3.org/2000/01/rdf-schema#comment> "Whether mission success requires this requirement to be satisfied." .
+<https://maneuvercalculus.org/ontology/extension/requirement.mandatory> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Requirement> .
+<https://maneuvercalculus.org/ontology/extension/requirement.mandatory> <http://www.w3.org/2000/01/rdf-schema#label> "requirement mandatory" .
+<https://maneuvercalculus.org/ontology/extension/requirement.mandatory> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
+<https://maneuvercalculus.org/ontology/extension/requirement.mandatory> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:datatype_property" .
+<https://maneuvercalculus.org/ontology/extension/requirement.mandatory> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/requirement.mandatory> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/requirement.mandatory> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000603" .
+<https://maneuvercalculus.org/ontology/extension/requirement.mandatory> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.requirement.mandatory" .
+<https://maneuvercalculus.org/ontology/extension/requirement.mandatory> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/requirement.mandatory> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/requirement.subject> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/requirement.subject> <http://www.w3.org/2000/01/rdf-schema#comment> "Subject/protected objective governed by the Requirement." .
+<https://maneuvercalculus.org/ontology/extension/requirement.subject> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/operation.Requirement> .
+<https://maneuvercalculus.org/ontology/extension/requirement.subject> <http://www.w3.org/2000/01/rdf-schema#label> "requirement subject" .
+<https://maneuvercalculus.org/ontology/extension/requirement.subject> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/requirement.subject> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/requirement.subject> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/requirement.subject> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000601" .
+<https://maneuvercalculus.org/ontology/extension/requirement.subject> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.requirement.subject" .
+<https://maneuvercalculus.org/ontology/extension/requirement.subject> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/requirement.subject> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/sensor.source> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/sensor.source> <http://www.w3.org/2000/01/rdf-schema#comment> "Telemetry Source represented by a SensorContract." .
+<https://maneuvercalculus.org/ontology/extension/sensor.source> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/capability.SensorContract> .
+<https://maneuvercalculus.org/ontology/extension/sensor.source> <http://www.w3.org/2000/01/rdf-schema#label> "sensor telemetry source" .
+<https://maneuvercalculus.org/ontology/extension/sensor.source> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/detection/Source> .
+<https://maneuvercalculus.org/ontology/extension/sensor.source> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/sensor.source> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/sensor.source> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/sensor.source> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000624" .
+<https://maneuvercalculus.org/ontology/extension/sensor.source> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.sensor.source" .
+<https://maneuvercalculus.org/ontology/extension/sensor.source> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/sensor.source> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .
+<https://maneuvercalculus.org/ontology/extension/tool.tool> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://maneuvercalculus.org/ontology/extension/tool.tool> <http://www.w3.org/2000/01/rdf-schema#comment> "mc.world.Tool associated with a ToolContract, when applicable." .
+<https://maneuvercalculus.org/ontology/extension/tool.tool> <http://www.w3.org/2000/01/rdf-schema#domain> <https://maneuvercalculus.org/ontology/extension/capability.ToolContract> .
+<https://maneuvercalculus.org/ontology/extension/tool.tool> <http://www.w3.org/2000/01/rdf-schema#label> "tool grouping" .
+<https://maneuvercalculus.org/ontology/extension/tool.tool> <http://www.w3.org/2000/01/rdf-schema#range> <https://maneuvercalculus.org/ontology/world/Tool> .
+<https://maneuvercalculus.org/ontology/extension/tool.tool> <https://maneuvercalculus.org/ontology/meta/classification> "declaration:object_property" .
+<https://maneuvercalculus.org/ontology/extension/tool.tool> <https://maneuvercalculus.org/ontology/meta/classification> "layer:application-extension" .
+<https://maneuvercalculus.org/ontology/extension/tool.tool> <https://maneuvercalculus.org/ontology/meta/classification> "module:extension" .
+<https://maneuvercalculus.org/ontology/extension/tool.tool> <https://maneuvercalculus.org/ontology/meta/concept_id> "MC5-000626" .
+<https://maneuvercalculus.org/ontology/extension/tool.tool> <https://maneuvercalculus.org/ontology/meta/qualified_name> "mc.extension.tool.tool" .
+<https://maneuvercalculus.org/ontology/extension/tool.tool> <https://maneuvercalculus.org/ontology/meta/semantic_decision> "SD-008" .
+<https://maneuvercalculus.org/ontology/extension/tool.tool> <https://maneuvercalculus.org/ontology/meta/target_release> "0.5.0-alpha.2" .

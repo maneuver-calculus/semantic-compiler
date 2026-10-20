@@ -1,0 +1,242 @@
+{
+  "admitted": true,
+  "authored_case": {
+    "context": "urn:alpha:independent-context",
+    "evaluation_time": 10,
+    "input_sha256": {
+      "authored-requests.json": "0e9ffd46474c2827bebfe1c21e9c5f5de0fd09ff77c2a0cbbc5504e53b34f630",
+      "authored-source.ttl": "643cad46aad00256d1b6152c72e0e3e267131a143b81dabd5107eec69b350443"
+    },
+    "oracle": {
+      "lost_continuations": [
+        "urn:alpha-independent:target"
+      ],
+      "required_patterns": [
+        "urn:alpha-independent:yielded"
+      ]
+    },
+    "origin": "Renamed packaged required-yields example; a reproducible smoke case, not an independent ontology conformance proof.",
+    "output": "authored-case",
+    "query": "authored-case/query-01.json",
+    "replay": "authored-case/replay.json",
+    "requests": "authored-requests.json",
+    "snapshot": "authored-case/snapshot-01.json",
+    "source": "authored-source.ttl"
+  },
+  "budget": {
+    "cleanup_incomplete": false,
+    "exhausted": false,
+    "overrun_seconds": 0,
+    "policy": "One shared wall-clock budget, including process cleanup. Final integrity and report writing are always attempted after admission and may add a small finalization overrun.",
+    "remaining_seconds": 90.732,
+    "timeout_seconds": 60,
+    "total_timeout_seconds": 120
+  },
+  "checks": [
+    {
+      "elapsed_seconds": 0.196,
+      "name": "payload-before",
+      "passed": true,
+      "reason": "Manifest membership, path safety and all payload hashes match",
+      "requested": true,
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "<ENV_PYTHON>",
+        "-I",
+        "-B",
+        "-u",
+        "-X",
+        "utf8",
+        "-c",
+        "import runpy,sys; root=sys.argv.pop(1); mode=sys.argv.pop(1); target=sys.argv.pop(1); sys.path.insert(0,root); sys.argv=[target]+sys.argv[1:]; runpy.run_path(target,run_name=\"__main__\") if mode==\"script\" else runpy.run_module(target,run_name=\"__main__\",alter_sys=True)",
+        "<PACKAGE>/semantic_core",
+        "script",
+        "<PACKAGE>/runtime_checks.py",
+        "--out",
+        "<OUTPUT>/runtime"
+      ],
+      "diagnostic_only": false,
+      "effective_timeout_seconds": 60,
+      "elapsed_seconds": 0.667,
+      "log": "runtime.log",
+      "name": "runtime",
+      "passed": true,
+      "reason": "Process exited successfully",
+      "requested": true,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "<ENV_PYTHON>",
+        "-I",
+        "-B",
+        "-u",
+        "-X",
+        "utf8",
+        "-c",
+        "import runpy,sys; root=sys.argv.pop(1); mode=sys.argv.pop(1); target=sys.argv.pop(1); sys.path.insert(0,root); sys.argv=[target]+sys.argv[1:]; runpy.run_path(target,run_name=\"__main__\") if mode==\"script\" else runpy.run_module(target,run_name=\"__main__\",alter_sys=True)",
+        "<PACKAGE>/semantic_core",
+        "script",
+        "<PACKAGE>/author_case.py",
+        "--source",
+        "<OUTPUT>/authored-source.ttl",
+        "--requests",
+        "<OUTPUT>/authored-requests.json",
+        "--context",
+        "urn:alpha:independent-context",
+        "--at",
+        "10",
+        "--out",
+        "<OUTPUT>/authored-case"
+      ],
+      "diagnostic_only": false,
+      "effective_timeout_seconds": 60,
+      "elapsed_seconds": 14.162,
+      "log": "independent-authoring.log",
+      "name": "independent-authoring",
+      "passed": true,
+      "reason": "Process exited successfully",
+      "requested": true,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "elapsed_seconds": 0.0,
+      "name": "independent-computation",
+      "passed": true,
+      "reason": "Check completed",
+      "requested": true,
+      "result": {
+        "lost_continuations": [
+          "urn:alpha-independent:target"
+        ],
+        "required_patterns": [
+          "urn:alpha-independent:yielded"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "<ENV_PYTHON>",
+        "-I",
+        "-B",
+        "-u",
+        "-X",
+        "utf8",
+        "-c",
+        "import runpy,sys; root=sys.argv.pop(1); mode=sys.argv.pop(1); target=sys.argv.pop(1); sys.path.insert(0,root); sys.argv=[target]+sys.argv[1:]; runpy.run_path(target,run_name=\"__main__\") if mode==\"script\" else runpy.run_module(target,run_name=\"__main__\",alter_sys=True)",
+        "<PACKAGE>/semantic_core",
+        "script",
+        "<PACKAGE>/author_case.py",
+        "--replay",
+        "<OUTPUT>/authored-case"
+      ],
+      "diagnostic_only": false,
+      "effective_timeout_seconds": 60,
+      "elapsed_seconds": 14.06,
+      "log": "independent-replay.log",
+      "name": "independent-replay",
+      "passed": true,
+      "reason": "Process exited successfully",
+      "requested": true,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "elapsed_seconds": 0.176,
+      "name": "payload-after",
+      "passed": true,
+      "reason": "Check completed",
+      "requested": true,
+      "status": "PASS"
+    },
+    {
+      "diagnostic_only": false,
+      "elapsed_seconds": 0,
+      "name": "ordinary-examples",
+      "passed": null,
+      "reason": "Not selected; opt in with --examples, --tests, --source-conformance or --full",
+      "reason_code": "not_requested",
+      "requested": false,
+      "status": "SKIPPED"
+    },
+    {
+      "diagnostic_only": false,
+      "elapsed_seconds": 0,
+      "name": "native-tests",
+      "passed": null,
+      "reason": "Not selected; opt in with --examples, --tests, --source-conformance or --full",
+      "reason_code": "not_requested",
+      "requested": false,
+      "status": "SKIPPED"
+    },
+    {
+      "diagnostic_only": false,
+      "elapsed_seconds": 0,
+      "name": "ontology-world-tests",
+      "passed": null,
+      "reason": "Not selected; opt in with --examples, --tests, --source-conformance or --full",
+      "reason_code": "not_requested",
+      "requested": false,
+      "status": "SKIPPED"
+    },
+    {
+      "diagnostic_only": false,
+      "elapsed_seconds": 0,
+      "name": "research-swss-tests",
+      "passed": null,
+      "reason": "Not selected; opt in with --examples, --tests, --source-conformance or --full",
+      "reason_code": "not_requested",
+      "requested": false,
+      "status": "SKIPPED"
+    },
+    {
+      "diagnostic_only": true,
+      "elapsed_seconds": 0,
+      "name": "source-conformance",
+      "passed": null,
+      "reason": "Not selected; opt in with --examples, --tests, --source-conformance or --full",
+      "reason_code": "not_requested",
+      "requested": false,
+      "status": "SKIPPED"
+    }
+  ],
+  "components": {
+    "maintained_world": "0.2.1-dev / primary yardstick v025",
+    "native": "mc-mvp-core/1.0.1",
+    "ontology": "mc-ontology-core/0.3.1-public.2",
+    "research_swss": "research-swss-app/0.1-m1"
+  },
+  "distribution": "mc-research-alpha-2026-10-20-r3",
+  "elapsed_seconds": 29.268,
+  "format": "mc-research-alpha-check/2",
+  "full_ontology_verified": false,
+  "manifest_sha256": "310db4c8608dd1efb7b4fef3949c06f8b43724629b4c5f52ebd15e596e9432e8",
+  "mode": "smoke",
+  "omitted": [
+    "authenticated model runs",
+    "full historical world fixture suites",
+    "legacy adapter/practitioner qualification",
+    "browser interaction",
+    "unratified source amendments"
+  ],
+  "package": "<PACKAGE>",
+  "payload_files": 937,
+  "provider_calls": 0,
+  "python": "<ENV_PYTHON>",
+  "recovered_commit": "4cb5e6cef5e017912b9fcebb05ef0113a810c10d",
+  "scope": "Package integrity, explicit dependencies, one authored required-yields snapshot and a fresh-process replay; only explicitly selected additional checks.",
+  "status": "completed",
+  "suite_policy": "unittest assertions continue without failfast; a suite timeout stops that process tree and moves to the next selected check if total time remains.",
+  "summary": {
+    "ERROR": 0,
+    "FAIL": 0,
+    "PASS": 6,
+    "SKIPPED": 5,
+    "TIMEOUT": 0
+  }
+}

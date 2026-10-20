@@ -1,0 +1,111 @@
+# ============================================================================
+# r-fin-1-collapse-semantic-match.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation O1-FIN-a · clauses §10.5.3, §12.1 · FORK F-FIN-3 RULED (A)
+# 0.4.20.2 REPAIR CYCLE — Lane D (posture-dependent rules). Repairs RC-07 and
+# the FIN-005 failure (reviews/independent-test-20260813/): this rule was
+# treating a DEPLOYED configuration as a config gap.
+# Emits: sh:ValidationResult (sh:Violation) — the collapse SEMANTIC-MATCH check
+#        the mc:CollapseDeclaredShape (shapes:312) enforces the presence half of
+#        and defers the match to the rule stratum: "The semantic MATCH — whether
+#        the declaration matches the actual collapse of the §10.5.3 three
+#        derivable states — is a semantic predicate SHACL-core cannot decide and
+#        lands at rule stratum (O-1)."
+#
+# Operative sentence (byte-verbatim, §10.5.3):
+#   "The distinction is derivable — the profile supplies the first, the posture
+#   the second — so collapsing it is a reporting choice, and a projection that
+#   collapses it MUST declare that it does (§10.1.2)."
+# And (byte-verbatim, §12.1): "the narrowing MUST be declared".
+#
+# GOVERNING RULINGS (built verbatim; authorship gate):
+#
+#  RC-07 (row 44 / rc7-carriage choice "b", decision-log 2026-08-14): the config-
+#   gap limb JOINS THROUGH THE POSTURE — mc:CoverageRecord -mc:namesPosture->
+#   mc:DeploymentPosture -mc:deploysDefender-> mc:DefenderManeuver -mc:occupiesCell->
+#   the admitted candidate cell — never asking the covered mc:ManeuverRecord to
+#   mc:occupiesCell. This CLOSES the FIN-005 defect: a record whose posture deploys
+#   a defender into an admitted candidate is DEPLOYED, not a config gap, so a
+#   projection declaring it collapses nothing does NOT mis-fire this rule.
+#   (sheets/ps-1.0.0-posture.md §Join sketch; staged build/mc-posture.ttl.)
+#
+#  RC-08 MIRROR (sheets/ps-1.1.0-c7.md:470-478): the design-gap and config-gap
+#   sub-patterns here mirror r-fin-4's repaired branch logic EXACTLY — same posture
+#   path, same AGGREGATE quantifier (config = candidates EXIST and NOT EXISTS any
+#   deployed defender occupying any admitted candidate, over the whole set, not
+#   per-cell), and the typed §10.5.3 states named where it compares them.
+#
+#  RC-09 (row 42 / rc9-vocab choice "a"): the two separable states this rule
+#   contrasts are named by their TYPED mc:CoverageStateValue individuals —
+#   mc:stateNoPlacementAvailable (design; build/mc.ttl:2749) and
+#   mc:statePlacementUnplaced (config; 2773) — with the finding-label aliases
+#   (mc:designGap / mc:configGap, skos:exactMatch, added by Lane B) named only as
+#   aliases, never as the emitted value.
+#
+# WHAT THIS RULE AUTHORS — the declaration-vs-actual collapse MISMATCH: a
+#   mc:NamedProjection declaring mc:collapsesStates "declares-none" while it
+#   mc:readsRecord BOTH a record in the DESIGN state (mc:stateNoPlacementAvailable
+#   — profile admits no breaking placement, posture-free) AND a distinct record in
+#   the CONFIG state (mc:statePlacementUnplaced — candidates present, aggregate
+#   none deployed via the posture) presents those two separable §10.5.3 states
+#   across its read scope under one view, yet declares it collapses none — a
+#   semantic mismatch. Flagged as a §10.5.3/§12.1 MUST violation ("a projection
+#   that collapses it MUST declare that it does").
+#
+# HONEST SCOPE (flagged, presentation altitude): the FULL match compares the
+#   projection's RENDERED output arity against the derivable states; the rendered
+#   output is not modeled as RDF in the content-complete substrate (presentation
+#   altitude). This rule authors the EXPRESSIBLE half — a "declares-none"
+#   declaration over records whose states are provably separable (one design, one
+#   config), the load-bearing under-declaration the ruling targets. A projection
+#   that genuinely presents all three separately is not flagged only if it declares
+#   so; the rendered-arity refinement is presentation-altitude. Posture vocab is
+#   STAGED/UNMERGED (build/mc-posture.ttl); the IRIs are read directly.
+#
+# Idiom: check-rule emitting sh:ValidationResult (SHACL vocab, no mc: mint);
+# SEPARATE report graph. §2.3.
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+PREFIX sh:  <http://www.w3.org/ns/shacl#>
+
+CONSTRUCT {
+  _:r a sh:ValidationResult ;
+      sh:focusNode      ?p ;
+      sh:resultSeverity sh:Violation ;
+      sh:sourceShape    mc:CollapseDeclaredShape ;
+      sh:resultPath     mc:collapsesStates ;
+      sh:value          ?recDesign ;
+      sh:resultMessage  "F-FIN-3(A) / §10.5.3 / §12.1: this projection declares it collapses no states ('declares-none') while reading, in one scope, a record in the design state (mc:stateNoPlacementAvailable — no breaking placement) and a distinct record in the configuration state (mc:statePlacementUnplaced — candidate placements present, none deployed via the posture) — separable §10.5.3 states. A projection that collapses the distinction MUST declare that it does; the declaration does not match the derivable separability." .
+}
+WHERE {
+  ?p a mc:NamedProjection ;
+     mc:collapsesStates ?decl ;
+     mc:readsRecord ?recDesign ;
+     mc:readsRecord ?recConfig .
+  FILTER( LCASE(STR(?decl)) = "declares-none" )
+  FILTER( ?recDesign != ?recConfig )
+
+  # ?recDesign is in the DESIGN state (mc:stateNoPlacementAvailable): its profile
+  # admits no breaking placement at all. POSTURE-FREE (§10.5.3 "Nothing a
+  # deployment does changes this"; §13.1 the profile reads no posture — D-5).
+  ?recDesign mc:recordForManeuver ?mD .
+  ?profD a mc:DefensiveDesignProfile ; mc:profileOf ?mD .
+  FILTER NOT EXISTS { ?profD mc:placementAvailability ?anyCellD . }
+
+  # ?recConfig is in the CONFIG state (mc:statePlacementUnplaced): candidate
+  # placements EXIST and NO deployed defender (via the posture path) occupies ANY
+  # admitted candidate cell. AGGREGATE over the whole candidate set (mirrors
+  # r-fin-4; the RC-07 posture-path repair — the covered ManeuverRecord is never
+  # a subject of mc:occupiesCell). A record whose posture deploys a defender into
+  # an admitted candidate is DEPLOYED, not config — this is the FIN-005 fix.
+  ?recConfig mc:recordForManeuver ?mC .
+  ?profC a mc:DefensiveDesignProfile ; mc:profileOf ?mC .
+  FILTER EXISTS { ?profC mc:placementAvailability ?candC . }
+  FILTER NOT EXISTS {
+    ?recConfig mc:namesPosture ?postureC .
+    ?postureC mc:deploysDefender ?dmC .
+    ?dmC a mc:DefenderManeuver ;
+         mc:occupiesCell ?occC .
+    ?profC mc:placementAvailability ?occC .
+  }
+}

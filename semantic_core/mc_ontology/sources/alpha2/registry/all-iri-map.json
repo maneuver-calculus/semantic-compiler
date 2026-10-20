@@ -1,0 +1,3239 @@
+{
+  "version": "0.5.0-alpha.2",
+  "terms": [
+    {
+      "concept_id": "MC5-000001",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#AmbientClause",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.Ambient",
+      "qualified_name": "mc.state.clause.Ambient"
+    },
+    {
+      "concept_id": "MC5-000002",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Asserted",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/provenance/kind.asserted",
+      "qualified_name": "mc.provenance.kind.asserted"
+    },
+    {
+      "concept_id": "MC5-000003",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Clause",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.Clause",
+      "qualified_name": "mc.state.clause.Clause"
+    },
+    {
+      "concept_id": "MC5-000004",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ClauseDisposition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.Disposition",
+      "qualified_name": "mc.state.clause.Disposition"
+    },
+    {
+      "concept_id": "MC5-000005",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CollectionResource",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/SharedResource",
+      "qualified_name": "mc.detection.SharedResource"
+    },
+    {
+      "concept_id": "MC5-000006",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CollectionResourceKind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/SharedResourceKind",
+      "qualified_name": "mc.detection.SharedResourceKind"
+    },
+    {
+      "concept_id": "MC5-000007",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Combinator",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/Combinator",
+      "qualified_name": "mc.detection.Combinator"
+    },
+    {
+      "concept_id": "MC5-000008",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ComposableClause",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.Composable",
+      "qualified_name": "mc.state.clause.Composable"
+    },
+    {
+      "concept_id": "MC5-000009",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CompositeLens",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/projection/lens.composite",
+      "qualified_name": "mc.projection.lens.composite"
+    },
+    {
+      "concept_id": "MC5-000010",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ConditionPattern",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/ConditionPattern",
+      "qualified_name": "mc.state.ConditionPattern"
+    },
+    {
+      "concept_id": "MC5-000011",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ConditionState",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/ConditionState",
+      "qualified_name": "mc.state.ConditionState"
+    },
+    {
+      "concept_id": "MC5-000012",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ContestedClause",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.Contested",
+      "qualified_name": "mc.state.clause.Contested"
+    },
+    {
+      "concept_id": "MC5-000013",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CoreComponentPosition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.ComponentPosition",
+      "qualified_name": "mc.maneuver.core.ComponentPosition"
+    },
+    {
+      "concept_id": "MC5-000014",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CoreTier",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.element_tier.core",
+      "qualified_name": "mc.maneuver.core.element_tier.core"
+    },
+    {
+      "concept_id": "MC5-000015",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CoverageRecord",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/Record",
+      "qualified_name": "mc.coverage.Record"
+    },
+    {
+      "concept_id": "MC5-000016",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CoverageStateValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/State",
+      "qualified_name": "mc.coverage.State"
+    },
+    {
+      "concept_id": "MC5-000017",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CoverageVerdict",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/Verdict",
+      "qualified_name": "mc.coverage.Verdict"
+    },
+    {
+      "concept_id": "MC5-000018",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Declared",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/conformance_tier.declared",
+      "qualified_name": "mc.meta.conformance_tier.declared"
+    },
+    {
+      "concept_id": "MC5-000019",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DeclaredDimension",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/DeclaredDimension",
+      "qualified_name": "mc.coverage.DeclaredDimension"
+    },
+    {
+      "concept_id": "MC5-000020",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DefenderManeuver",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/Maneuver",
+      "qualified_name": "mc.defense.Maneuver"
+    },
+    {
+      "concept_id": "MC5-000021",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DefensiveDesignProfile",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/DesignProfile",
+      "qualified_name": "mc.defense.DesignProfile"
+    },
+    {
+      "concept_id": "MC5-000022",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DefinedOptional",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/conformance_tier.defined_optional",
+      "qualified_name": "mc.meta.conformance_tier.defined_optional"
+    },
+    {
+      "concept_id": "MC5-000023",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DerivationRun",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/provenance/DerivationRun",
+      "qualified_name": "mc.provenance.DerivationRun"
+    },
+    {
+      "concept_id": "MC5-000024",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Derived",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/provenance/kind.derived",
+      "qualified_name": "mc.provenance.kind.derived"
+    },
+    {
+      "concept_id": "MC5-000025",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DetectionFace",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/Face",
+      "qualified_name": "mc.detection.Face"
+    },
+    {
+      "concept_id": "MC5-000026",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DiagnosticObservation",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/DiagnosticObservation",
+      "qualified_name": "mc.reconstruction.DiagnosticObservation"
+    },
+    {
+      "concept_id": "MC5-000027",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ElementTier",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.ElementTier",
+      "qualified_name": "mc.maneuver.core.ElementTier"
+    },
+    {
+      "concept_id": "MC5-000028",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ElementTiering",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.ElementTiering",
+      "qualified_name": "mc.maneuver.core.ElementTiering"
+    },
+    {
+      "concept_id": "MC5-000029",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#EnvironmentLens",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/projection/lens.environment",
+      "qualified_name": "mc.projection.lens.environment"
+    },
+    {
+      "concept_id": "MC5-000030",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#EvaluationContext",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/EvaluationContext",
+      "qualified_name": "mc.context.EvaluationContext"
+    },
+    {
+      "concept_id": "MC5-000031",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Explanation",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/Explanation",
+      "qualified_name": "mc.reconstruction.Explanation"
+    },
+    {
+      "concept_id": "MC5-000032",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ExplanationFan",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/Fan",
+      "qualified_name": "mc.reconstruction.Fan"
+    },
+    {
+      "concept_id": "MC5-000033",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ExtensionDeclaration",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/extension/Declaration",
+      "qualified_name": "mc.extension.Declaration"
+    },
+    {
+      "concept_id": "MC5-000034",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#FabricabilityLevel",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/FabricabilityLevel",
+      "qualified_name": "mc.evidence.FabricabilityLevel"
+    },
+    {
+      "concept_id": "MC5-000035",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#FaceCondition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/FaceCondition",
+      "qualified_name": "mc.detection.FaceCondition"
+    },
+    {
+      "concept_id": "MC5-000036",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#FaceHealthValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/Health",
+      "qualified_name": "mc.detection.Health"
+    },
+    {
+      "concept_id": "MC5-000037",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#FanStatusValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/FanStatus",
+      "qualified_name": "mc.reconstruction.FanStatus"
+    },
+    {
+      "concept_id": "MC5-000038",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ForcedFact",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/ForcedFact",
+      "qualified_name": "mc.reconstruction.ForcedFact"
+    },
+    {
+      "concept_id": "MC5-000039",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Function",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/Function",
+      "qualified_name": "mc.defense.Function"
+    },
+    {
+      "concept_id": "MC5-000040",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GridCell",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/GridCell",
+      "qualified_name": "mc.defense.GridCell"
+    },
+    {
+      "concept_id": "MC5-000041",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Grounding",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/Grounding",
+      "qualified_name": "mc.evidence.Grounding"
+    },
+    {
+      "concept_id": "MC5-000042",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GroundingConstitution",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/GroundingConstitution",
+      "qualified_name": "mc.evidence.GroundingConstitution"
+    },
+    {
+      "concept_id": "MC5-000043",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#HardFact",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/HardFact",
+      "qualified_name": "mc.evidence.HardFact"
+    },
+    {
+      "concept_id": "MC5-000044",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#HardFactKind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/HardFactKind",
+      "qualified_name": "mc.evidence.HardFactKind"
+    },
+    {
+      "concept_id": "MC5-000045",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#HardeningAbsenceClause",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.HardeningAbsence",
+      "qualified_name": "mc.state.clause.HardeningAbsence"
+    },
+    {
+      "concept_id": "MC5-000046",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#HealthFact",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/HealthFact",
+      "qualified_name": "mc.detection.HealthFact"
+    },
+    {
+      "concept_id": "MC5-000047",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ImplementationVariant",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/ImplementationVariant",
+      "qualified_name": "mc.maneuver.ImplementationVariant"
+    },
+    {
+      "concept_id": "MC5-000048",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#IncidentLens",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/projection/lens.incident",
+      "qualified_name": "mc.projection.lens.incident"
+    },
+    {
+      "concept_id": "MC5-000049",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#IncidentalTier",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.element_tier.incidental",
+      "qualified_name": "mc.maneuver.core.element_tier.incidental"
+    },
+    {
+      "concept_id": "MC5-000050",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#InvariantCore",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/Core",
+      "qualified_name": "mc.maneuver.Core"
+    },
+    {
+      "concept_id": "MC5-000051",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Locus",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/Locus",
+      "qualified_name": "mc.defense.Locus"
+    },
+    {
+      "concept_id": "MC5-000052",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ManeuverInstance",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/runtime/ManeuverInstance",
+      "qualified_name": "mc.runtime.ManeuverInstance"
+    },
+    {
+      "concept_id": "MC5-000053",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ManeuverOccurrence",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/runtime/ManeuverOccurrence",
+      "qualified_name": "mc.runtime.ManeuverOccurrence"
+    },
+    {
+      "concept_id": "MC5-000054",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ManeuverRecord",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/Record",
+      "qualified_name": "mc.maneuver.Record"
+    },
+    {
+      "concept_id": "MC5-000055",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Measured",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/provenance/kind.measured",
+      "qualified_name": "mc.provenance.kind.measured"
+    },
+    {
+      "concept_id": "MC5-000056",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NamedProjection",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/projection/NamedProjection",
+      "qualified_name": "mc.projection.NamedProjection"
+    },
+    {
+      "concept_id": "MC5-000057",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NamingBasis",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.NamingBasis",
+      "qualified_name": "mc.maneuver.core.NamingBasis"
+    },
+    {
+      "concept_id": "MC5-000058",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Objective",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/Objective",
+      "qualified_name": "mc.maneuver.Objective"
+    },
+    {
+      "concept_id": "MC5-000059",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Observable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/Observable",
+      "qualified_name": "mc.evidence.Observable"
+    },
+    {
+      "concept_id": "MC5-000060",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ObservableRole",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/ObservableRole",
+      "qualified_name": "mc.evidence.ObservableRole"
+    },
+    {
+      "concept_id": "MC5-000061",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Operator",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/Operator",
+      "qualified_name": "mc.state.Operator"
+    },
+    {
+      "concept_id": "MC5-000062",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#OrderKey",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/OrderKey",
+      "qualified_name": "mc.state.OrderKey"
+    },
+    {
+      "concept_id": "MC5-000063",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#OriginKind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/OriginKind",
+      "qualified_name": "mc.state.OriginKind"
+    },
+    {
+      "concept_id": "MC5-000064",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Primitive",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/Primitive",
+      "qualified_name": "mc.maneuver.Primitive"
+    },
+    {
+      "concept_id": "MC5-000065",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProvenanceKind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/provenance/Kind",
+      "qualified_name": "mc.provenance.Kind"
+    },
+    {
+      "concept_id": "MC5-000066",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ReconstructionRun",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/Run",
+      "qualified_name": "mc.reconstruction.Run"
+    },
+    {
+      "concept_id": "MC5-000067",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ReferenceProjection",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/projection/lens.reference",
+      "qualified_name": "mc.projection.lens.reference"
+    },
+    {
+      "concept_id": "MC5-000068",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Required",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/conformance_tier.required",
+      "qualified_name": "mc.meta.conformance_tier.required"
+    },
+    {
+      "concept_id": "MC5-000069",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#RobustnessLevel",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/RobustnessLevel",
+      "qualified_name": "mc.evidence.RobustnessLevel"
+    },
+    {
+      "concept_id": "MC5-000070",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Role",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/Role",
+      "qualified_name": "mc.state.Role"
+    },
+    {
+      "concept_id": "MC5-000071",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Scope",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/Scope",
+      "qualified_name": "mc.context.Scope"
+    },
+    {
+      "concept_id": "MC5-000072",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ScopeKind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/ScopeKind",
+      "qualified_name": "mc.context.ScopeKind"
+    },
+    {
+      "concept_id": "MC5-000073",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ScopeLevel",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/ScopeLevel",
+      "qualified_name": "mc.context.ScopeLevel"
+    },
+    {
+      "concept_id": "MC5-000074",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SelectivityStatus",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/SelectivityStatus",
+      "qualified_name": "mc.detection.SelectivityStatus"
+    },
+    {
+      "concept_id": "MC5-000075",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SourceAttributionValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/SourceAttribution",
+      "qualified_name": "mc.detection.SourceAttribution"
+    },
+    {
+      "concept_id": "MC5-000076",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SourceAvailabilityValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/SourceAvailability",
+      "qualified_name": "mc.detection.SourceAvailability"
+    },
+    {
+      "concept_id": "MC5-000077",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SourceStatusFact",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/SourceStatus",
+      "qualified_name": "mc.detection.SourceStatus"
+    },
+    {
+      "concept_id": "MC5-000078",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SourceTrustValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/SourceTrust",
+      "qualified_name": "mc.detection.SourceTrust"
+    },
+    {
+      "concept_id": "MC5-000079",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#StateValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/Value",
+      "qualified_name": "mc.state.Value"
+    },
+    {
+      "concept_id": "MC5-000080",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#StateVariable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/Variable",
+      "qualified_name": "mc.state.Variable"
+    },
+    {
+      "concept_id": "MC5-000081",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#TelemetrySource",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/Source",
+      "qualified_name": "mc.detection.Source"
+    },
+    {
+      "concept_id": "MC5-000082",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Tool",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/world/Tool",
+      "qualified_name": "mc.world.Tool"
+    },
+    {
+      "concept_id": "MC5-000083",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ToolLens",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/projection/lens.tool",
+      "qualified_name": "mc.projection.lens.tool"
+    },
+    {
+      "concept_id": "MC5-000084",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ValidationStatus",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/ValidationStatus",
+      "qualified_name": "mc.detection.ValidationStatus"
+    },
+    {
+      "concept_id": "MC5-000085",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ValueOrderKind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/ValueOrderKind",
+      "qualified_name": "mc.state.ValueOrderKind"
+    },
+    {
+      "concept_id": "MC5-000086",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#Variation",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/Variation",
+      "qualified_name": "mc.maneuver.Variation"
+    },
+    {
+      "concept_id": "MC5-000087",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#VariationTier",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.element_tier.variation",
+      "qualified_name": "mc.maneuver.core.element_tier.variation"
+    },
+    {
+      "concept_id": "MC5-000088",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#admitsValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/variable.admits_value",
+      "qualified_name": "mc.state.variable.admits_value"
+    },
+    {
+      "concept_id": "MC5-000089",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#adversaryEstablishable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.adversary_establishable",
+      "qualified_name": "mc.state.clause.adversary_establishable"
+    },
+    {
+      "concept_id": "MC5-000090",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#alignsToCore",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/record.aligns_to_core",
+      "qualified_name": "mc.maneuver.record.aligns_to_core"
+    },
+    {
+      "concept_id": "MC5-000091",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#alternative",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.constitution.alternative",
+      "qualified_name": "mc.evidence.grounding.constitution.alternative"
+    },
+    {
+      "concept_id": "MC5-000092",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#assertedDominates",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/order.asserted_dominates",
+      "qualified_name": "mc.state.order.asserted_dominates"
+    },
+    {
+      "concept_id": "MC5-000093",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#assertedSubsumes",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/order.asserted_subsumes",
+      "qualified_name": "mc.state.order.asserted_subsumes"
+    },
+    {
+      "concept_id": "MC5-000094",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#assuranceDimension",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/record.assurance",
+      "qualified_name": "mc.coverage.record.assurance"
+    },
+    {
+      "concept_id": "MC5-000095",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#atEvaluationContext",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/at_evaluation_context",
+      "qualified_name": "mc.context.at_evaluation_context"
+    },
+    {
+      "concept_id": "MC5-000096",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#atFunction",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/placement.function",
+      "qualified_name": "mc.defense.placement.function"
+    },
+    {
+      "concept_id": "MC5-000097",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#atLocus",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/placement.locus",
+      "qualified_name": "mc.defense.placement.locus"
+    },
+    {
+      "concept_id": "MC5-000098",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#atValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/condition.value",
+      "qualified_name": "mc.state.condition.value"
+    },
+    {
+      "concept_id": "MC5-000099",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#attestedRobustnessGrade",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.attested_robustness_grade",
+      "qualified_name": "mc.evidence.grounding.attested_robustness_grade"
+    },
+    {
+      "concept_id": "MC5-000100",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#attrAdversary",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.attribution.adversary",
+      "qualified_name": "mc.detection.source.attribution.adversary"
+    },
+    {
+      "concept_id": "MC5-000101",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#attrDefensiveChange",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.attribution.defensive_change",
+      "qualified_name": "mc.detection.source.attribution.defensive_change"
+    },
+    {
+      "concept_id": "MC5-000102",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#attrUnattributed",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.attribution.unattributed",
+      "qualified_name": "mc.detection.source.attribution.unattributed"
+    },
+    {
+      "concept_id": "MC5-000103",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#attributionScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.attribution.scheme",
+      "qualified_name": "mc.detection.source.attribution.scheme"
+    },
+    {
+      "concept_id": "MC5-000104",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#availabilityScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.availability.scheme",
+      "qualified_name": "mc.detection.source.availability.scheme"
+    },
+    {
+      "concept_id": "MC5-000105",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#binds",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/runtime/occurrence.binds_role",
+      "qualified_name": "mc.runtime.occurrence.binds_role"
+    },
+    {
+      "concept_id": "MC5-000106",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#blind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/health.blind",
+      "qualified_name": "mc.detection.health.blind"
+    },
+    {
+      "concept_id": "MC5-000107",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#breakDimension",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/record.break",
+      "qualified_name": "mc.coverage.record.break"
+    },
+    {
+      "concept_id": "MC5-000108",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#breaksManeuver",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/maneuver.breaks_maneuver",
+      "qualified_name": "mc.defense.maneuver.breaks_maneuver"
+    },
+    {
+      "concept_id": "MC5-000109",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#canUnlock",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/record.can_unlock",
+      "qualified_name": "mc.maneuver.record.can_unlock"
+    },
+    {
+      "concept_id": "MC5-000110",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#canUnlockCore",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.can_unlock",
+      "qualified_name": "mc.maneuver.core.can_unlock"
+    },
+    {
+      "concept_id": "MC5-000111",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#candidateObservable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/diagnostic.candidate_observable",
+      "qualified_name": "mc.reconstruction.diagnostic.candidate_observable"
+    },
+    {
+      "concept_id": "MC5-000112",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#canonicalManeuver",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/record.canonical_representative",
+      "qualified_name": "mc.maneuver.record.canonical_representative"
+    },
+    {
+      "concept_id": "MC5-000113",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#cellBreaks",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/cell.breaks",
+      "qualified_name": "mc.defense.cell.breaks"
+    },
+    {
+      "concept_id": "MC5-000114",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#cellDetectAtMechanism",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/cell.detect.mechanism",
+      "qualified_name": "mc.defense.cell.detect.mechanism"
+    },
+    {
+      "concept_id": "MC5-000115",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#cellDetectAtPostcondition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/cell.detect.postcondition",
+      "qualified_name": "mc.defense.cell.detect.postcondition"
+    },
+    {
+      "concept_id": "MC5-000116",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#cellDetectAtPrecondition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/cell.detect.precondition",
+      "qualified_name": "mc.defense.cell.detect.precondition"
+    },
+    {
+      "concept_id": "MC5-000117",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#cellFunction",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/cell.function",
+      "qualified_name": "mc.defense.cell.function"
+    },
+    {
+      "concept_id": "MC5-000118",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#cellLocus",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/cell.locus",
+      "qualified_name": "mc.defense.cell.locus"
+    },
+    {
+      "concept_id": "MC5-000119",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#cellPreventAtMechanism",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/cell.prevent.mechanism",
+      "qualified_name": "mc.defense.cell.prevent.mechanism"
+    },
+    {
+      "concept_id": "MC5-000120",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#cellPreventAtPostcondition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/cell.prevent.postcondition",
+      "qualified_name": "mc.defense.cell.prevent.postcondition"
+    },
+    {
+      "concept_id": "MC5-000121",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#cellPreventAtPrecondition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/cell.prevent.precondition",
+      "qualified_name": "mc.defense.cell.prevent.precondition"
+    },
+    {
+      "concept_id": "MC5-000122",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#cellRespondAtMechanism",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/cell.respond.mechanism",
+      "qualified_name": "mc.defense.cell.respond.mechanism"
+    },
+    {
+      "concept_id": "MC5-000123",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#cellRespondAtPostcondition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/cell.respond.postcondition",
+      "qualified_name": "mc.defense.cell.respond.postcondition"
+    },
+    {
+      "concept_id": "MC5-000124",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#cellRespondAtPrecondition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/cell.respond.precondition",
+      "qualified_name": "mc.defense.cell.respond.precondition"
+    },
+    {
+      "concept_id": "MC5-000125",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#clauseDisposition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.disposition",
+      "qualified_name": "mc.state.clause.disposition"
+    },
+    {
+      "concept_id": "MC5-000126",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#clausePattern",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.pattern",
+      "qualified_name": "mc.state.clause.pattern"
+    },
+    {
+      "concept_id": "MC5-000127",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#collapsesStates",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/projection/named.collapses_states",
+      "qualified_name": "mc.projection.named.collapses_states"
+    },
+    {
+      "concept_id": "MC5-000128",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#collectionResourceKind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/shared_resource.kind",
+      "qualified_name": "mc.detection.shared_resource.kind"
+    },
+    {
+      "concept_id": "MC5-000129",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#collectionResourceKindScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/shared_resource.kind.scheme",
+      "qualified_name": "mc.detection.shared_resource.kind.scheme"
+    },
+    {
+      "concept_id": "MC5-000130",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#combinator",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.combinator",
+      "qualified_name": "mc.detection.face.combinator"
+    },
+    {
+      "concept_id": "MC5-000131",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#combinatorScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/combinator.scheme",
+      "qualified_name": "mc.detection.combinator.scheme"
+    },
+    {
+      "concept_id": "MC5-000132",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#combinatorThreshold",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.combinator_threshold",
+      "qualified_name": "mc.detection.face.combinator_threshold"
+    },
+    {
+      "concept_id": "MC5-000133",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#completenessClaimKind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/scope.kind.completeness_claim",
+      "qualified_name": "mc.context.scope.kind.completeness_claim"
+    },
+    {
+      "concept_id": "MC5-000134",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#componentPosition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.component_position",
+      "qualified_name": "mc.evidence.grounding.component_position"
+    },
+    {
+      "concept_id": "MC5-000135",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#composesPrimitive",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/record.composes_primitive",
+      "qualified_name": "mc.maneuver.record.composes_primitive"
+    },
+    {
+      "concept_id": "MC5-000136",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#conditionKeyedOn",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/condition.keyed_on",
+      "qualified_name": "mc.detection.condition.keyed_on"
+    },
+    {
+      "concept_id": "MC5-000137",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#conditionPattern",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/condition.pattern",
+      "qualified_name": "mc.detection.condition.pattern"
+    },
+    {
+      "concept_id": "MC5-000138",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#configGap",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/gap.configuration",
+      "qualified_name": "mc.coverage.gap.configuration"
+    },
+    {
+      "concept_id": "MC5-000139",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#conformanceTier",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/conformance_tier",
+      "qualified_name": "mc.meta.conformance_tier"
+    },
+    {
+      "concept_id": "MC5-000140",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#conformanceTierScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/conformance_tier.scheme",
+      "qualified_name": "mc.meta.conformance_tier.scheme"
+    },
+    {
+      "concept_id": "MC5-000141",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#conjunctive",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.constitution.conjunctive",
+      "qualified_name": "mc.evidence.grounding.constitution.conjunctive"
+    },
+    {
+      "concept_id": "MC5-000142",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#consumable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/condition.consumable",
+      "qualified_name": "mc.state.condition.consumable"
+    },
+    {
+      "concept_id": "MC5-000143",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#containmentPlacement",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/placement.Containment",
+      "qualified_name": "mc.defense.placement.Containment"
+    },
+    {
+      "concept_id": "MC5-000144",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#contested",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.contested",
+      "qualified_name": "mc.state.clause.contested"
+    },
+    {
+      "concept_id": "MC5-000145",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#contestedTiebreak",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.contested_tiebreak",
+      "qualified_name": "mc.state.clause.contested_tiebreak"
+    },
+    {
+      "concept_id": "MC5-000146",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#coreNamingBasis",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/scope.core_naming_basis",
+      "qualified_name": "mc.context.scope.core_naming_basis"
+    },
+    {
+      "concept_id": "MC5-000147",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#coreRequiresEffect",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.requires_effect",
+      "qualified_name": "mc.maneuver.core.requires_effect"
+    },
+    {
+      "concept_id": "MC5-000148",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#coreRequiresState",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.requires_state",
+      "qualified_name": "mc.maneuver.core.requires_state"
+    },
+    {
+      "concept_id": "MC5-000149",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#coreStability",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.stability",
+      "qualified_name": "mc.maneuver.core.stability"
+    },
+    {
+      "concept_id": "MC5-000150",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#coreSubsumes",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.subsumes",
+      "qualified_name": "mc.maneuver.core.subsumes"
+    },
+    {
+      "concept_id": "MC5-000151",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#coreSupport",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.support",
+      "qualified_name": "mc.maneuver.core.support"
+    },
+    {
+      "concept_id": "MC5-000152",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#corpusHash",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/corpus_hash",
+      "qualified_name": "mc.meta.corpus_hash"
+    },
+    {
+      "concept_id": "MC5-000153",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#coverageGapCell",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/gap.cell",
+      "qualified_name": "mc.coverage.gap.cell"
+    },
+    {
+      "concept_id": "MC5-000154",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#covered",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/verdict.covered",
+      "qualified_name": "mc.coverage.verdict.covered"
+    },
+    {
+      "concept_id": "MC5-000155",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#crAgent",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/shared_resource.kind.agent",
+      "qualified_name": "mc.detection.shared_resource.kind.agent"
+    },
+    {
+      "concept_id": "MC5-000156",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#crCollector",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/shared_resource.kind.collector",
+      "qualified_name": "mc.detection.shared_resource.kind.collector"
+    },
+    {
+      "concept_id": "MC5-000157",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#crCredential",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/shared_resource.kind.credential",
+      "qualified_name": "mc.detection.shared_resource.kind.credential"
+    },
+    {
+      "concept_id": "MC5-000158",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#crPipeline",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/shared_resource.kind.pipeline",
+      "qualified_name": "mc.detection.shared_resource.kind.pipeline"
+    },
+    {
+      "concept_id": "MC5-000159",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#declaredBy",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/declared_by",
+      "qualified_name": "mc.meta.declared_by"
+    },
+    {
+      "concept_id": "MC5-000160",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#declaredConvention",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/declared_convention",
+      "qualified_name": "mc.meta.declared_convention"
+    },
+    {
+      "concept_id": "MC5-000161",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#declaredLimit",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/declared_limit",
+      "qualified_name": "mc.meta.declared_limit"
+    },
+    {
+      "concept_id": "MC5-000162",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#declaredNarrowing",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/projection/named.declared_narrowing",
+      "qualified_name": "mc.projection.named.declared_narrowing"
+    },
+    {
+      "concept_id": "MC5-000163",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#declaredSilence",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/declared_silence",
+      "qualified_name": "mc.meta.declared_silence"
+    },
+    {
+      "concept_id": "MC5-000164",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#defenderSettable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.defender_settable",
+      "qualified_name": "mc.state.clause.defender_settable"
+    },
+    {
+      "concept_id": "MC5-000165",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#degraded",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/health.degraded",
+      "qualified_name": "mc.detection.health.degraded"
+    },
+    {
+      "concept_id": "MC5-000166",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#degradesTelemetry",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/value.degrades_telemetry",
+      "qualified_name": "mc.state.value.degrades_telemetry"
+    },
+    {
+      "concept_id": "MC5-000167",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#denotesSameManeuverAs",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/record.same_maneuver_as",
+      "qualified_name": "mc.maneuver.record.same_maneuver_as"
+    },
+    {
+      "concept_id": "MC5-000168",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#depthBound",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/run.depth_bound",
+      "qualified_name": "mc.reconstruction.run.depth_bound"
+    },
+    {
+      "concept_id": "MC5-000169",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#derivedInRun",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/provenance/derived_in_run",
+      "qualified_name": "mc.provenance.derived_in_run"
+    },
+    {
+      "concept_id": "MC5-000170",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#derivedRobustnessGrade",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.derived_robustness_grade",
+      "qualified_name": "mc.evidence.grounding.derived_robustness_grade"
+    },
+    {
+      "concept_id": "MC5-000171",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#designGap",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/gap.design",
+      "qualified_name": "mc.coverage.gap.design"
+    },
+    {
+      "concept_id": "MC5-000172",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#detect",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/function.detect",
+      "qualified_name": "mc.defense.function.detect"
+    },
+    {
+      "concept_id": "MC5-000173",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#diagnosticValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/diagnostic.value",
+      "qualified_name": "mc.reconstruction.diagnostic.value"
+    },
+    {
+      "concept_id": "MC5-000174",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#discriminating",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/observable.role.discriminating",
+      "qualified_name": "mc.evidence.observable.role.discriminating"
+    },
+    {
+      "concept_id": "MC5-000175",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#dispDefended",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.disposition.defended",
+      "qualified_name": "mc.state.clause.disposition.defended"
+    },
+    {
+      "concept_id": "MC5-000176",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#dispPreconditionUnmet",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.disposition.precondition_unmet",
+      "qualified_name": "mc.state.clause.disposition.precondition_unmet"
+    },
+    {
+      "concept_id": "MC5-000177",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#dispUndetermined",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.disposition.undetermined",
+      "qualified_name": "mc.state.clause.disposition.undetermined"
+    },
+    {
+      "concept_id": "MC5-000178",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#dispUnreachableByDefender",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.disposition.unreachable_by_defender",
+      "qualified_name": "mc.state.clause.disposition.unreachable_by_defender"
+    },
+    {
+      "concept_id": "MC5-000179",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#dominates",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/order.dominates",
+      "qualified_name": "mc.state.order.dominates"
+    },
+    {
+      "concept_id": "MC5-000180",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#dominatesOrder",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/order.kind.dominates",
+      "qualified_name": "mc.state.order.kind.dominates"
+    },
+    {
+      "concept_id": "MC5-000181",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#drawnFromOrdering",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/order_key.ordering",
+      "qualified_name": "mc.state.order_key.ordering"
+    },
+    {
+      "concept_id": "MC5-000182",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#elementTier",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.element_tiering.tier",
+      "qualified_name": "mc.maneuver.core.element_tiering.tier"
+    },
+    {
+      "concept_id": "MC5-000183",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#eliminates",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/elimination.hard_fact_eliminates",
+      "qualified_name": "mc.reconstruction.elimination.hard_fact_eliminates"
+    },
+    {
+      "concept_id": "MC5-000184",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#eliminatesIfAbsent",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/diagnostic.eliminates_if_absent",
+      "qualified_name": "mc.reconstruction.diagnostic.eliminates_if_absent"
+    },
+    {
+      "concept_id": "MC5-000185",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#eliminatesIfPresent",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/diagnostic.eliminates_if_present",
+      "qualified_name": "mc.reconstruction.diagnostic.eliminates_if_present"
+    },
+    {
+      "concept_id": "MC5-000186",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#emitsVerdict",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/projection/named.emits_verdict",
+      "qualified_name": "mc.projection.named.emits_verdict"
+    },
+    {
+      "concept_id": "MC5-000187",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#enrichmentSource",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.enrichment_source",
+      "qualified_name": "mc.detection.face.enrichment_source"
+    },
+    {
+      "concept_id": "MC5-000188",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#establishes",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/pattern.establishes",
+      "qualified_name": "mc.state.pattern.establishes"
+    },
+    {
+      "concept_id": "MC5-000189",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#evaluationTime",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/evaluation.time",
+      "qualified_name": "mc.context.evaluation.time"
+    },
+    {
+      "concept_id": "MC5-000190",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#evicts",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/maneuver.evicts_condition",
+      "qualified_name": "mc.defense.maneuver.evicts_condition"
+    },
+    {
+      "concept_id": "MC5-000191",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#excludedTerm",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/excluded_term",
+      "qualified_name": "mc.terminology.excluded_term"
+    },
+    {
+      "concept_id": "MC5-000192",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#executedAt",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/runtime/occurrence.executed_at",
+      "qualified_name": "mc.runtime.occurrence.executed_at"
+    },
+    {
+      "concept_id": "MC5-000193",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#extensionScope",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/extension/declaration.scope",
+      "qualified_name": "mc.extension.declaration.scope"
+    },
+    {
+      "concept_id": "MC5-000194",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#fabricability",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/observable.fabricability",
+      "qualified_name": "mc.evidence.observable.fabricability"
+    },
+    {
+      "concept_id": "MC5-000195",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#faceHealth",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/health_fact.value",
+      "qualified_name": "mc.detection.health_fact.value"
+    },
+    {
+      "concept_id": "MC5-000196",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#faceHealthScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/health.scheme",
+      "qualified_name": "mc.detection.health.scheme"
+    },
+    {
+      "concept_id": "MC5-000197",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#faceRobustness",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.robustness",
+      "qualified_name": "mc.detection.face.robustness"
+    },
+    {
+      "concept_id": "MC5-000198",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#factAbsent",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/hard_fact.kind.absent",
+      "qualified_name": "mc.evidence.hard_fact.kind.absent"
+    },
+    {
+      "concept_id": "MC5-000199",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#factPresent",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/hard_fact.kind.present",
+      "qualified_name": "mc.evidence.hard_fact.kind.present"
+    },
+    {
+      "concept_id": "MC5-000200",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#falsifiable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.falsifiable",
+      "qualified_name": "mc.detection.face.falsifiable"
+    },
+    {
+      "concept_id": "MC5-000201",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#falsificationMethod",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.falsification_method",
+      "qualified_name": "mc.detection.face.falsification_method"
+    },
+    {
+      "concept_id": "MC5-000202",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#fanEmpty",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/fan.status.empty",
+      "qualified_name": "mc.reconstruction.fan.status.empty"
+    },
+    {
+      "concept_id": "MC5-000203",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#fanPopulated",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/fan.status.populated",
+      "qualified_name": "mc.reconstruction.fan.status.populated"
+    },
+    {
+      "concept_id": "MC5-000204",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#fanStatus",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/fan.status",
+      "qualified_name": "mc.reconstruction.fan.status"
+    },
+    {
+      "concept_id": "MC5-000205",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#fanStatusScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/fan.status.scheme",
+      "qualified_name": "mc.reconstruction.fan.status.scheme"
+    },
+    {
+      "concept_id": "MC5-000206",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#firesWithin",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/condition.fires_within",
+      "qualified_name": "mc.detection.condition.fires_within"
+    },
+    {
+      "concept_id": "MC5-000207",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#forcedFact",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/fan.forced_fact",
+      "qualified_name": "mc.reconstruction.fan.forced_fact"
+    },
+    {
+      "concept_id": "MC5-000208",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#gradeDisagreement",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.grade_disagreement",
+      "qualified_name": "mc.evidence.grounding.grade_disagreement"
+    },
+    {
+      "concept_id": "MC5-000209",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#gradedAgainstCore",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.graded_against_core",
+      "qualified_name": "mc.evidence.grounding.graded_against_core"
+    },
+    {
+      "concept_id": "MC5-000210",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#groundingConstitution",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.constitution",
+      "qualified_name": "mc.evidence.grounding.constitution"
+    },
+    {
+      "concept_id": "MC5-000211",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#groundingDimension",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/record.grounding",
+      "qualified_name": "mc.coverage.record.grounding"
+    },
+    {
+      "concept_id": "MC5-000212",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#groundingObservable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.observable",
+      "qualified_name": "mc.evidence.grounding.observable"
+    },
+    {
+      "concept_id": "MC5-000213",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#groundingRole",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.role",
+      "qualified_name": "mc.evidence.grounding.role"
+    },
+    {
+      "concept_id": "MC5-000214",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#groundsInComponent",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.component",
+      "qualified_name": "mc.evidence.grounding.component"
+    },
+    {
+      "concept_id": "MC5-000215",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#hardFactKind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/hard_fact.kind",
+      "qualified_name": "mc.evidence.hard_fact.kind"
+    },
+    {
+      "concept_id": "MC5-000216",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#hardFactKindScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/hard_fact.kind.scheme",
+      "qualified_name": "mc.evidence.hard_fact.kind.scheme"
+    },
+    {
+      "concept_id": "MC5-000217",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#hardeningAbsence",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/clause.hardening_absence",
+      "qualified_name": "mc.state.clause.hardening_absence"
+    },
+    {
+      "concept_id": "MC5-000218",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#hasExplanation",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/fan.explanation",
+      "qualified_name": "mc.reconstruction.fan.explanation"
+    },
+    {
+      "concept_id": "MC5-000219",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#hasPostconditionClause",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/record.postcondition_clause",
+      "qualified_name": "mc.maneuver.record.postcondition_clause"
+    },
+    {
+      "concept_id": "MC5-000220",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#hasPreconditionClause",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/record.precondition_clause",
+      "qualified_name": "mc.maneuver.record.precondition_clause"
+    },
+    {
+      "concept_id": "MC5-000221",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#hasProvenanceKind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/provenance/kind",
+      "qualified_name": "mc.provenance.kind"
+    },
+    {
+      "concept_id": "MC5-000222",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#healthOfFace",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/health_fact.face",
+      "qualified_name": "mc.detection.health_fact.face"
+    },
+    {
+      "concept_id": "MC5-000223",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#includesMember",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/scope.member",
+      "qualified_name": "mc.context.scope.member"
+    },
+    {
+      "concept_id": "MC5-000224",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#individuatingEffect",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/primitive.individuating_effect",
+      "qualified_name": "mc.maneuver.primitive.individuating_effect"
+    },
+    {
+      "concept_id": "MC5-000225",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#instanceOfOccurrence",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/runtime/instance.occurrence",
+      "qualified_name": "mc.runtime.instance.occurrence"
+    },
+    {
+      "concept_id": "MC5-000226",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#instantiatedBy",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/record.instantiated_by",
+      "qualified_name": "mc.maneuver.record.instantiated_by"
+    },
+    {
+      "concept_id": "MC5-000227",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#instantiates",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/runtime/occurrence.instantiates",
+      "qualified_name": "mc.runtime.occurrence.instantiates"
+    },
+    {
+      "concept_id": "MC5-000228",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#invalidates",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/maneuver.invalidates_condition",
+      "qualified_name": "mc.defense.maneuver.invalidates_condition"
+    },
+    {
+      "concept_id": "MC5-000229",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#invariantComposes",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.composes",
+      "qualified_name": "mc.maneuver.core.composes"
+    },
+    {
+      "concept_id": "MC5-000230",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#invariantMechanism",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.component_position.invariant_mechanism",
+      "qualified_name": "mc.maneuver.core.component_position.invariant_mechanism"
+    },
+    {
+      "concept_id": "MC5-000231",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#invariantPrecondition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.component_position.invariant_precondition",
+      "qualified_name": "mc.maneuver.core.component_position.invariant_precondition"
+    },
+    {
+      "concept_id": "MC5-000232",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#isAvailableIn",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/record.available_in",
+      "qualified_name": "mc.maneuver.record.available_in"
+    },
+    {
+      "concept_id": "MC5-000233",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#isChokepointGrounding",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.is_chokepoint",
+      "qualified_name": "mc.evidence.grounding.is_chokepoint"
+    },
+    {
+      "concept_id": "MC5-000234",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#kOfN",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/combinator.k_of_n",
+      "qualified_name": "mc.detection.combinator.k_of_n"
+    },
+    {
+      "concept_id": "MC5-000235",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#keyValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/order_key.value",
+      "qualified_name": "mc.state.order_key.value"
+    },
+    {
+      "concept_id": "MC5-000236",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#keyingAttributeHeight",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/observable.keying_attribute_height",
+      "qualified_name": "mc.evidence.observable.keying_attribute_height"
+    },
+    {
+      "concept_id": "MC5-000237",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#libraryRevision",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/provenance/run.library_revision",
+      "qualified_name": "mc.provenance.run.library_revision"
+    },
+    {
+      "concept_id": "MC5-000238",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#live",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/health.live",
+      "qualified_name": "mc.detection.health.live"
+    },
+    {
+      "concept_id": "MC5-000239",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#livenessDimension",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/record.liveness",
+      "qualified_name": "mc.coverage.record.liveness"
+    },
+    {
+      "concept_id": "MC5-000240",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#manifestsAs",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/primitive.manifests_as",
+      "qualified_name": "mc.maneuver.primitive.manifests_as"
+    },
+    {
+      "concept_id": "MC5-000241",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#mechanismLocus",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/locus.mechanism",
+      "qualified_name": "mc.defense.locus.mechanism"
+    },
+    {
+      "concept_id": "MC5-000242",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#membershipComprehension",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/scope.membership_comprehension",
+      "qualified_name": "mc.context.scope.membership_comprehension"
+    },
+    {
+      "concept_id": "MC5-000243",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#namesPosture",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/record.posture",
+      "qualified_name": "mc.coverage.record.posture"
+    },
+    {
+      "concept_id": "MC5-000244",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#neverTested",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/validation.status.never_tested",
+      "qualified_name": "mc.detection.validation.status.never_tested"
+    },
+    {
+      "concept_id": "MC5-000245",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#noTransferDemonstrated",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/grounding.no_transfer_demonstrated",
+      "qualified_name": "mc.evidence.grounding.no_transfer_demonstrated"
+    },
+    {
+      "concept_id": "MC5-000246",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#nonselective",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/selectivity.status.nonselective",
+      "qualified_name": "mc.detection.selectivity.status.nonselective"
+    },
+    {
+      "concept_id": "MC5-000247",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#notCovered",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/verdict.not_covered",
+      "qualified_name": "mc.coverage.verdict.not_covered"
+    },
+    {
+      "concept_id": "MC5-000248",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#observableLayerLimit",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/limit.observable_layer",
+      "qualified_name": "mc.meta.limit.observable_layer"
+    },
+    {
+      "concept_id": "MC5-000249",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#observableRoleScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/observable.role.scheme",
+      "qualified_name": "mc.evidence.observable.role.scheme"
+    },
+    {
+      "concept_id": "MC5-000250",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#observableSurface",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/profile.observable_surface",
+      "qualified_name": "mc.defense.profile.observable_surface"
+    },
+    {
+      "concept_id": "MC5-000251",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#observationConsistency",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/explanation.observation_consistency",
+      "qualified_name": "mc.reconstruction.explanation.observation_consistency"
+    },
+    {
+      "concept_id": "MC5-000252",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#observesFace",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/maneuver.observes_face",
+      "qualified_name": "mc.defense.maneuver.observes_face"
+    },
+    {
+      "concept_id": "MC5-000253",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#occupiesCell",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/placement.occupies_cell",
+      "qualified_name": "mc.defense.placement.occupies_cell"
+    },
+    {
+      "concept_id": "MC5-000254",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#occurrenceEnables",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/runtime/occurrence.enables",
+      "qualified_name": "mc.runtime.occurrence.enables"
+    },
+    {
+      "concept_id": "MC5-000255",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#onEntity",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/condition.entity",
+      "qualified_name": "mc.state.condition.entity"
+    },
+    {
+      "concept_id": "MC5-000256",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#onMachine",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/runtime/instance.machine",
+      "qualified_name": "mc.runtime.instance.machine"
+    },
+    {
+      "concept_id": "MC5-000257",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#onVariable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/condition.variable",
+      "qualified_name": "mc.state.condition.variable"
+    },
+    {
+      "concept_id": "MC5-000258",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ontologyRevision",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/ontology_revision",
+      "qualified_name": "mc.meta.ontology_revision"
+    },
+    {
+      "concept_id": "MC5-000259",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#opDominates",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/operator.dominates",
+      "qualified_name": "mc.state.operator.dominates"
+    },
+    {
+      "concept_id": "MC5-000260",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#opEquals",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/operator.equals",
+      "qualified_name": "mc.state.operator.equals"
+    },
+    {
+      "concept_id": "MC5-000261",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#opSubsumes",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/operator.subsumes",
+      "qualified_name": "mc.state.operator.subsumes"
+    },
+    {
+      "concept_id": "MC5-000262",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#operatorScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/operator.scheme",
+      "qualified_name": "mc.state.operator.scheme"
+    },
+    {
+      "concept_id": "MC5-000263",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#orderKey",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/condition.order_key",
+      "qualified_name": "mc.state.condition.order_key"
+    },
+    {
+      "concept_id": "MC5-000264",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#originDeclaration",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/variable.origin",
+      "qualified_name": "mc.state.variable.origin"
+    },
+    {
+      "concept_id": "MC5-000265",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#originDefender",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/origin.defender",
+      "qualified_name": "mc.state.origin.defender"
+    },
+    {
+      "concept_id": "MC5-000266",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#originNeither",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/origin.neither",
+      "qualified_name": "mc.state.origin.neither"
+    },
+    {
+      "concept_id": "MC5-000267",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#originPlatform",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/origin.platform",
+      "qualified_name": "mc.state.origin.platform"
+    },
+    {
+      "concept_id": "MC5-000268",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#originScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/origin.scheme",
+      "qualified_name": "mc.state.origin.scheme"
+    },
+    {
+      "concept_id": "MC5-000269",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#parsimony",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/explanation.parsimony",
+      "qualified_name": "mc.reconstruction.explanation.parsimony"
+    },
+    {
+      "concept_id": "MC5-000270",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#patternOperator",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/pattern.operator",
+      "qualified_name": "mc.state.pattern.operator"
+    },
+    {
+      "concept_id": "MC5-000271",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#patternRole",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/pattern.role",
+      "qualified_name": "mc.state.pattern.role"
+    },
+    {
+      "concept_id": "MC5-000272",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#patternVariable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/pattern.variable",
+      "qualified_name": "mc.state.pattern.variable"
+    },
+    {
+      "concept_id": "MC5-000273",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#pinnedPosition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/hard_fact.kind.pinned_position",
+      "qualified_name": "mc.evidence.hard_fact.kind.pinned_position"
+    },
+    {
+      "concept_id": "MC5-000274",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#placementAvailability",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/profile.placement_availability",
+      "qualified_name": "mc.defense.profile.placement_availability"
+    },
+    {
+      "concept_id": "MC5-000275",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#plausibilityQuantityScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/plausibility.scheme",
+      "qualified_name": "mc.reconstruction.plausibility.scheme"
+    },
+    {
+      "concept_id": "MC5-000276",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#plausibilityScore",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/explanation.plausibility_score",
+      "qualified_name": "mc.reconstruction.explanation.plausibility_score"
+    },
+    {
+      "concept_id": "MC5-000277",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#plausibilityWeight",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/extension/declaration.plausibility_weight",
+      "qualified_name": "mc.extension.declaration.plausibility_weight"
+    },
+    {
+      "concept_id": "MC5-000278",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#positsManeuver",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/explanation.posits_maneuver",
+      "qualified_name": "mc.reconstruction.explanation.posits_maneuver"
+    },
+    {
+      "concept_id": "MC5-000279",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#postconditionLocus",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/locus.postcondition",
+      "qualified_name": "mc.defense.locus.postcondition"
+    },
+    {
+      "concept_id": "MC5-000280",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#preconditionLocus",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/locus.precondition",
+      "qualified_name": "mc.defense.locus.precondition"
+    },
+    {
+      "concept_id": "MC5-000281",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#prevent",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/function.prevent",
+      "qualified_name": "mc.defense.function.prevent"
+    },
+    {
+      "concept_id": "MC5-000282",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#primitiveRequires",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/primitive.requires",
+      "qualified_name": "mc.maneuver.primitive.requires"
+    },
+    {
+      "concept_id": "MC5-000283",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#primitiveYields",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/primitive.yields",
+      "qualified_name": "mc.maneuver.primitive.yields"
+    },
+    {
+      "concept_id": "MC5-000284",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#profileOf",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/profile.subject",
+      "qualified_name": "mc.defense.profile.subject"
+    },
+    {
+      "concept_id": "MC5-000285",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#projectionName",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/projection/named.name",
+      "qualified_name": "mc.projection.named.name"
+    },
+    {
+      "concept_id": "MC5-000286",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#projectionRule",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/projection/named.rule",
+      "qualified_name": "mc.projection.named.rule"
+    },
+    {
+      "concept_id": "MC5-000287",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#provenanceKindScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/provenance/kind.scheme",
+      "qualified_name": "mc.provenance.kind.scheme"
+    },
+    {
+      "concept_id": "MC5-000288",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ranUnderOntologyRevision",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/provenance/run.ontology_revision",
+      "qualified_name": "mc.provenance.run.ontology_revision"
+    },
+    {
+      "concept_id": "MC5-000289",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#reach",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/profile.reach",
+      "qualified_name": "mc.defense.profile.reach"
+    },
+    {
+      "concept_id": "MC5-000290",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#reachableValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/variable.reachable_value",
+      "qualified_name": "mc.state.variable.reachable_value"
+    },
+    {
+      "concept_id": "MC5-000291",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#readsRecord",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/projection/named.reads_record",
+      "qualified_name": "mc.projection.named.reads_record"
+    },
+    {
+      "concept_id": "MC5-000292",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#realizedByTool",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/record.realized_by_tool",
+      "qualified_name": "mc.maneuver.record.realized_by_tool"
+    },
+    {
+      "concept_id": "MC5-000293",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#realizesPrimitive",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/world/tool.realizes_maneuver",
+      "qualified_name": "mc.world.tool.realizes_maneuver"
+    },
+    {
+      "concept_id": "MC5-000294",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#recordForManeuver",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/record.maneuver",
+      "qualified_name": "mc.coverage.record.maneuver"
+    },
+    {
+      "concept_id": "MC5-000295",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#recoveryPlacement",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/placement.Recovery",
+      "qualified_name": "mc.defense.placement.Recovery"
+    },
+    {
+      "concept_id": "MC5-000296",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#redundant",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/combinator.redundant",
+      "qualified_name": "mc.detection.combinator.redundant"
+    },
+    {
+      "concept_id": "MC5-000297",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#relationProvenance",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/provenance/relation_kind",
+      "qualified_name": "mc.provenance.relation_kind"
+    },
+    {
+      "concept_id": "MC5-000298",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#required",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/combinator.required",
+      "qualified_name": "mc.detection.combinator.required"
+    },
+    {
+      "concept_id": "MC5-000299",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#requiredEffect",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.component_position.required_effect",
+      "qualified_name": "mc.maneuver.core.component_position.required_effect"
+    },
+    {
+      "concept_id": "MC5-000300",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#requiredValue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/pattern.required_value",
+      "qualified_name": "mc.state.pattern.required_value"
+    },
+    {
+      "concept_id": "MC5-000301",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#requiresCondition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.requires_condition",
+      "qualified_name": "mc.detection.face.requires_condition"
+    },
+    {
+      "concept_id": "MC5-000302",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#requiresState",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/runtime/occurrence.requires_state",
+      "qualified_name": "mc.runtime.occurrence.requires_state"
+    },
+    {
+      "concept_id": "MC5-000303",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#respond",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/function.respond",
+      "qualified_name": "mc.defense.function.respond"
+    },
+    {
+      "concept_id": "MC5-000304",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#resultTransfersTo",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/transfer.result_to",
+      "qualified_name": "mc.maneuver.transfer.result_to"
+    },
+    {
+      "concept_id": "MC5-000305",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#retired-chokepointcoupling-as-the-evasion-axis",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/retired.chokepointcoupling_as_the_evasion_axis",
+      "qualified_name": "mc.terminology.retired.chokepointcoupling_as_the_evasion_axis"
+    },
+    {
+      "concept_id": "MC5-000306",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#retired-coverageverdict-as-the-namesake-output",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/retired.coverageverdict_as_the_namesake_output",
+      "qualified_name": "mc.terminology.retired.coverageverdict_as_the_namesake_output"
+    },
+    {
+      "concept_id": "MC5-000307",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#retired-forcedness-as-the-evasion-axis",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/retired.forcedness_as_the_evasion_axis",
+      "qualified_name": "mc.terminology.retired.forcedness_as_the_evasion_axis"
+    },
+    {
+      "concept_id": "MC5-000308",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#retired-residue-as-the-class-carried-difference",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/retired.residue_as_the_class_carried_difference",
+      "qualified_name": "mc.terminology.retired.residue_as_the_class_carried_difference"
+    },
+    {
+      "concept_id": "MC5-000309",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#retired-the-effect-anchor-as-class-identity",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/retired.the_effect_anchor_as_class_identity",
+      "qualified_name": "mc.terminology.retired.the_effect_anchor_as_class_identity"
+    },
+    {
+      "concept_id": "MC5-000310",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#retired-transition-as-the-atomic-unit",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/retired.transition_as_the_atomic_unit",
+      "qualified_name": "mc.terminology.retired.transition_as_the_atomic_unit"
+    },
+    {
+      "concept_id": "MC5-000311",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#retired-variant-for-both-objects",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/retired.variant_for_both_objects",
+      "qualified_name": "mc.terminology.retired.variant_for_both_objects"
+    },
+    {
+      "concept_id": "MC5-000312",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#retired-weakest-precondition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/retired.weakest_precondition",
+      "qualified_name": "mc.terminology.retired.weakest_precondition"
+    },
+    {
+      "concept_id": "MC5-000313",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#retiredInFavorOf",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/retired_in_favor_of",
+      "qualified_name": "mc.terminology.retired_in_favor_of"
+    },
+    {
+      "concept_id": "MC5-000314",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#runCompletenessClaim",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/run.completeness_claim",
+      "qualified_name": "mc.reconstruction.run.completeness_claim"
+    },
+    {
+      "concept_id": "MC5-000315",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#satisfies",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/condition.satisfies",
+      "qualified_name": "mc.state.condition.satisfies"
+    },
+    {
+      "concept_id": "MC5-000316",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#scopeClassWide",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/scope.level.class_wide",
+      "qualified_name": "mc.context.scope.level.class_wide"
+    },
+    {
+      "concept_id": "MC5-000317",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#scopeKind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/scope.kind",
+      "qualified_name": "mc.context.scope.kind"
+    },
+    {
+      "concept_id": "MC5-000318",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#scopeKindScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/scope.kind.scheme",
+      "qualified_name": "mc.context.scope.kind.scheme"
+    },
+    {
+      "concept_id": "MC5-000319",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#scopeRecord",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/scope.level.record",
+      "qualified_name": "mc.context.scope.level.record"
+    },
+    {
+      "concept_id": "MC5-000320",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#scopeRecordSet",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/context/scope.level.record_set",
+      "qualified_name": "mc.context.scope.level.record_set"
+    },
+    {
+      "concept_id": "MC5-000321",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#selective",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/selectivity.status.selective",
+      "qualified_name": "mc.detection.selectivity.status.selective"
+    },
+    {
+      "concept_id": "MC5-000322",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#selectivity",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.selectivity",
+      "qualified_name": "mc.detection.face.selectivity"
+    },
+    {
+      "concept_id": "MC5-000323",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#selectivityDimension",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/record.selectivity",
+      "qualified_name": "mc.coverage.record.selectivity"
+    },
+    {
+      "concept_id": "MC5-000324",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#selectivityPopulation",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.selectivity_population",
+      "qualified_name": "mc.detection.face.selectivity_population"
+    },
+    {
+      "concept_id": "MC5-000325",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#selectivityScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/selectivity.scheme",
+      "qualified_name": "mc.detection.selectivity.scheme"
+    },
+    {
+      "concept_id": "MC5-000326",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#selectivityTest",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.selectivity_test",
+      "qualified_name": "mc.detection.face.selectivity_test"
+    },
+    {
+      "concept_id": "MC5-000327",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#selectivityUntested",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/selectivity.status.untested",
+      "qualified_name": "mc.detection.selectivity.status.untested"
+    },
+    {
+      "concept_id": "MC5-000328",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#serves",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/record.serves_objective",
+      "qualified_name": "mc.maneuver.record.serves_objective"
+    },
+    {
+      "concept_id": "MC5-000329",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#sharesCollectionVia",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.shares_collection_via",
+      "qualified_name": "mc.detection.source.shares_collection_via"
+    },
+    {
+      "concept_id": "MC5-000330",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#snapshotTime",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/record.snapshot_time",
+      "qualified_name": "mc.coverage.record.snapshot_time"
+    },
+    {
+      "concept_id": "MC5-000331",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#sourceAvailability",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source_status.availability",
+      "qualified_name": "mc.detection.source_status.availability"
+    },
+    {
+      "concept_id": "MC5-000332",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#sourceDown",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.availability.down",
+      "qualified_name": "mc.detection.source.availability.down"
+    },
+    {
+      "concept_id": "MC5-000333",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#sourceStatusAttribution",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.attribution",
+      "qualified_name": "mc.detection.source.attribution"
+    },
+    {
+      "concept_id": "MC5-000334",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#sourceTrust",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.trust",
+      "qualified_name": "mc.detection.source.trust"
+    },
+    {
+      "concept_id": "MC5-000335",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#sourceTrusted",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.trust.trusted",
+      "qualified_name": "mc.detection.source.trust.trusted"
+    },
+    {
+      "concept_id": "MC5-000336",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#sourceUnreported",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.availability.unreported",
+      "qualified_name": "mc.detection.source.availability.unreported"
+    },
+    {
+      "concept_id": "MC5-000337",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#sourceUntrusted",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.trust.untrusted",
+      "qualified_name": "mc.detection.source.trust.untrusted"
+    },
+    {
+      "concept_id": "MC5-000338",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#sourceUp",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.availability.up",
+      "qualified_name": "mc.detection.source.availability.up"
+    },
+    {
+      "concept_id": "MC5-000339",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#spanning",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/evidence/observable.role.spanning",
+      "qualified_name": "mc.evidence.observable.role.spanning"
+    },
+    {
+      "concept_id": "MC5-000340",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#stateNoPlacementAvailable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/state.no_placement_available",
+      "qualified_name": "mc.coverage.state.no_placement_available"
+    },
+    {
+      "concept_id": "MC5-000341",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#statePlacementDeployed",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/state.placement_deployed",
+      "qualified_name": "mc.coverage.state.placement_deployed"
+    },
+    {
+      "concept_id": "MC5-000342",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#statePlacementUnplaced",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/coverage/state.placement_unplaced",
+      "qualified_name": "mc.coverage.state.placement_unplaced"
+    },
+    {
+      "concept_id": "MC5-000343",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#statusOfSource",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source_status.source",
+      "qualified_name": "mc.detection.source_status.source"
+    },
+    {
+      "concept_id": "MC5-000344",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#stepIndex",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/runtime/occurrence.step_index",
+      "qualified_name": "mc.runtime.occurrence.step_index"
+    },
+    {
+      "concept_id": "MC5-000345",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#structuralBasis",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.naming_basis.structural",
+      "qualified_name": "mc.maneuver.core.naming_basis.structural"
+    },
+    {
+      "concept_id": "MC5-000346",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#subObjectiveOf",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/objective.parent",
+      "qualified_name": "mc.maneuver.objective.parent"
+    },
+    {
+      "concept_id": "MC5-000347",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#subsumes",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/order.subsumes",
+      "qualified_name": "mc.state.order.subsumes"
+    },
+    {
+      "concept_id": "MC5-000348",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#subsumesOrder",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/order.kind.subsumes",
+      "qualified_name": "mc.state.order.kind.subsumes"
+    },
+    {
+      "concept_id": "MC5-000349",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#survives",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/reconstruction/explanation.survives_in_fan",
+      "qualified_name": "mc.reconstruction.explanation.survives_in_fan"
+    },
+    {
+      "concept_id": "MC5-000350",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#survivingUse",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/surviving_use",
+      "qualified_name": "mc.terminology.surviving_use"
+    },
+    {
+      "concept_id": "MC5-000351",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#taskIndexedBasis",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.naming_basis.task_indexed",
+      "qualified_name": "mc.maneuver.core.naming_basis.task_indexed"
+    },
+    {
+      "concept_id": "MC5-000352",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-adversary-establishable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.adversary_establishable",
+      "qualified_name": "mc.terminology.current.adversary_establishable"
+    },
+    {
+      "concept_id": "MC5-000353",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-ambient-clause",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.ambient_clause",
+      "qualified_name": "mc.terminology.current.ambient_clause"
+    },
+    {
+      "concept_id": "MC5-000354",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-asserted-derived-measured",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.asserted_derived_measured",
+      "qualified_name": "mc.terminology.current.asserted_derived_measured"
+    },
+    {
+      "concept_id": "MC5-000355",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-canunlock-records-and-cores",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.canunlock_records_and_cores",
+      "qualified_name": "mc.terminology.current.canunlock_records_and_cores"
+    },
+    {
+      "concept_id": "MC5-000356",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-combinator",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.combinator",
+      "qualified_name": "mc.terminology.current.combinator"
+    },
+    {
+      "concept_id": "MC5-000357",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-combinator-threshold",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.combinator_threshold",
+      "qualified_name": "mc.terminology.current.combinator_threshold"
+    },
+    {
+      "concept_id": "MC5-000358",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-completeness-claim-any-declared-scope",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.completeness_claim_any_declared_scope",
+      "qualified_name": "mc.terminology.current.completeness_claim_any_declared_scope"
+    },
+    {
+      "concept_id": "MC5-000359",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-conditionpattern",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.conditionpattern",
+      "qualified_name": "mc.terminology.current.conditionpattern"
+    },
+    {
+      "concept_id": "MC5-000360",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-conformance-tier",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.conformance_tier",
+      "qualified_name": "mc.terminology.current.conformance_tier"
+    },
+    {
+      "concept_id": "MC5-000361",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-consumable-fact",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.consumable_fact",
+      "qualified_name": "mc.terminology.current.consumable_fact"
+    },
+    {
+      "concept_id": "MC5-000362",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-containment",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.containment",
+      "qualified_name": "mc.terminology.current.containment"
+    },
+    {
+      "concept_id": "MC5-000363",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-contested-clause",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.contested_clause",
+      "qualified_name": "mc.terminology.current.contested_clause"
+    },
+    {
+      "concept_id": "MC5-000364",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-contested-variable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.contested_variable",
+      "qualified_name": "mc.terminology.current.contested_variable"
+    },
+    {
+      "concept_id": "MC5-000365",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-coverage-record",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.coverage_record",
+      "qualified_name": "mc.terminology.current.coverage_record"
+    },
+    {
+      "concept_id": "MC5-000366",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-declared-population",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.declared_population",
+      "qualified_name": "mc.terminology.current.declared_population"
+    },
+    {
+      "concept_id": "MC5-000367",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-declared-precondition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.declared_precondition",
+      "qualified_name": "mc.terminology.current.declared_precondition"
+    },
+    {
+      "concept_id": "MC5-000368",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-defender-settable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.defender_settable",
+      "qualified_name": "mc.terminology.current.defender_settable"
+    },
+    {
+      "concept_id": "MC5-000369",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-defensive-design-profile",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.defensive_design_profile",
+      "qualified_name": "mc.terminology.current.defensive_design_profile"
+    },
+    {
+      "concept_id": "MC5-000370",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-derived-verdicts-or-silence",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.derived_verdicts_or_silence",
+      "qualified_name": "mc.terminology.current.derived_verdicts_or_silence"
+    },
+    {
+      "concept_id": "MC5-000371",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-design-gap",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.design_gap",
+      "qualified_name": "mc.terminology.current.design_gap"
+    },
+    {
+      "concept_id": "MC5-000372",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-detection-face",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.detection_face",
+      "qualified_name": "mc.terminology.current.detection_face"
+    },
+    {
+      "concept_id": "MC5-000373",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-diagnostic-action-selection",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.diagnostic_action_selection",
+      "qualified_name": "mc.terminology.current.diagnostic_action_selection"
+    },
+    {
+      "concept_id": "MC5-000374",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-empty-fan",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.empty_fan",
+      "qualified_name": "mc.terminology.current.empty_fan"
+    },
+    {
+      "concept_id": "MC5-000375",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-establishes",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.establishes",
+      "qualified_name": "mc.terminology.current.establishes"
+    },
+    {
+      "concept_id": "MC5-000376",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-evaluation-time",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.evaluation_time",
+      "qualified_name": "mc.terminology.current.evaluation_time"
+    },
+    {
+      "concept_id": "MC5-000377",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-explanation-fan",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.explanation_fan",
+      "qualified_name": "mc.terminology.current.explanation_fan"
+    },
+    {
+      "concept_id": "MC5-000378",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-fabricability",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.fabricability",
+      "qualified_name": "mc.terminology.current.fabricability"
+    },
+    {
+      "concept_id": "MC5-000379",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-face-condition",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.face_condition",
+      "qualified_name": "mc.terminology.current.face_condition"
+    },
+    {
+      "concept_id": "MC5-000380",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-falsifiability",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.falsifiability",
+      "qualified_name": "mc.terminology.current.falsifiability"
+    },
+    {
+      "concept_id": "MC5-000381",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-forced-facts",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.forced_facts",
+      "qualified_name": "mc.terminology.current.forced_facts"
+    },
+    {
+      "concept_id": "MC5-000382",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-four-valued-health",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.four_valued_health",
+      "qualified_name": "mc.terminology.current.four_valued_health"
+    },
+    {
+      "concept_id": "MC5-000383",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-grounded-compatibility-over-time",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.grounded_compatibility_over_time",
+      "qualified_name": "mc.terminology.current.grounded_compatibility_over_time"
+    },
+    {
+      "concept_id": "MC5-000384",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-hardening-absence",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.hardening_absence",
+      "qualified_name": "mc.terminology.current.hardening_absence"
+    },
+    {
+      "concept_id": "MC5-000385",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-implementation-variant",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.implementation_variant",
+      "qualified_name": "mc.terminology.current.implementation_variant"
+    },
+    {
+      "concept_id": "MC5-000386",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-incidental-element",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.incidental_element",
+      "qualified_name": "mc.terminology.current.incidental_element"
+    },
+    {
+      "concept_id": "MC5-000387",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-invariant-core-class",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.invariant_core_class",
+      "qualified_name": "mc.terminology.current.invariant_core_class"
+    },
+    {
+      "concept_id": "MC5-000388",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-locus-x-function",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.locus_x_function",
+      "qualified_name": "mc.terminology.current.locus_x_function"
+    },
+    {
+      "concept_id": "MC5-000389",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-maneuver-record",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.maneuver_record",
+      "qualified_name": "mc.terminology.current.maneuver_record"
+    },
+    {
+      "concept_id": "MC5-000390",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-named-projection",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.named_projection",
+      "qualified_name": "mc.terminology.current.named_projection"
+    },
+    {
+      "concept_id": "MC5-000391",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-objective-label",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.objective_label",
+      "qualified_name": "mc.terminology.current.objective_label"
+    },
+    {
+      "concept_id": "MC5-000392",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-operator",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.operator",
+      "qualified_name": "mc.terminology.current.operator"
+    },
+    {
+      "concept_id": "MC5-000393",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-order-key",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.order_key",
+      "qualified_name": "mc.terminology.current.order_key"
+    },
+    {
+      "concept_id": "MC5-000394",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-origin-declaration",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.origin_declaration",
+      "qualified_name": "mc.terminology.current.origin_declaration"
+    },
+    {
+      "concept_id": "MC5-000395",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-perturbation",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.perturbation",
+      "qualified_name": "mc.terminology.current.perturbation"
+    },
+    {
+      "concept_id": "MC5-000396",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-placement-availability",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.placement_availability",
+      "qualified_name": "mc.terminology.current.placement_availability"
+    },
+    {
+      "concept_id": "MC5-000397",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-placement-reach",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.placement_reach",
+      "qualified_name": "mc.terminology.current.placement_reach"
+    },
+    {
+      "concept_id": "MC5-000398",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-plausibility",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.plausibility",
+      "qualified_name": "mc.terminology.current.plausibility"
+    },
+    {
+      "concept_id": "MC5-000399",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-posture",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.posture",
+      "qualified_name": "mc.terminology.current.posture"
+    },
+    {
+      "concept_id": "MC5-000400",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-primitive",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.primitive",
+      "qualified_name": "mc.terminology.current.primitive"
+    },
+    {
+      "concept_id": "MC5-000401",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-projection",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.projection",
+      "qualified_name": "mc.terminology.current.projection"
+    },
+    {
+      "concept_id": "MC5-000402",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-realized-by",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.realized_by",
+      "qualified_name": "mc.terminology.current.realized_by"
+    },
+    {
+      "concept_id": "MC5-000403",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-recovery",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.recovery",
+      "qualified_name": "mc.terminology.current.recovery"
+    },
+    {
+      "concept_id": "MC5-000404",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-required-element",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.required_element",
+      "qualified_name": "mc.terminology.current.required_element"
+    },
+    {
+      "concept_id": "MC5-000405",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-robustness",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.robustness",
+      "qualified_name": "mc.terminology.current.robustness"
+    },
+    {
+      "concept_id": "MC5-000406",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-robustnesslevel",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.robustnesslevel",
+      "qualified_name": "mc.terminology.current.robustnesslevel"
+    },
+    {
+      "concept_id": "MC5-000407",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-satisfaction",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.satisfaction",
+      "qualified_name": "mc.terminology.current.satisfaction"
+    },
+    {
+      "concept_id": "MC5-000408",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-scope-exclusion",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.scope_exclusion",
+      "qualified_name": "mc.terminology.current.scope_exclusion"
+    },
+    {
+      "concept_id": "MC5-000409",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-shared-collection",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.shared_collection",
+      "qualified_name": "mc.terminology.current.shared_collection"
+    },
+    {
+      "concept_id": "MC5-000410",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-source-trust",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.source_trust",
+      "qualified_name": "mc.terminology.current.source_trust"
+    },
+    {
+      "concept_id": "MC5-000411",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-state-threading",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.state_threading",
+      "qualified_name": "mc.terminology.current.state_threading"
+    },
+    {
+      "concept_id": "MC5-000412",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-statevalue",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.statevalue",
+      "qualified_name": "mc.terminology.current.statevalue"
+    },
+    {
+      "concept_id": "MC5-000413",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-statevariable",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.statevariable",
+      "qualified_name": "mc.terminology.current.statevariable"
+    },
+    {
+      "concept_id": "MC5-000414",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-structural-break",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.structural_break",
+      "qualified_name": "mc.terminology.current.structural_break"
+    },
+    {
+      "concept_id": "MC5-000415",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-time-indexed-health",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.time_indexed_health",
+      "qualified_name": "mc.terminology.current.time_indexed_health"
+    },
+    {
+      "concept_id": "MC5-000416",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-tool",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.tool",
+      "qualified_name": "mc.terminology.current.tool"
+    },
+    {
+      "concept_id": "MC5-000417",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-trigger-enrichment",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.trigger_enrichment",
+      "qualified_name": "mc.terminology.current.trigger_enrichment"
+    },
+    {
+      "concept_id": "MC5-000418",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-unmodeled",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.unmodeled",
+      "qualified_name": "mc.terminology.current.unmodeled"
+    },
+    {
+      "concept_id": "MC5-000419",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-unreported-source",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.unreported_source",
+      "qualified_name": "mc.terminology.current.unreported_source"
+    },
+    {
+      "concept_id": "MC5-000420",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-validation-status",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.validation_status",
+      "qualified_name": "mc.terminology.current.validation_status"
+    },
+    {
+      "concept_id": "MC5-000421",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-validity-interval",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.validity_interval",
+      "qualified_name": "mc.terminology.current.validity_interval"
+    },
+    {
+      "concept_id": "MC5-000422",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-value-order-dominates-subsumes",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.value_order_dominates_subsumes",
+      "qualified_name": "mc.terminology.current.value_order_dominates_subsumes"
+    },
+    {
+      "concept_id": "MC5-000423",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#term-variation",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/current.variation",
+      "qualified_name": "mc.terminology.current.variation"
+    },
+    {
+      "concept_id": "MC5-000424",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#terminologyRegister",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/register",
+      "qualified_name": "mc.terminology.register"
+    },
+    {
+      "concept_id": "MC5-000425",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#tierAgainstCore",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.element_tiering.core",
+      "qualified_name": "mc.maneuver.core.element_tiering.core"
+    },
+    {
+      "concept_id": "MC5-000426",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#tierOfElement",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/core.element_tiering.element",
+      "qualified_name": "mc.maneuver.core.element_tiering.element"
+    },
+    {
+      "concept_id": "MC5-000427",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#tracesToClause",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/meta/traces_to_clause",
+      "qualified_name": "mc.meta.traces_to_clause"
+    },
+    {
+      "concept_id": "MC5-000428",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#transferReach",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/profile.transfer_reach",
+      "qualified_name": "mc.defense.profile.transfer_reach"
+    },
+    {
+      "concept_id": "MC5-000429",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#transferScope",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/transfer.scope",
+      "qualified_name": "mc.maneuver.transfer.scope"
+    },
+    {
+      "concept_id": "MC5-000430",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#triggerPlusEnrichment",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/combinator.trigger_plus_enrichment",
+      "qualified_name": "mc.detection.combinator.trigger_plus_enrichment"
+    },
+    {
+      "concept_id": "MC5-000431",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#triggerSource",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.trigger_source",
+      "qualified_name": "mc.detection.face.trigger_source"
+    },
+    {
+      "concept_id": "MC5-000432",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#trustScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/source.trust.scheme",
+      "qualified_name": "mc.detection.source.trust.scheme"
+    },
+    {
+      "concept_id": "MC5-000433",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#uncertain",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/health.uncertain",
+      "qualified_name": "mc.detection.health.uncertain"
+    },
+    {
+      "concept_id": "MC5-000434",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#uses",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/runtime/occurrence.uses_variant",
+      "qualified_name": "mc.runtime.occurrence.uses_variant"
+    },
+    {
+      "concept_id": "MC5-000435",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#validFrom",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/condition.valid_from",
+      "qualified_name": "mc.state.condition.valid_from"
+    },
+    {
+      "concept_id": "MC5-000436",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#validUntil",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/condition.valid_until",
+      "qualified_name": "mc.state.condition.valid_until"
+    },
+    {
+      "concept_id": "MC5-000437",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#validated",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/validation.status.validated",
+      "qualified_name": "mc.detection.validation.status.validated"
+    },
+    {
+      "concept_id": "MC5-000438",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#validationDate",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.validation_date",
+      "qualified_name": "mc.detection.face.validation_date"
+    },
+    {
+      "concept_id": "MC5-000439",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#validationFailed",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/validation.status.failed",
+      "qualified_name": "mc.detection.validation.status.failed"
+    },
+    {
+      "concept_id": "MC5-000440",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#validationScheme",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/validation.scheme",
+      "qualified_name": "mc.detection.validation.scheme"
+    },
+    {
+      "concept_id": "MC5-000441",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#validationStatus",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.validation_status",
+      "qualified_name": "mc.detection.face.validation_status"
+    },
+    {
+      "concept_id": "MC5-000442",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#validationTest",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.validation_test",
+      "qualified_name": "mc.detection.face.validation_test"
+    },
+    {
+      "concept_id": "MC5-000443",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#valueOrderKind",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/variable.order_kind",
+      "qualified_name": "mc.state.variable.order_kind"
+    },
+    {
+      "concept_id": "MC5-000444",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#variantComposes",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/variant.composes",
+      "qualified_name": "mc.maneuver.variant.composes"
+    },
+    {
+      "concept_id": "MC5-000445",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#variationAgainstCore",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/variation.core",
+      "qualified_name": "mc.maneuver.variation.core"
+    },
+    {
+      "concept_id": "MC5-000446",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#variationElement",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/variation.element",
+      "qualified_name": "mc.maneuver.variation.element"
+    },
+    {
+      "concept_id": "MC5-000447",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#variationOfRecord",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/maneuver/variation.record",
+      "qualified_name": "mc.maneuver.variation.record"
+    },
+    {
+      "concept_id": "MC5-000448",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#watchesManeuver",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/detection/face.watches_maneuver",
+      "qualified_name": "mc.detection.face.watches_maneuver"
+    },
+    {
+      "concept_id": "MC5-000449",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#writeSource",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/state/order_key.source",
+      "qualified_name": "mc.state.order_key.source"
+    },
+    {
+      "concept_id": "MC5-000450",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#yieldsState",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/runtime/occurrence.yields_state",
+      "qualified_name": "mc.runtime.occurrence.yields_state"
+    },
+    {
+      "concept_id": "MC5-000451",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DeploymentPosture",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/DeploymentPosture",
+      "qualified_name": "mc.defense.DeploymentPosture"
+    },
+    {
+      "concept_id": "MC5-000452",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#deploysDefender",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/defense/posture.deploys",
+      "qualified_name": "mc.defense.posture.deploys"
+    },
+    {
+      "support_id": "MC5-SUP-00001",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#C4AnnotationCarriageShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.c4_annotation_carriage",
+      "qualified_name": "mc.validation.shape.c4_annotation_carriage"
+    },
+    {
+      "support_id": "MC5-SUP-00002",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#C6AnnotationCarriageShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.c6_annotation_carriage",
+      "qualified_name": "mc.validation.shape.c6_annotation_carriage"
+    },
+    {
+      "support_id": "MC5-SUP-00003",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#C7AnnotationCarriageShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.c7_annotation_carriage",
+      "qualified_name": "mc.validation.shape.c7_annotation_carriage"
+    },
+    {
+      "support_id": "MC5-SUP-00004",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#C8AnnotationCarriageShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.c8_annotation_carriage",
+      "qualified_name": "mc.validation.shape.c8_annotation_carriage"
+    },
+    {
+      "support_id": "MC5-SUP-00005",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CanonicalManeuverShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.canonical_maneuver",
+      "qualified_name": "mc.validation.shape.canonical_maneuver"
+    },
+    {
+      "support_id": "MC5-SUP-00006",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ChokepointMStarOnlyShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.chokepoint_m_star_only",
+      "qualified_name": "mc.validation.shape.chokepoint_m_star_only"
+    },
+    {
+      "support_id": "MC5-SUP-00007",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ClauseBooleanCardinalityShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.clause_boolean_cardinality",
+      "qualified_name": "mc.validation.shape.clause_boolean_cardinality"
+    },
+    {
+      "support_id": "MC5-SUP-00008",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ClauseDispositionClosureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.clause_disposition_closure",
+      "qualified_name": "mc.validation.shape.clause_disposition_closure"
+    },
+    {
+      "support_id": "MC5-SUP-00009",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ClauseProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.clause_provenance",
+      "qualified_name": "mc.validation.shape.clause_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00010",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CollapseDeclaredShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.collapse_declared",
+      "qualified_name": "mc.validation.shape.collapse_declared"
+    },
+    {
+      "support_id": "MC5-SUP-00011",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CombinatorThresholdDeclaredShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.combinator_threshold_declared",
+      "qualified_name": "mc.validation.shape.combinator_threshold_declared"
+    },
+    {
+      "support_id": "MC5-SUP-00012",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CompletenessClaimScopeShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.completeness_claim_scope",
+      "qualified_name": "mc.validation.shape.completeness_claim_scope"
+    },
+    {
+      "support_id": "MC5-SUP-00013",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ConditionPatternShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.condition_pattern",
+      "qualified_name": "mc.validation.shape.condition_pattern"
+    },
+    {
+      "support_id": "MC5-SUP-00014",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ConditionStateShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.condition_state",
+      "qualified_name": "mc.validation.shape.condition_state"
+    },
+    {
+      "support_id": "MC5-SUP-00015",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ConformanceTierDeclarationShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.conformance_tier_declaration",
+      "qualified_name": "mc.validation.shape.conformance_tier_declaration"
+    },
+    {
+      "support_id": "MC5-SUP-00016",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ContainmentNotBreakShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.containment_not_break",
+      "qualified_name": "mc.validation.shape.containment_not_break"
+    },
+    {
+      "support_id": "MC5-SUP-00017",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CoverageDerivedNotAssertedShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.coverage_derived_not_asserted",
+      "qualified_name": "mc.validation.shape.coverage_derived_not_asserted"
+    },
+    {
+      "support_id": "MC5-SUP-00018",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CoverageRecordCompleteShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.coverage_record_complete",
+      "qualified_name": "mc.validation.shape.coverage_record_complete"
+    },
+    {
+      "support_id": "MC5-SUP-00019",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CoverageRecordProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.coverage_record_provenance",
+      "qualified_name": "mc.validation.shape.coverage_record_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00020",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DefensiveDesignProfileProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.defensive_design_profile_provenance",
+      "qualified_name": "mc.validation.shape.defensive_design_profile_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00021",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DerivedVerdictsOrSilenceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.derived_verdicts_or_silence",
+      "qualified_name": "mc.validation.shape.derived_verdicts_or_silence"
+    },
+    {
+      "support_id": "MC5-SUP-00022",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DiagnosticObservationProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.diagnostic_observation_provenance",
+      "qualified_name": "mc.validation.shape.diagnostic_observation_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00023",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ElementTierAssignmentShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.element_tier_assignment",
+      "qualified_name": "mc.validation.shape.element_tier_assignment"
+    },
+    {
+      "support_id": "MC5-SUP-00024",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ElementTieringProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.element_tiering_provenance",
+      "qualified_name": "mc.validation.shape.element_tiering_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00025",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#EmptyFanDisciplineShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.empty_fan_discipline",
+      "qualified_name": "mc.validation.shape.empty_fan_discipline"
+    },
+    {
+      "support_id": "MC5-SUP-00026",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ExplanationFanProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.explanation_fan_provenance",
+      "qualified_name": "mc.validation.shape.explanation_fan_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00027",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ExplanationProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.explanation_provenance",
+      "qualified_name": "mc.validation.shape.explanation_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00028",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#FINAnnotationCarriageShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.fin_annotation_carriage",
+      "qualified_name": "mc.validation.shape.fin_annotation_carriage"
+    },
+    {
+      "support_id": "MC5-SUP-00029",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#FaceConditionProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.face_condition_provenance",
+      "qualified_name": "mc.validation.shape.face_condition_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00030",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#FaceConditionShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.face_condition",
+      "qualified_name": "mc.validation.shape.face_condition"
+    },
+    {
+      "support_id": "MC5-SUP-00031",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#FaceDependencyAcyclicShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.face_dependency_acyclic",
+      "qualified_name": "mc.validation.shape.face_dependency_acyclic"
+    },
+    {
+      "support_id": "MC5-SUP-00032",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ForcedFactProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.forced_fact_provenance",
+      "qualified_name": "mc.validation.shape.forced_fact_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00033",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ForcedRelativityShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.forced_relativity",
+      "qualified_name": "mc.validation.shape.forced_relativity"
+    },
+    {
+      "support_id": "MC5-SUP-00034",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GridCellWellFormedShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.grid_cell_well_formed",
+      "qualified_name": "mc.validation.shape.grid_cell_well_formed"
+    },
+    {
+      "support_id": "MC5-SUP-00035",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GroundingComponentPositionShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.grounding_component_position",
+      "qualified_name": "mc.validation.shape.grounding_component_position"
+    },
+    {
+      "support_id": "MC5-SUP-00036",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GroundingConstitutionShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.grounding_constitution",
+      "qualified_name": "mc.validation.shape.grounding_constitution"
+    },
+    {
+      "support_id": "MC5-SUP-00037",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GroundingGradeShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.grounding_grade",
+      "qualified_name": "mc.validation.shape.grounding_grade"
+    },
+    {
+      "support_id": "MC5-SUP-00038",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GroundingProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.grounding_provenance",
+      "qualified_name": "mc.validation.shape.grounding_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00039",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GroundingRoleShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.grounding_role",
+      "qualified_name": "mc.validation.shape.grounding_role"
+    },
+    {
+      "support_id": "MC5-SUP-00040",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#HardeningAbsenceMarkerAgreementShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.hardening_absence_marker_agreement",
+      "qualified_name": "mc.validation.shape.hardening_absence_marker_agreement"
+    },
+    {
+      "support_id": "MC5-SUP-00041",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#HealthFactProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.health_fact_provenance",
+      "qualified_name": "mc.validation.shape.health_fact_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00042",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#HealthFactValueShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.health_fact_value",
+      "qualified_name": "mc.validation.shape.health_fact_value"
+    },
+    {
+      "support_id": "MC5-SUP-00043",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#InstanceBridgeProhibitionShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.instance_bridge_prohibition",
+      "qualified_name": "mc.validation.shape.instance_bridge_prohibition"
+    },
+    {
+      "support_id": "MC5-SUP-00044",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#InvariantCoreProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.invariant_core_provenance",
+      "qualified_name": "mc.validation.shape.invariant_core_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00045",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#MustNotReadPostureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.must_not_read_posture",
+      "qualified_name": "mc.validation.shape.must_not_read_posture"
+    },
+    {
+      "support_id": "MC5-SUP-00046",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NamedInvariantCoreShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.named_invariant_core",
+      "qualified_name": "mc.validation.shape.named_invariant_core"
+    },
+    {
+      "support_id": "MC5-SUP-00047",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NoDeclaredCostPriorDimensionShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.no_declared_cost_prior_dimension",
+      "qualified_name": "mc.validation.shape.no_declared_cost_prior_dimension"
+    },
+    {
+      "support_id": "MC5-SUP-00048",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NoProfileAssuranceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.no_profile_assurance",
+      "qualified_name": "mc.validation.shape.no_profile_assurance"
+    },
+    {
+      "support_id": "MC5-SUP-00049",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NoProfileCostPriorShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.no_profile_cost_prior",
+      "qualified_name": "mc.validation.shape.no_profile_cost_prior"
+    },
+    {
+      "support_id": "MC5-SUP-00050",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NoProfileLivenessShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.no_profile_liveness",
+      "qualified_name": "mc.validation.shape.no_profile_liveness"
+    },
+    {
+      "support_id": "MC5-SUP-00051",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NoProfileSelectivityShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.no_profile_selectivity",
+      "qualified_name": "mc.validation.shape.no_profile_selectivity"
+    },
+    {
+      "support_id": "MC5-SUP-00052",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NoRecordCostPriorShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.no_record_cost_prior",
+      "qualified_name": "mc.validation.shape.no_record_cost_prior"
+    },
+    {
+      "support_id": "MC5-SUP-00053",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ObservableDisjointnessShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.observable_disjointness",
+      "qualified_name": "mc.validation.shape.observable_disjointness"
+    },
+    {
+      "support_id": "MC5-SUP-00054",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#OccurrenceBridgeCardinalityShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.occurrence_bridge_cardinality",
+      "qualified_name": "mc.validation.shape.occurrence_bridge_cardinality"
+    },
+    {
+      "support_id": "MC5-SUP-00055",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#OperatorPresenceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.operator_presence",
+      "qualified_name": "mc.validation.shape.operator_presence"
+    },
+    {
+      "support_id": "MC5-SUP-00056",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#OrderKeyProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.order_key_provenance",
+      "qualified_name": "mc.validation.shape.order_key_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00057",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#PlausibilityReadOnlyShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.plausibility_read_only",
+      "qualified_name": "mc.validation.shape.plausibility_read_only"
+    },
+    {
+      "support_id": "MC5-SUP-00058",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#PopulationOfOneEstimatedCoreShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.population_of_one_estimated_core",
+      "qualified_name": "mc.validation.shape.population_of_one_estimated_core"
+    },
+    {
+      "support_id": "MC5-SUP-00059",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProfileBoundsRecordShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.profile_bounds_record",
+      "qualified_name": "mc.validation.shape.profile_bounds_record"
+    },
+    {
+      "support_id": "MC5-SUP-00060",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProfileSubjectShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.profile_subject",
+      "qualified_name": "mc.validation.shape.profile_subject"
+    },
+    {
+      "support_id": "MC5-SUP-00061",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProjectionNamedShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.projection_named",
+      "qualified_name": "mc.validation.shape.projection_named"
+    },
+    {
+      "support_id": "MC5-SUP-00062",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProjectionNoNewReasoningShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.projection_no_new_reasoning",
+      "qualified_name": "mc.validation.shape.projection_no_new_reasoning"
+    },
+    {
+      "support_id": "MC5-SUP-00063",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProjectionNoSilentDropShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.projection_no_silent_drop",
+      "qualified_name": "mc.validation.shape.projection_no_silent_drop"
+    },
+    {
+      "support_id": "MC5-SUP-00064",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProjectionOrderDeclaredShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.projection_order_declared",
+      "qualified_name": "mc.validation.shape.projection_order_declared"
+    },
+    {
+      "support_id": "MC5-SUP-00065",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProvenanceCarriageShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.provenance_carriage",
+      "qualified_name": "mc.validation.shape.provenance_carriage"
+    },
+    {
+      "support_id": "MC5-SUP-00066",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#RecordNotCollapsedShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.record_not_collapsed",
+      "qualified_name": "mc.validation.shape.record_not_collapsed"
+    },
+    {
+      "support_id": "MC5-SUP-00067",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SelectivityStatusClosureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.selectivity_status_closure",
+      "qualified_name": "mc.validation.shape.selectivity_status_closure"
+    },
+    {
+      "support_id": "MC5-SUP-00068",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SharedCollectionDeclaredShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.shared_collection_declared",
+      "qualified_name": "mc.validation.shape.shared_collection_declared"
+    },
+    {
+      "support_id": "MC5-SUP-00069",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SourceAttributionClosureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.source_attribution_closure",
+      "qualified_name": "mc.validation.shape.source_attribution_closure"
+    },
+    {
+      "support_id": "MC5-SUP-00070",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SourceAvailabilityClosureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.source_availability_closure",
+      "qualified_name": "mc.validation.shape.source_availability_closure"
+    },
+    {
+      "support_id": "MC5-SUP-00071",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SourceStatusFactProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.source_status_fact_provenance",
+      "qualified_name": "mc.validation.shape.source_status_fact_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00072",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SourceTrustClosureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.source_trust_closure",
+      "qualified_name": "mc.validation.shape.source_trust_closure"
+    },
+    {
+      "support_id": "MC5-SUP-00073",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#StateVariableShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.state_variable",
+      "qualified_name": "mc.validation.shape.state_variable"
+    },
+    {
+      "support_id": "MC5-SUP-00074",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#StatesSeparableShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.states_separable",
+      "qualified_name": "mc.validation.shape.states_separable"
+    },
+    {
+      "support_id": "MC5-SUP-00075",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#TerminologyExclusionShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.terminology_exclusion",
+      "qualified_name": "mc.validation.shape.terminology_exclusion"
+    },
+    {
+      "support_id": "MC5-SUP-00076",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#TraceAnnotationShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.trace_annotation",
+      "qualified_name": "mc.validation.shape.trace_annotation"
+    },
+    {
+      "support_id": "MC5-SUP-00077",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#TransferScopeShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.transfer_scope",
+      "qualified_name": "mc.validation.shape.transfer_scope"
+    },
+    {
+      "support_id": "MC5-SUP-00078",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#UngroundedMustNotBeGradedShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.ungrounded_must_not_be_graded",
+      "qualified_name": "mc.validation.shape.ungrounded_must_not_be_graded"
+    },
+    {
+      "support_id": "MC5-SUP-00079",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ValidationStatusClosureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.validation_status_closure",
+      "qualified_name": "mc.validation.shape.validation_status_closure"
+    },
+    {
+      "support_id": "MC5-SUP-00080",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#VariationProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.variation_provenance",
+      "qualified_name": "mc.validation.shape.variation_provenance"
+    },
+    {
+      "support_id": "MC5-SUP-00081",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#WeightsDeclaredShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.weights_declared",
+      "qualified_name": "mc.validation.shape.weights_declared"
+    },
+    {
+      "support_id": "MC5-SUP-00082",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#adversaryCost",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/excluded.adversary_cost",
+      "qualified_name": "mc.terminology.excluded.adversary_cost"
+    },
+    {
+      "support_id": "MC5-SUP-00083",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#coverage",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/excluded.coverage",
+      "qualified_name": "mc.terminology.excluded.coverage"
+    },
+    {
+      "support_id": "MC5-SUP-00084",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#coverageVerdict",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/excluded.coverage_verdict",
+      "qualified_name": "mc.terminology.excluded.coverage_verdict"
+    },
+    {
+      "support_id": "MC5-SUP-00085",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#priorLikelihood",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/excluded.prior_likelihood",
+      "qualified_name": "mc.terminology.excluded.prior_likelihood"
+    },
+    {
+      "support_id": "MC5-SUP-00086",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DeploymentPostureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.deployment_posture",
+      "qualified_name": "mc.validation.shape.deployment_posture"
+    },
+    {
+      "support_id": "MC5-SUP-00087",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NamesPostureRangeShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.names_posture_range",
+      "qualified_name": "mc.validation.shape.names_posture_range"
+    }
+  ]
+}

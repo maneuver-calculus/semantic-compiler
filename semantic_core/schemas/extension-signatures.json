@@ -1,0 +1,45 @@
+{
+  "status": "FROZEN_CONTRACT_EXTENSION_NOT_CANONICAL_MC_CORE",
+  "contract": "admission-clauses/0.2.0",
+  "namespace": "urn:mc-mvp:extension:",
+  "relations": {
+    "supplied": {
+      "domain": "Source",
+      "range": "RecordEnvelope"
+    },
+    "canAccess": {
+      "domain": "ReferencePoint",
+      "range": "SensorControlFunctionInstance"
+    },
+    "exposes": {
+      "domain": "SensorControlFunctionInstance",
+      "range": "Attribute"
+    },
+    "couldObserve": {
+      "domain": "ReferencePoint",
+      "range": "AtomicAssertion"
+    },
+    "observedBy": {
+      "domain": "AtomicAssertionOrRecord",
+      "range": "ReferencePoint"
+    }
+  },
+  "encoding": "canAccess:functionID and observedBy:recordID are typed predicate encodings; observedBy is stored inverse for indexed lookup",
+  "composition_rule_home": "mc_rules_visibility/1.0.0; never appended to canonical ontology rule shelf",
+  "sensor_function_fields": [
+    "functions",
+    "entity_types",
+    "attributes_exposed",
+    "configuration_required_per_attribute",
+    "configuration",
+    "pmq_elements",
+    "transition_capability",
+    "runtime_state",
+    "governing_policy",
+    "reliability",
+    "altitude",
+    "entity",
+    "posture_evidence"
+  ],
+  "support_and_validity": "carried by enclosing immutable atomic assertion and resulting support environments"
+}

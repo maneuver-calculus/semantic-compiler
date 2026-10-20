@@ -1,0 +1,152 @@
+{
+  "change_scope": "Public repository documentation, packaging links, CI and publication screening.",
+  "changed_payloads": [
+    {
+      "bytes": 8,
+      "change": "added",
+      "parent_sha256": null,
+      "path": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 4199,
+      "change": "added",
+      "parent_sha256": null,
+      "path": ".github/workflows/build-test.yml",
+      "sha256": "22b4164834066932785b16416b54e69e138cf809b11b9fca46cac1e5463ab321"
+    },
+    {
+      "bytes": 253,
+      "change": "added",
+      "parent_sha256": null,
+      "path": ".github/workflows/ci.yml",
+      "sha256": "4707b270832f930bda90f849945faa083ffdf41d989b23ce023b64ac97b14990"
+    },
+    {
+      "bytes": 1196,
+      "change": "added",
+      "parent_sha256": null,
+      "path": ".github/workflows/publish.yml",
+      "sha256": "377df58d46de423628d8035966b571e48d30cce19d00c6fb1ccaa4c921af45b3"
+    },
+    {
+      "bytes": 205,
+      "change": "added",
+      "parent_sha256": null,
+      "path": ".gitignore",
+      "sha256": "755de2e21dc16de22d23d3ffec0f814373478f33987003c95384057955ef5513"
+    },
+    {
+      "bytes": 762,
+      "change": "edited",
+      "parent_sha256": "947a97831dcc79ff4df8c9210193a9c14f366fd39d87ff55a717ec7600bfff39",
+      "path": "MANIFEST.in",
+      "sha256": "95335a6b4688df64ab273df57d342529d2f02fc6a44a4f0a66edc6ad1f6525ac"
+    },
+    {
+      "bytes": 5145,
+      "change": "edited",
+      "parent_sha256": "8e2d6d316efbe8f96e335e04821b03812e29c4463717e369e586dc92fd563608",
+      "path": "PUBLISHING.md",
+      "sha256": "ad0d07edf280c241f162b2b8778c270569b9aedfe3c16680703eed9f19bf9343"
+    },
+    {
+      "bytes": 4854,
+      "change": "edited",
+      "parent_sha256": "ceb0942db3538c010a57034bd74d79811e5d584313093f178742b3b12e6669be",
+      "path": "PYPI_README.md",
+      "sha256": "a3f03c38ceeec349cf6c5fa2c0d93ca6d7ba708ba642c254f1bf984c342f4ef2"
+    },
+    {
+      "bytes": 4543,
+      "change": "edited",
+      "parent_sha256": "c5a993653af2563d5c17eb651e9cfed1f44de97bd4214ef8dc347aa99a33813f",
+      "path": "README.md",
+      "sha256": "07a876804f2a550739551f29e754874de866cebdfdf66f838c1bced335fcf4e3"
+    },
+    {
+      "bytes": 6934,
+      "change": "edited",
+      "parent_sha256": "0deafc51061a858e52774445614eb1cc57c94323c9d2be8096d21046b43305f4",
+      "path": "SETUP.md",
+      "sha256": "91bc7dfc74f3e52348fd6d4d347f40ac2b9d5ae8b8ffd33a5827914c8545f059"
+    },
+    {
+      "bytes": 5307,
+      "change": "edited",
+      "parent_sha256": "acba66450a9e57e0ee7f273cb3982db5c697a1e210d49e100488f06ea8fb8b68",
+      "path": "SOURCE_IDENTITY.md",
+      "sha256": "f284a0633b1ac3c5bef49a95dc8fa8565c4fe25f43f0dcacac524d26f7eabd21"
+    },
+    {
+      "bytes": 1577,
+      "change": "added",
+      "parent_sha256": null,
+      "path": "provenance/README.md",
+      "sha256": "db9feba9888b1b5e554f6fbf2b06fcb5b4ecccd65d6bb8575cb3d8340f4ee9fe"
+    },
+    {
+      "bytes": 119711,
+      "change": "added",
+      "parent_sha256": null,
+      "path": "provenance/r5/CHANGES.json",
+      "sha256": "1b7a5139eb0ae2bd1fe993be6a50f57cd5b2553e1736269ad543870db428317b"
+    },
+    {
+      "bytes": 143561,
+      "change": "added",
+      "parent_sha256": null,
+      "path": "provenance/r5/MANIFEST.json",
+      "sha256": "42a72bd50188145364da698a6babcb5342a26a8abee69d8cb232d7dd47cad99a"
+    },
+    {
+      "bytes": 1974,
+      "change": "edited",
+      "parent_sha256": "fedef39f43296c74c103a6917d3e2a7b1c4ed319fa2c1b68c4244f1420f85098",
+      "path": "pyproject.toml",
+      "sha256": "325c96c78b0399f36566d7332dcfc052c4d6a4dc4c4280164e8491d13b948453"
+    },
+    {
+      "bytes": 6547,
+      "change": "added",
+      "parent_sha256": null,
+      "path": "release_tests/test_check_publication.py",
+      "sha256": "5c0a323078e360878ed05213163222addc3d02f5ab0ca4dd0cba2dbcb22bbf71"
+    },
+    {
+      "bytes": 13343,
+      "change": "added",
+      "parent_sha256": null,
+      "path": "scripts/check_publication.py",
+      "sha256": "79158f61dea322759e53d16a0f5ed43fa09e1563f6b76beeb0f553b2b3306ef2"
+    },
+    {
+      "bytes": 3556,
+      "change": "added",
+      "parent_sha256": null,
+      "path": "scripts/check_release_tag.py",
+      "sha256": "5d47edef31b5385af65d45001803543b7caf64f8f803c26f04874c6b2b7a5d67"
+    },
+    {
+      "bytes": 2995,
+      "change": "added",
+      "parent_sha256": null,
+      "path": "scripts/test_check_release_tag.py",
+      "sha256": "bfbc83985d9ab8f6265eed21a52430c92ff0defa7ae37f6c26cd37e4e85677d1"
+    },
+    {
+      "bytes": 4538,
+      "change": "added",
+      "parent_sha256": null,
+      "path": "scripts/update_source_manifest.py",
+      "sha256": "b705bfc385a7fbc042e4ef6d67cec67193223a3a2582c748c2c17444ceb6b524"
+    }
+  ],
+  "distribution": "mc-research-alpha-2026-10-20-r5-public-repository",
+  "excluded_from_change_list": [
+    "MANIFEST.json",
+    "CHANGES.json"
+  ],
+  "parent_source_manifest_sha256": "42a72bd50188145364da698a6babcb5342a26a8abee69d8cb232d7dd47cad99a",
+  "removed_payloads": []
+}

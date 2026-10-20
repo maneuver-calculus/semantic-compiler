@@ -1,0 +1,64 @@
+# ============================================================================
+# r-c5-1-grounding-role.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation: C5 grounding role (§7.2.1) — V-C5-1 requires
+#             mc:groundingRole(gA, spanning) + (gB, discriminating), and the
+#             component-less gU ABSENT (no default reading). r-c8-1 / r-c8-4 read
+#             mc:groundingRole mc:spanning as input.
+# Derives: mc:groundingRole (mc:Grounding -> mc:ObservableRole), the derived
+#          spanning|discriminating role. mc.ttl:1468 (mc:relationProvenance
+#          mc:Derived; "mc:spanning when the named component ... is mc:CoreTier,
+#          mc:discriminating when it is a variation (mc:VariationTier). Reads the
+#          C2 core-relative element tier").
+#
+# Operative sentence (byte-verbatim, §7.2.1):
+#   "An observable’s role follows from what it is grounded in, and the grounding
+#   MUST name which component it attaches to — the invariant precondition, the
+#   invariant mechanism, or the required effect. Grounded in a component of the
+#   invariant core it is spanning: it fires regardless of which aligned record
+#   runs. Grounded in one record’s variation (§4.4.4.1) it is discriminating: a
+#   sibling record clears it. ... A grounding that names no component has no
+#   default reading. It is unusable: the observable MUST NOT be graded from it,
+#   and the grounding dimension of the coverage record (§10.1) reads unknown"
+#
+# WHAT THIS RULE AUTHORS — the role follows from the tier of the grounded
+#   component against the graded core (mc.ttl:1470), read through the C2 element
+#   tier (r-c2-2):
+#     spanning       <- the grounded component's mc:elementTier against the graded
+#                       core is mc:CoreTier (core component -> fires whichever
+#                       aligned record runs).
+#     discriminating <- mc:VariationTier (a sibling record clears it).
+#   The join to the tier is the SHARED (component, core) pair: the grounding's
+#   mc:groundsInComponent ?comp + mc:gradedAgainstCore ?core is exactly the
+#   mc:ElementTiering node's mc:tierOfElement ?comp + mc:tierAgainstCore ?core.
+#
+# THE COMPONENT-LESS CASE (V-C5-1 absent, §7.2.1 "no default reading"): a
+#   grounding with NO mc:groundsInComponent does not match the WHERE (which
+#   requires it), so NO role is derived — it reads unknown, never spanning or
+#   discriminating. An IncidentalTier component likewise yields no role (?role
+#   unbound -> filtered), never a default.
+#
+# Provenance: mc:groundingRole is a derived EDGE on a mc:relationProvenance
+# mc:Derived predicate; provenance is carried by residing in the SEPARATE derived
+# output graph. §2.3: derived, never written into mc.ttl. mc:GroundingRoleShape
+# (sh:maxCount 1, sh:in {spanning, discriminating}) is satisfied: one tier per
+# ElementTiering node yields one role.
+# ============================================================================
+PREFIX mc:  <https://maneuvercalculus.org/ontology/core#>
+
+CONSTRUCT {
+  ?g mc:groundingRole ?role .
+}
+WHERE {
+  ?g a mc:Grounding ;
+     mc:groundsInComponent ?comp ;
+     mc:gradedAgainstCore  ?core .
+  ?et a mc:ElementTiering ;
+      mc:tierOfElement   ?comp ;
+      mc:tierAgainstCore ?core ;
+      mc:elementTier     ?tier .
+  BIND( IF(?tier = mc:CoreTier,      mc:spanning,
+        IF(?tier = mc:VariationTier, mc:discriminating,
+        ?unset)) AS ?role )
+  FILTER( BOUND(?role) )                # IncidentalTier -> no role (no default reading)
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": "mc-ordinary-input-examples/1",
+  "origin": "Synthetic maintained test source and evidence, not real deployment measurements.",
+  "cases": [
+    {
+      "name": "core-defense",
+      "context": "urn:defense-native:context",
+      "evaluation_time": 12,
+      "expected_kinds": [
+        "core_computation",
+        "grounding_evidence",
+        "health_evaluation",
+        "coverage_evaluation"
+      ],
+      "projections": [
+        {
+          "lens": "tool",
+          "context": "urn:defense-native:context",
+          "maneuvers": [
+            "urn:required-set:test:a"
+          ]
+        },
+        {
+          "lens": "composite",
+          "context": "urn:defense-native:context",
+          "sequence": [
+            "urn:required-set:test:a",
+            "urn:required-set:test:a"
+          ]
+        },
+        {
+          "lens": "incident",
+          "context": "urn:defense-native:context"
+        },
+        {
+          "lens": "environment",
+          "context": "urn:defense-native:context",
+          "posture": "urn:required-set:test:posture"
+        }
+      ]
+    },
+    {
+      "name": "bounded-reconstruction",
+      "context": "urn:reconstruction:native:context",
+      "evaluation_time": 10,
+      "expected_kinds": [
+        "reconstruction"
+      ]
+    },
+    {
+      "name": "state-threading",
+      "context": "urn:integration:context",
+      "evaluation_time": 10,
+      "advance_to": 12,
+      "expected_kinds": [
+        "state_lifecycle"
+      ]
+    },
+    {
+      "name": "state-consumption",
+      "context": "urn:integration:context",
+      "evaluation_time": 10,
+      "advance_to": 12,
+      "expected_kinds": [
+        "state_lifecycle"
+      ]
+    },
+    {
+      "name": "precondition-attribution",
+      "context": "urn:required-set:test:context",
+      "evaluation_time": 1,
+      "expected_kinds": [
+        "typing_evaluation"
+      ]
+    },
+    {
+      "name": "placement-transfer",
+      "context": "urn:required-set:test:transfer-context",
+      "evaluation_time": 12,
+      "expected_kinds": [
+        "core_computation",
+        "grounding_evidence",
+        "health_evaluation",
+        "coverage_evaluation"
+      ]
+    },
+    {
+      "name": "occurrence-compatibility",
+      "context": "urn:occurrence:test:context",
+      "evaluation_time": 20,
+      "expected_kinds": [
+        "occurrence_chain"
+      ]
+    },
+    {
+      "name": "occurrence-enabling",
+      "context": "urn:occurrence:test:context",
+      "evaluation_time": 20,
+      "expected_kinds": [
+        "occurrence_chain"
+      ]
+    },
+    {
+      "name": "chain-evidence-risk",
+      "context": "urn:reconstruction:native:context",
+      "evaluation_time": 10,
+      "expected_kinds": [
+        "reconstruction"
+      ],
+      "projections": [
+        {
+          "lens": "incident",
+          "context": "urn:reconstruction:native:context"
+        }
+      ]
+    }
+  ]
+}

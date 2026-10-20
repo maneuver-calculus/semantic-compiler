@@ -1,0 +1,23 @@
+
+@prefix mc: <https://maneuvercalculus.org/ontology/core#> .
+@prefix ex: <urn:integration:> .
+ex:variable a mc:StateVariable ; mc:valueOrderKind mc:dominatesOrder ;
+    mc:originDeclaration mc:originDefender .
+ex:held a mc:StateValue .
+ex:other a mc:StateValue .
+ex:role a mc:Role .
+ex:entity a <https://maneuvercalculus.org/ontology/world/Entity> .
+ex:key a mc:OrderKey ; mc:hasProvenanceKind mc:Asserted .
+ex:fact a mc:ConditionState ; mc:onEntity ex:entity ; mc:onVariable ex:variable ; mc:atValue ex:held ;
+    mc:orderKey ex:key ; mc:hasProvenanceKind mc:Asserted .
+ex:matching a mc:ConditionPattern ; mc:patternVariable ex:variable ;
+    mc:patternOperator mc:opEquals ; mc:patternRole ex:role ; mc:requiredValue ex:held .
+ex:different a mc:ConditionPattern ; mc:patternVariable ex:variable ;
+    mc:patternOperator mc:opEquals ; mc:patternRole ex:role ; mc:requiredValue ex:other .
+
+ex:key mc:drawnFromOrdering ex:ordering ; mc:writeSource ex:source ; mc:keyValue 1 .
+ex:clause a mc:Clause ; mc:clausePattern ex:matching ; mc:hasProvenanceKind mc:Asserted .
+ex:record a mc:ManeuverRecord ; mc:hasPreconditionClause ex:clause ; mc:hasProvenanceKind mc:Asserted .
+ex:key2 a mc:OrderKey ; mc:drawnFromOrdering ex:ordering ; mc:writeSource ex:source ; mc:keyValue 2 ; mc:hasProvenanceKind mc:Asserted .
+ex:fact2 a mc:ConditionState ; mc:onEntity ex:entity ; mc:onVariable ex:variable ; mc:atValue ex:other ; mc:orderKey ex:key2 ; mc:hasProvenanceKind mc:Asserted .ex:outClause a mc:Clause ; mc:clausePattern ex:different ;
+        mc:hasProvenanceKind mc:Asserted . ex:record mc:hasPostconditionClause ex:outClause .

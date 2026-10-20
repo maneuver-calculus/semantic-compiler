@@ -1,0 +1,46 @@
+@prefix mc: <https://maneuvercalculus.org/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# mc-core 0.4.19.1 -- C3 policy stratum (mc-policy.ttl, R-6)
+#
+# STATUS: R-6 policy-stratum HOME / SCAFFOLD. No deployment values and
+# no new vocabulary are authored here. Corpus 65b2c0f51cf7. Built from
+# sheets/ps-1.1.0-c3.md (sha256-12 82102d4a5a01).
+#
+# WHY THIS FILE IS A SCAFFOLD (flagged for the orchestrator):
+# R-6 (RULINGS.md) -- "mc-policy.ttl is rebuilt alongside, carrying
+# §3.1.1 origin declarations and §3.1.2 reachable ranges, plus a
+# conformance check that no policy IRI leaks into a framework file". The
+# sheet's framework/policy split (ps-1.1.0-c3 §"Framework / policy
+# split") assigns the POLICY layer the deployment VALUES -- each domain's
+# specific StateVariables, their mc:admitsValue value sets, their
+# mc:assertedDominates / mc:assertedSubsumes seed order edges, their
+# §3.1.1 origin VALUES and their §3.1.2 reachable-range VALUES. The
+# framework TBox (build/mc.ttl + build/staging/c3/mc-c3.ttl) declares the
+# VOCABULARY; the policy layer carries only VALUES. Those deployment
+# values are the M1-M6 ABox workstream (Wave 2 F4) and are NOT authored
+# on this sheet (task scope). The R-6 split therefore assigns the policy
+# layer no declaration-side VOCABULARY to mint here, so this file is the
+# designated home only -- it declares the policy-stratum ontology node
+# and records the R-6 boundary, and stays otherwise empty until the ABox
+# workstream populates it.
+#
+# R-6 CONFORMANCE CHECK -- "no policy IRI leaks into a framework file":
+# a build/CI-time gate over the framework files (build/mc.ttl,
+# build/staging/c3/mc-c3.ttl) and this policy file, NOT a SHACL data
+# shape (SHACL over the data graph cannot see which file a triple lives
+# in). It is left to scripts/ci-gate.sh and is flagged as an open CI
+# item, not authored as a NodeShape here.
+#################################################################
+
+<https://maneuvercalculus.org/ontology/policy> a owl:Ontology ;
+    rdfs:label "mc-policy 0.4.19.1 -- C3 policy stratum (R-6, scaffold)" ;
+    rdfs:comment "R-6 policy stratum for mc-core 0.4.19.1, rebuilt alongside the framework TBox. Designated home for deployment VALUES: domain-specific StateVariables, their mc:admitsValue value sets, mc:assertedDominates / mc:assertedSubsumes seed order edges, §3.1.1 origin values and §3.1.2 reachable-range values. §3.1: value orders are asserted, domain-specific content and are the designated re-modeling point for a new domain (§14). NO deployment values and NO new vocabulary are authored here -- those are the M1-M6 ABox workstream (Wave 2 F4). The R-6 'no policy IRI leaks into a framework file' conformance check is a build/CI gate (scripts/ci-gate.sh), not a SHACL data shape. Merge/populate is a later step; this file is the R-6 home in staging." ;
+    owl:imports <https://maneuvercalculus.org/ontology/core> ;
+    owl:versionInfo "0.4.20.1" ;
+    mc:corpusHash "65b2c0f51cf7" ;
+    mc:ontologyRevision "0.4.20.1" ;
+    mc:tracesToClause "3.1" .

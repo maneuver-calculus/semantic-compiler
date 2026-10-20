@@ -1,0 +1,13 @@
+@prefix mcmeta: <https://maneuvercalculus.org/ontology/meta/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://maneuvercalculus.org/ontology/policy> a owl:Ontology ;
+    rdfs:label "mc-policy 0.4.19.1 -- C3 policy stratum (R-6, scaffold)" ;
+    rdfs:comment "R-6 policy stratum for mc-core 0.4.19.1, rebuilt alongside the framework TBox. Designated home for deployment VALUES: domain-specific StateVariables, their mc:admitsValue value sets, mc:assertedDominates / mc:assertedSubsumes seed order edges, §3.1.1 origin values and §3.1.2 reachable-range values. §3.1: value orders are asserted, domain-specific content and are the designated re-modeling point for a new domain (§14). NO deployment values and NO new vocabulary are authored here -- those are the M1-M6 ABox workstream (Wave 2 F4). The R-6 'no policy IRI leaks into a framework file' conformance check is a build/CI gate (scripts/ci-gate.sh), not a SHACL data shape. Merge/populate is a later step; this file is the R-6 home in staging." ;
+    owl:imports <https://maneuvercalculus.org/ontology/core> ;
+    owl:versionInfo "0.4.20.1" ;
+    mcmeta:corpus_hash "65b2c0f51cf7" ;
+    mcmeta:ontology_revision "0.4.20.1" ;
+    mcmeta:traces_to_clause "3.1" .
+

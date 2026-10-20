@@ -1,0 +1,1859 @@
+{
+  "version": "0.5.0-alpha.2",
+  "terms": [
+    {
+      "legacy_local_name": "C4AnnotationCarriageShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#C4AnnotationCarriageShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.c4_annotation_carriage",
+      "qualified_name": "mc.validation.shape.c4_annotation_carriage",
+      "path": "validation/shape/c4-annotation-carriage",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00001",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "C6AnnotationCarriageShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#C6AnnotationCarriageShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.c6_annotation_carriage",
+      "qualified_name": "mc.validation.shape.c6_annotation_carriage",
+      "path": "validation/shape/c6-annotation-carriage",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00002",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "C7AnnotationCarriageShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#C7AnnotationCarriageShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.c7_annotation_carriage",
+      "qualified_name": "mc.validation.shape.c7_annotation_carriage",
+      "path": "validation/shape/c7-annotation-carriage",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00003",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "C8AnnotationCarriageShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#C8AnnotationCarriageShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.c8_annotation_carriage",
+      "qualified_name": "mc.validation.shape.c8_annotation_carriage",
+      "path": "validation/shape/c8-annotation-carriage",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00004",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "CanonicalManeuverShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CanonicalManeuverShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.canonical_maneuver",
+      "qualified_name": "mc.validation.shape.canonical_maneuver",
+      "path": "validation/shape/canonical-maneuver",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00005",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ChokepointMStarOnlyShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ChokepointMStarOnlyShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.chokepoint_m_star_only",
+      "qualified_name": "mc.validation.shape.chokepoint_m_star_only",
+      "path": "validation/shape/chokepoint-m-star-only",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00006",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ClauseBooleanCardinalityShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ClauseBooleanCardinalityShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.clause_boolean_cardinality",
+      "qualified_name": "mc.validation.shape.clause_boolean_cardinality",
+      "path": "validation/shape/clause-boolean-cardinality",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00007",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ClauseDispositionClosureShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ClauseDispositionClosureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.clause_disposition_closure",
+      "qualified_name": "mc.validation.shape.clause_disposition_closure",
+      "path": "validation/shape/clause-disposition-closure",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00008",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ClauseProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ClauseProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.clause_provenance",
+      "qualified_name": "mc.validation.shape.clause_provenance",
+      "path": "validation/shape/clause-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00009",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "CollapseDeclaredShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CollapseDeclaredShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.collapse_declared",
+      "qualified_name": "mc.validation.shape.collapse_declared",
+      "path": "validation/shape/collapse-declared",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00010",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "CombinatorThresholdDeclaredShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CombinatorThresholdDeclaredShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.combinator_threshold_declared",
+      "qualified_name": "mc.validation.shape.combinator_threshold_declared",
+      "path": "validation/shape/combinator-threshold-declared",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00011",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "CompletenessClaimScopeShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CompletenessClaimScopeShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.completeness_claim_scope",
+      "qualified_name": "mc.validation.shape.completeness_claim_scope",
+      "path": "validation/shape/completeness-claim-scope",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00012",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ConditionPatternShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ConditionPatternShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.condition_pattern",
+      "qualified_name": "mc.validation.shape.condition_pattern",
+      "path": "validation/shape/condition-pattern",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00013",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ConditionStateShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ConditionStateShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.condition_state",
+      "qualified_name": "mc.validation.shape.condition_state",
+      "path": "validation/shape/condition-state",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00014",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ConformanceTierDeclarationShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ConformanceTierDeclarationShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.conformance_tier_declaration",
+      "qualified_name": "mc.validation.shape.conformance_tier_declaration",
+      "path": "validation/shape/conformance-tier-declaration",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00015",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ContainmentNotBreakShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ContainmentNotBreakShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.containment_not_break",
+      "qualified_name": "mc.validation.shape.containment_not_break",
+      "path": "validation/shape/containment-not-break",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00016",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "CoverageDerivedNotAssertedShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CoverageDerivedNotAssertedShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.coverage_derived_not_asserted",
+      "qualified_name": "mc.validation.shape.coverage_derived_not_asserted",
+      "path": "validation/shape/coverage-derived-not-asserted",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00017",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "CoverageRecordCompleteShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CoverageRecordCompleteShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.coverage_record_complete",
+      "qualified_name": "mc.validation.shape.coverage_record_complete",
+      "path": "validation/shape/coverage-record-complete",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00018",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "CoverageRecordProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#CoverageRecordProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.coverage_record_provenance",
+      "qualified_name": "mc.validation.shape.coverage_record_provenance",
+      "path": "validation/shape/coverage-record-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00019",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "DefensiveDesignProfileProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DefensiveDesignProfileProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.defensive_design_profile_provenance",
+      "qualified_name": "mc.validation.shape.defensive_design_profile_provenance",
+      "path": "validation/shape/defensive-design-profile-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00020",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "DerivedVerdictsOrSilenceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DerivedVerdictsOrSilenceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.derived_verdicts_or_silence",
+      "qualified_name": "mc.validation.shape.derived_verdicts_or_silence",
+      "path": "validation/shape/derived-verdicts-or-silence",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00021",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "DiagnosticObservationProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DiagnosticObservationProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.diagnostic_observation_provenance",
+      "qualified_name": "mc.validation.shape.diagnostic_observation_provenance",
+      "path": "validation/shape/diagnostic-observation-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00022",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ElementTierAssignmentShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ElementTierAssignmentShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.element_tier_assignment",
+      "qualified_name": "mc.validation.shape.element_tier_assignment",
+      "path": "validation/shape/element-tier-assignment",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00023",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ElementTieringProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ElementTieringProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.element_tiering_provenance",
+      "qualified_name": "mc.validation.shape.element_tiering_provenance",
+      "path": "validation/shape/element-tiering-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00024",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "EmptyFanDisciplineShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#EmptyFanDisciplineShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.empty_fan_discipline",
+      "qualified_name": "mc.validation.shape.empty_fan_discipline",
+      "path": "validation/shape/empty-fan-discipline",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00025",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ExplanationFanProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ExplanationFanProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.explanation_fan_provenance",
+      "qualified_name": "mc.validation.shape.explanation_fan_provenance",
+      "path": "validation/shape/explanation-fan-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00026",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ExplanationProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ExplanationProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.explanation_provenance",
+      "qualified_name": "mc.validation.shape.explanation_provenance",
+      "path": "validation/shape/explanation-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00027",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "FINAnnotationCarriageShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#FINAnnotationCarriageShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.fin_annotation_carriage",
+      "qualified_name": "mc.validation.shape.fin_annotation_carriage",
+      "path": "validation/shape/fin-annotation-carriage",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00028",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "FaceConditionProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#FaceConditionProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.face_condition_provenance",
+      "qualified_name": "mc.validation.shape.face_condition_provenance",
+      "path": "validation/shape/face-condition-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00029",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "FaceConditionShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#FaceConditionShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.face_condition",
+      "qualified_name": "mc.validation.shape.face_condition",
+      "path": "validation/shape/face-condition",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00030",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "FaceDependencyAcyclicShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#FaceDependencyAcyclicShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.face_dependency_acyclic",
+      "qualified_name": "mc.validation.shape.face_dependency_acyclic",
+      "path": "validation/shape/face-dependency-acyclic",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00031",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ForcedFactProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ForcedFactProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.forced_fact_provenance",
+      "qualified_name": "mc.validation.shape.forced_fact_provenance",
+      "path": "validation/shape/forced-fact-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00032",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ForcedRelativityShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ForcedRelativityShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.forced_relativity",
+      "qualified_name": "mc.validation.shape.forced_relativity",
+      "path": "validation/shape/forced-relativity",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00033",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "GridCellWellFormedShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GridCellWellFormedShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.grid_cell_well_formed",
+      "qualified_name": "mc.validation.shape.grid_cell_well_formed",
+      "path": "validation/shape/grid-cell-well-formed",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00034",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "GroundingComponentPositionShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GroundingComponentPositionShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.grounding_component_position",
+      "qualified_name": "mc.validation.shape.grounding_component_position",
+      "path": "validation/shape/grounding-component-position",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00035",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "GroundingConstitutionShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GroundingConstitutionShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.grounding_constitution",
+      "qualified_name": "mc.validation.shape.grounding_constitution",
+      "path": "validation/shape/grounding-constitution",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00036",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "GroundingGradeShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GroundingGradeShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.grounding_grade",
+      "qualified_name": "mc.validation.shape.grounding_grade",
+      "path": "validation/shape/grounding-grade",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00037",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "GroundingProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GroundingProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.grounding_provenance",
+      "qualified_name": "mc.validation.shape.grounding_provenance",
+      "path": "validation/shape/grounding-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00038",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "GroundingRoleShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#GroundingRoleShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.grounding_role",
+      "qualified_name": "mc.validation.shape.grounding_role",
+      "path": "validation/shape/grounding-role",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00039",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "HardeningAbsenceMarkerAgreementShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#HardeningAbsenceMarkerAgreementShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.hardening_absence_marker_agreement",
+      "qualified_name": "mc.validation.shape.hardening_absence_marker_agreement",
+      "path": "validation/shape/hardening-absence-marker-agreement",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00040",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "HealthFactProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#HealthFactProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.health_fact_provenance",
+      "qualified_name": "mc.validation.shape.health_fact_provenance",
+      "path": "validation/shape/health-fact-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00041",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "HealthFactValueShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#HealthFactValueShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.health_fact_value",
+      "qualified_name": "mc.validation.shape.health_fact_value",
+      "path": "validation/shape/health-fact-value",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00042",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "InstanceBridgeProhibitionShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#InstanceBridgeProhibitionShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.instance_bridge_prohibition",
+      "qualified_name": "mc.validation.shape.instance_bridge_prohibition",
+      "path": "validation/shape/instance-bridge-prohibition",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00043",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "InvariantCoreProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#InvariantCoreProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.invariant_core_provenance",
+      "qualified_name": "mc.validation.shape.invariant_core_provenance",
+      "path": "validation/shape/invariant-core-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00044",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "MustNotReadPostureShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#MustNotReadPostureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.must_not_read_posture",
+      "qualified_name": "mc.validation.shape.must_not_read_posture",
+      "path": "validation/shape/must-not-read-posture",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00045",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "NamedInvariantCoreShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NamedInvariantCoreShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.named_invariant_core",
+      "qualified_name": "mc.validation.shape.named_invariant_core",
+      "path": "validation/shape/named-invariant-core",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00046",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "NoDeclaredCostPriorDimensionShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NoDeclaredCostPriorDimensionShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.no_declared_cost_prior_dimension",
+      "qualified_name": "mc.validation.shape.no_declared_cost_prior_dimension",
+      "path": "validation/shape/no-declared-cost-prior-dimension",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00047",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "NoProfileAssuranceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NoProfileAssuranceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.no_profile_assurance",
+      "qualified_name": "mc.validation.shape.no_profile_assurance",
+      "path": "validation/shape/no-profile-assurance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00048",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "NoProfileCostPriorShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NoProfileCostPriorShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.no_profile_cost_prior",
+      "qualified_name": "mc.validation.shape.no_profile_cost_prior",
+      "path": "validation/shape/no-profile-cost-prior",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00049",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "NoProfileLivenessShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NoProfileLivenessShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.no_profile_liveness",
+      "qualified_name": "mc.validation.shape.no_profile_liveness",
+      "path": "validation/shape/no-profile-liveness",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00050",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "NoProfileSelectivityShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NoProfileSelectivityShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.no_profile_selectivity",
+      "qualified_name": "mc.validation.shape.no_profile_selectivity",
+      "path": "validation/shape/no-profile-selectivity",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00051",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "NoRecordCostPriorShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NoRecordCostPriorShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.no_record_cost_prior",
+      "qualified_name": "mc.validation.shape.no_record_cost_prior",
+      "path": "validation/shape/no-record-cost-prior",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00052",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ObservableDisjointnessShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ObservableDisjointnessShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.observable_disjointness",
+      "qualified_name": "mc.validation.shape.observable_disjointness",
+      "path": "validation/shape/observable-disjointness",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00053",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "OccurrenceBridgeCardinalityShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#OccurrenceBridgeCardinalityShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.occurrence_bridge_cardinality",
+      "qualified_name": "mc.validation.shape.occurrence_bridge_cardinality",
+      "path": "validation/shape/occurrence-bridge-cardinality",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00054",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "OperatorPresenceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#OperatorPresenceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.operator_presence",
+      "qualified_name": "mc.validation.shape.operator_presence",
+      "path": "validation/shape/operator-presence",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00055",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "OrderKeyProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#OrderKeyProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.order_key_provenance",
+      "qualified_name": "mc.validation.shape.order_key_provenance",
+      "path": "validation/shape/order-key-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00056",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "PlausibilityReadOnlyShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#PlausibilityReadOnlyShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.plausibility_read_only",
+      "qualified_name": "mc.validation.shape.plausibility_read_only",
+      "path": "validation/shape/plausibility-read-only",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00057",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "PopulationOfOneEstimatedCoreShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#PopulationOfOneEstimatedCoreShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.population_of_one_estimated_core",
+      "qualified_name": "mc.validation.shape.population_of_one_estimated_core",
+      "path": "validation/shape/population-of-one-estimated-core",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00058",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ProfileBoundsRecordShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProfileBoundsRecordShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.profile_bounds_record",
+      "qualified_name": "mc.validation.shape.profile_bounds_record",
+      "path": "validation/shape/profile-bounds-record",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00059",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ProfileSubjectShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProfileSubjectShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.profile_subject",
+      "qualified_name": "mc.validation.shape.profile_subject",
+      "path": "validation/shape/profile-subject",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00060",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ProjectionNamedShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProjectionNamedShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.projection_named",
+      "qualified_name": "mc.validation.shape.projection_named",
+      "path": "validation/shape/projection-named",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00061",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ProjectionNoNewReasoningShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProjectionNoNewReasoningShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.projection_no_new_reasoning",
+      "qualified_name": "mc.validation.shape.projection_no_new_reasoning",
+      "path": "validation/shape/projection-no-new-reasoning",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00062",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ProjectionNoSilentDropShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProjectionNoSilentDropShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.projection_no_silent_drop",
+      "qualified_name": "mc.validation.shape.projection_no_silent_drop",
+      "path": "validation/shape/projection-no-silent-drop",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00063",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ProjectionOrderDeclaredShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProjectionOrderDeclaredShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.projection_order_declared",
+      "qualified_name": "mc.validation.shape.projection_order_declared",
+      "path": "validation/shape/projection-order-declared",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00064",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ProvenanceCarriageShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ProvenanceCarriageShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.provenance_carriage",
+      "qualified_name": "mc.validation.shape.provenance_carriage",
+      "path": "validation/shape/provenance-carriage",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00065",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "RecordNotCollapsedShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#RecordNotCollapsedShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.record_not_collapsed",
+      "qualified_name": "mc.validation.shape.record_not_collapsed",
+      "path": "validation/shape/record-not-collapsed",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00066",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "SelectivityStatusClosureShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SelectivityStatusClosureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.selectivity_status_closure",
+      "qualified_name": "mc.validation.shape.selectivity_status_closure",
+      "path": "validation/shape/selectivity-status-closure",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00067",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "SharedCollectionDeclaredShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SharedCollectionDeclaredShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.shared_collection_declared",
+      "qualified_name": "mc.validation.shape.shared_collection_declared",
+      "path": "validation/shape/shared-collection-declared",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00068",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "SourceAttributionClosureShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SourceAttributionClosureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.source_attribution_closure",
+      "qualified_name": "mc.validation.shape.source_attribution_closure",
+      "path": "validation/shape/source-attribution-closure",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00069",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "SourceAvailabilityClosureShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SourceAvailabilityClosureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.source_availability_closure",
+      "qualified_name": "mc.validation.shape.source_availability_closure",
+      "path": "validation/shape/source-availability-closure",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00070",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "SourceStatusFactProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SourceStatusFactProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.source_status_fact_provenance",
+      "qualified_name": "mc.validation.shape.source_status_fact_provenance",
+      "path": "validation/shape/source-status-fact-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00071",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "SourceTrustClosureShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#SourceTrustClosureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.source_trust_closure",
+      "qualified_name": "mc.validation.shape.source_trust_closure",
+      "path": "validation/shape/source-trust-closure",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00072",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "StateVariableShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#StateVariableShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.state_variable",
+      "qualified_name": "mc.validation.shape.state_variable",
+      "path": "validation/shape/state-variable",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00073",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "StatesSeparableShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#StatesSeparableShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.states_separable",
+      "qualified_name": "mc.validation.shape.states_separable",
+      "path": "validation/shape/states-separable",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00074",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "TerminologyExclusionShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#TerminologyExclusionShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.terminology_exclusion",
+      "qualified_name": "mc.validation.shape.terminology_exclusion",
+      "path": "validation/shape/terminology-exclusion",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00075",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "TraceAnnotationShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#TraceAnnotationShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.trace_annotation",
+      "qualified_name": "mc.validation.shape.trace_annotation",
+      "path": "validation/shape/trace-annotation",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00076",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "TransferScopeShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#TransferScopeShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.transfer_scope",
+      "qualified_name": "mc.validation.shape.transfer_scope",
+      "path": "validation/shape/transfer-scope",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00077",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "UngroundedMustNotBeGradedShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#UngroundedMustNotBeGradedShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.ungrounded_must_not_be_graded",
+      "qualified_name": "mc.validation.shape.ungrounded_must_not_be_graded",
+      "path": "validation/shape/ungrounded-must-not-be-graded",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00078",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "ValidationStatusClosureShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#ValidationStatusClosureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.validation_status_closure",
+      "qualified_name": "mc.validation.shape.validation_status_closure",
+      "path": "validation/shape/validation-status-closure",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00079",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "VariationProvenanceShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#VariationProvenanceShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.variation_provenance",
+      "qualified_name": "mc.validation.shape.variation_provenance",
+      "path": "validation/shape/variation-provenance",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00080",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "WeightsDeclaredShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#WeightsDeclaredShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.weights_declared",
+      "qualified_name": "mc.validation.shape.weights_declared",
+      "path": "validation/shape/weights-declared",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00081",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "legacy_local_name": "adversaryCost",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#adversaryCost",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/excluded.adversary_cost",
+      "qualified_name": "mc.terminology.excluded.adversary_cost",
+      "path": "terminology/excluded/adversary-cost",
+      "kind": "excluded_reference",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00082",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:excluded_reference"
+      ]
+    },
+    {
+      "legacy_local_name": "coverage",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#coverage",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/excluded.coverage",
+      "qualified_name": "mc.terminology.excluded.coverage",
+      "path": "terminology/excluded/coverage",
+      "kind": "excluded_reference",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00083",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:excluded_reference"
+      ]
+    },
+    {
+      "legacy_local_name": "coverageVerdict",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#coverageVerdict",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/excluded.coverage_verdict",
+      "qualified_name": "mc.terminology.excluded.coverage_verdict",
+      "path": "terminology/excluded/coverage-verdict",
+      "kind": "excluded_reference",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00084",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:excluded_reference"
+      ]
+    },
+    {
+      "legacy_local_name": "priorLikelihood",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#priorLikelihood",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/terminology/excluded.prior_likelihood",
+      "qualified_name": "mc.terminology.excluded.prior_likelihood",
+      "path": "terminology/excluded/prior-likelihood",
+      "kind": "excluded_reference",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "support_id": "MC5-SUP-00085",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:excluded_reference"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00086",
+      "legacy_local_name": "DeploymentPostureShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#DeploymentPostureShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.deployment_posture",
+      "qualified_name": "mc.validation.shape.deployment_posture",
+      "path": "validation/shape/deployment_posture",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify+rc2-reconcile",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00087",
+      "legacy_local_name": "NamesPostureRangeShape",
+      "legacy_iri": "https://maneuvercalculus.org/ontology/core#NamesPostureRangeShape",
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.names_posture_range",
+      "qualified_name": "mc.validation.shape.names_posture_range",
+      "path": "validation/shape/names_posture_range",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "qualify+rc2-reconcile",
+      "semantic_status": "preserved-reference",
+      "source_revision": "0.4.20.2",
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00088",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.coordinate_definition",
+      "qualified_name": "mc.validation.shape.coordinate_definition",
+      "path": "validation/shape/coordinate_definition",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00089",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.coordinate_fact",
+      "qualified_name": "mc.validation.shape.coordinate_fact",
+      "path": "validation/shape/coordinate_fact",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00090",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.coordinate_pattern",
+      "qualified_name": "mc.validation.shape.coordinate_pattern",
+      "path": "validation/shape/coordinate_pattern",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00091",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.argument_binding",
+      "qualified_name": "mc.validation.shape.argument_binding",
+      "path": "validation/shape/argument_binding",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00092",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.fact_argument_binding",
+      "qualified_name": "mc.validation.shape.fact_argument_binding",
+      "path": "validation/shape/fact_argument_binding",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00093",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.pattern_argument_binding",
+      "qualified_name": "mc.validation.shape.pattern_argument_binding",
+      "path": "validation/shape/pattern_argument_binding",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00094",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.role_binding",
+      "qualified_name": "mc.validation.shape.role_binding",
+      "path": "validation/shape/role_binding",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00095",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.claim",
+      "qualified_name": "mc.validation.shape.claim",
+      "path": "validation/shape/claim",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00096",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.observation_window",
+      "qualified_name": "mc.validation.shape.observation_window",
+      "path": "validation/shape/observation_window",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00097",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.state_context",
+      "qualified_name": "mc.validation.shape.state_context",
+      "path": "validation/shape/state_context",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00098",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.evaluation_result",
+      "qualified_name": "mc.validation.shape.evaluation_result",
+      "path": "validation/shape/evaluation_result",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00099",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.state_view",
+      "qualified_name": "mc.validation.shape.state_view",
+      "path": "validation/shape/state_view",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00100",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.mapping_contract",
+      "qualified_name": "mc.validation.shape.mapping_contract",
+      "path": "validation/shape/mapping_contract",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00101",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.requirement",
+      "qualified_name": "mc.validation.shape.requirement",
+      "path": "validation/shape/requirement",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00102",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.deployment",
+      "qualified_name": "mc.validation.shape.deployment",
+      "path": "validation/shape/deployment",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    },
+    {
+      "support_id": "MC5-SUP-00103",
+      "legacy_local_name": null,
+      "legacy_iri": null,
+      "canonical_iri": "https://maneuvercalculus.org/ontology/validation/shape.mission_run",
+      "qualified_name": "mc.validation.shape.mission_run",
+      "path": "validation/shape/mission_run",
+      "kind": "validation_shape",
+      "scope": "supporting_artifact",
+      "migration_disposition": "new-validation-shape",
+      "semantic_status": "proposed-0.5-semantic",
+      "source_revision": null,
+      "target_release": "0.5.0-alpha.2",
+      "classifications": [
+        "layer:validation-support",
+        "declaration:validation_shape"
+      ]
+    }
+  ]
+}

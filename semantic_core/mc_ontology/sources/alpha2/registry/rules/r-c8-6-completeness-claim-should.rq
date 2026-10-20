@@ -1,0 +1,43 @@
+# ============================================================================
+# r-c8-6-completeness-claim-should.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation O1-C8-f · clause §11.3 (the SHOULD limb — completeness-claim advisory)
+# Emits: an ADVISORY sh:ValidationResult (sh:Info) — NOT an mc: fact. Realizes
+#        the SHOULD limb that <https://maneuvercalculus.org/ontology/validation/shape.forced_relativity> DELIBERATELY does not
+#        enforce (a SHOULD is not a hard non-conformance; shapes carry only the
+#        two travelling MUSTs — depth bound + library revision).
+#
+# Operative sentence (byte-verbatim, §11.3):
+#   "Where the library carries a completeness claim (§4.3.3), the claim is what
+#   the qualifier reads; where it carries none, the conclusion is qualified by an
+#   unstated scope and SHOULD NOT be relied on."
+#
+# WHAT THIS RULE AUTHORS — the advisory SHOULD-NOT-rely flag: for a forced fact
+#   whose reconstruction run carries NO <https://maneuvercalculus.org/ontology/reconstruction/run.completeness_claim> (mc.ttl:2461),
+#   emit a sh:Info result qualifying the conclusion by an unstated scope. This is
+#   advisory / reporting (O-1), distinct in SEVERITY from the §11.3 MUSTs: it does
+#   NOT make the forced fact non-conformant (a claim-less forced fact stays
+#   conformant, per ForcedRelativityShape) — it flags it as not-to-be-relied-on.
+#
+# Idiom: a check-rule realising a semantic predicate SHACL-core cannot express,
+# emitting sh:ValidationResult (SHACL vocabulary — no mc: mint). Severity sh:Info
+# marks the SHOULD (vs sh:Violation for the MUSTs). §2.3: this is a report, not a
+# derived mc: fact, and lands in the SEPARATE derived/report graph.
+# ============================================================================
+PREFIX sh:  <http://www.w3.org/ns/shacl#>
+
+CONSTRUCT {
+  _:r a sh:ValidationResult ;
+      sh:focusNode          ?ff ;
+      sh:resultSeverity     sh:Info ;
+      sh:sourceShape        <https://maneuvercalculus.org/ontology/validation/shape.forced_relativity> ;
+      sh:resultPath         <https://maneuvercalculus.org/ontology/reconstruction/run.completeness_claim> ;
+      sh:value              ?run ;
+      sh:resultMessage      "§11.3 (SHOULD): this forced fact's reconstruction run carries no completeness claim (§4.3.3); the conclusion is qualified by an unstated scope and SHOULD NOT be relied on." .
+}
+WHERE {
+  ?ff  a <https://maneuvercalculus.org/ontology/reconstruction/ForcedFact> ;
+       <https://maneuvercalculus.org/ontology/provenance/derived_in_run> ?run .
+  ?run a <https://maneuvercalculus.org/ontology/reconstruction/Run> .
+  FILTER NOT EXISTS { ?run <https://maneuvercalculus.org/ontology/reconstruction/run.completeness_claim> ?claim . }
+}

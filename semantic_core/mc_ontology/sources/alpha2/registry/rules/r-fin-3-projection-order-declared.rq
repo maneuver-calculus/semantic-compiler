@@ -1,0 +1,65 @@
+# ============================================================================
+# r-fin-3-projection-order-declared.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation O1-FIN-c · clause §12.1
+# Emits: sh:ValidationResult (sh:Info ADVISORY — RC-14, row 43) — the order-declared
+#        limb the anchor-only <https://maneuvercalculus.org/ontology/validation/shape.projection_order_declared> (shapes:1166) defers:
+#        "'an order the substrate does not support' and 'changes what a reader would
+#        infer about sequence' are rule-provenance predicates -> rule stratum (O-1)."
+#        Because the presented order is NOT modeled as RDF, this rule cannot CONFIRM
+#        a reorder; it emits an ADVISORY (sh:Info), never a sh:Violation, until
+#        rendered output is modeled (decision-log 2026-08-14 rc14-proxy (a)).
+#
+# Operative sentence (byte-verbatim, §12.1):
+#   "where the facts a projection reads are sequenced, the projection MUST NOT
+#   present them in an order the substrate does not support, and a reordering that
+#   changes what a reader would infer about sequence MUST be declared exactly as
+#   an omission is. A view that silently reorders asserts a chronology nobody
+#   derived."
+#
+# WHAT THIS RULE AUTHORS — the undeclared-reorder detection over the standing
+#   sequenced case (the Incident lens over <https://maneuvercalculus.org/ontology/runtime/occurrence.step_index>, per the shape comment):
+#   a <https://maneuvercalculus.org/ontology/projection/NamedProjection> that reads SEQUENCED facts (a node carrying <https://maneuvercalculus.org/ontology/runtime/occurrence.step_index>,
+#   the substrate's sequence support) while carrying NO order/reorder declaration
+#   (no <https://maneuvercalculus.org/ontology/projection/named.declared_narrowing>) is a CANDIDATE silent reorder — "a reordering ...
+#   MUST be declared exactly as an omission is." Flagged ADVISORY (sh:Info) against
+#   the §12.1 MUST: the MUST is NOT decided here — presented order is unmodeled, so
+#   an actual reorder cannot be confirmed (RC-14); the reader gets a candidate to
+#   resolve by declaring the reordering or modeling the output.
+#
+# HONEST SCOPE (flagged, presentation altitude): "an order the substrate does not
+# support" and "changes what a reader would infer about sequence" compare the
+# projection's PRESENTED order against the substrate's <https://maneuvercalculus.org/ontology/runtime/occurrence.step_index> order — the
+# presented order is not modeled as RDF (presentation altitude). This rule authors
+# the EXPRESSIBLE proxy — a projection over sequenced (<https://maneuvercalculus.org/ontology/runtime/occurrence.step_index>-bearing) facts
+# with no declared reorder — the declaration-layer half of "a reordering MUST be
+# declared." <https://maneuvercalculus.org/ontology/runtime/occurrence.step_index> is the substrate's sequence support (mc.ttl:2796).
+#
+# FLAG (occurrence/presentation altitude, na — W5): the record->sequenced-node
+# tie (a <https://maneuvercalculus.org/ontology/coverage/Record>'s read scope reaching the <https://maneuvercalculus.org/ontology/runtime/occurrence.step_index>-bearing
+# occurrences, §13.1 W5) is not a first-class content-complete edge; this rule
+# reads it via rdfs:seeAlso (standard RDF, no mc: mint) as a FLAGGED stand-in the
+# fixture supplies.
+#
+# Idiom: check-rule emitting sh:ValidationResult (SHACL vocab, no mc: mint);
+# SEPARATE report graph. §2.3.
+# ============================================================================
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+
+CONSTRUCT {
+  _:r a sh:ValidationResult ;
+      sh:focusNode      ?p ;
+      sh:resultSeverity sh:Info ;
+      sh:sourceShape    <https://maneuvercalculus.org/ontology/validation/shape.projection_order_declared> ;
+      sh:resultPath     <https://maneuvercalculus.org/ontology/projection/named.declared_narrowing> ;
+      sh:value          ?seq ;
+      sh:resultMessage  "§12.1 (ADVISORY, sh:Info — RC-14): candidate silent-reorder. This projection reads sequenced facts (<https://maneuvercalculus.org/ontology/runtime/occurrence.step_index>) and declares no reordering, but the presented order is not modeled, so an actual reorder is not confirmed here. Declare the reordering, or model the projection output for a decidable check. Advisory until rendered output is modeled." .
+}
+WHERE {
+  ?p a <https://maneuvercalculus.org/ontology/projection/NamedProjection> ;
+     <https://maneuvercalculus.org/ontology/projection/named.reads_record> ?rec .
+  ?rec rdfs:seeAlso ?seq .          # [W5-FLAG] read scope reaches a sequenced occurrence
+  ?seq <https://maneuvercalculus.org/ontology/runtime/occurrence.step_index> ?ix .
+  FILTER NOT EXISTS { ?p <https://maneuvercalculus.org/ontology/projection/named.declared_narrowing> ?dn . }
+}

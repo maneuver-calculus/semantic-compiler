@@ -1,0 +1,17 @@
+test_authoring_setup_error_is_recorded_and_suites_continue (test_verify_package.VerifierCLITests.test_authoring_setup_error_is_recorded_and_suites_continue) ... ok
+test_default_is_one_authored_snapshot_without_examples_or_suites (test_verify_package.VerifierCLITests.test_default_is_one_authored_snapshot_without_examples_or_suites) ... ok
+test_failed_authoring_skips_its_oracle_and_replay_but_runs_selected_suites (test_verify_package.VerifierCLITests.test_failed_authoring_skips_its_oracle_and_replay_but_runs_selected_suites) ... ok
+test_failed_check_continues_to_later_passing_check (test_verify_package.VerifierCLITests.test_failed_check_continues_to_later_passing_check) ... ok
+test_final_integrity_is_checked_even_after_an_earlier_failure (test_verify_package.VerifierCLITests.test_final_integrity_is_checked_even_after_an_earlier_failure) ... ok
+test_full_selects_all_extended_groups_under_one_budget (test_verify_package.VerifierCLITests.test_full_selects_all_extended_groups_under_one_budget) ... ok
+test_multiple_failures_are_all_retained_and_nonzero (test_verify_package.VerifierCLITests.test_multiple_failures_are_all_retained_and_nonzero) ... ok
+test_oracle_failure_does_not_prevent_independent_replay (test_verify_package.VerifierCLITests.test_oracle_failure_does_not_prevent_independent_replay) ... ok
+test_payload_failure_is_a_hard_stop_before_any_child_runs (test_verify_package.VerifierCLITests.test_payload_failure_is_a_hard_stop_before_any_child_runs) ... ok
+test_requested_diagnostic_failure_is_visible_and_nonzero (test_verify_package.VerifierCLITests.test_requested_diagnostic_failure_is_visible_and_nonzero) ... ok
+test_timeout_kills_descendants_and_continues_without_killing_unrelated_process (test_verify_package.VerifierCLITests.test_timeout_kills_descendants_and_continues_without_killing_unrelated_process) ... ok
+test_total_budget_skips_remaining_work_but_attempts_final_integrity (test_verify_package.VerifierCLITests.test_total_budget_skips_remaining_work_but_attempts_final_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.388s
+
+OK

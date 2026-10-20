@@ -1,0 +1,81 @@
+{
+  "source_locks": [
+    {
+      "runtime": "mc_ontology",
+      "source_assets": 140,
+      "digest": "f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec",
+      "core_triples": 9109,
+      "shape_triples": 1929,
+      "freeze_files": null
+    },
+    {
+      "runtime": "mc_ontology._legacy_v010",
+      "source_assets": 140,
+      "digest": "f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec",
+      "core_triples": 9109,
+      "shape_triples": 1929,
+      "freeze_files": 154
+    },
+    {
+      "runtime": "mc_ontology._legacy_v020",
+      "source_assets": 140,
+      "digest": "f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec",
+      "core_triples": 9109,
+      "shape_triples": 1929,
+      "freeze_files": 169
+    },
+    {
+      "runtime": "mc_ontology._legacy_v030",
+      "source_assets": 140,
+      "digest": "f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec",
+      "core_triples": 9109,
+      "shape_triples": 1929,
+      "freeze_files": 169
+    }
+  ],
+  "rdf_validation": [
+    {
+      "path": "baseline/mc.ttl",
+      "triples": 4308,
+      "non_annotation_semantics_unchanged": true
+    },
+    {
+      "path": "baseline/shapes.shacl.ttl",
+      "triples": 1676,
+      "non_annotation_semantics_unchanged": true
+    },
+    {
+      "path": "alpha2/registry/formal-axioms.nt",
+      "triples": 8467,
+      "non_annotation_semantics_unchanged": true
+    },
+    {
+      "path": "alpha2/registry/validation-axioms.nt",
+      "triples": 1916,
+      "non_annotation_semantics_unchanged": true
+    },
+    {
+      "path": "alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+      "triples": 8467,
+      "non_annotation_semantics_unchanged": true
+    },
+    {
+      "path": "alpha2/generated/rdf/mc-core-0.5.0-alpha.2.nt",
+      "triples": 8467,
+      "non_annotation_semantics_unchanged": true
+    },
+    {
+      "path": "alpha2/generated/rdf/mc-core-0.5.0-alpha.2.jsonld",
+      "triples": 8467,
+      "non_annotation_semantics_unchanged": true
+    },
+    {
+      "path": "alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+      "triples": 1916,
+      "non_annotation_semantics_unchanged": true
+    }
+  ],
+  "runtime_code_unchanged_except_identity": true,
+  "personal_reference_matches": [],
+  "sparql_rule_bodies_unchanged": true
+}

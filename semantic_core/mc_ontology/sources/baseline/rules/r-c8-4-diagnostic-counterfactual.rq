@@ -1,0 +1,79 @@
+# ============================================================================
+# r-c8-4-diagnostic-counterfactual.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation O1-C8-d · clause §11.2.2
+# Derives: mc:eliminatesIfAbsent (mc:DiagnosticObservation -> mc:Explanation),
+#          mc:diagnosticValue (xsd:boolean), and PF-1 (mc:hasProvenanceKind
+#          mc:Derived) on the mc:DiagnosticObservation. mc.ttl:4220/1171/1183/1060.
+#
+# Operative sentence (byte-verbatim, §11.2.2):
+#   "Given a fan with several survivors, a conformant implementation MAY derive
+#   which further observations would discriminate among them: for each candidate
+#   observation, which survivors it would eliminate were it made and found
+#   present, and which were it made and found absent. ... A high-value observation
+#   is one that splits the fan ... an observation confirming the favourite and
+#   eliminating nothing has no diagnostic value at all. The derivation reads the
+#   same observability conditions elimination reads (§11.3): an observation no
+#   face could make discriminates nothing ..."
+#
+# WHAT THIS RULE AUTHORS — the ABSENT counterfactual branch + the split flag:
+#   * mc:eliminatesIfAbsent: for a candidate observation of observable ?o whose
+#     grounding is spanning against core ?core, the survivors it WOULD eliminate
+#     if made and found absent are the surviving explanations whose route uses
+#     ?core — mirroring R-C8-1's spanning reach, and reading the SAME
+#     observability gate (§11.3): "an observation no face could make discriminates
+#     nothing," so a HEALTHY (mc:faceHealth live/uncertain) AND VALIDATED
+#     (mc:validationStatus mc:validated) face must key a condition on ?o — RC-10:
+#     a neverTested / validationFailed face creates NO diagnostic edge (the same
+#     gate R-C8-1 reads, mc.ttl:1161).
+#   * mc:diagnosticValue true: the observation SPLITS the fan iff its absent
+#     branch would eliminate at least one survivor (bound in the same match) —
+#     "no diagnostic value at all" (false) is the complement (no branch fires).
+#   Defined-optional (§14.1: "MAY derive"); the node carries PF-1 (presence),
+#   per mc:DiagnosticObservationProvenanceShape.
+#
+# HONEST SCOPE: the PRESENT branch (mc:eliminatesIfPresent) is a consistency
+# check over posited state at the evidence altitude — na/W5 (§13.1), not authored
+# here; and diagnosticValue's false case is the NOT-EXISTS complement of any
+# branch firing (a reporting rollup). This rule authors the absent branch, which
+# is the substrate-expressible discriminating-power core, and marks the split.
+#
+# Provenance: PF-1 stamped on the reified mc:DiagnosticObservation node; the
+# branch edges are derived (mc:relationProvenance mc:Derived), SEPARATE graph. §2.3.
+# ============================================================================
+PREFIX mc:   <https://maneuvercalculus.org/ontology/core#>
+
+CONSTRUCT {
+  ?do mc:eliminatesIfAbsent ?e .
+  ?do mc:diagnosticValue true .
+  ?do mc:hasProvenanceKind mc:Derived .      # PF-1 (DiagnosticObservationProvenanceShape)
+}
+WHERE {
+  ?do a mc:DiagnosticObservation ;
+      mc:candidateObservable ?o .
+
+  # the observable's grounding is spanning against a core (spanning: expected
+  # whichever aligned record ran -> its absence eliminates every route using it)
+  ?g a mc:Grounding ;
+     mc:groundingObservable ?o ;
+     mc:groundingRole        mc:spanning ;
+     mc:gradedAgainstCore    ?core .
+
+  # observability gate (§11.2.2 / §11.3): some HEALTHY face could make it
+  ?face a mc:DetectionFace ;
+        mc:requiresCondition ?fc .
+  ?fc   mc:conditionKeyedOn ?o .
+  ?hfact a mc:HealthFact ;
+         mc:healthOfFace ?face ;
+         mc:faceHealth   ?h .
+  FILTER( ?h = mc:live || ?h = mc:uncertain )
+
+  # validation gate (RC-10; mc.ttl:1161): the observing face MUST be mc:validated —
+  # a neverTested / validationFailed face creates no diagnostic counterfactual.
+  ?face mc:validationStatus mc:validated .
+
+  # the survivors whose route uses that core would be eliminated if ?o were absent
+  ?e mc:survives ?fan ;
+     mc:positsManeuver ?r .
+  ?r mc:alignsToCore ?core .
+}

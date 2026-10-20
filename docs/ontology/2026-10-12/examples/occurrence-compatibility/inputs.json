@@ -1,0 +1,35 @@
+{
+  "schema_version": "mc-ontology-inputs/1",
+  "items": [
+    {
+      "kind": "occurrence_chain",
+      "id": "urn:occurrence:test:chain",
+      "at_time": "2026-10-12T12:00:00Z",
+      "occurrences": [
+        {
+          "occurrence": "urn:occurrence:test:a",
+          "context": "urn:occurrence:test:context",
+          "required": [],
+          "yielded": [
+            {
+              "fact": "urn:occurrence:test:fact",
+              "pattern": "urn:occurrence:test:pattern"
+            }
+          ]
+        },
+        {
+          "occurrence": "urn:occurrence:test:b",
+          "context": "urn:occurrence:test:context",
+          "required": [
+            {
+              "fact": "urn:occurrence:test:fact",
+              "pattern": "urn:occurrence:test:pattern"
+            }
+          ],
+          "yielded": []
+        }
+      ],
+      "causal_evidence": []
+    }
+  ]
+}

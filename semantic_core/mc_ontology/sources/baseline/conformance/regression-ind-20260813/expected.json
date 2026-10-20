@@ -1,0 +1,734 @@
+{
+  "_comment": "Lane C regression vectors -- mc-core 0.4.20.2 repair cycle. Source: reviews/independent-test-20260813/bundle/ (22 FAIL of 170 top-level assertions against the FROZEN mc-core-0.4.20.1-deposit.zip, baseline input sha256 2d4179524a0f60dc2ea703a1c466d2a6ccf6a8c2d356920ed7df1714e42f16f1) plus the checklist's per-RC targeted cases (reviews/independent-test-20260813/bundle/docs/mc-core-0.4.20.1-patch-acceptance-checklist.md). Schema follows build/vectors/expected.json's own idiom (conforms|derived|absent, deposit run_conformance.py contract); human companion: build/vectors/regression-ind-20260813/expected-semantics.md; full per-vector citations and status notes: build/conformance/regression-ind-20260813/vectors.trig.",
+  "_schema": "Same contract as build/vectors/expected.json: conforms=SHACL verdict (bool, omitted when not asserted -- see status notes), derived/absent={mc-predicate-localname: [[s,o],...]}, subject/object either 'mc:'/'v:' CURIEs or full IRIs (needed for ex: subjects the harness's expand() does not special-case -- run_conformance.py:44-47). '_meta' is annotation only, not read by the runner. Many vectors in this family have NO derived/absent entries by design: their review-disclosed evidence is an OUTPUT snapshot (a SHACL report or the bare wrongly-derived predicate itself), not the rule's antecedent input, so an automated pass/fail check would be meaningless or trivially wrong -- see _meta.status and _meta.note on each. 'conforms' is intentionally left unset everywhere in this family (no vector here asserts full CoverageRecordCompleteShape / profile completeness -- these are narrow, single-rule regression probes, not full-graph acceptance vectors).",
+  "V-REG-C2-INT-001": {
+    "derived": {
+      "alignsToCore": [
+        [
+          "https://example.test/mc-independent#r",
+          "https://example.test/mc-independent#c"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-01",
+      "review_expected": "alignsToCore derived from type-correct C3 satisfaction facts",
+      "review_actual": "C3 output=2; C2 output=0; membership=False (against the FROZEN deposit rule)",
+      "review_basis": "The ontology types mc:satisfies as ConditionState→ConditionPattern, while C2 states membership is decided by satisfaction of P*.",
+      "note": "build/rules/r-c2-1-core-membership.rq is ALREADY REPAIRED (differs from deposit/0.4.20.1/rules/, confirmed by diff -q) -- the repaired STATE limb no longer reads mc:satisfies for this join. Traced by hand: this fixture's record pattern and the core's P* pattern satisfy the repaired direct-comparison test, so alignsToCore IS derived under CURRENT build/rules. Positive-control (task 6) demonstrated instead against the frozen deposit/0.4.20.1/rules/r-c2-1-core-membership.rq -- see run-log."
+    }
+  },
+  "V-REG-X-001": {
+    "_meta": {
+      "status": "stub",
+      "rc": "RC-01",
+      "review_expected": "No class-disjointness conflict from the input relation required by C2",
+      "review_actual": "1 conflict(s)",
+      "review_basis": "mc:satisfies has domain ConditionState, but C2 consumes it with a ConditionPattern subject; those classes are disjoint.",
+      "note": "STUB-PENDING: evidence/failures/X-001.txt Evidence section is a one-line note only (\"p: ConditionPattern vs ConditionState\"), not a fixture. No data invented."
+    }
+  },
+  "V-REG-RC01-WRONG-VAR": {
+    "absent": {
+      "alignsToCore": [
+        [
+          "v:rc01wv_r",
+          "v:rc01wv_c"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-01",
+      "checklist_targeted_case": "Wrong variable, wrong operator, and insufficient held value each block membership."
+    }
+  },
+  "V-REG-RC01-WRONG-OP": {
+    "absent": {
+      "alignsToCore": [
+        [
+          "v:rc01wo_r",
+          "v:rc01wo_c"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-01",
+      "checklist_targeted_case": "Wrong variable, wrong operator, and insufficient held value each block membership."
+    }
+  },
+  "V-REG-RC01-INSUFFICIENT-VALUE": {
+    "absent": {
+      "alignsToCore": [
+        [
+          "v:rc01iv_r",
+          "v:rc01iv_c"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-01",
+      "checklist_targeted_case": "Wrong variable, wrong operator, and insufficient held value each block membership."
+    }
+  },
+  "V-REG-RC01-DISJOINTNESS-CLOSURE": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-01",
+      "checklist_targeted_case": "RDFS/OWL closure yields no ConditionPattern/ConditionState disjointness conflict.",
+      "manual_check": "run_conformance.py's derived/absent schema cannot express an rdf:type check (hard-wired to the mc: namespace). METHODOLOGY CORRECTION (positive-control-first caught a dead check): a first attempt checked owl:Nothing membership after owlrl.DeductiveClosure -- proven on a minimal textbook example first that pinned owlrl==7.6.2's OWLRL_Semantics does NOT entail owl:Nothing from owl:disjointWith + dual typing, so that check never fires (dead check, recorded as an environment finding). Fallback: query directly for any individual typed BOTH mc:ConditionPattern AND mc:ConditionState after closure -- proven to fire on a deliberate conflict, then run clean (empty result) on this vector. See run-log."
+    }
+  },
+  "V-REG-C2-ID-005": {
+    "absent": {
+      "denotesSameManeuverAs": [
+        [
+          "https://example.test/mc-independent#r1",
+          "https://example.test/mc-independent#r2"
+        ],
+        [
+          "https://example.test/mc-independent#r2",
+          "https://example.test/mc-independent#r1"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-02",
+      "review_expected": "Triple absent: (r1, denotesSameManeuverAs, r2)",
+      "review_actual": "Triple present; output triples=2",
+      "review_basis": "A ConditionPattern has four meaning-bearing components, including mandatory role; different roles state different requirements.",
+      "note": "Reconstructed: review evidence was OUTPUT-only (the two wrongly-derived triples, no antecedent ConditionPattern/role scaffold). r1/r2 IRIs preserved exactly; scaffold added under v: reusing r-c2-3's own required predicates verbatim (mc:hasPreconditionClause/clausePattern/patternVariable/patternOperator/requiredValue/patternRole)."
+    }
+  },
+  "V-REG-C2-ID-006": {
+    "absent": {
+      "denotesSameManeuverAs": [
+        [
+          "https://example.test/mc-independent#r1",
+          "https://example.test/mc-independent#r2"
+        ],
+        [
+          "https://example.test/mc-independent#r2",
+          "https://example.test/mc-independent#r1"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-03",
+      "review_expected": "Triple absent: (r1, denotesSameManeuverAs, r2)",
+      "review_actual": "Triple present; output triples=2",
+      "review_basis": "The shape defines multi-valued requiredValue as a some-member alternative, whereas separate clauses are conjunctive requirements.",
+      "note": "Reconstructed, same rationale as C2-ID-005 (OUTPUT-only review evidence)."
+    }
+  },
+  "V-REG-C6-011": {
+    "absent": {
+      "faceHealth": [
+        [
+          "v:hf_c6011",
+          "mc:blind"
+        ],
+        [
+          "v:hf_c6011",
+          "mc:degraded"
+        ],
+        [
+          "v:hf_c6011",
+          "mc:uncertain"
+        ],
+        [
+          "v:hf_c6011",
+          "mc:live"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-04",
+      "review_expected": "No faceHealth derived",
+      "review_actual": "uncertain",
+      "review_basis": "CombinatorThresholdDeclaredShape states that undeclared k makes health non-derivable and MUST NOT default.",
+      "note": "Reconstructed via the frozen V-C6-1 template (combinatorThreshold omitted)."
+    }
+  },
+  "V-REG-C6-012": {
+    "absent": {
+      "faceHealth": [
+        [
+          "v:hf_c6012",
+          "mc:blind"
+        ],
+        [
+          "v:hf_c6012",
+          "mc:degraded"
+        ],
+        [
+          "v:hf_c6012",
+          "mc:uncertain"
+        ],
+        [
+          "v:hf_c6012",
+          "mc:live"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-05",
+      "review_expected": "No faceHealth derived",
+      "review_actual": "live",
+      "review_basis": "an unresolved/unreported trigger OR enrichment dependency derives no health.",
+      "note": "Reconstructed via the frozen V-C6-1 template (enrichmentSource left unreported)."
+    }
+  },
+  "V-REG-RC04-K-LT1": {
+    "absent": {
+      "faceHealth": [
+        [
+          "v:hf_rc04lt1",
+          "mc:blind"
+        ],
+        [
+          "v:hf_rc04lt1",
+          "mc:degraded"
+        ],
+        [
+          "v:hf_rc04lt1",
+          "mc:uncertain"
+        ],
+        [
+          "v:hf_rc04lt1",
+          "mc:live"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-04",
+      "checklist_targeted_case": "k≤0 and k>n are rejected or escalated explicitly.",
+      "note": "k=0 declared (invalid, <1). Pre-repair rule derives a value anyway via COALESCE(?k,1)-adjacent logic (k=0 make trigSat trivially true) -- see run-log."
+    }
+  },
+  "V-REG-RC04-K-GTN": {
+    "absent": {
+      "faceHealth": [
+        [
+          "v:hf_rc04gtn",
+          "mc:blind"
+        ],
+        [
+          "v:hf_rc04gtn",
+          "mc:degraded"
+        ],
+        [
+          "v:hf_rc04gtn",
+          "mc:uncertain"
+        ],
+        [
+          "v:hf_rc04gtn",
+          "mc:live"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-04",
+      "checklist_targeted_case": "k≤0 and k>n are rejected or escalated explicitly.",
+      "note": "k=5, n=3 (invalid, >n). Pre-repair rule silently derives 'blind' (structurally unsatisfiable declaration masquerading as a normal blind evaluation) -- see run-log positive control."
+    }
+  },
+  "V-REG-RC04-K-EQ-N": {
+    "derived": {
+      "faceHealth": [
+        [
+          "v:hf_rc04eqn",
+          "mc:uncertain"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-04",
+      "checklist_targeted_case": "k=1, k=n, and every valid 1≤k≤n still match the existing 382-case reference model.",
+      "note": "Sanity boundary (k=n=3, valid): expected to already pass pre- and post-repair; not a regression demonstration."
+    }
+  },
+  "V-REG-C7-005": {
+    "_meta": {
+      "status": "stub",
+      "rc": "RC-06",
+      "review_expected": "s1 has no gap; s2 has the gap",
+      "review_actual": "<none>",
+      "review_basis": "coverageGapCell is defined as a scope-relative set, and Scope supports explicit includesMember membership.",
+      "note": "STUB-PENDING: evidence/failures/C7-005.txt Evidence section is empty. No data invented. See V-REG-RC06-TWO-SCOPES for a constructed (not a substitute) exercise of the same defect."
+    }
+  },
+  "V-REG-RC06-TWO-SCOPES": {
+    "derived": {
+      "coverageGapCell": [
+        [
+          "v:rc06_s2",
+          "v:rc06_cellA"
+        ],
+        [
+          "v:rc06_s1",
+          "v:rc06_cellB"
+        ],
+        [
+          "v:rc06_s2",
+          "v:rc06_cellB"
+        ]
+      ]
+    },
+    "absent": {
+      "coverageGapCell": [
+        [
+          "v:rc06_s1",
+          "v:rc06_cellA"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-06",
+      "checklist_targeted_case": "Test two scopes with opposite occupancy.",
+      "note": "CORRECTED mid-task: r-c7-3 is already repaired; mc:includesMember there relates Scope to the OCCUPYING DefenderManeuver, not to the GridCell. See vectors.trig comment for the full deviation note."
+    }
+  },
+  "V-REG-C7-006": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-07",
+      "review_expected": "At least one ProfileBoundsRecordShape violation for rec",
+      "review_actual": "0 result(s) (pre-repair / not posture-linked)",
+      "review_basis": "A coverage break at a deployed DefenderManeuver cell outside the subject profile exceeds the profile.",
+      "note": "REBUILT (posture merged, commit 2c6a72c; r-c7-1 cure F1 final). Scaffold extracted verbatim from independent_tests.py:1171-1177 ('C7-006'); posture linkage added per retest-fixture-amendments-lane-d.md 'C7-006' amendment. Manual check (schema cannot express an sh:ValidationResult count) -- r-c7-1-profile-bounds-record.rq run in isolation; got=1 result for focus=ex:rec, sourceShape=mc:ProfileBoundsRecordShape -- see run-log.",
+      "manual_check": "r-c7-1-profile-bounds-record.rq in isolation; nresults(shape=mc:ProfileBoundsRecordShape, focus=ex:rec) expected >=1."
+    }
+  },
+  "V-REG-C8-005": {
+    "absent": {
+      "eliminates": [
+        [
+          "https://example.test/mc-independent#hf",
+          "https://example.test/mc-independent#e"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-10",
+      "review_expected": "Triple absent: (hf, eliminates, e)",
+      "review_actual": "Triple present; output triples=1 (pre-repair)",
+      "review_basis": "The eliminates definition explicitly says a never-validated/never-tested face eliminates nothing.",
+      "note": "REBUILT from ok-literal to ok (task 2): full antecedent scaffold extracted verbatim from independent_tests.py:1252-1261 (elimination_fragment(validation='neverTested')), not invented. r-c8-1-elimination.rq is in run_conformance.py's DERIVATION_ORDER, so this is now a genuine derive-then-check regression test."
+    }
+  },
+  "V-REG-C8-006": {
+    "absent": {
+      "eliminates": [
+        [
+          "https://example.test/mc-independent#hf",
+          "https://example.test/mc-independent#e"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-10",
+      "review_expected": "Triple absent: (hf, eliminates, e)",
+      "review_actual": "Triple present; output triples=1 (pre-repair)",
+      "review_basis": "The eliminates definition explicitly treats validationFailed as blind.",
+      "note": "REBUILT from ok-literal to ok (task 2), same source/rationale as C8-005 (elimination_fragment(validation='validationFailed'))."
+    }
+  },
+  "V-REG-C8-013": {
+    "absent": {
+      "eliminatesIfAbsent": [
+        [
+          "https://example.test/mc-independent#do",
+          "https://example.test/mc-independent#e"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-10",
+      "review_expected": "No eliminatesIfAbsent edge",
+      "review_actual": "edge present (pre-repair)",
+      "review_basis": "A candidate observation depends on the same expected-observability and validation gate as elimination by absence.",
+      "note": "REBUILT from ok-literal to ok (task 2): scaffold verbatim from independent_tests.py:1443-1450. r-c8-4-diagnostic-counterfactual.rq is in run_conformance.py's DERIVATION_ORDER."
+    }
+  },
+  "V-REG-C8-006B": {
+    "derived": {
+      "eliminates": [
+        [
+          "https://example.test/mc-independent#hf",
+          "https://example.test/mc-independent#e1"
+        ]
+      ]
+    },
+    "absent": {
+      "eliminates": [
+        [
+          "https://example.test/mc-independent#hf",
+          "https://example.test/mc-independent#e2"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-11",
+      "review_expected": "e1 eliminated; sibling e2 survives",
+      "review_actual": "<none> (pre-repair, discriminating limb na)",
+      "review_basis": "The eliminates definition distinguishes spanning absence (all aligned routes) from discriminating absence (only the record route carrying that variation).",
+      "note": "REBUILT from stub to ok: r-c8-1's discriminating limb is now authored (confirmed by reading the live rule text). Scaffold extracted verbatim from independent_tests.py:1272-1291."
+    }
+  },
+  "V-REG-C8-008": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-12",
+      "review_expected": "A forced fact exists for the canonical maneuver shared by both survivors",
+      "review_actual": "0 forced fact(s) (pre-repair)",
+      "review_basis": "ForcedFact and positsManeuver definitions require intersection by canonical maneuver identity, not record string.",
+      "note": "REBUILT from stub to ok: r-c2-4-canonical-maneuver.rq is now authored and on disk (row 45). NOT wired into run_conformance.py's DERIVATION_ORDER (confirmed by grep; out of scope to edit -- the harness file's DERIVATION_ORDER is kept byte-identical to the frozen build/conformance/run_conformance.py). mc:canonicalManeuver is asserted directly as a fixture given, matching how the oracle itself exercises r-c8-2 (independent_tests.py:1348-1364, run_rule() on r-c8-2 alone) and how this family already treats other upstream-derived facts a target rule reads but the pipeline doesn't independently produce.",
+      "manual_check": "r-c8-2-forced-fact-intersection.rq in isolation; len(forcedFact objects of ex:fan) expected >=1 (existential; the ForcedFact IRI is a computed SHA-256 digest, not hardcoded -- same treatment as V-REG-C8-009/RC13-* in this family)."
+    }
+  },
+  "V-REG-C8-009": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-13",
+      "review_expected": "Two distinct forced facts for two distinct full record IRIs",
+      "review_actual": "1 ForcedFact node(s), 2 linked records",
+      "review_basis": "Stable identity must preserve full subject identity; equal local names in different namespaces are distinct records.",
+      "note": "Reconstructed: ex:fan/ex:run/both full record IRIs preserved exactly; Explanation/survives/positsManeuver antecedent scaffold added under v:. Post-repair exact IRI NOT predicted (row 47 ruling names the approach -- full-IRI SHA-256 digest mint -- but Lane B has not authored the concrete rule text yet; predicting the digest string would be guessing Lane B's encoding). Checklist text carried as the target; pre-repair collision reproduced and checked directly -- see run-log positive control."
+    }
+  },
+  "V-REG-RC13-UNICODE-IRI": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-13",
+      "checklist_targeted_case": "Test same-local-name IRIs, Unicode, fragments, and path-normalization edge cases.",
+      "note": "Task-3 targeted case: Unicode local names. Same treatment as V-REG-C8-009 (no post-repair IRI predicted; pre-repair collision is the checked, reproducible behavior)."
+    }
+  },
+  "V-REG-RC13-FRAGMENT-IRI": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-13",
+      "checklist_targeted_case": "Test same-local-name IRIs, Unicode, fragments, and path-normalization edge cases.",
+      "note": "Task-3 targeted case: same local name via a fragment vs a path segment. Same treatment as V-REG-C8-009 (no post-repair IRI predicted; pre-repair collision is the checked, reproducible behavior)."
+    }
+  },
+  "V-REG-RC13-PERCENT-IRI": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-13",
+      "checklist_targeted_case": "Test same-local-name IRIs, Unicode, fragments, and path-normalization edge cases.",
+      "note": "Task-3 targeted case: same local name, one percent-encoded. Same treatment as V-REG-C8-009 (no post-repair IRI predicted; pre-repair collision is the checked, reproducible behavior)."
+    }
+  },
+  "V-REG-RC13-DETERMINISM": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-13",
+      "checklist_targeted_case": "Repeated identical inputs produce byte-identical identifiers.",
+      "note": "Verified by re-running the harness twice over this vector and diffing the derived mc:forcedFact object IRIs byte-for-byte -- see run-log."
+    }
+  },
+  "V-REG-FIN-001": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-14",
+      "review_expected": "No violation for a projection stated to emit all facts",
+      "review_actual": "2 violation(s)",
+      "review_basis": "A no-silent-drop check requires evidence of omission; merely reading a record with derived facts does not prove an omission.",
+      "checklist_targeted_case": "A full faithful projection without narrowing produces no no-drop violation.",
+      "manual_check": "No mc:-namespaced derived/absent check applies (r-fin-2 emits sh:ValidationResult, not an mc: predicate). Verified by inspecting the report graph directly for sh:ValidationResult with sourceShape mc:ProjectionNoSilentDropShape and focusNode ex:p -- see run-log."
+    }
+  },
+  "V-REG-FIN-002": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-14",
+      "review_expected": "No violation when the projection rule explicitly preserves mc:stepIndex order",
+      "review_actual": "1 violation(s)",
+      "review_basis": "The prohibition is on unsupported or meaning-changing reordering, not on every projection that reads sequenced facts.",
+      "checklist_targeted_case": "A substrate-order-preserving projection produces no reorder violation.",
+      "manual_check": "Same as FIN-001 -- report graph inspected for sourceShape mc:ProjectionOrderDeclaredShape, focusNode ex:p."
+    }
+  },
+  "V-REG-C7-007": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-07/RC-08",
+      "review_expected": "The record is identified as the deployed/break state, not designGap or configGap",
+      "review_actual": "values=configGap (pre-repair / not posture-linked)",
+      "review_basis": "§10.5.3 requires three separable states; this fixture has a candidate placement and a deployed breaking action.",
+      "note": "REBUILT. Scaffold verbatim from independent_tests.py:1187-1194; posture linkage per retest-fixture-amendments-lane-d.md 'C7-007' amendment.",
+      "manual_check": "r-fin-4-states-separable.rq in isolation; sh:value set for focus=ex:rec expected exactly {mc:statePlacementDeployed} (config suppressed by the aggregate quantifier)."
+    }
+  },
+  "V-REG-C7-008": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-08",
+      "review_expected": "No configGap result when at least one admitted placement is deployed",
+      "review_actual": "1 configGap result(s) (pre-repair)",
+      "review_basis": "“Placements are available and none is deployed” is existential over deployment: one deployed candidate falsifies none-deployed.",
+      "note": "REBUILT. Scaffold verbatim from independent_tests.py:1205-1210 ('gq'); posture linkage replaces the old conflation per retest-fixture-amendments-lane-d.md 'C7-008' amendment.",
+      "manual_check": "r-fin-4-states-separable.rq in isolation; count of sh:value=mc:statePlacementUnplaced for focus=ex:rec expected 0."
+    }
+  },
+  "V-REG-C7-011": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-09",
+      "review_expected": "Every sh:value is typed CoverageStateValue",
+      "review_actual": "designGap (pre-repair, untyped vocabulary)",
+      "review_basis": "The ontology provides stateNoPlacementAvailable as the CoverageStateValue for the design state.",
+      "note": "REBUILT. Lane D: 'PASS, no amendment' (posture-free by design, Determination D-5). Scaffold verbatim from independent_tests.py:1221,1235 ('gd').",
+      "manual_check": "r-fin-4-states-separable.rq in isolation; sh:value for focus=ex:rd expected exactly {mc:stateNoPlacementAvailable}; (mc:stateNoPlacementAvailable, rdf:type, mc:CoverageStateValue) confirmed present in build/mc.ttl."
+    }
+  },
+  "V-REG-C7-012": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-09",
+      "review_expected": "Every sh:value is typed CoverageStateValue",
+      "review_actual": "configGap (pre-repair, untyped vocabulary)",
+      "review_basis": "The ontology provides statePlacementUnplaced as the CoverageStateValue for the configuration state.",
+      "note": "REBUILT. Lane D: 'PASS, no amendment'. Scaffold verbatim from independent_tests.py:1223,1236 ('gc').",
+      "manual_check": "r-fin-4-states-separable.rq in isolation; sh:value for focus=ex:rc expected exactly {mc:statePlacementUnplaced}; (mc:statePlacementUnplaced, rdf:type, mc:CoverageStateValue) confirmed present in build/mc.ttl."
+    }
+  },
+  "V-REG-FIN-005": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-07",
+      "review_expected": "No collapse mismatch: second record is deployed/break, not configGap",
+      "review_actual": "1 violation(s) (pre-repair / not posture-linked)",
+      "review_basis": "The configuration-gap limb requires candidate placements and none deployed; a separate DefenderManeuver occupies the candidate here.",
+      "note": "REBUILT. Scaffold verbatim from independent_tests.py:1529-1537; posture linkage per retest-fixture-amendments-lane-d.md 'FIN-005' amendment.",
+      "manual_check": "r-fin-1-collapse-semantic-match.rq in isolation; count of sh:ValidationResult (sourceShape mc:CollapseDeclaredShape) for focus=ex:p expected 0."
+    }
+  },
+  "V-REG-X-002": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-07",
+      "review_expected": "ManeuverRecord and DefenderManeuver remain distinct roles",
+      "review_actual": "m inferred DefenderManeuver=True (pre-repair, conflated fixture)",
+      "review_basis": "recordForManeuver names the covered ManeuverRecord; occupiesCell is explicitly domiciled on DefenderManeuver.",
+      "note": "REBUILT with the real merged posture per retest-fixture-amendments-lane-d.md 'X-002' amendment -- the conflated fixture is replaced (Lane D: 'model the input the ruled ecosystem actually produces'), not kept alongside.",
+      "manual_check": "owlrl.DeductiveClosure(OWLRL_Semantics) over {mc.ttl + this graph}; (ex:m, rdf:type, mc:DefenderManeuver) expected NOT present post-closure. Not expressible via the mc:-namespaced derived/absent schema (rdf:type check)."
+    }
+  },
+  "V-REG-RC08-NO-CANDIDATES": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-08",
+      "checklist_targeted_case": "No candidates -> no-placement/design state only.",
+      "note": "REBUILT (was blocked-on-posture/TODO(Lane A)). Verifier-authored (v: namespace), direct mechanical exercise of the cured r-fin-4-states-separable.rq branches -- no review/oracle source names this combination.",
+      "manual_check": "r-fin-4-states-separable.rq in isolation; sh:value set for the vector's focus record checked against the single named state -- see run-log."
+    }
+  },
+  "V-REG-RC08-ZERO-DEPLOYED": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-08",
+      "checklist_targeted_case": "Candidates and zero deployed -> unplaced/configuration state only.",
+      "note": "REBUILT (was blocked-on-posture/TODO(Lane A)). Verifier-authored (v: namespace), direct mechanical exercise of the cured r-fin-4-states-separable.rq branches -- no review/oracle source names this combination.",
+      "manual_check": "r-fin-4-states-separable.rq in isolation; sh:value set for the vector's focus record checked against the single named state -- see run-log."
+    }
+  },
+  "V-REG-RC08-ONE-DEPLOYED": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-08",
+      "checklist_targeted_case": "At least one admitted deployed candidate -> deployed state; no configuration gap.",
+      "note": "REBUILT (was blocked-on-posture/TODO(Lane A)). Verifier-authored (v: namespace), direct mechanical exercise of the cured r-fin-4-states-separable.rq branches -- no review/oracle source names this combination.",
+      "manual_check": "r-fin-4-states-separable.rq in isolation; sh:value set for the vector's focus record checked against the single named state -- see run-log."
+    }
+  },
+  "V-REG-RC08-MULTI-DEPLOYED": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-08",
+      "checklist_targeted_case": "Multiple candidates with only one deployed still count as deployed, not none-deployed.",
+      "note": "REBUILT (was blocked-on-posture/TODO(Lane A)). Verifier-authored (v: namespace), direct mechanical exercise of the cured r-fin-4-states-separable.rq branches -- no review/oracle source names this combination.",
+      "manual_check": "r-fin-4-states-separable.rq in isolation; sh:value set for the vector's focus record checked against the single named state -- see run-log."
+    }
+  },
+  "_END": true,
+  "V-REG-RC12-DISTINCT-CANONICAL-NO-INTERSECT": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-12",
+      "checklist_targeted_case": "Different canonical representatives do not intersect.",
+      "note": "New negative control pairing V-REG-C8-008 (verifier-authored, v: namespace), mirroring the oracle's own C8-007B 'no shared maneuver produces no forced fact' control (independent_tests.py:1333-1346) generalized to canonical identity.",
+      "manual_check": "r-c8-2-forced-fact-intersection.rq in isolation; forcedFact objects of v:rc12dc_fan expected empty."
+    }
+  },
+  "V-REG-RC02-ROLE-IDENTITY": {
+    "derived": {
+      "denotesSameManeuverAs": [
+        [
+          "v:rc02ri_r1",
+          "v:rc02ri_r2"
+        ],
+        [
+          "v:rc02ri_r2",
+          "v:rc02ri_r1"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-02",
+      "checklist_targeted_case": "Identical patterns with identical roles reconcile.",
+      "note": "New (verifier-authored, v: namespace). Mirrors V-REG-C2-ID-005's structure with the SAME patternRole on both records (C2-ID-005 already covers the negative 'different roles remain distinct' half)."
+    }
+  },
+  "V-REG-RC03-DUPLICATE-VALUES": {
+    "derived": {
+      "denotesSameManeuverAs": [
+        [
+          "v:rc03dv_r1",
+          "v:rc03dv_r2"
+        ],
+        [
+          "v:rc03dv_r2",
+          "v:rc03dv_r1"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-03",
+      "checklist_targeted_case": "Duplicate syntactic values do not create false inequality or false equality.",
+      "note": "New (verifier-authored, v: namespace). r1 carries a redundant clause (two clause nodes with identical pattern content); r-c2-3's mutual containment (read in full) means the duplicate does not create a false inequality -- r1 still reconciles with r2's single matching clause."
+    }
+  },
+  "V-REG-RC05-MISSING-STATUS": {
+    "absent": {
+      "faceHealth": [
+        [
+          "v:rc05ms_hf",
+          "mc:blind"
+        ],
+        [
+          "v:rc05ms_hf",
+          "mc:degraded"
+        ],
+        [
+          "v:rc05ms_hf",
+          "mc:uncertain"
+        ],
+        [
+          "v:rc05ms_hf",
+          "mc:live"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-05",
+      "checklist_targeted_case": "Missing status, explicit sourceUnreported, sourceDown, and sourceUp remain distinguishable.",
+      "note": "New (verifier-authored, v: namespace). No SourceStatusFact at all for the trigger source -- fails the totality guard, no faceHealth derived."
+    }
+  },
+  "V-REG-RC05-SOURCE-UNREPORTED": {
+    "absent": {
+      "faceHealth": [
+        [
+          "v:rc05su_hf",
+          "mc:blind"
+        ],
+        [
+          "v:rc05su_hf",
+          "mc:degraded"
+        ],
+        [
+          "v:rc05su_hf",
+          "mc:uncertain"
+        ],
+        [
+          "v:rc05su_hf",
+          "mc:live"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-05",
+      "checklist_targeted_case": "Missing status, explicit sourceUnreported, sourceDown, and sourceUp remain distinguishable.",
+      "note": "New (verifier-authored, v: namespace). Explicit mc:sourceUnreported (distinct from the missing-status case above): neither mc:sourceUp nor mc:sourceDown, so also fails the totality guard -- demonstrates sourceUnreported is never silently promoted to up."
+    }
+  },
+  "V-REG-RC05-SOURCE-DOWN": {
+    "derived": {
+      "faceHealth": [
+        [
+          "v:rc05sd_hf",
+          "mc:blind"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-05",
+      "checklist_targeted_case": "Missing status, explicit sourceUnreported, sourceDown, and sourceUp remain distinguishable.",
+      "note": "New (verifier-authored, v: namespace). Single mc:required trigger source reported sourceDown -> trigger unsatisfied -> mc:blind (distinct concrete value)."
+    }
+  },
+  "V-REG-RC05-SOURCE-UP": {
+    "derived": {
+      "faceHealth": [
+        [
+          "v:rc05up_hf",
+          "mc:live"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-05",
+      "checklist_targeted_case": "Missing status, explicit sourceUnreported, sourceDown, and sourceUp remain distinguishable.",
+      "note": "New (verifier-authored, v: namespace). Single mc:required trigger source reported sourceUp -> trigger satisfied, no enrichment, not at threshold (required has no threshold notion) -> mc:live."
+    }
+  },
+  "V-REG-RC07-IN-PROFILE-ACCEPTED": {
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-07",
+      "checklist_targeted_case": "An in-profile deployed action is accepted; an out-of-profile deployed action is reported.",
+      "note": "New. Scaffold = the oracle's own rule-native negative control (independent_tests.py:1156-1166, 'C7-006B'), rebuilt with the posture path + breaksManeuver tether per retest-fixture-amendments-lane-d.md 'C7-006B' amendment -- the minimal pair against V-REG-C7-006 (out-of-profile half).",
+      "manual_check": "r-c7-1-profile-bounds-record.rq in isolation; count of sh:ValidationResult (sourceShape mc:ProfileBoundsRecordShape) for focus=ex:rec expected 0."
+    }
+  },
+  "V-REG-RC10-VALIDATED-LIVE-ELIMINATES": {
+    "derived": {
+      "eliminates": [
+        [
+          "https://example.test/mc-independent#hf",
+          "https://example.test/mc-independent#e"
+        ]
+      ]
+    },
+    "_meta": {
+      "status": "ok",
+      "rc": "RC-10",
+      "checklist_targeted_case": "validated + live/uncertain can eliminate when all other conditions hold.",
+      "note": "New. Scaffold = independent_tests.py's elimination_fragment() DEFAULT arguments (validation='validated', health='live'), the same helper used verbatim for the oracle's own C8-001 positive control. Pairs with V-REG-C8-005/C8-006 (neverTested/validationFailed -> does not eliminate)."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Public literature ancestry fixture
+
+This is `Ancestry/1.0.0-public.1`, a publication derivative containing 16 public-literature concept records, 7 retained relationships and 16 public citations. The included source notes identify the cited versions and preserve their scope. This is a curator fixture for migration and inspection, not a fresh literature review, a novelty finding or an implementation claim.
+
+Unpublished sources and every node or edge depending on them were omitted. The derivative has its own member hashes, namespace and archive identity. The parent archive is identified only by its opaque SHA-256 in the manifest. Earlier browser and test-run evidence is not included as evidence for this derivative.
+
+`src/world.json` is the migration input. `src/SOURCE_NOTES.md` describes the public citations. `src/core.js` and `src/tests/core.test.cjs` retain the separate synthetic witness evaluator and its finite tests. No runnable explorer HTML is part of this fixture.
+
+The manifest archive identity is the SHA-256 of a deterministic ZIP containing exactly its sorted members: ZIP_STORED, timestamp 2026-10-20 00:00:00, Unix regular-file mode 0644. This identity can be reproduced from the published member bytes. Citation records remain unverified during this publication cleanup.

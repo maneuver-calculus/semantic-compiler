@@ -1,0 +1,89 @@
+# ============================================================================
+# r-c8-2-forced-fact-intersection.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation O1-C8-b · clauses §11.3, §11.4
+# Derives: mc:forcedFact (mc:ExplanationFan -> mc:ForcedFact) + a reified
+#          mc:ForcedFact node per shared record, carrying PF-1
+#          (mc:hasProvenanceKind mc:Derived) and PF-2 (mc:derivedInRun ->
+#          mc:ReconstructionRun). mc.ttl:3719/1410; shapes ForcedFactProvenanceShape,
+#          ForcedRelativityShape.
+#
+# Operative sentence (byte-verbatim, §11.3):
+#   "Whatever every survivor still shares is forced. The move is the same
+#   intersection §4.4.4 runs as its estimator, turned around: forward, intersect
+#   what aligned records require → an estimate of the core; backward, intersect
+#   what surviving explanations share → the forced facts."
+# And (byte-verbatim, §11.4):
+#   "A conformant implementation MUST assert as fact only what is forced."
+#
+# WHAT THIS RULE AUTHORS — the BACKWARD INTERSECTION over the surviving fan, BY
+#   CANONICAL MANEUVER IDENTITY (RC-12; ratified F-C2-4(c); rows 45+47,
+#   decision-log 2026-08-14): a canonical maneuver ?r is forced for a fan iff EVERY
+#   surviving explanation (mc:survives) of that fan posits SOME record that
+#   normalizes to ?r. Each posited record is resolved through mc:canonicalManeuver
+#   (r-c2-4, row 45) BEFORE comparison: ?r = COALESCE(canonicalManeuver, self) — an
+#   un-aliased / singleton record is its OWN canonical (r-c2-4's self-canonical
+#   rule), so records mapped to one canonical intersect as ONE forced maneuver,
+#   "not by record string" (mc.ttl:3721). Each forced fact is reified as a
+#   mc:ForcedFact node carrying PF-1 + PF-2 (the depth bound + library revision
+#   travel one hop via the mc:ReconstructionRun, per §11.3/§11.1 and
+#   mc:ForcedRelativityShape). §11.4: only a forced fact is an assertable
+#   reconstruction output — this rule emits exactly the forced skeleton.
+#
+# The mc:ReconstructionRun is reached from the surviving explanations themselves
+# (mc:derivedInRun, per the Explanation PF-2 idiom, mc.ttl:4554) — no stand-in.
+# DETERMINISTIC, COLLISION-RESISTANT ForcedFact IRI (RC-13; row 47(a) verbatim):
+#   IRI(CONCAT(STR(?fan), "-forced-", SHA256(CONCAT(STR(?fan), "|", STR(?r)))))
+# — a SHA-256 digest over the FULL fan IRI and the FULL canonical-record IRI (no
+# local-name truncation; §2.2 no randomness, stable derivation). Distinct full IRIs
+# that share a local name now mint DISTINCT ForcedFact nodes (RC-13 fixed).
+#
+# FLAG (honest scoping): mc:ForcedFact has no first-class content predicate
+# (the node reifies the backward intersection; the sheet names the class without
+# a "forces" edge). This rule links the node to the forced record via rdfs:seeAlso
+# (standard RDF, no mc: mint) as a FLAGGED stand-in. CANDIDATE SPEC ITEM: a
+# first-class mc:forcesRecord content edge.
+#
+# §2.3: mc:ForcedFact / mc:forcedFact are DERIVED and MUST NOT be asserted —
+# emitted to the SEPARATE derived output graph, never written into mc.ttl.
+# ============================================================================
+PREFIX mc:   <https://maneuvercalculus.org/ontology/core#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?fan mc:forcedFact ?ff .
+  ?ff  a mc:ForcedFact ;
+       mc:hasProvenanceKind mc:Derived ;      # PF-1 (ForcedFactProvenanceShape)
+       mc:derivedInRun ?run ;                 # PF-2 (one hop to the run's depthBound + libraryRevision)
+       rdfs:seeAlso ?r .                       # [FLAG] the forced CANONICAL record the node bundles
+}
+WHERE {
+  ?fan a mc:ExplanationFan .
+
+  # candidate forced record, NORMALIZED to its canonical representative (row 45):
+  # posited by SOME surviving explanation, whose reconstruction run carries the
+  # travelling qualifiers. COALESCE(canonicalManeuver, self) — r-c2-4 gives every
+  # aliased record a shared canonical and every singleton its own self-canonical.
+  ?e0 mc:survives      ?fan ;
+      mc:positsManeuver ?rPosited ;
+      mc:derivedInRun   ?run .
+  ?run a mc:ReconstructionRun .
+  OPTIONAL { ?rPosited mc:canonicalManeuver ?rCanon . }
+  BIND( COALESCE(?rCanon, ?rPosited) AS ?r )
+
+  # FORCED, by CANONICAL identity (RC-12): no survivor fails to posit a record that
+  # normalizes (canonicalManeuver, or self) to ?r.
+  FILTER NOT EXISTS {
+    ?e2 mc:survives ?fan .
+    FILTER NOT EXISTS {
+      ?e2 mc:positsManeuver ?r2 .
+      FILTER( ?r2 = ?r || EXISTS { ?r2 mc:canonicalManeuver ?r } )
+    }
+  }
+
+  # deterministic, collision-resistant ForcedFact IRI (RC-13, row 47(a) verbatim):
+  # SHA-256 over the FULL fan IRI and FULL canonical-record IRI (§2.2 stable).
+  BIND( IRI(CONCAT( STR(?fan), "-forced-",
+        SHA256(CONCAT(STR(?fan), "|", STR(?r))) )) AS ?ff )
+}

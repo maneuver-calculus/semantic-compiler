@@ -1,0 +1,62 @@
+# ============================================================================
+# r-c8-3-plausibility-rollup.rq  —  O-1 rule stratum  —  mc-core 0.4.20.1
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.1
+# Obligation O1-C8-c · clause §11.2
+# Derives: mc:plausibilityScore (mc:Explanation -> xsd:decimal), the derived,
+#          READ-ONLY weighted combination. mc.ttl:2101, mc:relationProvenance
+#          mc:Derived; shapes PlausibilityReadOnlyShape.
+#
+# Operative sentence (byte-verbatim, §11.2):
+#   "Each explanation carries a plausibility score: a declared weighted
+#   combination of adversary cost, prior likelihood, parsimony, observation
+#   consistency, and the fabricability of the observations it rests on (§7.4).
+#   ... Plausibility MUST be read-only ranking. It MAY order the fan; it MUST NOT
+#   eliminate any member."
+#
+# WHAT THIS RULE AUTHORS — the read-only weighted-combination SCORE:
+#   score(?e) = Σ_q  w_q · quantity_q(?e)
+#   over the framework-published per-Explanation quantities the substrate
+#   carries — mc:parsimony (§S4) and mc:observationConsistency (§S4) — with the
+#   deployment's DECLARED weights (mc:plausibilityWeight, §11.2.1, Declared tier).
+#   READ-ONLY by construction: this rule CONSTRUCTs only a datatype score edge on
+#   the Explanation; it emits NO mc:eliminates edge, so plausibility "orders, it
+#   never eliminates" (§11.2; PlausibilityReadOnlyShape holds the structural
+#   half — only a mc:HardFact may subject an elimination).
+#
+# WEIGHTS: per mc:plausibilityWeight (mc.ttl:2113), "WHICH published quantity a
+# given weight applies to ... are deployment ABox / completeness-claim content
+# (O-6), not framework mints." So each weight declaration binds to its published
+# quantity in the deployment ABox. This rule reads that binding via rdfs:seeAlso
+# from the weight declaration to the quantity property IRI (mc:parsimony /
+# mc:observationConsistency) — a FLAGGED O-6 stand-in (standard RDF, no mc: mint);
+# the fixture / mc-policy.ttl supplies it. The variable-predicate join `?e ?q ?qv`
+# reads the Explanation's value for the weighted quantity.
+#
+# HONEST SCOPE: adversary cost / prior likelihood were removed off the record by
+# the ratified C2 correction (F-C8-1, no read path); the fabricability term reads
+# C5 mc:fabricability over the observations the explanation rests on — an
+# occurrence-altitude aggregation (na/W5), so this rule combines the two carried
+# per-Explanation quantities. Cross-fan normalisation is ranker policy (deposit
+# reconstruct.py rank() is "one solver"); the framework obligation is the derived
+# read-only weighted-combination score, which this rule produces.
+#
+# Provenance: mc:plausibilityScore is a derived datatype edge (mc:relationProvenance
+# mc:Derived); resides in the SEPARATE derived graph. §2.3.
+# ============================================================================
+PREFIX mc:   <https://maneuvercalculus.org/ontology/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?e mc:plausibilityScore ?score .
+}
+WHERE {
+  SELECT ?e (SUM(?wq) AS ?score) WHERE {
+    ?e a mc:Explanation .
+    ?wdecl mc:plausibilityWeight ?w ;        # a declared deployment weight ...
+           rdfs:seeAlso ?q .                 # [O-6 FLAG] ... bound to published quantity ?q
+    ?e ?q ?qv .                              # the Explanation's value for that quantity
+    BIND( xsd:decimal(?w) * xsd:decimal(?qv) AS ?wq )
+  }
+  GROUP BY ?e
+}

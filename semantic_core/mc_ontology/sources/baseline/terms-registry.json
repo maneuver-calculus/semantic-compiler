@@ -1,0 +1,4137 @@
+{
+ "_note": "Single source for minted ontology names. Written only by sonnet-verifier as arbitrated by the orchestrator. Each term: cluster, clause anchors, status.",
+ "_reserved_prefixes": "mc:term-* and mc:retired-* are register instance-data prefixes (80 concepts, \u00a715-derived, not schema mints). They are not registry entries.",
+ "terms": {
+  "mc:ProvenanceKind": {
+   "cluster": "C1",
+   "type": "owl:Class",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:DerivationRun": {
+   "cluster": "C1",
+   "type": "owl:Class",
+   "anchors": [
+    "2.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:ExtensionDeclaration": {
+   "cluster": "C1",
+   "type": "owl:Class",
+   "anchors": [
+    "14.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:Scope": {
+   "cluster": "C1",
+   "type": "owl:Class",
+   "anchors": [
+    "14.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:ScopeKind": {
+   "cluster": "C1",
+   "type": "owl:Class",
+   "anchors": [
+    "14.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:hasProvenanceKind": {
+   "cluster": "C1",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:derivedInRun": {
+   "cluster": "C1",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "2.5"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:extensionScope": {
+   "cluster": "C1",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "14.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:includesMember": {
+   "cluster": "C1",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "14.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:scopeKind": {
+   "cluster": "C1",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "14.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:libraryRevision": {
+   "cluster": "C1",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "2.5"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:membershipComprehension": {
+   "cluster": "C1",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "14.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:ranUnderOntologyRevision": {
+   "cluster": "C1",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "2.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:conformanceTier": {
+   "cluster": "C1",
+   "type": "owl:AnnotationProperty",
+   "anchors": [
+    "14.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:corpusHash": {
+   "cluster": "C1",
+   "type": "owl:AnnotationProperty",
+   "anchors": [
+    "2.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:declaredBy": {
+   "cluster": "C1",
+   "type": "owl:AnnotationProperty",
+   "anchors": [
+    "14.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:declaredConvention": {
+   "cluster": "C1",
+   "type": "owl:AnnotationProperty",
+   "anchors": [
+    "1.5"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:declaredLimit": {
+   "cluster": "C1",
+   "type": "owl:AnnotationProperty",
+   "anchors": [
+    "1.5"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:declaredSilence": {
+   "cluster": "C1",
+   "type": "owl:AnnotationProperty",
+   "anchors": [
+    "14.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:excludedTerm": {
+   "cluster": "C1",
+   "type": "owl:AnnotationProperty",
+   "anchors": [
+    "15.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:ontologyRevision": {
+   "cluster": "C1",
+   "type": "owl:AnnotationProperty",
+   "anchors": [
+    "2.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:relationProvenance": {
+   "cluster": "C1",
+   "type": "owl:AnnotationProperty",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:retiredInFavorOf": {
+   "cluster": "C1",
+   "type": "owl:AnnotationProperty",
+   "anchors": [
+    "15.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:survivingUse": {
+   "cluster": "C1",
+   "type": "owl:AnnotationProperty",
+   "anchors": [
+    "15.4"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:tracesToClause": {
+   "cluster": "C1",
+   "type": "owl:AnnotationProperty",
+   "anchors": [
+    "16.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:Asserted": {
+   "cluster": "C1",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:Derived": {
+   "cluster": "C1",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:Measured": {
+   "cluster": "C1",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:Required": {
+   "cluster": "C1",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "14.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:DefinedOptional": {
+   "cluster": "C1",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "14.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:Declared": {
+   "cluster": "C1",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "14.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:provenanceKindScheme": {
+   "cluster": "C1",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:conformanceTierScheme": {
+   "cluster": "C1",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "14.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:scopeKindScheme": {
+   "cluster": "C1",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "14.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:terminologyRegister": {
+   "cluster": "C1",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "15.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:ProvenanceCarriageShape": {
+   "cluster": "C1",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "orchestrator arbitration, run-log shape-iri-arbitration"
+  },
+  "mc:TraceAnnotationShape": {
+   "cluster": "C1",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:ConformanceTierDeclarationShape": {
+   "cluster": "C1",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "14.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "orchestrator arbitration, run-log shape-iri-arbitration"
+  },
+  "mc:TerminologyExclusionShape": {
+   "cluster": "C1",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "15.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-2.1.0-c1.md"
+  },
+  "mc:StateVariable": {
+   "cluster": "C3",
+   "type": "owl:Class",
+   "anchors": [
+    "3.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:OriginKind": {
+   "cluster": "C3",
+   "type": "owl:Class",
+   "anchors": [
+    "3.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:originDeclaration": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:originDefender": {
+   "cluster": "C3",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "3.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:originPlatform": {
+   "cluster": "C3",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "3.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:originNeither": {
+   "cluster": "C3",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "3.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:originScheme": {
+   "cluster": "C3",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "3.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:reachableValue": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.1.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:StateValue": {
+   "cluster": "C3",
+   "type": "owl:Class",
+   "anchors": [
+    "3.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:admitsValue": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:dominates": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:subsumes": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:assertedDominates": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:assertedSubsumes": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:valueOrderKind": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:ValueOrderKind": {
+   "cluster": "C3",
+   "type": "owl:Class",
+   "anchors": [
+    "3.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:dominatesOrder": {
+   "cluster": "C3",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "3.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:subsumesOrder": {
+   "cluster": "C3",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "3.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:ConditionPattern": {
+   "cluster": "C3",
+   "type": "owl:Class",
+   "anchors": [
+    "3.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:patternRole": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.2.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:patternVariable": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:requiredValue": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:patternOperator": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:Operator": {
+   "cluster": "C3",
+   "type": "owl:Class",
+   "anchors": [
+    "3.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:opEquals": {
+   "cluster": "C3",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "3.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:opDominates": {
+   "cluster": "C3",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "3.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:opSubsumes": {
+   "cluster": "C3",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "3.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:operatorScheme": {
+   "cluster": "C3",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "3.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:Role": {
+   "cluster": "C3",
+   "type": "owl:Class",
+   "anchors": [
+    "3.2.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:ConditionState": {
+   "cluster": "C3",
+   "type": "owl:Class",
+   "anchors": [
+    "3.4.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:onEntity": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.4"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:onVariable": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.4"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:atValue": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.4"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:satisfies": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:orderKey": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.4.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:OrderKey": {
+   "cluster": "C3",
+   "type": "owl:Class",
+   "anchors": [
+    "3.4.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:keyValue": {
+   "cluster": "C3",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "3.4.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:drawnFromOrdering": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.4.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:writeSource": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.4.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:contested": {
+   "cluster": "C3",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "3.4.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:contestedTiebreak": {
+   "cluster": "C3",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "3.4.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:validFrom": {
+   "cluster": "C3",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "3.4.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:validUntil": {
+   "cluster": "C3",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "3.4.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:consumable": {
+   "cluster": "C3",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "3.4.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:EvaluationContext": {
+   "cluster": "C3",
+   "type": "owl:Class",
+   "anchors": [
+    "3.4.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:evaluationTime": {
+   "cluster": "C3",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "3.4.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c3.md"
+  },
+  "mc:StateVariableShape": {
+   "cluster": "C3",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "3.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c3-build-arbitrations"
+  },
+  "mc:ConditionPatternShape": {
+   "cluster": "C3",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "3.2.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c3-build-arbitrations"
+  },
+  "mc:OperatorPresenceShape": {
+   "cluster": "C3",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "3.2"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "orchestrator arbitration, run-log W2-s8-c3-provisional-merge"
+  },
+  "mc:ConditionStateShape": {
+   "cluster": "C3",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "3.4.1.1"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c3-build-arbitrations"
+  },
+  "mc:OrderKeyProvenanceShape": {
+   "cluster": "C3",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (wave package signed, ballot return 2026-08-11)",
+   "source": "orchestrator arbitration, run-log W2-s8-c3-provisional-merge"
+  },
+  "mc:ManeuverRecord": {
+   "cluster": "C2",
+   "type": "owl:Class",
+   "anchors": [
+    "4.4.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:hasPreconditionClause": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:hasPostconditionClause": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:composesPrimitive": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:serves": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:realizedByTool": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:adversaryCost": {
+   "cluster": "C2",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "4.1"
+   ],
+   "status": "REMOVED by sign-off correction 2026-08-11 (cost/likelihood off the record; projection-time per env/instance). Property block deleted from build/mc.ttl + build/staging/c2/mc-c2.ttl; see RULINGS rul-0.4.0.",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:priorLikelihood": {
+   "cluster": "C2",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "4.1"
+   ],
+   "status": "REMOVED by sign-off correction 2026-08-11 (cost/likelihood off the record; projection-time per env/instance). Property block deleted from build/mc.ttl + build/staging/c2/mc-c2.ttl; see RULINGS rul-0.4.0.",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:isAvailableIn": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:denotesSameManeuverAs": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.2.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:canonicalManeuver": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:Clause": {
+   "cluster": "C2",
+   "type": "owl:Class",
+   "anchors": [
+    "4.3"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:clausePattern": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:hardeningAbsence": {
+   "cluster": "C2",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "4.3"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:completenessClaimKind": {
+   "cluster": "C2",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.3.3"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:InvariantCore": {
+   "cluster": "C2",
+   "type": "owl:Class",
+   "anchors": [
+    "4.4.3"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:coreRequiresState": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.4"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:invariantComposes": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.4"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:coreRequiresEffect": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.4"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:alignsToCore": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.5.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:coreSubsumes": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.5.3"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:coreSupport": {
+   "cluster": "C2",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "4.4.5.4"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:coreStability": {
+   "cluster": "C2",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "4.4.5.4"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:NamingBasis": {
+   "cluster": "C2",
+   "type": "owl:Class",
+   "anchors": [
+    "4.4.5.5"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:structuralBasis": {
+   "cluster": "C2",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.4.5.5"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c2-build-arbitrations"
+  },
+  "mc:taskIndexedBasis": {
+   "cluster": "C2",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.4.5.5"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c2-build-arbitrations"
+  },
+  "mc:coreNamingBasis": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.5.5"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:Variation": {
+   "cluster": "C2",
+   "type": "owl:Class",
+   "anchors": [
+    "4.4.4.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:variationOfRecord": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.4.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:variationAgainstCore": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.4.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:variationElement": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.4.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:ElementTiering": {
+   "cluster": "C2",
+   "type": "owl:Class",
+   "anchors": [
+    "4.4.3.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:tierOfElement": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.3.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:tierAgainstCore": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.3.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:elementTier": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.3.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:ElementTier": {
+   "cluster": "C2",
+   "type": "owl:Class",
+   "anchors": [
+    "4.4.3.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:CoreTier": {
+   "cluster": "C2",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.4.3.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:VariationTier": {
+   "cluster": "C2",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.4.3.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:IncidentalTier": {
+   "cluster": "C2",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.4.3.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:Objective": {
+   "cluster": "C2",
+   "type": "owl:Class",
+   "anchors": [
+    "4.4.5"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:subObjectiveOf": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.4.5"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:Primitive": {
+   "cluster": "C2",
+   "type": "owl:Class",
+   "anchors": [
+    "5.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:primitiveRequires": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "5.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:primitiveYields": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "5.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:individuatingEffect": {
+   "cluster": "C2",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "5.1"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:ImplementationVariant": {
+   "cluster": "C2",
+   "type": "owl:Class",
+   "anchors": [
+    "5.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:variantComposes": {
+   "cluster": "C2",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "5.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c2.md"
+  },
+  "mc:CompletenessClaimScopeShape": {
+   "cluster": "C2",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "4.3.3"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c2-build-arbitrations"
+  },
+  "mc:NamedInvariantCoreShape": {
+   "cluster": "C2",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "4.4.5.3"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c2-build-arbitrations"
+  },
+  "mc:InvariantCoreProvenanceShape": {
+   "cluster": "C2",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "orchestrator arbitration, run-log W2-s8-c2-provisional-merge"
+  },
+  "mc:VariationProvenanceShape": {
+   "cluster": "C2",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "orchestrator arbitration, run-log W2-s8-c2-provisional-merge"
+  },
+  "mc:ElementTieringProvenanceShape": {
+   "cluster": "C2",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "orchestrator arbitration, run-log W2-s8-c2-provisional-merge"
+  },
+  "mc:ClauseProvenanceShape": {
+   "cluster": "C2",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "orchestrator arbitration, run-log W2-s8-c2-provisional-merge"
+  },
+  "mc:PopulationOfOneEstimatedCoreShape": {
+   "cluster": "C2",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "4.4.5.3"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "orchestrator arbitration, run-log W2-s8-c2-provisional-merge"
+  },
+  "mc:ElementTierAssignmentShape": {
+   "cluster": "C2",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "4.4.3.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "orchestrator arbitration, run-log W2-s8-c2-provisional-merge"
+  },
+  "mc:CanonicalManeuverShape": {
+   "cluster": "C2",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "4.4.2"
+   ],
+   "status": "RATIFIED with wave correction noted (W2-C2 signed-with-corrections 2026-08-11)",
+   "source": "orchestrator arbitration, run-log W2-s8-c2-provisional-merge"
+  },
+  "mc:adversaryEstablishable": {
+   "cluster": "C4",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "4.6.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:defenderSettable": {
+   "cluster": "C4",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "4.6.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:ComposableClause": {
+   "cluster": "C4",
+   "type": "owl:Class",
+   "anchors": [
+    "4.6.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:HardeningAbsenceClause": {
+   "cluster": "C4",
+   "type": "owl:Class",
+   "anchors": [
+    "4.6.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:ContestedClause": {
+   "cluster": "C4",
+   "type": "owl:Class",
+   "anchors": [
+    "4.6.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:AmbientClause": {
+   "cluster": "C4",
+   "type": "owl:Class",
+   "anchors": [
+    "4.6.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:clauseDisposition": {
+   "cluster": "C4",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.6.4"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:ClauseDisposition": {
+   "cluster": "C4",
+   "type": "owl:Class",
+   "anchors": [
+    "4.6.4"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:dispPreconditionUnmet": {
+   "cluster": "C4",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.6.4"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:dispDefended": {
+   "cluster": "C4",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.6.4"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:dispUnreachableByDefender": {
+   "cluster": "C4",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.6.4"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:dispUndetermined": {
+   "cluster": "C4",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.6.4"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:resultTransfersTo": {
+   "cluster": "C4",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.7.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:transferScope": {
+   "cluster": "C4",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.7.3"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:ScopeLevel": {
+   "cluster": "C4",
+   "type": "owl:Class",
+   "anchors": [
+    "4.7.3"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:scopeClassWide": {
+   "cluster": "C4",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.7.3"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:scopeRecordSet": {
+   "cluster": "C4",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.7.3"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:scopeRecord": {
+   "cluster": "C4",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "4.7.3"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:establishes": {
+   "cluster": "C4",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "6.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:canUnlock": {
+   "cluster": "C4",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "6.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:canUnlockCore": {
+   "cluster": "C4",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "6.2.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:occurrenceEnables": {
+   "cluster": "C4",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "6.4"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c4.md"
+  },
+  "mc:ClauseDispositionClosureShape": {
+   "cluster": "C4",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "4.6.4"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c4-build-arbitrations"
+  },
+  "mc:TransferScopeShape": {
+   "cluster": "C4",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "4.7.3"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c4-build-arbitrations"
+  },
+  "mc:HardeningAbsenceMarkerAgreementShape": {
+   "cluster": "C4",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "4.3.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c4-build-arbitrations"
+  },
+  "mc:C4AnnotationCarriageShape": {
+   "cluster": "C4",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "14.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c4-build-arbitrations"
+  },
+  "mc:ClauseBooleanCardinalityShape": {
+   "cluster": "C4",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "4.6.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "cure of reviews/c4-build-20260811.md F3; run-log c4-c5-cure-arbitration"
+  },
+  "mc:Observable": {
+   "cluster": "C5",
+   "type": "owl:Class",
+   "anchors": [
+    "7.1.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:manifestsAs": {
+   "cluster": "C5",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "7.1.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:keyingAttributeHeight": {
+   "cluster": "C5",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "7.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:observableLayerLimit": {
+   "cluster": "C5",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "7.1.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:fabricability": {
+   "cluster": "C5",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "7.4"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:FabricabilityLevel": {
+   "cluster": "C5",
+   "type": "owl:Class",
+   "anchors": [
+    "7.4"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:RobustnessLevel": {
+   "cluster": "C5",
+   "type": "owl:Class",
+   "anchors": [
+    "7.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:Grounding": {
+   "cluster": "C5",
+   "type": "owl:Class",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:groundingObservable": {
+   "cluster": "C5",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "7.2.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:groundsInComponent": {
+   "cluster": "C5",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:componentPosition": {
+   "cluster": "C5",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:CoreComponentPosition": {
+   "cluster": "C5",
+   "type": "owl:Class",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:invariantPrecondition": {
+   "cluster": "C5",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:invariantMechanism": {
+   "cluster": "C5",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:requiredEffect": {
+   "cluster": "C5",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:groundingRole": {
+   "cluster": "C5",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:ObservableRole": {
+   "cluster": "C5",
+   "type": "owl:Class",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:observableRoleScheme": {
+   "cluster": "C5",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:spanning": {
+   "cluster": "C5",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:discriminating": {
+   "cluster": "C5",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:groundingConstitution": {
+   "cluster": "C5",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "7.2.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:GroundingConstitution": {
+   "cluster": "C5",
+   "type": "owl:Class",
+   "anchors": [
+    "7.2.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:conjunctive": {
+   "cluster": "C5",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "7.2.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:alternative": {
+   "cluster": "C5",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "7.2.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:derivedRobustnessGrade": {
+   "cluster": "C5",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:attestedRobustnessGrade": {
+   "cluster": "C5",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:gradeDisagreement": {
+   "cluster": "C5",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:isChokepointGrounding": {
+   "cluster": "C5",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "15.4"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:gradedAgainstCore": {
+   "cluster": "C5",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "7.2.3"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:noTransferDemonstrated": {
+   "cluster": "C5",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "7.2.3"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "sheets/ps-1.1.0-c5.md"
+  },
+  "mc:GroundingProvenanceShape": {
+   "cluster": "C5",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c5-build-arbitrations"
+  },
+  "mc:GroundingComponentPositionShape": {
+   "cluster": "C5",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c5-build-arbitrations"
+  },
+  "mc:UngroundedMustNotBeGradedShape": {
+   "cluster": "C5",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c5-build-arbitrations"
+  },
+  "mc:GroundingRoleShape": {
+   "cluster": "C5",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c5-build-arbitrations"
+  },
+  "mc:GroundingGradeShape": {
+   "cluster": "C5",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "7.2.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c5-build-arbitrations"
+  },
+  "mc:GroundingConstitutionShape": {
+   "cluster": "C5",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "7.2.2"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c5-build-arbitrations"
+  },
+  "mc:ChokepointMStarOnlyShape": {
+   "cluster": "C5",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "15.4"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c5-build-arbitrations"
+  },
+  "mc:ObservableDisjointnessShape": {
+   "cluster": "C5",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "7.1.1"
+   ],
+   "status": "RATIFIED (W3 packages signed by ratification-equivalence, 2026-08-11)",
+   "source": "orchestrator arbitration, run-log c5-build-arbitrations"
+  },
+  "mc:CollectionResource": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.4.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:CollectionResourceKind": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.4.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:Combinator": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:DetectionFace": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:FaceCondition": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.5"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:FaceHealthValue": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:HealthFact": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.2.4"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:SelectivityStatus": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.9"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:SourceAttributionValue": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:SourceAvailabilityValue": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.2.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:SourceStatusFact": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.2.4"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:SourceTrustValue": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.2.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:TelemetrySource": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:ValidationStatus": {
+   "cluster": "C6",
+   "type": "owl:Class",
+   "anchors": [
+    "8.8"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:atEvaluationContext": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.2.4"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:collectionResourceKind": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.4.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:combinator": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:conditionKeyedOn": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.5"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:conditionPattern": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.5"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:enrichmentSource": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:faceHealth": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:faceRobustness": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.6"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:healthOfFace": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.2.4"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:requiresCondition": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.5"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:selectivity": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.9"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:sharesCollectionVia": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.4.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:sourceAvailability": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.2.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:sourceStatusAttribution": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:sourceTrust": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.2.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:statusOfSource": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.2.4"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:triggerSource": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:validationStatus": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.8"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:watchesManeuver": {
+   "cluster": "C6",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:combinatorThreshold": {
+   "cluster": "C6",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "8.4.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:degradesTelemetry": {
+   "cluster": "C6",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:falsifiable": {
+   "cluster": "C6",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "8.7"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:falsificationMethod": {
+   "cluster": "C6",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "8.7"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:firesWithin": {
+   "cluster": "C6",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "8.5"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:selectivityPopulation": {
+   "cluster": "C6",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "8.9"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:selectivityTest": {
+   "cluster": "C6",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "8.9"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:validationDate": {
+   "cluster": "C6",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "8.8"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:validationTest": {
+   "cluster": "C6",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "8.8"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:attrAdversary": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:attrDefensiveChange": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:attrUnattributed": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:attributionScheme": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:availabilityScheme": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:blind": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:collectionResourceKindScheme": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.4.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:combinatorScheme": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:crAgent": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.4.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:crCollector": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.4.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:crCredential": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.4.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:crPipeline": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.4.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:degraded": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:faceHealthScheme": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:kOfN": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:live": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:neverTested": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.8"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:nonselective": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.9"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:redundant": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:required": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:selective": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.9"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:selectivityScheme": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.9"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:selectivityUntested": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.9"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:sourceDown": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:sourceTrusted": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:sourceUnreported": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:sourceUntrusted": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:sourceUp": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:triggerPlusEnrichment": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:trustScheme": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:uncertain": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:validated": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.8"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:validationFailed": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.8"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:validationScheme": {
+   "cluster": "C6",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "8.8"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:C6AnnotationCarriageShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "14.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:CombinatorThresholdDeclaredShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "8.4.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:FaceConditionProvenanceShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:FaceConditionShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "8.5"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:FaceDependencyAcyclicShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "8.4"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:HealthFactProvenanceShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:HealthFactValueShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "8.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:SelectivityStatusClosureShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "8.9"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:SharedCollectionDeclaredShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "8.4.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:SourceAttributionClosureShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "8.2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:SourceAvailabilityClosureShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "8.2.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:SourceStatusFactProvenanceShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:SourceTrustClosureShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "8.2.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:ValidationStatusClosureShape": {
+   "cluster": "C6",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "8.8"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c6.md"
+  },
+  "mc:CoverageRecord": {
+   "cluster": "C7",
+   "type": "owl:Class",
+   "anchors": [
+    "10.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:CoverageStateValue": {
+   "cluster": "C7",
+   "type": "owl:Class",
+   "anchors": [
+    "10.5.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:DeclaredDimension": {
+   "cluster": "C7",
+   "type": "owl:Class",
+   "anchors": [
+    "10.1.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:DefenderManeuver": {
+   "cluster": "C7",
+   "type": "owl:Class",
+   "anchors": [
+    "9.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:DefensiveDesignProfile": {
+   "cluster": "C7",
+   "type": "owl:Class",
+   "anchors": [
+    "10.5"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:Function": {
+   "cluster": "C7",
+   "type": "owl:Class",
+   "anchors": [
+    "9.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:GridCell": {
+   "cluster": "C7",
+   "type": "owl:Class",
+   "anchors": [
+    "9.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:Locus": {
+   "cluster": "C7",
+   "type": "owl:Class",
+   "anchors": [
+    "9.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:containmentPlacement": {
+   "cluster": "C7",
+   "type": "owl:Class",
+   "anchors": [
+    "9.4.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:recoveryPlacement": {
+   "cluster": "C7",
+   "type": "owl:Class",
+   "anchors": [
+    "9.4.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:atFunction": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "9.4"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:atLocus": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "9.4"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:breaksManeuver": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "9.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:cellFunction": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "9.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:cellLocus": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "9.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:coverageGapCell": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "9.4"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:evicts": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "9.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:groundingDimension": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "10.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:invalidates": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "9.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:livenessDimension": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "10.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:namesPosture": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "10.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a); range CLOSED to mc:DeploymentPosture (O-5 closed, row 44 (b), pkg-0.8 return 2026-08-14)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:observableSurface": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "10.5.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:observesFace": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "9.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:occupiesCell": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "9.4"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:placementAvailability": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "10.5.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:profileOf": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "10.5"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:recordForManeuver": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "10.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:selectivityDimension": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "10.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:snapshotTime": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "10.2.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:transferReach": {
+   "cluster": "C7",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "10.5.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:assuranceDimension": {
+   "cluster": "C7",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "10.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:breakDimension": {
+   "cluster": "C7",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "10.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:cellBreaks": {
+   "cluster": "C7",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "9.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:reach": {
+   "cluster": "C7",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "10.5.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:cellDetectAtMechanism": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:cellDetectAtPostcondition": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:cellDetectAtPrecondition": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:cellPreventAtMechanism": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:cellPreventAtPostcondition": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:cellPreventAtPrecondition": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:cellRespondAtMechanism": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:cellRespondAtPostcondition": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:cellRespondAtPrecondition": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:detect": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:mechanismLocus": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:postconditionLocus": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:preconditionLocus": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:prevent": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:respond": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "9.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:stateNoPlacementAvailable": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "10.5.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:statePlacementDeployed": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "10.5.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:statePlacementUnplaced": {
+   "cluster": "C7",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "10.5.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:C7AnnotationCarriageShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "14.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:ContainmentNotBreakShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "9.4.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:CoverageDerivedNotAssertedShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:CoverageRecordCompleteShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:CoverageRecordProvenanceShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:DefensiveDesignProfileProvenanceShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:GridCellWellFormedShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "9.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:MustNotReadPostureShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.5"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:NoDeclaredCostPriorDimensionShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.1.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:NoProfileAssuranceShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.5.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:NoProfileCostPriorShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.5"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:NoProfileLivenessShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.5.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:NoProfileSelectivityShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.5.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:NoRecordCostPriorShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:ProfileBoundsRecordShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.5.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:ProfileSubjectShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.5"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:RecordNotCollapsedShape": {
+   "cluster": "C7",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c7.md"
+  },
+  "mc:DiagnosticObservation": {
+   "cluster": "C8",
+   "type": "owl:Class",
+   "anchors": [
+    "11.2.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:Explanation": {
+   "cluster": "C8",
+   "type": "owl:Class",
+   "anchors": [
+    "11.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:ExplanationFan": {
+   "cluster": "C8",
+   "type": "owl:Class",
+   "anchors": [
+    "11.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:FanStatusValue": {
+   "cluster": "C8",
+   "type": "owl:Class",
+   "anchors": [
+    "11.1.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:ForcedFact": {
+   "cluster": "C8",
+   "type": "owl:Class",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:HardFact": {
+   "cluster": "C8",
+   "type": "owl:Class",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:HardFactKind": {
+   "cluster": "C8",
+   "type": "owl:Class",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:ReconstructionRun": {
+   "cluster": "C8",
+   "type": "owl:Class",
+   "anchors": [
+    "11.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:candidateObservable": {
+   "cluster": "C8",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "11.2.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:depthBound": {
+   "cluster": "C8",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "11.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:diagnosticValue": {
+   "cluster": "C8",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "11.2.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:eliminates": {
+   "cluster": "C8",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:eliminatesIfAbsent": {
+   "cluster": "C8",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "11.2.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:eliminatesIfPresent": {
+   "cluster": "C8",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "11.2.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:factAbsent": {
+   "cluster": "C8",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:factPresent": {
+   "cluster": "C8",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:fanEmpty": {
+   "cluster": "C8",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "11.1.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:fanPopulated": {
+   "cluster": "C8",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "11.1.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:fanStatus": {
+   "cluster": "C8",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "11.1.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:fanStatusScheme": {
+   "cluster": "C8",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "11.1.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:forcedFact": {
+   "cluster": "C8",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:hardFactKind": {
+   "cluster": "C8",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:hardFactKindScheme": {
+   "cluster": "C8",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:hasExplanation": {
+   "cluster": "C8",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "11.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:observationConsistency": {
+   "cluster": "C8",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "11.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:parsimony": {
+   "cluster": "C8",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "11.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:pinnedPosition": {
+   "cluster": "C8",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:plausibilityQuantityScheme": {
+   "cluster": "C8",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "11.2.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:plausibilityScore": {
+   "cluster": "C8",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "11.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:plausibilityWeight": {
+   "cluster": "C8",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "11.2.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:positsManeuver": {
+   "cluster": "C8",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "11.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:runCompletenessClaim": {
+   "cluster": "C8",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:survives": {
+   "cluster": "C8",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:C8AnnotationCarriageShape": {
+   "cluster": "C8",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "14.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:DerivedVerdictsOrSilenceShape": {
+   "cluster": "C8",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "11.4"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:DiagnosticObservationProvenanceShape": {
+   "cluster": "C8",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:EmptyFanDisciplineShape": {
+   "cluster": "C8",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "11.1.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:ExplanationFanProvenanceShape": {
+   "cluster": "C8",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:ExplanationProvenanceShape": {
+   "cluster": "C8",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:ForcedFactProvenanceShape": {
+   "cluster": "C8",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "2.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:ForcedRelativityShape": {
+   "cluster": "C8",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "11.3"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:PlausibilityReadOnlyShape": {
+   "cluster": "C8",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "11.2"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:WeightsDeclaredShape": {
+   "cluster": "C8",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "11.2.1"
+   ],
+   "status": "RATIFIED (pkg-0.4 ballot return 2026-08-12, choice a)",
+   "source": "sheets/ps-1.1.0-c8.md"
+  },
+  "mc:CollapseDeclaredShape": {
+   "cluster": "FIN",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.5.3"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:CompositeLens": {
+   "cluster": "FIN",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "12.2"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:CoverageVerdict": {
+   "cluster": "FIN",
+   "type": "owl:Class",
+   "anchors": [
+    "10.1.2"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:EnvironmentLens": {
+   "cluster": "FIN",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "12.2"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:FINAnnotationCarriageShape": {
+   "cluster": "FIN",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "14.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:IncidentLens": {
+   "cluster": "FIN",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "12.2"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:InstanceBridgeProhibitionShape": {
+   "cluster": "FIN",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:ManeuverInstance": {
+   "cluster": "FIN",
+   "type": "owl:Class",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:ManeuverOccurrence": {
+   "cluster": "FIN",
+   "type": "owl:Class",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:NamedProjection": {
+   "cluster": "FIN",
+   "type": "owl:Class",
+   "anchors": [
+    "12.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:OccurrenceBridgeCardinalityShape": {
+   "cluster": "FIN",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:ProjectionNamedShape": {
+   "cluster": "FIN",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.1.2"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:ProjectionNoNewReasoningShape": {
+   "cluster": "FIN",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "12.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:ProjectionNoSilentDropShape": {
+   "cluster": "FIN",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "12.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:ProjectionOrderDeclaredShape": {
+   "cluster": "FIN",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "12.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:ReferenceProjection": {
+   "cluster": "FIN",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "10.1.3"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:StatesSeparableShape": {
+   "cluster": "FIN",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.5.3"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:Tool": {
+   "cluster": "FIN",
+   "type": "owl:Class",
+   "anchors": [
+    "4.5.3"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:ToolLens": {
+   "cluster": "FIN",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "12.2"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:binds": {
+   "cluster": "FIN",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:collapsesStates": {
+   "cluster": "FIN",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "10.5.3"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:configGap": {
+   "cluster": "FIN",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "10.5.3"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:covered": {
+   "cluster": "FIN",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "10.1.2"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:declaredNarrowing": {
+   "cluster": "FIN",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "12.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:designGap": {
+   "cluster": "FIN",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "10.5.3"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:emitsVerdict": {
+   "cluster": "FIN",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "10.1.2"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:executedAt": {
+   "cluster": "FIN",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:instanceOfOccurrence": {
+   "cluster": "FIN",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:instantiatedBy": {
+   "cluster": "FIN",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:instantiates": {
+   "cluster": "FIN",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:notCovered": {
+   "cluster": "FIN",
+   "type": "owl:NamedIndividual",
+   "anchors": [
+    "10.1.2"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:onMachine": {
+   "cluster": "FIN",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:projectionName": {
+   "cluster": "FIN",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "10.1.2"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:projectionRule": {
+   "cluster": "FIN",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "10.1.2"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:readsRecord": {
+   "cluster": "FIN",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "12.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:realizesPrimitive": {
+   "cluster": "FIN",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.5.3"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:requiresState": {
+   "cluster": "FIN",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:stepIndex": {
+   "cluster": "FIN",
+   "type": "owl:DatatypeProperty",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:uses": {
+   "cluster": "FIN",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:yieldsState": {
+   "cluster": "FIN",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "13.1"
+   ],
+   "status": "RATIFIED (row 36, 2026-08-13, decision-log entry)",
+   "source": "sheets/ps-1.0.0-fin.md"
+  },
+  "mc:DeploymentPosture": {
+   "cluster": "posture",
+   "type": "owl:Class",
+   "anchors": [
+    "4.3.2"
+   ],
+   "status": "RATIFIED (row 44 (b), pkg-0.8 return 2026-08-14, decision-log entry)",
+   "source": "sheets/ps-1.0.0-posture.md"
+  },
+  "mc:deploysDefender": {
+   "cluster": "posture",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "10.5.3"
+   ],
+   "status": "RATIFIED (row 44 (b), pkg-0.8 return 2026-08-14, decision-log entry)",
+   "source": "sheets/ps-1.0.0-posture.md"
+  },
+  "mc:DeploymentPostureShape": {
+   "cluster": "posture",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "4.3.2"
+   ],
+   "status": "RATIFIED (row 44 (b), pkg-0.8 return 2026-08-14, decision-log entry; shape name arbitrated by orchestrator at merge)",
+   "source": "sheets/ps-1.0.0-posture.md"
+  },
+  "mc:NamesPostureRangeShape": {
+   "cluster": "posture",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "10.1"
+   ],
+   "status": "RATIFIED (row 44 (b), pkg-0.8 return 2026-08-14, decision-log entry; shape name arbitrated by orchestrator at merge)",
+   "source": "sheets/ps-1.0.0-posture.md"
+  },
+  "mc:postureCompletenessClaim": {
+   "cluster": "posture",
+   "type": "owl:ObjectProperty",
+   "anchors": [
+    "4.3.3"
+   ],
+   "status": "RATIFIED (F-P-3 (b), row 50, pkg-0.9 return 2026-08-14, decision-log entry)",
+   "source": "sheets/ps-1.0.0-posture.md"
+  },
+  "mc:ClausePatternCardinalityShape": {
+   "cluster": "C2",
+   "type": "sh:NodeShape",
+   "anchors": [
+    "4.1"
+   ],
+   "status": "RATIFIED (row 52, pkg-0.9 return 2026-08-14, decision-log entry; name on the <Thing>CardinalityShape idiom, cf. mc:ClauseBooleanCardinalityShape, arbitration-class logged in run-log)",
+   "source": "reviews/repair-0.4.20.2-20260814.md F6"
+  }
+ }
+}

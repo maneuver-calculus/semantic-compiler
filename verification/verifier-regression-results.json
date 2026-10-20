@@ -1,0 +1,35 @@
+{
+  "command": "python -I -B -m unittest discover -s release_tests -v",
+  "elapsed_seconds": 3.388,
+  "errors": 0,
+  "failures": 0,
+  "format": "mc-verifier-regression-review/1",
+  "independent_read": "No material blocker reported by ontology_privacy; no files changed or tests run by reviewer.",
+  "initial_red": {
+    "elapsed_seconds": 1.334,
+    "errors": 0,
+    "failures": 12,
+    "tests_run": 12
+  },
+  "log": "verifier-regression-tests.log",
+  "marker_red": {
+    "elapsed_seconds": 3.226,
+    "errors": 0,
+    "failures": 2,
+    "tests_run": 12
+  },
+  "platform": "Linux",
+  "posix_descendant_cleanup_tested": true,
+  "product_files": [
+    "verify_package.py",
+    "release_tests/test_verify_package.py"
+  ],
+  "python": "3.12.14",
+  "release": "mc-research-alpha-2026-10-20-r3",
+  "result": "PASS",
+  "scope": "Synthetic temporary-package CLI regression tests only; no broad MC suite or real smoke run by this agent.",
+  "skipped": 0,
+  "tests_run": 12,
+  "unrelated_process_survival_tested": true,
+  "windows_cleanup_tested": false
+}

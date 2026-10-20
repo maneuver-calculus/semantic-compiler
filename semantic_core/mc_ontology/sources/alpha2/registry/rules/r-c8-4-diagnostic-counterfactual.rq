@@ -1,0 +1,77 @@
+# ============================================================================
+# r-c8-4-diagnostic-counterfactual.rq  —  O-1 rule stratum  —  mc-core 0.4.20.2
+# Corpus sha256 65b2c0f51cf7 (MC-SPEC 0.4.20) · ontology revision 0.4.20.2
+# Obligation O1-C8-d · clause §11.2.2
+# Derives: <https://maneuvercalculus.org/ontology/reconstruction/diagnostic.eliminates_if_absent> (<https://maneuvercalculus.org/ontology/reconstruction/DiagnosticObservation> -> <https://maneuvercalculus.org/ontology/reconstruction/Explanation>),
+#          <https://maneuvercalculus.org/ontology/reconstruction/diagnostic.value> (xsd:boolean), and PF-1 (<https://maneuvercalculus.org/ontology/provenance/kind>
+#          <https://maneuvercalculus.org/ontology/provenance/kind.derived>) on the <https://maneuvercalculus.org/ontology/reconstruction/DiagnosticObservation>. mc.ttl:4220/1171/1183/1060.
+#
+# Operative sentence (byte-verbatim, §11.2.2):
+#   "Given a fan with several survivors, a conformant implementation MAY derive
+#   which further observations would discriminate among them: for each candidate
+#   observation, which survivors it would eliminate were it made and found
+#   present, and which were it made and found absent. ... A high-value observation
+#   is one that splits the fan ... an observation confirming the favourite and
+#   eliminating nothing has no diagnostic value at all. The derivation reads the
+#   same observability conditions elimination reads (§11.3): an observation no
+#   face could make discriminates nothing ..."
+#
+# WHAT THIS RULE AUTHORS — the ABSENT counterfactual branch + the split flag:
+#   * <https://maneuvercalculus.org/ontology/reconstruction/diagnostic.eliminates_if_absent>: for a candidate observation of observable ?o whose
+#     grounding is spanning against core ?core, the survivors it WOULD eliminate
+#     if made and found absent are the surviving explanations whose route uses
+#     ?core — mirroring R-C8-1's spanning reach, and reading the SAME
+#     observability gate (§11.3): "an observation no face could make discriminates
+#     nothing," so a HEALTHY (<https://maneuvercalculus.org/ontology/detection/health_fact.value> live/uncertain) AND VALIDATED
+#     (<https://maneuvercalculus.org/ontology/detection/face.validation_status> <https://maneuvercalculus.org/ontology/detection/validation.status.validated>) face must key a condition on ?o — RC-10:
+#     a neverTested / validationFailed face creates NO diagnostic edge (the same
+#     gate R-C8-1 reads, mc.ttl:1161).
+#   * <https://maneuvercalculus.org/ontology/reconstruction/diagnostic.value> true: the observation SPLITS the fan iff its absent
+#     branch would eliminate at least one survivor (bound in the same match) —
+#     "no diagnostic value at all" (false) is the complement (no branch fires).
+#   Defined-optional (§14.1: "MAY derive"); the node carries PF-1 (presence),
+#   per <https://maneuvercalculus.org/ontology/validation/shape.diagnostic_observation_provenance>.
+#
+# HONEST SCOPE: the PRESENT branch (<https://maneuvercalculus.org/ontology/reconstruction/diagnostic.eliminates_if_present>) is a consistency
+# check over posited state at the evidence altitude — na/W5 (§13.1), not authored
+# here; and diagnosticValue's false case is the NOT-EXISTS complement of any
+# branch firing (a reporting rollup). This rule authors the absent branch, which
+# is the substrate-expressible discriminating-power core, and marks the split.
+#
+# Provenance: PF-1 stamped on the reified <https://maneuvercalculus.org/ontology/reconstruction/DiagnosticObservation> node; the
+# branch edges are derived (<https://maneuvercalculus.org/ontology/provenance/relation_kind> <https://maneuvercalculus.org/ontology/provenance/kind.derived>), SEPARATE graph. §2.3.
+# ============================================================================
+CONSTRUCT {
+  ?do <https://maneuvercalculus.org/ontology/reconstruction/diagnostic.eliminates_if_absent> ?e .
+  ?do <https://maneuvercalculus.org/ontology/reconstruction/diagnostic.value> true .
+  ?do <https://maneuvercalculus.org/ontology/provenance/kind> <https://maneuvercalculus.org/ontology/provenance/kind.derived> .      # PF-1 (DiagnosticObservationProvenanceShape)
+}
+WHERE {
+  ?do a <https://maneuvercalculus.org/ontology/reconstruction/DiagnosticObservation> ;
+      <https://maneuvercalculus.org/ontology/reconstruction/diagnostic.candidate_observable> ?o .
+
+  # the observable's grounding is spanning against a core (spanning: expected
+  # whichever aligned record ran -> its absence eliminates every route using it)
+  ?g a <https://maneuvercalculus.org/ontology/evidence/Grounding> ;
+     <https://maneuvercalculus.org/ontology/evidence/grounding.observable> ?o ;
+     <https://maneuvercalculus.org/ontology/evidence/grounding.role>        <https://maneuvercalculus.org/ontology/evidence/observable.role.spanning> ;
+     <https://maneuvercalculus.org/ontology/evidence/grounding.graded_against_core>    ?core .
+
+  # observability gate (§11.2.2 / §11.3): some HEALTHY face could make it
+  ?face a <https://maneuvercalculus.org/ontology/detection/Face> ;
+        <https://maneuvercalculus.org/ontology/detection/face.requires_condition> ?fc .
+  ?fc   <https://maneuvercalculus.org/ontology/detection/condition.keyed_on> ?o .
+  ?hfact a <https://maneuvercalculus.org/ontology/detection/HealthFact> ;
+         <https://maneuvercalculus.org/ontology/detection/health_fact.face> ?face ;
+         <https://maneuvercalculus.org/ontology/detection/health_fact.value>   ?h .
+  FILTER( ?h = <https://maneuvercalculus.org/ontology/detection/health.live> || ?h = <https://maneuvercalculus.org/ontology/detection/health.uncertain> )
+
+  # validation gate (RC-10; mc.ttl:1161): the observing face MUST be <https://maneuvercalculus.org/ontology/detection/validation.status.validated> —
+  # a neverTested / validationFailed face creates no diagnostic counterfactual.
+  ?face <https://maneuvercalculus.org/ontology/detection/face.validation_status> <https://maneuvercalculus.org/ontology/detection/validation.status.validated> .
+
+  # the survivors whose route uses that core would be eliminated if ?o were absent
+  ?e <https://maneuvercalculus.org/ontology/reconstruction/explanation.survives_in_fan> ?fan ;
+     <https://maneuvercalculus.org/ontology/reconstruction/explanation.posits_maneuver> ?r .
+  ?r <https://maneuvercalculus.org/ontology/maneuver/record.aligns_to_core> ?core .
+}

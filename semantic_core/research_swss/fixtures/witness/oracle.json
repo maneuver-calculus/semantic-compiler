@@ -1,0 +1,314 @@
+{
+  "schema": "research-swss-witness-oracle/1",
+  "origin": "fixtures/witness/ancestry-core.js::evaluateWitness",
+  "core_sha256": "f351a37c8e86b72a36ecd7bd8906f029dd5024937102b433fe52d213fd842408",
+  "evaluation_time": 100,
+  "valid_time": [
+    0,
+    200
+  ],
+  "review": "Expected references independently checked against unchanged evaluator and its explicit finite definitions before adapter implementation. No human scientific acceptance claimed.",
+  "cases": [
+    {
+      "input": {
+        "query": "activity",
+        "resolution": "detail",
+        "sameProcess": false,
+        "transfer": false,
+        "trusted": false
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "activity",
+        "resolution": "detail",
+        "sameProcess": false,
+        "transfer": false,
+        "trusted": true
+      },
+      "reference": "supported",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "activity",
+        "resolution": "detail",
+        "sameProcess": false,
+        "transfer": true,
+        "trusted": false
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "activity",
+        "resolution": "detail",
+        "sameProcess": false,
+        "transfer": true,
+        "trusted": true
+      },
+      "reference": "supported",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "activity",
+        "resolution": "detail",
+        "sameProcess": true,
+        "transfer": false,
+        "trusted": false
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "activity",
+        "resolution": "detail",
+        "sameProcess": true,
+        "transfer": false,
+        "trusted": true
+      },
+      "reference": "supported",
+      "bindings": [
+        "P42"
+      ],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "activity",
+        "resolution": "detail",
+        "sameProcess": true,
+        "transfer": true,
+        "trusted": false
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "activity",
+        "resolution": "detail",
+        "sameProcess": true,
+        "transfer": true,
+        "trusted": true
+      },
+      "reference": "supported",
+      "bindings": [
+        "P42"
+      ],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "same",
+        "resolution": "detail",
+        "sameProcess": false,
+        "transfer": false,
+        "trusted": false
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "same",
+        "resolution": "detail",
+        "sameProcess": false,
+        "transfer": false,
+        "trusted": true
+      },
+      "reference": "no-witness",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "same",
+        "resolution": "detail",
+        "sameProcess": false,
+        "transfer": true,
+        "trusted": false
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "same",
+        "resolution": "detail",
+        "sameProcess": false,
+        "transfer": true,
+        "trusted": true
+      },
+      "reference": "no-witness",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "same",
+        "resolution": "detail",
+        "sameProcess": true,
+        "transfer": false,
+        "trusted": false
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "same",
+        "resolution": "detail",
+        "sameProcess": true,
+        "transfer": false,
+        "trusted": true
+      },
+      "reference": "supported",
+      "bindings": [
+        "P42"
+      ],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "same",
+        "resolution": "detail",
+        "sameProcess": true,
+        "transfer": true,
+        "trusted": false
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "same",
+        "resolution": "detail",
+        "sameProcess": true,
+        "transfer": true,
+        "trusted": true
+      },
+      "reference": "supported",
+      "bindings": [
+        "P42"
+      ],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "transfer",
+        "resolution": "detail",
+        "sameProcess": false,
+        "transfer": false,
+        "trusted": false
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "transfer",
+        "resolution": "detail",
+        "sameProcess": false,
+        "transfer": false,
+        "trusted": true
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "transfer",
+        "resolution": "detail",
+        "sameProcess": false,
+        "transfer": true,
+        "trusted": false
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "transfer",
+        "resolution": "detail",
+        "sameProcess": false,
+        "transfer": true,
+        "trusted": true
+      },
+      "reference": "supported",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "transfer",
+        "resolution": "detail",
+        "sameProcess": true,
+        "transfer": false,
+        "trusted": false
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "transfer",
+        "resolution": "detail",
+        "sameProcess": true,
+        "transfer": false,
+        "trusted": true
+      },
+      "reference": "unknown",
+      "bindings": [
+        "P42"
+      ],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "transfer",
+        "resolution": "detail",
+        "sameProcess": true,
+        "transfer": true,
+        "trusted": false
+      },
+      "reference": "unknown",
+      "bindings": [],
+      "contract": "exact"
+    },
+    {
+      "input": {
+        "query": "transfer",
+        "resolution": "detail",
+        "sameProcess": true,
+        "transfer": true,
+        "trusted": true
+      },
+      "reference": "supported",
+      "bindings": [
+        "P42"
+      ],
+      "contract": "exact"
+    }
+  ],
+  "parent_archive_sha256": "e9c72370aedc13783313aa09ddb80a58dcba296fc216b90449beb022a2248be7"
+}

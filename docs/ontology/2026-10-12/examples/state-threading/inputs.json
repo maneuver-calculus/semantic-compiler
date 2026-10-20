@@ -1,0 +1,41 @@
+{
+  "schema_version": "mc-ontology-inputs/1",
+  "items": [
+    {
+      "kind": "state_lifecycle",
+      "id": "urn:integration:history",
+      "orders": [
+        {
+          "ordering": "urn:integration:ordering",
+          "source": "urn:integration:source",
+          "before": [
+            [
+              "urn:integration:key",
+              "urn:integration:key2"
+            ]
+          ]
+        }
+      ],
+      "clock": [],
+      "uses": [],
+      "threadings": [
+        {
+          "id": "urn:integration:occurrence",
+          "record": "urn:integration:record",
+          "at": 11,
+          "role_bindings": {
+            "urn:integration:role": "urn:integration:entity"
+          },
+          "effects": [
+            {
+              "pattern": "urn:integration:different",
+              "fact": "urn:integration:fact2"
+            }
+          ]
+        }
+      ],
+      "withdrawals": [],
+      "consumption_history_complete": true
+    }
+  ]
+}

@@ -1,0 +1,514 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mc-mvp:input:1",
+  "title": "MC MVP canonical history and source schema; extensions declared under frozen 0.2.0",
+  "$defs": {
+    "atomicAssertion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "predicate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {},
+        "valid_time": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "order": {
+          "type": "object",
+          "properties": {
+            "domain": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "domain",
+            "key"
+          ]
+        },
+        "provenance": {
+          "enum": [
+            "asserted",
+            "measured"
+          ]
+        },
+        "qualifiers": {
+          "type": "object",
+          "properties": {
+            "availability": {
+              "enum": [
+                "down",
+                "unreported",
+                "up"
+              ]
+            },
+            "trust": {
+              "enum": [
+                "untrusted",
+                "unreported",
+                "trusted"
+              ]
+            },
+            "freshness": {
+              "enum": [
+                "stale",
+                "unknown",
+                "fresh"
+              ]
+            },
+            "conflict": {
+              "enum": [
+                "contested",
+                "clear"
+              ]
+            },
+            "observability": {
+              "enum": [
+                "not-observable",
+                "unknown",
+                "observable"
+              ]
+            },
+            "validation": {
+              "enum": [
+                "failed",
+                "unknown",
+                "provisional",
+                "validated"
+              ]
+            },
+            "support": {
+              "enum": [
+                "withdrawn",
+                "unknown",
+                "active"
+              ]
+            }
+          },
+          "required": [
+            "availability",
+            "trust",
+            "freshness",
+            "conflict",
+            "observability",
+            "validation",
+            "support"
+          ]
+        },
+        "function": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test": {
+          "$ref": "#/$defs/test"
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "predicate",
+        "value",
+        "valid_time",
+        "order",
+        "provenance",
+        "qualifiers"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "provenance": {
+                "const": "measured"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "test"
+            ]
+          }
+        }
+      ]
+    },
+    "test": {
+      "type": "object",
+      "properties": {
+        "id": {},
+        "date": {},
+        "varied": {},
+        "observed": {},
+        "criterion": {},
+        "population": {},
+        "source_type": {}
+      },
+      "required": [
+        "id",
+        "date",
+        "varied",
+        "observed",
+        "criterion",
+        "population",
+        "source_type"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "custody": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "raw_artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parser": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ]
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/atomicAssertion"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "custody",
+        "raw_artifact",
+        "parser",
+        "assertions"
+      ]
+    },
+    "proposal": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_record": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extraction_contract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/atomicAssertion"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "source_record",
+        "model",
+        "model_version",
+        "prompt",
+        "extraction_contract",
+        "assertions"
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "op": {
+          "enum": [
+            "query",
+            "all",
+            "any",
+            "copy",
+            "report",
+            "policy",
+            "compare",
+            "absence",
+            "diagnostic"
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "op"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "versions": {
+          "type": "object",
+          "properties": {
+            "contract": {
+              "type": "string",
+              "minLength": 1
+            },
+            "spec": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ontology": {
+              "type": "string",
+              "minLength": 1
+            },
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "core": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mapping": {
+              "type": "string",
+              "minLength": 1
+            },
+            "visibility": {
+              "type": "string",
+              "minLength": 1
+            },
+            "policy": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "contract",
+            "spec",
+            "ontology",
+            "library",
+            "core",
+            "mapping",
+            "visibility",
+            "policy"
+          ]
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        },
+        "order_domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reference_points": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "completeness": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "versions",
+        "rules",
+        "order_domains",
+        "reference_points",
+        "completeness"
+      ]
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "record_time": {
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "context",
+            "record",
+            "proposal"
+          ]
+        },
+        "payload": {
+          "type": "object"
+        },
+        "previous": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "seq",
+        "record_time",
+        "kind",
+        "payload",
+        "previous",
+        "id"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "context"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/context"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "record"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/record"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "proposal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/proposal"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "mc-history/1"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "required": [
+    "format",
+    "events"
+  ]
+}
