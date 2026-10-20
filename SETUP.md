@@ -2,18 +2,17 @@
 
 ## Install
 
-Use Python 3.12 or newer in a dedicated virtual environment. From this checkout:
-
-```sh
-python -m pip install .
-python -m pip check
-```
-
-PyPI publication is pending the owner's account setup and a separately approved
-release. Once published, select this alpha explicitly with:
+Use Python 3.12 or newer in a dedicated virtual environment:
 
 ```sh
 python -m pip install "maneuver-calculus==0.1.0a2"
+python -m pip check
+```
+
+For development, install from this checkout:
+
+```sh
+python -m pip install .
 ```
 
 For a built wheel, use

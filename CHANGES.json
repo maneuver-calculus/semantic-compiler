@@ -44,39 +44,46 @@
       "sha256": "95335a6b4688df64ab273df57d342529d2f02fc6a44a4f0a66edc6ad1f6525ac"
     },
     {
-      "bytes": 5145,
+      "bytes": 4988,
       "change": "edited",
       "parent_sha256": "8e2d6d316efbe8f96e335e04821b03812e29c4463717e369e586dc92fd563608",
       "path": "PUBLISHING.md",
-      "sha256": "ad0d07edf280c241f162b2b8778c270569b9aedfe3c16680703eed9f19bf9343"
+      "sha256": "8781bd247347d77eec5e374bd6dfd33cf695fd592b8e2184833c1a8fa603d712"
     },
     {
-      "bytes": 4854,
+      "bytes": 4782,
       "change": "edited",
       "parent_sha256": "ceb0942db3538c010a57034bd74d79811e5d584313093f178742b3b12e6669be",
       "path": "PYPI_README.md",
-      "sha256": "a3f03c38ceeec349cf6c5fa2c0d93ca6d7ba708ba642c254f1bf984c342f4ef2"
+      "sha256": "2db9bcc57e206b21676fd06c8d24cc5fd080a6d949ebf145a66c5481bdf95729"
     },
     {
-      "bytes": 4543,
+      "bytes": 4767,
       "change": "edited",
       "parent_sha256": "c5a993653af2563d5c17eb651e9cfed1f44de97bd4214ef8dc347aa99a33813f",
       "path": "README.md",
-      "sha256": "07a876804f2a550739551f29e754874de866cebdfdf66f838c1bced335fcf4e3"
+      "sha256": "6c7a9f1356f4c254b9d13eae176b301c2e79c9fadc1ed1ee8660e2e576752fae"
     },
     {
-      "bytes": 6934,
+      "bytes": 7544,
+      "change": "edited",
+      "parent_sha256": "6e7f8117acb50892e80cf8157046d5b49037f0bccfb632e3ae603f6db59bb261",
+      "path": "RELEASE_NOTES.md",
+      "sha256": "01d223dc848865b052c245a6aa3db470650dfd1dc31b213b904670493360e465"
+    },
+    {
+      "bytes": 6819,
       "change": "edited",
       "parent_sha256": "0deafc51061a858e52774445614eb1cc57c94323c9d2be8096d21046b43305f4",
       "path": "SETUP.md",
-      "sha256": "91bc7dfc74f3e52348fd6d4d347f40ac2b9d5ae8b8ffd33a5827914c8545f059"
+      "sha256": "58e3f8eccdb5f8e64dc2061b6f88e852553a64684a53c0cbf582e8b61e598642"
     },
     {
-      "bytes": 5307,
+      "bytes": 5390,
       "change": "edited",
       "parent_sha256": "acba66450a9e57e0ee7f273cb3982db5c697a1e210d49e100488f06ea8fb8b68",
       "path": "SOURCE_IDENTITY.md",
-      "sha256": "f284a0633b1ac3c5bef49a95dc8fa8565c4fe25f43f0dcacac524d26f7eabd21"
+      "sha256": "399fe6c56b1988204d1c3d4b7304b144cb6ddf6ca0529046798cb71caa6a6b8c"
     },
     {
       "bytes": 1577,

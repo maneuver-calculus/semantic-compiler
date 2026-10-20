@@ -3,9 +3,8 @@
 The public repository is
 [`maneuver-calculus/semantic-compiler`](https://github.com/maneuver-calculus/semantic-compiler).
 The Python distribution remains **`maneuver-calculus==0.1.0a2`**.
-Repository publication and PyPI publication are separate actions. Register the
-Trusted Publisher below before releasing. Repository preparation alone does
-not upload a distribution to PyPI.
+The release workflow builds and checks the distributions before uploading the
+tested artifacts through the GitHub OIDC publisher described below.
 
 ## Distribution identity
 
@@ -22,14 +21,14 @@ not upload a distribution to PyPI.
 
 The public repository changes documentation, repository metadata, and release
 automation from the reviewed r5 candidate. New builds therefore have new artifact
-hashes. The version remains available for this unpublished candidate; the old
-candidate hashes must not be presented as hashes of these new builds. See
+hashes. The original candidate hashes describe that earlier build; release
+artifact hashes come from the corresponding publication workflow. See
 [SOURCE_IDENTITY.md](SOURCE_IDENTITY.md).
 
-## One-time PyPI account setup
+## PyPI publisher identity
 
-The owner must register a GitHub Actions pending publisher in the PyPI account's
-**Publishing** settings with these exact fields:
+The GitHub Actions trusted publisher uses these exact fields in PyPI's
+**Publishing** settings:
 
 | PyPI field | Value |
 | --- | --- |
@@ -84,7 +83,7 @@ source checks.
 
 The [publication workflow](.github/workflows/publish.yml) runs when a GitHub
 release is **published**. Its tag must exactly match `v` followed by the version
-in `pyproject.toml`: **`v0.1.0a2`** for this candidate. Creating a draft release or
+in `pyproject.toml`: **`v0.1.0a2`** for this release. Creating a draft release or
 pushing an ordinary commit is preparation, not a PyPI upload.
 
 The workflow builds the artifacts, checks metadata, and tests the same wheel on
@@ -93,11 +92,11 @@ artifacts after successful checks and any configured `pypi` environment approval
 PyPI must also accept the owner's publisher registration and project name.
 
 Before publishing the GitHub release, review its commit, version, checks, and
-artifact hashes, complete the owner's PyPI setup, and update any pending-publication
-wording to reflect the intended release. Refresh the repository derivative
+artifact hashes, and verify the matching PyPI publisher configuration.
+Refresh the repository derivative
 manifest using the maintained source-inventory workflow; preserve the original
 records under `provenance/r5/`. Publishing the GitHub release initiates the upload.
-No version tag or GitHub release is required merely to publish this source repository.
+Confirm the workflow result and the exact version on PyPI after the upload.
 
 After a successful upload, check the released distribution in a fresh environment:
 

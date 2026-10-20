@@ -83,12 +83,13 @@ run or newly recorded local verification. The recovered implementation's upstrea
 commit is retained in the historical provenance; this repository has its own Git
 history.
 
-## Release status and limits
+## Release verification and limits
 
-The public source repository and a PyPI release have separate publication states.
-PyPI account registration is left to the owner. No pending-publisher registration
-or PyPI upload is established by adding the workflow. See
-[PUBLISHING.md](PUBLISHING.md) for the exact configuration and release trigger.
+The public source repository and Python distribution have separate release
+records. The corresponding GitHub release workflow records the built artifact
+hashes, installed checks, and upload result. Published availability is checked
+against the exact `maneuver-calculus==0.1.0a2` version on PyPI. See
+[PUBLISHING.md](PUBLISHING.md) for the publisher identity and release trigger.
 
 The Apache 2.0 [license](LICENSE) and [NOTICE](NOTICE) are preserved. Known
 ontology defects, native limitations, source-governance decisions, and unqualified

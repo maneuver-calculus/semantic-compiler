@@ -12,8 +12,7 @@ Use Python 3.12 or newer in a dedicated virtual environment:
 python -m pip install "maneuver-calculus==0.1.0a2"
 ```
 
-PyPI publication is pending while this repository is being prepared. Before
-publication, install from a checkout of the
+For development, install from a checkout of the
 [public source repository](https://github.com/maneuver-calculus/semantic-compiler):
 
 ```sh

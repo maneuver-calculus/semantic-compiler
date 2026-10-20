@@ -1,6 +1,41 @@
-# Release notes — PyPI candidate 0.1.0a2 (r5)
+# Release notes — 0.1.0a2
 
-## r5: Current ontology runtime only
+## Current release: public repository and Python distribution
+
+The release version is `maneuver-calculus==0.1.0a2`, with public source at
+[`maneuver-calculus/semantic-compiler`](https://github.com/maneuver-calculus/semantic-compiler).
+Install this alpha in a dedicated Python 3.12+ environment:
+
+```sh
+python -m pip install "maneuver-calculus==0.1.0a2"
+```
+
+- Repository derivative identity is
+  `mc-research-alpha-2026-10-20-r5-public-repository`. Public documentation,
+  repository links, release automation, and publication checks distinguish this
+  derivative from the reviewed r5 candidate.
+- The current ontology implementation, its 140 pinned source assets, native
+  compiler, Research SWSS fixtures, nine dependencies, and semantic component
+  identities retain the reviewed r5 behavior.
+- The root source manifest records this derivative. Original r5 inventories
+  remain unchanged under `provenance/r5/`; original candidate artifact hashes do
+  not identify newly built release artifacts.
+- The GitHub release workflow builds an sdist and wheel, checks publication
+  content and metadata, and checks the same installed wheel on Ubuntu and Windows
+  with Python 3.12 before the PyPI upload. Its tag must match `v0.1.0a2`.
+
+Current build, installed-check, and upload results belong to the corresponding
+[GitHub Actions run](https://github.com/maneuver-calculus/semantic-compiler/actions).
+The release workflow's artifact hashes identify that run's outputs. Confirm
+published availability against the exact version on PyPI.
+
+The retained `verification/` logs are historical r3 evidence. The r5/r4/r3
+sections below preserve earlier release preparation and checks, including their
+then-current publication status. They do not describe the result of the current
+release workflow. The two semantic errata listed below and all
+[known limitations](KNOWN_LIMITATIONS.md) remain open.
+
+## Historical r5: Current ontology runtime only
 
 - Removed the three pre-publication ontology runtime directories from the source,
   wheel, and source distribution: 495 files containing older implementations and
@@ -22,7 +57,7 @@ Fresh results and exact artifact hashes are in the release bundle's top-level
 `verification/` directory. Sections below describe earlier revisions; their
 historical file counts and replay support do not describe the r5 payload.
 
-## r4: Python distribution support
+## Historical r4: Python distribution support
 
 - Added `pyproject.toml` for the `maneuver-calculus` distribution, version
   `0.1.0a1`, Python 3.12+, and Apache-2.0 license metadata.
@@ -46,7 +81,7 @@ Fresh build/installation results and exact artifact hashes are recorded in the
 release bundle's top-level `verification/` directory. The source tree's existing
 `verification/` directory retains the labeled r3 evidence below.
 
-## r3: Privacy and bounded verification
+## Historical r3: Privacy and bounded verification
 
 This update removes personal-file references and bounds the time spent on release
 verification. It retains Apache 2.0 with **Copyright 2026 Jacob Schorr** and the
@@ -85,7 +120,7 @@ limitations and the source-governance gate remain in effect. The smaller smoke c
 makes no full-suite or universal conformance claim. The publication cleanup does
 not qualify historical model experiments.
 
-## Compatibility and evidence
+## Historical r5 compatibility and evidence
 
 Current `mc-ontology-core/0.3.1-public.2` snapshots remain supported. The removed
 `0.1.0-public.2`, `0.2.0-public.2`, and `0.3.0-public.2` identities require an

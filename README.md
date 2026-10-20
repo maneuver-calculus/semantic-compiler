@@ -12,20 +12,19 @@ ontology compiler.
 
 ## Install and run
 
-Use Python 3.12 or newer in a dedicated virtual environment. From a checkout:
+Use Python 3.12 or newer in a dedicated virtual environment:
 
 ```sh
-python -m pip install .
+python -m pip install "maneuver-calculus==0.1.0a2"
 python -m pip check
 python -I -B -X utf8 -m mc_mvp demo --output ./mc-demo
 ```
 
-The Python distribution is `maneuver-calculus`, version `0.1.0a2`. PyPI
-publication is pending; the repository's release workflow is preparation for
-that separate step. Once this version is published, install it with:
+The Python distribution is `maneuver-calculus`, version `0.1.0a2`.
+For development, install from a checkout of this repository:
 
 ```sh
-python -m pip install "maneuver-calculus==0.1.0a2"
+python -m pip install .
 ```
 
 The installation includes the seven existing module roots, nine pinned
@@ -93,6 +92,12 @@ Its documentation, repository metadata, and release automation have new bytes;
 the reviewed runtime and source assets retain their identities and pins.
 The original r5 manifests are preserved under [provenance/r5](provenance/r5).
 The root manifest identifies this repository derivative.
+
+Current release checks run through
+[GitHub Actions](https://github.com/maneuver-calculus/semantic-compiler/actions).
+They build the distributions and check the installed wheel on Ubuntu and Windows
+with Python 3.12. The retained r3 logs describe historical checks; see
+[release notes](RELEASE_NOTES.md) for the evidence boundary.
 
 Report reproducible issues in the
 [public issue tracker](https://github.com/maneuver-calculus/semantic-compiler/issues).
