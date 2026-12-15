@@ -3,12 +3,15 @@ graft semantic_core
 graft docs
 graft reference
 graft research_alpha_full_release
-graft verification
+include verification/README.md
+graft locks
+include DEPENDENCIES.md
 graft release_tests
 graft scripts
 graft provenance
 graft .github
 include .gitignore .gitattributes
+include MAPPING.md NAVIGATOR.md ENTERPRISE.md RELEASE_3_HANDOFF.md
 include README.md PYPI_README.md SETUP.md AUTHORING.md PUBLISHING.md
 include SOURCE_IDENTITY.md KNOWN_LIMITATIONS.md RELEASE_NOTES.md
 include LICENSE NOTICE requirements.txt MANIFEST.json CHANGES.json
@@ -18,3 +21,4 @@ prune semantic_core/maneuver_calculus.egg-info
 prune semantic_core/mc_ontology/_legacy_v010
 prune semantic_core/mc_ontology/_legacy_v020
 prune semantic_core/mc_ontology/_legacy_v030
+global-exclude *.log *.sqlite3 *.db

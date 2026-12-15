@@ -1,0 +1,16 @@
+{
+  "release": "20.1",
+  "domain": "enterprise-attack",
+  "commit": "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7",
+  "bundle_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+  "technique": "T1124",
+  "relationship_ids": [
+    "relationship--73fdccb0-fbf6-4d38-b935-65bb00fd193a",
+    "relationship--38248217-7c11-4ae9-a13e-7296dead0df8"
+  ],
+  "selection_basis": "Two named examples of timestamp reporting under one technique, from the design regression cases.",
+  "bibliography_titles": {
+    "DigiTrust Agent Tesla Jan 2017": "The Rise of Agent Tesla",
+    "ESET Contagious Interview BeaverTail InvisibleFerret February 2025": "DeceptiveDevelopment targets freelance developers"
+  }
+}

@@ -1,0 +1,2722 @@
+[
+  {
+    "id": "relationship--38248217-7c11-4ae9-a13e-7296dead0df8",
+    "revision": "2026-04-29T14:23:05.996Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Agent Tesla",
+    "subject_id": "malware--e7a5229f-05eb-440e-b982-9a6d2b2b87c8",
+    "subject_revision": "2025-04-16T20:38:40.678Z",
+    "subject_external_id": "S0331",
+    "description": "[Agent Tesla](https://attack.mitre.org/software/S0331) can collect the timestamp from the victim’s machine.(Citation: DigiTrust Agent Tesla Jan 2017)",
+    "description_sha256": "4dc3ef18cb997520602982a982516446fc9f47c875b4036f5839bb4a17d6e449",
+    "citations": [
+      {
+        "id": "relationship--38248217-7c11-4ae9-a13e-7296dead0df8@2026-04-29T14:23:05.996Z/external_references/0",
+        "key": "DigiTrust Agent Tesla Jan 2017",
+        "url": "https://www.digitrustgroup.com/agent-tesla-keylogger/",
+        "bibliography": "The DigiTrust Group. (2017, January 12). The Rise of Agent Tesla. Retrieved November 5, 2018.",
+        "expected_title": "The Rise of Agent Tesla",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--ec134ae1-153b-46bb-b5f8-d1b9ac5275df",
+    "revision": "2026-04-29T14:23:06.246Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "AppleSeed",
+    "subject_id": "malware--295721d2-ee20-4fa3-ade3-37f4146b4570",
+    "subject_revision": "2025-04-25T14:42:53.967Z",
+    "subject_external_id": "S0622",
+    "description": "[AppleSeed](https://attack.mitre.org/software/S0622) can pull a timestamp from the victim's machine.(Citation: Malwarebytes Kimsuky June 2021)",
+    "description_sha256": "cf8847a6ca5da167f2ad5fb5f2f2c8aa55ba3c715d045409b65bc0bd9172072f",
+    "citations": [
+      {
+        "id": "relationship--ec134ae1-153b-46bb-b5f8-d1b9ac5275df@2026-04-29T14:23:06.246Z/external_references/0",
+        "key": "Malwarebytes Kimsuky June 2021",
+        "url": "https://blog.malwarebytes.com/threat-analysis/2021/06/kimsuky-apt-continues-to-target-south-korean-government-using-appleseed-backdoor/",
+        "bibliography": "Jazi, H. (2021, June 1). Kimsuky APT continues to target South Korean government using AppleSeed backdoor. Retrieved June 10, 2021.",
+        "expected_title": "Kimsuky APT continues to target South Korean government using AppleSeed backdoor",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--7f6423c1-9b45-4265-a121-aae7a22b37d9",
+    "revision": "2026-09-30T20:05:48.708Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "APT38",
+    "subject_id": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340",
+    "subject_revision": "2026-10-09T03:56:03.463Z",
+    "subject_external_id": "G0082",
+    "description": "[APT38](https://attack.mitre.org/groups/G0082) has run malware to discover the system time on compromised hosts.(Citation: Microsoft Sapphire Sleet APR 2026)",
+    "description_sha256": "9652e3c6361f39e7332ceece340bb4c708c7e5f3881ed666f41c8cdc46e4fc3b",
+    "citations": [
+      {
+        "id": "relationship--7f6423c1-9b45-4265-a121-aae7a22b37d9@2026-09-30T20:05:48.708Z/external_references/0",
+        "key": "Microsoft Sapphire Sleet APR 2026",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/",
+        "bibliography": "Microsoft Threat Intelligence. (2026, April 16). Dissecting Sapphire Sleet’s macOS intrusion from lure to compromise. Retrieved September 30, 2026.",
+        "expected_title": "Dissecting Sapphire Sleet’s macOS intrusion from lure to compromise",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--04d60222-e8da-4de5-bc58-dcfae65986f5",
+    "revision": "2026-04-29T14:23:05.910Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Astaroth",
+    "subject_id": "malware--edb24a93-1f7a-4bbf-a738-1397a14662c6",
+    "subject_revision": "2024-09-25T15:03:49.408Z",
+    "subject_external_id": "S0373",
+    "description": "[Astaroth](https://attack.mitre.org/software/S0373) collects the timestamp from the infected machine. (Citation: Cofense Astaroth Sept 2018)",
+    "description_sha256": "3580a7e204ef75ad36274629595ef672a38afb68cf4db782add97254592964d6",
+    "citations": [
+      {
+        "id": "relationship--04d60222-e8da-4de5-bc58-dcfae65986f5@2026-04-29T14:23:05.910Z/external_references/0",
+        "key": "Cofense Astaroth Sept 2018",
+        "url": "https://web.archive.org/web/20200302071436/https://cofense.com/seeing-resurgence-demonic-astaroth-wmic-trojan/",
+        "bibliography": "Doaty, J., Garrett, P.. (2018, September 10). We’re Seeing a Resurgence of the Demonic Astaroth WMIC Trojan. Retrieved September 25, 2024.",
+        "expected_title": "We’re Seeing a Resurgence of the Demonic Astaroth WMIC Trojan",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--18787e29-05a1-49c5-9b8b-0376ba020bd7",
+    "revision": "2026-04-29T14:23:05.938Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "AsyncRAT",
+    "subject_id": "tool--6a5947f3-1a36-4653-8734-526df3e1d28d",
+    "subject_revision": "2026-05-12T15:12:00.740Z",
+    "subject_external_id": "S1087",
+    "description": "[AsyncRAT](https://attack.mitre.org/software/S1087) can check whether the current system hour and day of the week are within operating hours defined it its configuration.(Citation: ESET MirrorFace 2025)",
+    "description_sha256": "f9dd8433600d626221c690f2b997504a1048e2b8497f7c33065ffd036481ed11",
+    "citations": [
+      {
+        "id": "relationship--18787e29-05a1-49c5-9b8b-0376ba020bd7@2026-04-29T14:23:05.938Z/external_references/0",
+        "key": "ESET MirrorFace 2025",
+        "url": "https://www.welivesecurity.com/en/eset-research/operation-akairyu-mirrorface-invites-europe-expo-2025-revives-anel-backdoor/",
+        "bibliography": " Dominik Breitenbacher. (2025, March 18). Operation AkaiRyū: MirrorFace invites Europe to Expo 2025 and revives ANEL backdoor. Retrieved May 22, 2025.",
+        "expected_title": "Operation AkaiRyū: MirrorFace invites Europe to Expo 2025 and revives ANEL backdoor",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--f2ce9aae-bb45-4018-a5f3-922b9fcdf26a",
+    "revision": "2026-04-29T14:23:06.255Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "AvosLocker",
+    "subject_id": "malware--0945a1a5-a79a-47c8-9079-10c16cdfcb5d",
+    "subject_revision": "2025-04-21T19:40:47.538Z",
+    "subject_external_id": "S1053",
+    "description": "[AvosLocker](https://attack.mitre.org/software/S1053) has checked the system time before and after encryption.(Citation: Malwarebytes AvosLocker Jul 2021)",
+    "description_sha256": "c9030ef6efc981b92a0fd38fc043b9225125d246a4fb41918f556f56188250ff",
+    "citations": [
+      {
+        "id": "relationship--f2ce9aae-bb45-4018-a5f3-922b9fcdf26a@2026-04-29T14:23:06.255Z/external_references/0",
+        "key": "Malwarebytes AvosLocker Jul 2021",
+        "url": "https://www.malwarebytes.com/blog/threat-intelligence/2021/07/avoslocker-enters-the-ransomware-scene-asks-for-partners",
+        "bibliography": "Hasherezade. (2021, July 23). AvosLocker enters the ransomware scene, asks for partners. Retrieved January 11, 2023.",
+        "expected_title": "AvosLocker enters the ransomware scene, asks for partners",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--9d30b96a-6518-449e-a665-3033dfcb44db",
+    "revision": "2026-04-29T14:23:06.139Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Azorult",
+    "subject_id": "malware--f9b05f33-d45d-4e4d-aafe-c208d38a0080",
+    "subject_revision": "2025-04-16T20:38:44.780Z",
+    "subject_external_id": "S0344",
+    "description": "[Azorult](https://attack.mitre.org/software/S0344) can collect the time zone information from the system.(Citation: Unit42 Azorult Nov 2018)(Citation: Proofpoint Azorult July 2018)",
+    "description_sha256": "e8e46f1096baa1865759937f323e2ffc290e563103b9ad9dd01d0d1545cf30fc",
+    "citations": [
+      {
+        "id": "relationship--9d30b96a-6518-449e-a665-3033dfcb44db@2026-04-29T14:23:06.139Z/external_references/0",
+        "key": "Unit42 Azorult Nov 2018",
+        "url": "https://researchcenter.paloaltonetworks.com/2018/11/unit42-new-wine-old-bottle-new-azorult-variant-found-findmyname-campaign-using-fallout-exploit-kit/",
+        "bibliography": "Yan, T., et al. (2018, November 21). New Wine in Old Bottle: New Azorult Variant Found in FindMyName Campaign using Fallout Exploit Kit. Retrieved November 29, 2018.",
+        "expected_title": "New Wine in Old Bottle: New Azorult Variant Found in FindMyName Campaign using Fallout Exploit Kit",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--9d30b96a-6518-449e-a665-3033dfcb44db@2026-04-29T14:23:06.139Z/external_references/1",
+        "key": "Proofpoint Azorult July 2018",
+        "url": "https://www.proofpoint.com/us/threat-insight/post/new-version-azorult-stealer-improves-loading-features-spreads-alongside",
+        "bibliography": "Proofpoint. (2018, July 30). New version of AZORult stealer improves loading features, spreads alongside ransomware in new campaign. Retrieved November 29, 2018.",
+        "expected_title": "New version of AZORult stealer improves loading features, spreads alongside ransomware in new campaign",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--39f8de6f-9df3-4e6b-9076-bd3464a2d5d2",
+    "revision": "2026-04-29T14:23:05.999Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "BADHATCH",
+    "subject_id": "malware--3553b49d-d4ae-4fb6-ab17-0adbc520c888",
+    "subject_revision": "2024-04-11T02:55:51.310Z",
+    "subject_external_id": "S1081",
+    "description": "[BADHATCH](https://attack.mitre.org/software/S1081) can obtain the `DATETIME` and `UPTIME` from a compromised machine.(Citation: BitDefender BADHATCH Mar 2021)  ",
+    "description_sha256": "bd81f630c6ccfbc1a5b831844bcd440cd887a05135a71cfcbb98ac5c107c6910",
+    "citations": [
+      {
+        "id": "relationship--39f8de6f-9df3-4e6b-9076-bd3464a2d5d2@2026-04-29T14:23:05.999Z/external_references/0",
+        "key": "BitDefender BADHATCH Mar 2021",
+        "url": "https://www.bitdefender.com/files/News/CaseStudies/study/394/Bitdefender-PR-Whitepaper-BADHATCH-creat5237-en-EN.pdf",
+        "bibliography": "Vrabie, V., et al. (2021, March 10). FIN8 Returns with Improved BADHATCH Toolkit. Retrieved September 8, 2021.",
+        "expected_title": "FIN8 Returns with Improved BADHATCH Toolkit",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--6d9f427b-f016-4100-a30a-c13648536e81",
+    "revision": "2026-04-29T14:23:06.074Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Bazar",
+    "subject_id": "malware--99fdf3b4-96ef-4ab9-b191-fc683441cad0",
+    "subject_revision": "2023-12-04T19:42:13.073Z",
+    "subject_external_id": "S0534",
+    "description": "[Bazar](https://attack.mitre.org/software/S0534) can collect the time on the compromised host.(Citation: Cybereason Bazar July 2020)(Citation: NCC Group Team9 June 2020)",
+    "description_sha256": "0292e421034d9e255e7712c0c41d89e8fffce820165975d33136cc65e767aa8d",
+    "citations": [
+      {
+        "id": "relationship--6d9f427b-f016-4100-a30a-c13648536e81@2026-04-29T14:23:06.074Z/external_references/0",
+        "key": "Cybereason Bazar July 2020",
+        "url": "https://www.cybereason.com/blog/a-bazar-of-tricks-following-team9s-development-cycles",
+        "bibliography": "Cybereason Nocturnus. (2020, July 16). A BAZAR OF TRICKS: FOLLOWING TEAM9’S DEVELOPMENT CYCLES. Retrieved November 18, 2020.",
+        "expected_title": "A BAZAR OF TRICKS: FOLLOWING TEAM9’S DEVELOPMENT CYCLES",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--6d9f427b-f016-4100-a30a-c13648536e81@2026-04-29T14:23:06.074Z/external_references/1",
+        "key": "NCC Group Team9 June 2020",
+        "url": "https://research.nccgroup.com/2020/06/02/in-depth-analysis-of-the-new-team9-malware-family/",
+        "bibliography": "Pantazopoulos, N. (2020, June 2). In-depth analysis of the new Team9 malware family. Retrieved December 1, 2020.",
+        "expected_title": "In-depth analysis of the new Team9 malware family",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--73fdccb0-fbf6-4d38-b935-65bb00fd193a",
+    "revision": "2026-04-29T14:23:06.084Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "BeaverTail",
+    "subject_id": "malware--6055aee2-d1c6-4877-94e9-a3bde9936470",
+    "subject_revision": "2025-10-24T00:40:04.709Z",
+    "subject_external_id": "S1246",
+    "description": "[BeaverTail](https://attack.mitre.org/software/S1246) has obtained and sent the current timestamp associated with the victim device to C2.(Citation: ESET Contagious Interview BeaverTail InvisibleFerret February 2025)",
+    "description_sha256": "3150e8384784f6f8b3e29addf413de482666d3fe6125279a9953575338fc782e",
+    "citations": [
+      {
+        "id": "relationship--73fdccb0-fbf6-4d38-b935-65bb00fd193a@2026-04-29T14:23:06.084Z/external_references/0",
+        "key": "ESET Contagious Interview BeaverTail InvisibleFerret February 2025",
+        "url": "https://www.welivesecurity.com/en/eset-research/deceptivedevelopment-targets-freelance-developers/",
+        "bibliography": "Matej Havranek. (2025, February 20). DeceptiveDevelopment targets freelance developers. Retrieved October 17, 2025.",
+        "expected_title": "DeceptiveDevelopment targets freelance developers",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--c8a023b1-b472-40fc-98be-5709180e2628",
+    "revision": "2026-04-29T14:23:06.199Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "BendyBear",
+    "subject_id": "malware--805480f1-6caa-4a67-8ca9-b2b39650d986",
+    "subject_revision": "2024-04-11T02:54:10.246Z",
+    "subject_external_id": "S0574",
+    "description": "[BendyBear](https://attack.mitre.org/software/S0574) has the ability to determine local time on a compromised host.(Citation: Unit42 BendyBear Feb 2021) ",
+    "description_sha256": "1b51fe11743c47f9211dc5fca3e2e3bfc2f02c5cc3dd5fe481afed61a52b44bb",
+    "citations": [
+      {
+        "id": "relationship--c8a023b1-b472-40fc-98be-5709180e2628@2026-04-29T14:23:06.199Z/external_references/0",
+        "key": "Unit42 BendyBear Feb 2021",
+        "url": "https://unit42.paloaltonetworks.com/bendybear-shellcode-blacktech/",
+        "bibliography": "Harbison, M. (2021, February 9). BendyBear: Novel Chinese Shellcode Linked With Cyber Espionage Group BlackTech. Retrieved February 16, 2021.",
+        "expected_title": "BendyBear: Novel Chinese Shellcode Linked With Cyber Espionage Group BlackTech",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--7e2d9f42-18be-4b95-9300-db7d6afa50ec",
+    "revision": "2026-04-29T14:23:06.098Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "BISCUIT",
+    "subject_id": "malware--b8eb28e4-48a6-40ae-951a-328714f75eda",
+    "subject_revision": "2023-12-26T19:55:54.853Z",
+    "subject_external_id": "S0017",
+    "description": "[BISCUIT](https://attack.mitre.org/software/S0017) has a command to collect the system `UPTIME`.(Citation: Mandiant APT1)",
+    "description_sha256": "1bd50d3bd5ae6673f9987a9711fdaf12e387510481b8e81667622685cf8711b9",
+    "citations": [
+      {
+        "id": "relationship--7e2d9f42-18be-4b95-9300-db7d6afa50ec@2026-04-29T14:23:06.098Z/external_references/0",
+        "key": "Mandiant APT1",
+        "url": "https://www.fireeye.com/content/dam/fireeye-www/services/pdfs/mandiant-apt1-report.pdf",
+        "bibliography": "Mandiant. (n.d.). APT1 Exposing One of China’s Cyber Espionage Units. Retrieved July 18, 2016.",
+        "expected_title": "APT1 Exposing One of China’s Cyber Espionage Units",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--e7622538-5858-4804-960e-e9ef427a1a43",
+    "revision": "2026-04-29T14:23:06.240Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Bisonal",
+    "subject_id": "malware--65ffc206-d7c1-45b3-b543-f6b726e7840d",
+    "subject_revision": "2024-04-11T02:53:35.918Z",
+    "subject_external_id": "S0268",
+    "description": "[Bisonal](https://attack.mitre.org/software/S0268) can check the system time set on the infected host.(Citation: Kaspersky CactusPete Aug 2020)",
+    "description_sha256": "07f7684fd55cc502993fac5e8ec6fe7f34c972dc4d53fe8c96f27b35ae24549f",
+    "citations": [
+      {
+        "id": "relationship--e7622538-5858-4804-960e-e9ef427a1a43@2026-04-29T14:23:06.240Z/external_references/0",
+        "key": "Kaspersky CactusPete Aug 2020",
+        "url": "https://securelist.com/cactuspete-apt-groups-updated-bisonal-backdoor/97962/",
+        "bibliography": "Zykov, K. (2020, August 13). CactusPete APT group’s updated Bisonal backdoor. Retrieved May 5, 2021.",
+        "expected_title": "CactusPete APT group’s updated Bisonal backdoor",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--d1d27a0f-ae6d-4058-b0ad-581aaf939e4a",
+    "revision": "2026-04-29T14:23:06.212Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "BLUELIGHT",
+    "subject_id": "malware--8bd47506-29ae-44ea-a5c1-c57e8a1ab6b0",
+    "subject_revision": "2024-04-11T02:49:24.851Z",
+    "subject_external_id": "S0657",
+    "description": "[BLUELIGHT](https://attack.mitre.org/software/S0657) can collect the local time on a compromised host.(Citation: Volexity InkySquid BLUELIGHT August 2021)",
+    "description_sha256": "87875b2028f0b79e54e0025a11e2a4e418464906e60092694581336e1cdc1fe8",
+    "citations": [
+      {
+        "id": "relationship--d1d27a0f-ae6d-4058-b0ad-581aaf939e4a@2026-04-29T14:23:06.212Z/external_references/0",
+        "key": "Volexity InkySquid BLUELIGHT August 2021",
+        "url": "https://www.volexity.com/blog/2021/08/17/north-korean-apt-inkysquid-infects-victims-using-browser-exploits/",
+        "bibliography": "Cash, D., Grunzweig, J., Meltzer, M., Adair, S., Lancaster, T. (2021, August 17). North Korean APT InkySquid Infects Victims Using Browser Exploits. Retrieved September 30, 2021.",
+        "expected_title": "North Korean APT InkySquid Infects Victims Using Browser Exploits",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--6c053469-7bd4-4b55-90b2-289a09aa53fa",
+    "revision": "2026-07-31T18:48:10.559Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "BRONZE BUTLER",
+    "subject_id": "intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90",
+    "subject_revision": "2026-07-31T18:48:09.344Z",
+    "subject_external_id": "G0060",
+    "description": "[BRONZE BUTLER](https://attack.mitre.org/groups/G0060) has used <code>net time</code> to check the local time on a target system.(Citation: Secureworks BRONZE BUTLER Oct 2017)",
+    "description_sha256": "66faadf77db97243ffcf7a0e4a09abf9fb498c53fa1144e5e38c554d21701e98",
+    "citations": [
+      {
+        "id": "relationship--6c053469-7bd4-4b55-90b2-289a09aa53fa@2026-07-31T18:48:10.559Z/external_references/0",
+        "key": "Secureworks BRONZE BUTLER Oct 2017",
+        "url": "https://www.secureworks.com/research/bronze-butler-targets-japanese-businesses",
+        "bibliography": "Counter Threat Unit Research Team. (2017, October 12). BRONZE BUTLER Targets Japanese Enterprises. Retrieved January 4, 2018.",
+        "expected_title": "BRONZE BUTLER Targets Japanese Enterprises",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--56465210-d279-4982-a9fa-94a69f5b0b80",
+    "revision": "2026-04-29T14:23:06.043Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "build_downer",
+    "subject_id": "malware--d2c7f8ad-3b50-4cfa-bbb1-799eff06fb40",
+    "subject_revision": "2025-04-25T14:44:46.558Z",
+    "subject_external_id": "S0471",
+    "description": "[build_downer](https://attack.mitre.org/software/S0471) has the ability to determine the local time to ensure malware installation only happens during the hours that the infected system is active.(Citation: Trend Micro Tick November 2019)",
+    "description_sha256": "2b14d882dd426ebac95274d5b26417a0a23b190145d52a7f2d90c7e9ac6951d1",
+    "citations": [
+      {
+        "id": "relationship--56465210-d279-4982-a9fa-94a69f5b0b80@2026-04-29T14:23:06.043Z/external_references/0",
+        "key": "Trend Micro Tick November 2019",
+        "url": "https://documents.trendmicro.com/assets/pdf/Operation-ENDTRADE-TICK-s-Multi-Stage-Backdoors-for-Attacking-Industries-and-Stealing-Classified-Data.pdf",
+        "bibliography": "Chen, J. et al. (2019, November). Operation ENDTRADE: TICK’s Multi-Stage Backdoors for Attacking Industries and Stealing Classified Data. Retrieved June 9, 2020.",
+        "expected_title": "Operation ENDTRADE: TICK’s Multi-Stage Backdoors for Attacking Industries and Stealing Classified Data",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--c5e582d2-aea4-4828-8b9c-5bfe1ca72504",
+    "revision": "2026-07-31T18:47:25.636Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "C0015",
+    "subject_id": "campaign--78068e68-4124-4243-b6f4-76e4e5be8a06",
+    "subject_revision": "2026-07-31T18:47:24.571Z",
+    "subject_external_id": "C0015",
+    "description": "During [C0015](https://attack.mitre.org/campaigns/C0015), the threat actors used the command `net view /all time` to gather the local time of a compromised network.(Citation: DFIR Conti Bazar Nov 2021)",
+    "description_sha256": "c686cd217ba0fb58a430af0deec9e1fa43aaa9da9d4509857c8dc1b698ef161c",
+    "citations": [
+      {
+        "id": "relationship--c5e582d2-aea4-4828-8b9c-5bfe1ca72504@2026-07-31T18:47:25.636Z/external_references/0",
+        "key": "DFIR Conti Bazar Nov 2021",
+        "url": "https://thedfirreport.com/2021/11/29/continuing-the-bazar-ransomware-story/",
+        "bibliography": "DFIR Report. (2021, November 29). CONTInuing the Bazar Ransomware Story. Retrieved September 29, 2022.",
+        "expected_title": "CONTInuing the Bazar Ransomware Story",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--290c5e81-69e8-4ca1-983e-b24e675e7f89",
+    "revision": "2026-07-27T18:41:54.504Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "CanisterWorm",
+    "subject_id": "malware--5b30f717-1d7b-4e91-a97d-be361d00aa5e",
+    "subject_revision": "2026-07-31T02:39:34.113Z",
+    "subject_external_id": "S9042",
+    "description": "[CanisterWorm](https://attack.mitre.org/software/S9042) has checked if the target system’s time zone is “Asia/Tehran” or “Iran.”(Citation: Palo Alto TeamPCP MAR 2026)(Citation: Aikido CanisterWorm MAR 2026)",
+    "description_sha256": "eaaafbed8e3400cd542eb82985a5b98f738222b88873922b9bcca97442d5d0c3",
+    "citations": [
+      {
+        "id": "relationship--290c5e81-69e8-4ca1-983e-b24e675e7f89@2026-07-27T18:41:54.504Z/external_references/0",
+        "key": "Aikido CanisterWorm MAR 2026",
+        "url": "https://www.aikido.dev/blog/teampcp-stage-payload-canisterworm-iran",
+        "bibliography": "Eriksen, C. (2026, March 22). CanisterWorm Gets Teeth: TeamPCP's Kubernetes Wiper Targets Iran. Retrieved July 27, 2026.",
+        "expected_title": "CanisterWorm Gets Teeth: TeamPCP's Kubernetes Wiper Targets Iran",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--290c5e81-69e8-4ca1-983e-b24e675e7f89@2026-07-27T18:41:54.504Z/external_references/1",
+        "key": "Palo Alto TeamPCP MAR 2026",
+        "url": "https://unit42.paloaltonetworks.com/teampcp-supply-chain-attacks/",
+        "bibliography": "Unit 42. (2026, March 31). Weaponizing the Protectors: TeamPCP’s Multi-Stage Supply Chain Attack on Security Infrastructure. Retrieved July 1, 2026.",
+        "expected_title": "Weaponizing the Protectors: TeamPCP’s Multi-Stage Supply Chain Attack on Security Infrastructure",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--a3d44c1d-2833-4355-b560-2a7a4fcaac14",
+    "revision": "2026-04-29T14:23:06.148Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Cannon",
+    "subject_id": "malware--d20b397a-ea47-48a9-b503-2e2a3551e11d",
+    "subject_revision": "2025-04-25T14:44:46.016Z",
+    "subject_external_id": "S0351",
+    "description": "[Cannon](https://attack.mitre.org/software/S0351) can collect the current time zone information from the victim’s machine.(Citation: Unit42 Cannon Nov 2018)",
+    "description_sha256": "08f8b1464c95eb92621dce4710143f91979c9d456d5b3476b5bd04fbd7e04f90",
+    "citations": [
+      {
+        "id": "relationship--a3d44c1d-2833-4355-b560-2a7a4fcaac14@2026-04-29T14:23:06.148Z/external_references/0",
+        "key": "Unit42 Cannon Nov 2018",
+        "url": "https://researchcenter.paloaltonetworks.com/2018/11/unit42-sofacy-continues-global-attacks-wheels-new-cannon-trojan/",
+        "bibliography": "Falcone, R., Lee, B. (2018, November 20). Sofacy Continues Global Attacks and Wheels Out New ‘Cannon’ Trojan. Retrieved November 26, 2018.",
+        "expected_title": "Sofacy Continues Global Attacks and Wheels Out New ‘Cannon’ Trojan",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--40a2c8e2-df1c-41a8-beec-951214c8e101",
+    "revision": "2026-04-29T14:23:06.013Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Carbon",
+    "subject_id": "malware--b7e9880a-7a7c-4162-bddb-e28e8ef2bf1f",
+    "subject_revision": "2025-04-25T14:44:30.048Z",
+    "subject_external_id": "S0335",
+    "description": "[Carbon](https://attack.mitre.org/software/S0335) uses the command <code>net time \\\\127.0.0.1</code> to get information the system’s time.(Citation: GovCERT Carbon May 2016)",
+    "description_sha256": "fd98103dcf6797db7239136013f5748e4699f8c93df806cf1b1a276e1c6e352d",
+    "citations": [
+      {
+        "id": "relationship--40a2c8e2-df1c-41a8-beec-951214c8e101@2026-04-29T14:23:06.013Z/external_references/0",
+        "key": "GovCERT Carbon May 2016",
+        "url": "https://web.archive.org/web/20170718174931/https://www.melani.admin.ch/dam/melani/de/dokumente/2016/technical%20report%20ruag.pdf.download.pdf/Report_Ruag-Espionage-Case.pdf",
+        "bibliography": "GovCERT. (2016, May 23). Technical Report about the Espionage Case at RUAG. Retrieved November 7, 2018.",
+        "expected_title": "Technical Report about the Espionage Case at RUAG",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--3881653b-bd16-4eba-ab35-81da1872c5c8",
+    "revision": "2026-04-29T14:23:05.997Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "ccf32",
+    "subject_id": "malware--a394448a-4576-41b8-81cc-9b61abad94ab",
+    "subject_revision": "2025-04-16T20:38:28.343Z",
+    "subject_external_id": "S1043",
+    "description": "[ccf32](https://attack.mitre.org/software/S1043) can determine the local time on targeted machines.(Citation: Bitdefender FunnyDream Campaign November 2020)",
+    "description_sha256": "cafbe30ea413e9972f4536a48316d543b331e07cd3fb2812765a1bf38212e1b0",
+    "citations": [
+      {
+        "id": "relationship--3881653b-bd16-4eba-ab35-81da1872c5c8@2026-04-29T14:23:05.997Z/external_references/0",
+        "key": "Bitdefender FunnyDream Campaign November 2020",
+        "url": "https://www.bitdefender.com/files/News/CaseStudies/study/379/Bitdefender-Whitepaper-Chinese-APT.pdf",
+        "bibliography": "Vrabie, V. (2020, November). Dissecting a Chinese APT Targeting South Eastern Asian Government Institutions. Retrieved September 19, 2022.",
+        "expected_title": "Dissecting a Chinese APT Targeting South Eastern Asian Government Institutions",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--9736ff6e-3b76-47be-a523-3be6076ce5eb",
+    "revision": "2026-07-31T20:48:41.454Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Chimera",
+    "subject_id": "intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c",
+    "subject_revision": "2026-07-31T20:48:40.932Z",
+    "subject_external_id": "G0114",
+    "description": "[Chimera](https://attack.mitre.org/groups/G0114) has used <code>time /t</code> and <code>net time \\\\ip/hostname</code> for system time discovery.(Citation: NCC Group Chimera January 2021)",
+    "description_sha256": "f182b5098cfb1c86a7c245effc1f9731da56c9ad6ca7d031934f0f9528091d1d",
+    "citations": [
+      {
+        "id": "relationship--9736ff6e-3b76-47be-a523-3be6076ce5eb@2026-07-31T20:48:41.454Z/external_references/0",
+        "key": "NCC Group Chimera January 2021",
+        "url": "https://web.archive.org/web/20230218064220/https://research.nccgroup.com/2021/01/12/abusing-cloud-services-to-fly-under-the-radar/",
+        "bibliography": "Jansen, W . (2021, January 12). Abusing cloud services to fly under the radar. Retrieved September 12, 2024.",
+        "expected_title": "Abusing cloud services to fly under the radar",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--b6f54741-1424-4a3c-b83e-1c94df063186",
+    "revision": "2026-04-29T14:23:06.175Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Clambling",
+    "subject_id": "malware--6e95feb1-78ee-48d3-b421-4d76663b5c49",
+    "subject_revision": "2025-04-25T14:43:43.008Z",
+    "subject_external_id": "S0660",
+    "description": "[Clambling](https://attack.mitre.org/software/S0660) can determine the current time.(Citation: Trend Micro DRBControl February 2020)",
+    "description_sha256": "16633cfc92dfdcdb55d712dfc0adeb28d03570f6c8902941b00812cec7eb3166",
+    "citations": [
+      {
+        "id": "relationship--b6f54741-1424-4a3c-b83e-1c94df063186@2026-04-29T14:23:06.175Z/external_references/0",
+        "key": "Trend Micro DRBControl February 2020",
+        "url": "https://documents.trendmicro.com/assets/white_papers/wp-uncovering-DRBcontrol.pdf",
+        "bibliography": "Lunghi, D. et al. (2020, February). Uncovering DRBControl. Retrieved November 12, 2021.",
+        "expected_title": "Uncovering DRBControl",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--c7c1411a-42c8-4d7e-9b56-0465370759de",
+    "revision": "2026-04-29T14:23:06.198Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "ComRAT",
+    "subject_id": "malware--da5880b4-f7da-4869-85f2-e0aba84b8565",
+    "subject_revision": "2025-04-16T20:38:37.924Z",
+    "subject_external_id": "S0126",
+    "description": "[ComRAT](https://attack.mitre.org/software/S0126) has checked the victim system's date and time to perform tasks during business hours (9 to 5, Monday to Friday).(Citation: CISA ComRAT Oct 2020) ",
+    "description_sha256": "ca1b4a6972e41d539c038c1472d20664a6126c814b57a0671e04ea8d106ce297",
+    "citations": [
+      {
+        "id": "relationship--c7c1411a-42c8-4d7e-9b56-0465370759de@2026-04-29T14:23:06.198Z/external_references/0",
+        "key": "CISA ComRAT Oct 2020",
+        "url": "https://us-cert.cisa.gov/ncas/analysis-reports/ar20-303a",
+        "bibliography": "CISA. (2020, October 29). Malware Analysis Report (AR20-303A). Retrieved December 9, 2020.",
+        "expected_title": "Malware Analysis Report (AR20-303A)",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--3074f3bd-5a30-4ad2-9a2c-45b1573a454e",
+    "revision": "2026-04-29T14:23:05.977Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Conficker",
+    "subject_id": "malware--58eddbaf-7416-419a-ad7b-e65b9d4c3b55",
+    "subject_revision": "2025-04-16T20:38:10.239Z",
+    "subject_external_id": "S0608",
+    "description": "[Conficker](https://attack.mitre.org/software/S0608) uses the current UTC victim system date for domain generation and connects to time servers to determine the current date.(Citation: SANS Conficker)(Citation: Trend Micro Conficker)",
+    "description_sha256": "c2b15d22234559d551e6514ba6337ac93542b1788c73f1facffef5298b178271",
+    "citations": [
+      {
+        "id": "relationship--3074f3bd-5a30-4ad2-9a2c-45b1573a454e@2026-04-29T14:23:05.977Z/external_references/0",
+        "key": "SANS Conficker",
+        "url": "https://web.archive.org/web/20200125132645/https://www.sans.org/security-resources/malwarefaq/conficker-worm",
+        "bibliography": "Burton, K. (n.d.). The Conficker Worm. Retrieved February 18, 2021.",
+        "expected_title": "The Conficker Worm",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--3074f3bd-5a30-4ad2-9a2c-45b1573a454e@2026-04-29T14:23:05.977Z/external_references/1",
+        "key": "Trend Micro Conficker",
+        "url": "https://www.trendmicro.com/vinfo/us/threat-encyclopedia/malware/conficker",
+        "bibliography": "Trend Micro. (2014, March 18). Conficker. Retrieved February 18, 2021.",
+        "expected_title": "Conficker",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--4a5b8515-18ee-45bb-a1e7-48ede93bf56a",
+    "revision": "2026-04-29T14:23:06.027Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Crimson",
+    "subject_id": "malware--326af1cd-78e7-45b7-a326-125d2f7ef8f2",
+    "subject_revision": "2025-04-16T20:38:01.622Z",
+    "subject_external_id": "S0115",
+    "description": "[Crimson](https://attack.mitre.org/software/S0115) has the ability to determine the date and time on a compromised host.(Citation: Kaspersky Transparent Tribe August 2020)",
+    "description_sha256": "03970448fcf94a367e82d55e6fe1ffe8e9974e9ec398a6b25fcf434519d070be",
+    "citations": [
+      {
+        "id": "relationship--4a5b8515-18ee-45bb-a1e7-48ede93bf56a@2026-04-29T14:23:06.027Z/external_references/0",
+        "key": "Kaspersky Transparent Tribe August 2020",
+        "url": "https://securelist.com/transparent-tribe-part-1/98127/",
+        "bibliography": "Dedola, G. (2020, August 20). Transparent Tribe: Evolution analysis, part 1. Retrieved September 2, 2021.",
+        "expected_title": "Transparent Tribe: Evolution analysis, part 1",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--83c913fb-b9e4-4468-b3e2-976d59e32e9c",
+    "revision": "2026-07-31T18:47:51.387Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "CURIUM",
+    "subject_id": "intrusion-set--3ea7add5-5b8f-45d8-b1f1-905d2729d62a",
+    "subject_revision": "2026-07-31T18:47:50.794Z",
+    "subject_external_id": "G1012",
+    "description": "[CURIUM](https://attack.mitre.org/groups/G1012) deployed mechanisms to check system time information following strategic website compromise attacks.(Citation: PWC Yellow Liderc 2023)",
+    "description_sha256": "dbf6b0966348cde8a1c96699c5c2ff1a1e3882557afa1fb5ff7c24a89d96af86",
+    "citations": [
+      {
+        "id": "relationship--83c913fb-b9e4-4468-b3e2-976d59e32e9c@2026-07-31T18:47:51.387Z/external_references/0",
+        "key": "PWC Yellow Liderc 2023",
+        "url": "https://www.pwc.com/gx/en/issues/cybersecurity/cyber-threat-intelligence/yellow-liderc-ships-its-scripts-delivers-imaploader-malware.html",
+        "bibliography": "PwC Threat Intelligence. (2023, October 25). Yellow Liderc ships its scripts and delivers IMAPLoader malware. Retrieved August 14, 2024.",
+        "expected_title": "Yellow Liderc ships its scripts and delivers IMAPLoader malware",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--b19ff9ec-1a64-4401-9bbd-e3af5a13ec7f",
+    "revision": "2026-04-29T14:23:06.168Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "DarkGate",
+    "subject_id": "malware--6f6f67c9-556d-4459-95c2-78d272190e52",
+    "subject_revision": "2026-05-12T15:12:00.735Z",
+    "subject_external_id": "S1111",
+    "description": "[DarkGate](https://attack.mitre.org/software/S1111) creates a log file for capturing keylogging, clipboard, and related data using the victim host's current date for the filename.(Citation: Ensilo Darkgate 2018) [DarkGate](https://attack.mitre.org/software/S1111) queries victim system epoch time during execution.(Citation: Ensilo Darkgate 2018) [DarkGate](https://attack.mitre.org/software/S1111) captures system time information as part of automated profiling on initial installation.(Citation: Trellix Darkgate 2023)",
+    "description_sha256": "f4d3b73b9df03ad4d21a8bd8c1e7eba81d3b2674644b9d30abc4eef23b01d2c6",
+    "citations": [
+      {
+        "id": "relationship--b19ff9ec-1a64-4401-9bbd-e3af5a13ec7f@2026-04-29T14:23:06.168Z/external_references/0",
+        "key": "Ensilo Darkgate 2018",
+        "url": "https://www.fortinet.com/blog/threat-research/enter-the-darkgate-new-cryptocurrency-mining-and-ransomware-campaign",
+        "bibliography": "Adi Zeligson & Rotem Kerner. (2018, November 13). Enter The DarkGate - New Cryptocurrency Mining and Ransomware Campaign. Retrieved February 9, 2024.",
+        "expected_title": "Enter The DarkGate - New Cryptocurrency Mining and Ransomware Campaign",
+        "marker_count": 2
+      },
+      {
+        "id": "relationship--b19ff9ec-1a64-4401-9bbd-e3af5a13ec7f@2026-04-29T14:23:06.168Z/external_references/1",
+        "key": "Trellix Darkgate 2023",
+        "url": "https://www.trellix.com/blogs/research/the-continued-evolution-of-the-darkgate-malware-as-a-service/",
+        "bibliography": "Ernesto Fernández Provecho, Pham Duy Phuc, Ciana Driscoll & Vinoo Thomas. (2023, November 21). The Continued Evolution of the DarkGate Malware-as-a-Service. Retrieved February 9, 2024.",
+        "expected_title": "The Continued Evolution of the DarkGate Malware-as-a-Service",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--9158696f-fdc6-4869-a395-5d94c7c13d26",
+    "revision": "2026-07-31T18:48:11.986Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Darkhotel",
+    "subject_id": "intrusion-set--9e729a7e-0dd6-4097-95bf-db8d64911383",
+    "subject_revision": "2026-07-31T18:48:11.260Z",
+    "subject_external_id": "G0012",
+    "description": "[Darkhotel](https://attack.mitre.org/groups/G0012) malware can obtain system time from a compromised host.(Citation: Lastline DarkHotel Just In Time Decryption Nov 2015)",
+    "description_sha256": "c2502062de078ac688532ebe0d1fb5361cec1c35a1d37ccd0a040524fa474195",
+    "citations": [
+      {
+        "id": "relationship--9158696f-fdc6-4869-a395-5d94c7c13d26@2026-07-31T18:48:11.986Z/external_references/0",
+        "key": "Lastline DarkHotel Just In Time Decryption Nov 2015",
+        "url": "https://www.lastline.com/labsblog/defeating-darkhotel-just-in-time-decryption/",
+        "bibliography": "Arunpreet Singh, Clemens Kolbitsch. (2015, November 5). Defeating Darkhotel Just-In-Time Decryption. Retrieved April 15, 2021.",
+        "expected_title": "Defeating Darkhotel Just-In-Time Decryption",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--5113edc5-a4ee-4888-89b1-0c3353ea05da",
+    "revision": "2026-04-29T14:23:06.036Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "DarkWatchman",
+    "subject_id": "malware--63686509-069b-4143-99ea-4e59cad6cb2a",
+    "subject_revision": "2024-08-26T16:28:39.922Z",
+    "subject_external_id": "S0673",
+    "description": "[DarkWatchman](https://attack.mitre.org/software/S0673) can collect time zone information and system `UPTIME`.(Citation: Prevailion DarkWatchman 2021)",
+    "description_sha256": "1f0065d54e8e77bc03310b1900e6ab407818bed74271bd33bce05612d4fa952a",
+    "citations": [
+      {
+        "id": "relationship--5113edc5-a4ee-4888-89b1-0c3353ea05da@2026-04-29T14:23:06.036Z/external_references/0",
+        "key": "Prevailion DarkWatchman 2021",
+        "url": "https://web.archive.org/web/20220629230035/https://www.prevailion.com/darkwatchman-new-fileless-techniques/",
+        "bibliography": "Smith, S., Stafford, M. (2021, December 14). DarkWatchman: A new evolution in fileless techniques. Retrieved January 10, 2022.",
+        "expected_title": "DarkWatchman: A new evolution in fileless techniques",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--5c6dfc28-fa7c-4941-a144-890a428f9951",
+    "revision": "2026-04-29T14:23:06.051Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "DCSrv",
+    "subject_id": "malware--5633ffd3-81ef-4f98-8f93-4896b03998f0",
+    "subject_revision": "2024-04-11T02:39:27.698Z",
+    "subject_external_id": "S1033",
+    "description": "[DCSrv](https://attack.mitre.org/software/S1033) can compare the current time on an infected host with a configuration value to determine when to start the encryption process.(Citation: Checkpoint MosesStaff Nov 2021)",
+    "description_sha256": "e641cae9a9574faa5a4b365f574e2bc052686c3a8c8415a77c3e3432f0be59cc",
+    "citations": [
+      {
+        "id": "relationship--5c6dfc28-fa7c-4941-a144-890a428f9951@2026-04-29T14:23:06.051Z/external_references/0",
+        "key": "Checkpoint MosesStaff Nov 2021",
+        "url": "https://research.checkpoint.com/2021/mosesstaff-targeting-israeli-companies/",
+        "bibliography": "Checkpoint Research. (2021, November 15). Uncovering MosesStaff techniques: Ideology over Money. Retrieved August 11, 2022.",
+        "expected_title": "Uncovering MosesStaff techniques: Ideology over Money",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--b59cba59-e191-4a12-aa82-1a74ec59df48",
+    "revision": "2026-04-29T14:23:06.173Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "DEADWOOD",
+    "subject_id": "malware--f2e6af17-3828-4f10-88e7-343591618ddb",
+    "subject_revision": "2024-08-26T18:34:46.859Z",
+    "subject_external_id": "S1134",
+    "description": "[DEADWOOD](https://attack.mitre.org/software/S1134) will set a timestamp value to determine when wiping functionality starts. When the timestamp is met on the system, a trigger file is created on the operating system allowing for execution to proceed. If the timestamp is in the past, the wiper will execute immediately.(Citation: SentinelOne Agrius 2021)",
+    "description_sha256": "b02c688b821798e955b8a00051df3c633ee0bdcf1f25b17b24664dc0145fb317",
+    "citations": [
+      {
+        "id": "relationship--b59cba59-e191-4a12-aa82-1a74ec59df48@2026-04-29T14:23:06.173Z/external_references/0",
+        "key": "SentinelOne Agrius 2021",
+        "url": "https://assets.sentinelone.com/sentinellabs/evol-agrius",
+        "bibliography": "Amitai Ben & Shushan Ehrlich. (2021, May). From Wiper to Ransomware: The Evolution of Agrius. Retrieved May 21, 2024.",
+        "expected_title": "From Wiper to Ransomware: The Evolution of Agrius",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--52516649-550a-4930-8ed1-27391aad0379",
+    "revision": "2026-04-29T14:23:06.038Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "DRATzarus",
+    "subject_id": "malware--56aa3c82-ed40-4b5a-84bf-7231356d9e96",
+    "subject_revision": "2025-04-16T20:38:09.054Z",
+    "subject_external_id": "S0694",
+    "description": "[DRATzarus](https://attack.mitre.org/software/S0694) can use the `GetTickCount` and `GetSystemTimeAsFileTime` API calls to inspect system time.(Citation: ClearSky Lazarus Aug 2020)",
+    "description_sha256": "58b94e38e31c9f29ef6baf59e7b9db863191fc1cad4466e73baef76c144ebf9b",
+    "citations": [
+      {
+        "id": "relationship--52516649-550a-4930-8ed1-27391aad0379@2026-04-29T14:23:06.038Z/external_references/0",
+        "key": "ClearSky Lazarus Aug 2020",
+        "url": "https://www.clearskysec.com/wp-content/uploads/2020/08/Dream-Job-Campaign.pdf",
+        "bibliography": "ClearSky Research Team. (2020, August 13). Operation 'Dream Job' Widespread North Korean Espionage Campaign. Retrieved December 20, 2021.",
+        "expected_title": "Operation 'Dream Job' Widespread North Korean Espionage Campaign",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--bed5ccbe-02dd-4736-ac42-ce0cce7f6dad",
+    "revision": "2026-04-29T14:23:06.186Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "DUSTTRAP",
+    "subject_id": "malware--33139388-de0c-49ff-862a-041c315b142d",
+    "subject_revision": "2024-09-21T07:20:52.417Z",
+    "subject_external_id": "S1159",
+    "description": "[DUSTTRAP](https://attack.mitre.org/software/S1159) reads the infected system's current time and writes it to a log file during execution.(Citation: Google Cloud APT41 2024)",
+    "description_sha256": "3b6c375afd0531f4b57244e068736c9af24098045f12ae4e1683211199841644",
+    "citations": [
+      {
+        "id": "relationship--bed5ccbe-02dd-4736-ac42-ce0cce7f6dad@2026-04-29T14:23:06.186Z/external_references/0",
+        "key": "Google Cloud APT41 2024",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-arisen-from-dust",
+        "bibliography": "Mike Stokkel et al. (2024, July 18). APT41 Has Arisen From the DUST. Retrieved September 16, 2024.",
+        "expected_title": "APT41 Has Arisen From the DUST",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--4467fb1b-60fe-4e13-a32a-8c1f60a66782",
+    "revision": "2026-04-29T14:23:06.018Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Egregor",
+    "subject_id": "malware--cc4c1287-9c86-4447-810c-744f3880ec37",
+    "subject_revision": "2025-04-25T14:44:43.318Z",
+    "subject_external_id": "S0554",
+    "description": "[Egregor](https://attack.mitre.org/software/S0554) contains functionality to query the local/system time.(Citation: JoeSecurity Egregor 2020)",
+    "description_sha256": "7afb79188e507a14035e21927f4957c9eeb6966f69419285d293c4670c192975",
+    "citations": [
+      {
+        "id": "relationship--4467fb1b-60fe-4e13-a32a-8c1f60a66782@2026-04-29T14:23:06.018Z/external_references/0",
+        "key": "JoeSecurity Egregor 2020",
+        "url": "https://www.joesandbox.com/analysis/326673/0/pdf",
+        "bibliography": "Joe Security. (n.d.). Analysis Report fasm.dll. Retrieved November 17, 2024.",
+        "expected_title": "Analysis Report fasm.dll",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--16f64842-8ba8-4827-a47f-e7d665f942ae",
+    "revision": "2026-04-29T14:23:05.935Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Epic",
+    "subject_id": "malware--6b62e336-176f-417b-856a-8552dd8c44e1",
+    "subject_revision": "2025-10-22T02:34:29.842Z",
+    "subject_external_id": "S0091",
+    "description": "[Epic](https://attack.mitre.org/software/S0091) uses the <code>net time</code> command  to get the system time from the machine and collect the current date and time zone information.(Citation: Kaspersky Turla)",
+    "description_sha256": "2d6417c1db1c6a8fcf59b5104212ee2c3600a459d32730b5f914b3acb9994430",
+    "citations": [
+      {
+        "id": "relationship--16f64842-8ba8-4827-a47f-e7d665f942ae@2026-04-29T14:23:05.935Z/external_references/0",
+        "key": "Kaspersky Turla",
+        "url": "https://securelist.com/the-epic-turla-operation/65545/",
+        "bibliography": "Kaspersky Lab's Global Research and Analysis Team. (2014, August 7). The Epic Turla Operation: Solving some of the mysteries of Snake/Uroburos. Retrieved December 11, 2014.",
+        "expected_title": "The Epic Turla Operation: Solving some of the mysteries of Snake/Uroburos",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--0c3f8b3b-a6a3-472c-b792-6f5c7ccfbb24",
+    "revision": "2026-04-29T14:23:05.920Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "EvilBunny",
+    "subject_id": "malware--a8a778f5-0035-4870-bb25-53dc05029586",
+    "subject_revision": "2024-08-05T18:21:34.265Z",
+    "subject_external_id": "S0396",
+    "description": "[EvilBunny](https://attack.mitre.org/software/S0396) has used the API calls NtQuerySystemTime, GetSystemTimeAsFileTime, and GetTickCount to gather time metrics as part of its checks to see if the malware is running in a sandbox.(Citation: Cyphort EvilBunny Dec 2014)",
+    "description_sha256": "a4dcb5bbc1aaf28f66ef7104126de3c30397c58d8588b27f35d933658bb51bfd",
+    "citations": [
+      {
+        "id": "relationship--0c3f8b3b-a6a3-472c-b792-6f5c7ccfbb24@2026-04-29T14:23:05.920Z/external_references/0",
+        "key": "Cyphort EvilBunny Dec 2014",
+        "url": "https://web.archive.org/web/20150311013500/http://www.cyphort.com/evilbunny-malware-instrumented-lua/",
+        "bibliography": "Marschalek, M.. (2014, December 16). EvilBunny: Malware Instrumented By Lua. Retrieved June 28, 2019.",
+        "expected_title": "EvilBunny: Malware Instrumented By Lua",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--8b6dbaf7-d578-4bc6-8f16-07e7c1aeedc8",
+    "revision": "2026-04-29T14:23:06.115Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "FELIXROOT",
+    "subject_id": "malware--cf8df906-179c-4a78-bd6e-6605e30f6624",
+    "subject_revision": "2024-11-17T16:15:55.203Z",
+    "subject_external_id": "S0267",
+    "description": "[FELIXROOT](https://attack.mitre.org/software/S0267) gathers the time zone information from the victim’s machine.(Citation: ESET GreyEnergy Oct 2018)",
+    "description_sha256": "93d03719b86ba03487926dacd70074aef0f684e6ae269c1b4fb3d75f43a3b44e",
+    "citations": [
+      {
+        "id": "relationship--8b6dbaf7-d578-4bc6-8f16-07e7c1aeedc8@2026-04-29T14:23:06.115Z/external_references/0",
+        "key": "ESET GreyEnergy Oct 2018",
+        "url": "https://www.welivesecurity.com/wp-content/uploads/2018/10/ESET_GreyEnergy.pdf",
+        "bibliography": "Cherepanov, A. (2018, October). GREYENERGY A successor to BlackEnergy. Retrieved November 15, 2018.",
+        "expected_title": "GREYENERGY A successor to BlackEnergy",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--b846a531-6945-45d6-86f1-7964645d2ef7",
+    "revision": "2026-07-31T20:48:32.156Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "FIN7",
+    "subject_id": "intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc",
+    "subject_revision": "2026-07-31T20:48:31.412Z",
+    "subject_external_id": "G0046",
+    "description": "[FIN7](https://attack.mitre.org/groups/G0046) has used the PowerShell script 3CF9.ps1 to execute `net time`.(Citation: BlackBerry_FIN7_April2024)  ",
+    "description_sha256": "dfa900250565b2d6cbba13199235c57404d3fe2f68d45c52398c396095cbaeb5",
+    "citations": [
+      {
+        "id": "relationship--b846a531-6945-45d6-86f1-7964645d2ef7@2026-07-31T20:48:32.156Z/external_references/0",
+        "key": "BlackBerry_FIN7_April2024",
+        "url": "https://blogs.blackberry.com/en/2024/04/fin7-targets-the-united-states-automotive-industry",
+        "bibliography": " The BlackBerry Research and Intelligence Team. (2024, April 17). Threat Group FIN7 Targets the U.S. Automotive Industry. Retrieved May 1, 2025.",
+        "expected_title": "Threat Group FIN7 Targets the U.S. Automotive Industry",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--856ebcb0-cfec-484a-a741-900bb4d7f38a",
+    "revision": "2026-04-29T14:23:06.107Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "FunnyDream",
+    "subject_id": "malware--be25c1c0-1590-4219-a3d5-6f31799d1d1b",
+    "subject_revision": "2024-04-11T02:30:25.854Z",
+    "subject_external_id": "S1044",
+    "description": "[FunnyDream](https://attack.mitre.org/software/S1044) can check system time to help determine when changes were made to specified files.(Citation: Bitdefender FunnyDream Campaign November 2020)",
+    "description_sha256": "a20ddeec407ef434d08fd6ca5b9ef4253d6dc3e775bf10431df62598f304aca4",
+    "citations": [
+      {
+        "id": "relationship--856ebcb0-cfec-484a-a741-900bb4d7f38a@2026-04-29T14:23:06.107Z/external_references/0",
+        "key": "Bitdefender FunnyDream Campaign November 2020",
+        "url": "https://www.bitdefender.com/files/News/CaseStudies/study/379/Bitdefender-Whitepaper-Chinese-APT.pdf",
+        "bibliography": "Vrabie, V. (2020, November). Dissecting a Chinese APT Targeting South Eastern Asian Government Institutions. Retrieved September 19, 2022.",
+        "expected_title": "Dissecting a Chinese APT Targeting South Eastern Asian Government Institutions",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--1b6ef810-3d1b-400e-88ea-171618266f54",
+    "revision": "2026-04-29T14:23:05.942Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "GlassWorm",
+    "subject_id": "malware--809bc57b-4d4c-43de-b698-448334ed8185",
+    "subject_revision": "2026-04-24T02:39:02.116Z",
+    "subject_external_id": "S9010",
+    "description": "[GlassWorm](https://attack.mitre.org/software/S9010) has the ability to check the system’s time zone on the victim device.(Citation: Socket GlassWorm January 2026)",
+    "description_sha256": "e18342d230b1fd2d9fed60ac5c4d04ba08a5c741bb021e4b175475fc55fe583c",
+    "citations": [
+      {
+        "id": "relationship--1b6ef810-3d1b-400e-88ea-171618266f54@2026-04-29T14:23:05.942Z/external_references/0",
+        "key": "Socket GlassWorm January 2026",
+        "url": "https://socket.dev/blog/glassworm-loader-hits-open-vsx-via-suspected-developer-account-compromise",
+        "bibliography": "Kirill Boychenko. (2026, January 31). GlassWorm Loader Hits Open VSX via Developer Account Compromise. Retrieved April 10, 2026.",
+        "expected_title": "GlassWorm Loader Hits Open VSX via Developer Account Compromise",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--2ff84270-830f-4de8-b93c-4ee3a9a46781",
+    "revision": "2026-04-29T14:23:05.975Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "GoldMax",
+    "subject_id": "malware--5c747acd-47f0-4c5a-b9e5-213541fc01e0",
+    "subject_revision": "2024-04-11T02:26:45.606Z",
+    "subject_external_id": "S0588",
+    "description": "[GoldMax](https://attack.mitre.org/software/S0588) can check the current date-time value of the compromised system, comparing it to the hardcoded execution trigger and can send the current timestamp to the C2 server.(Citation: MSTIC NOBELIUM Mar 2021)(Citation: FireEye SUNSHUTTLE Mar 2021) ",
+    "description_sha256": "ce56b2300b69b6bb582ee439a8b79365310c2d56ca3c1f2b70340e992fb508c3",
+    "citations": [
+      {
+        "id": "relationship--2ff84270-830f-4de8-b93c-4ee3a9a46781@2026-04-29T14:23:05.975Z/external_references/0",
+        "key": "MSTIC NOBELIUM Mar 2021",
+        "url": "https://www.microsoft.com/security/blog/2021/03/04/goldmax-goldfinder-sibot-analyzing-nobelium-malware/",
+        "bibliography": "Nafisi, R., Lelli, A. (2021, March 4). GoldMax, GoldFinder, and Sibot: Analyzing NOBELIUM’s layered persistence. Retrieved March 8, 2021.",
+        "expected_title": "GoldMax, GoldFinder, and Sibot: Analyzing NOBELIUM’s layered persistence",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--2ff84270-830f-4de8-b93c-4ee3a9a46781@2026-04-29T14:23:05.975Z/external_references/1",
+        "key": "FireEye SUNSHUTTLE Mar 2021",
+        "url": "https://www.fireeye.com/blog/threat-research/2021/03/sunshuttle-second-stage-backdoor-targeting-us-based-entity.html",
+        "bibliography": "Smith, L., Leathery, J., Read, B. (2021, March 4). New SUNSHUTTLE Second-Stage Backdoor Uncovered Targeting U.S.-Based Entity; Possible Connection to UNC2452. Retrieved March 12, 2021.",
+        "expected_title": "New SUNSHUTTLE Second-Stage Backdoor Uncovered Targeting U.S.-Based Entity; Possible Connection to UNC2452",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--509a61b8-292e-4292-b4e8-c1c9901582ec",
+    "revision": "2026-04-29T14:23:06.035Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Grandoreiro",
+    "subject_id": "malware--958b5d06-8bb0-4c5b-a2e7-0130fe654ac7",
+    "subject_revision": "2024-04-11T02:25:51.549Z",
+    "subject_external_id": "S0531",
+    "description": "[Grandoreiro](https://attack.mitre.org/software/S0531) can determine the time on the victim machine via IPinfo.(Citation: ESET Grandoreiro April 2020)",
+    "description_sha256": "8c406a7ab4a1cec89aa0279a0b12a4ed21bb9e239e9948aa9094c73d4f98c927",
+    "citations": [
+      {
+        "id": "relationship--509a61b8-292e-4292-b4e8-c1c9901582ec@2026-04-29T14:23:06.035Z/external_references/0",
+        "key": "ESET Grandoreiro April 2020",
+        "url": "https://www.welivesecurity.com/2020/04/28/grandoreiro-how-engorged-can-exe-get/",
+        "bibliography": "ESET. (2020, April 28). Grandoreiro: How engorged can an EXE get?. Retrieved November 13, 2020.",
+        "expected_title": "Grandoreiro: How engorged can an EXE get?",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--33e3573b-0f18-417c-be17-727863fc21ec",
+    "revision": "2026-04-29T14:23:05.988Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "GravityRAT",
+    "subject_id": "malware--1d1fce2f-0db5-402b-9843-4278a0694637",
+    "subject_revision": "2024-04-11T02:25:20.119Z",
+    "subject_external_id": "S0237",
+    "description": "[GravityRAT](https://attack.mitre.org/software/S0237) can obtain the date and time of a system.(Citation: Talos GravityRAT)",
+    "description_sha256": "6261da64134970f0c2cf9ec734dad17dc23a59e8d7a52f03c21c1dcfb923da65",
+    "citations": [
+      {
+        "id": "relationship--33e3573b-0f18-417c-be17-727863fc21ec@2026-04-29T14:23:05.988Z/external_references/0",
+        "key": "Talos GravityRAT",
+        "url": "https://blog.talosintelligence.com/2018/04/gravityrat-two-year-evolution-of-apt.html",
+        "bibliography": "Mercer, W., Rascagneres, P. (2018, April 26). GravityRAT - The Two-Year Evolution Of An APT Targeting India. Retrieved May 16, 2018.",
+        "expected_title": "GravityRAT - The Two-Year Evolution Of An APT Targeting India",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--e2250609-d3e3-4297-8564-aff8516f8dc3",
+    "revision": "2026-04-29T14:23:06.233Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Green Lambert",
+    "subject_id": "malware--59c8a28c-200c-4565-9af1-cbdb24870ba0",
+    "subject_revision": "2025-04-16T20:38:10.718Z",
+    "subject_external_id": "S0690",
+    "description": "[Green Lambert](https://attack.mitre.org/software/S0690) can collect the date and time from a compromised host.(Citation: Objective See Green Lambert for OSX Oct 2021)(Citation: Glitch-Cat Green Lambert ATTCK Oct 2021)",
+    "description_sha256": "e744016511bd942aa08bcbf4cf530c1a1efa068277151a9ae04d9e7a47034258",
+    "citations": [
+      {
+        "id": "relationship--e2250609-d3e3-4297-8564-aff8516f8dc3@2026-04-29T14:23:06.233Z/external_references/0",
+        "key": "Objective See Green Lambert for OSX Oct 2021",
+        "url": "https://objective-see.com/blog/blog_0x68.html",
+        "bibliography": "Sandvik, Runa. (2021, October 1). Made In America: Green Lambert for OS X. Retrieved March 21, 2022.",
+        "expected_title": "Made In America: Green Lambert for OS X",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--e2250609-d3e3-4297-8564-aff8516f8dc3@2026-04-29T14:23:06.233Z/external_references/1",
+        "key": "Glitch-Cat Green Lambert ATTCK Oct 2021",
+        "url": "https://web.archive.org/web/20211018145402/https://www.glitch-cat.com/blog/green-lambert-and-attack",
+        "bibliography": "Sandvik, Runa. (2021, October 18). Green Lambert and ATT&CK. Retrieved November 17, 2024.",
+        "expected_title": "Green Lambert and ATT&CK",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--3ce0fee3-3ad5-49b9-8213-871484674d93",
+    "revision": "2026-04-29T14:23:06.008Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "GRIFFON",
+    "subject_id": "malware--04fc1842-f9e4-47cf-8cb8-5c61becad142",
+    "subject_revision": "2025-04-25T14:42:33.402Z",
+    "subject_external_id": "S0417",
+    "description": "[GRIFFON](https://attack.mitre.org/software/S0417) has used a reconnaissance module that can be used to retrieve the date and time of the system.(Citation: SecureList Griffon May 2019)\t",
+    "description_sha256": "026e96b393a507c22c7b09bc8a8528c0c853a5bef9c080eaab3935fee8a550a0",
+    "citations": [
+      {
+        "id": "relationship--3ce0fee3-3ad5-49b9-8213-871484674d93@2026-04-29T14:23:06.008Z/external_references/0",
+        "key": "SecureList Griffon May 2019",
+        "url": "https://securelist.com/fin7-5-the-infamous-cybercrime-rig-fin7-continues-its-activities/90703/",
+        "bibliography": "Namestnikov, Y. and Aime, F. (2019, May 8). FIN7.5: the infamous cybercrime rig “FIN7” continues its activities. Retrieved October 11, 2019.",
+        "expected_title": "FIN7.5: the infamous cybercrime rig “FIN7” continues its activities",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--4113afe0-e84a-44ba-9180-3033de06d72e",
+    "revision": "2026-07-31T18:47:56.447Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Higaisa",
+    "subject_id": "intrusion-set--54dfec3e-6464-4f74-9d69-b7c817b7e5a3",
+    "subject_revision": "2026-07-31T18:47:55.735Z",
+    "subject_external_id": "G0126",
+    "description": "[Higaisa](https://attack.mitre.org/groups/G0126) used a function to gather the current time.(Citation: Zscaler Higaisa 2020)",
+    "description_sha256": "563f5f84536ca25c12482cfe54f4732003d2538d9dce2637026318afbfd48260",
+    "citations": [
+      {
+        "id": "relationship--4113afe0-e84a-44ba-9180-3033de06d72e@2026-07-31T18:47:56.447Z/external_references/0",
+        "key": "Zscaler Higaisa 2020",
+        "url": "https://www.zscaler.com/blogs/security-research/return-higaisa-apt",
+        "bibliography": "Singh, S. Singh, A. (2020, June 11). The Return on the Higaisa APT. Retrieved March 2, 2021.",
+        "expected_title": "The Return on the Higaisa APT",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--d060e004-9eb7-425e-924c-0555fa80e083",
+    "revision": "2026-04-29T14:23:06.211Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "HOPLIGHT",
+    "subject_id": "malware--454fe82d-6fd2-4ac6-91ab-28a33fe01369",
+    "subject_revision": "2025-10-22T02:57:05.402Z",
+    "subject_external_id": "S0376",
+    "description": "[HOPLIGHT](https://attack.mitre.org/software/S0376) has been observed collecting system time from victim machines.(Citation: US-CERT HOPLIGHT Apr 2019)",
+    "description_sha256": "a3a45c2768e99a9068e968efc77a6cdf54de618e9b8d025332c357e3592f0f18",
+    "citations": [
+      {
+        "id": "relationship--d060e004-9eb7-425e-924c-0555fa80e083@2026-04-29T14:23:06.211Z/external_references/0",
+        "key": "US-CERT HOPLIGHT Apr 2019",
+        "url": "https://www.us-cert.gov/ncas/analysis-reports/AR19-100A",
+        "bibliography": "US-CERT. (2019, April 10). MAR-10135536-8 – North Korean Trojan: HOPLIGHT. Retrieved April 19, 2019.",
+        "expected_title": "MAR-10135536-8 – North Korean Trojan: HOPLIGHT",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--e0292b89-50c2-4b62-8471-6a1b27dc7fc3",
+    "revision": "2026-04-29T14:23:06.231Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "InvisiMole",
+    "subject_id": "malware--47afe41c-4c08-485e-b062-c3bd209a1cce",
+    "subject_revision": "2025-04-25T14:43:10.665Z",
+    "subject_external_id": "S0260",
+    "description": "[InvisiMole](https://attack.mitre.org/software/S0260) gathers the local system time from the victim’s machine.(Citation: ESET InvisiMole June 2018)(Citation: ESET InvisiMole June 2020)",
+    "description_sha256": "f7e19d77d874e6b14737183b5311c3f39da5485fad06e02faffd3f915f8e90cd",
+    "citations": [
+      {
+        "id": "relationship--e0292b89-50c2-4b62-8471-6a1b27dc7fc3@2026-04-29T14:23:06.231Z/external_references/0",
+        "key": "ESET InvisiMole June 2018",
+        "url": "https://www.welivesecurity.com/2018/06/07/invisimole-equipped-spyware-undercover/",
+        "bibliography": "Hromcová, Z. (2018, June 07). InvisiMole: Surprisingly equipped spyware, undercover since 2013. Retrieved July 10, 2018.",
+        "expected_title": "InvisiMole: Surprisingly equipped spyware, undercover since 2013",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--e0292b89-50c2-4b62-8471-6a1b27dc7fc3@2026-04-29T14:23:06.231Z/external_references/1",
+        "key": "ESET InvisiMole June 2020",
+        "url": "https://www.welivesecurity.com/wp-content/uploads/2020/06/ESET_InvisiMole.pdf",
+        "bibliography": "Hromcova, Z. and Cherpanov, A. (2020, June). INVISIMOLE: THE HIDDEN PART OF THE STORY. Retrieved July 16, 2020.",
+        "expected_title": "INVISIMOLE: THE HIDDEN PART OF THE STORY",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--c2150a18-b5ef-4c79-84ea-b6f71b33ac5b",
+    "revision": "2026-10-08T22:20:54.930Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "IOControl",
+    "subject_id": "malware--bcd0f2cd-0b21-4109-8310-8a90be320514",
+    "subject_revision": "2026-10-20T15:22:51.476Z",
+    "subject_external_id": "S9046",
+    "description": "IOCONTROL has used the `date` and `timezone` commands to gather the system date and time information.(Citation: Claroty-IOCONTROL)(Citation: Armis-IOCONTROL)",
+    "description_sha256": "f3448ffc8518fc243ea9afe66deef72182b09d60f656f033276def13b2a00195",
+    "citations": [
+      {
+        "id": "relationship--c2150a18-b5ef-4c79-84ea-b6f71b33ac5b@2026-10-08T22:20:54.930Z/external_references/0",
+        "key": "Claroty-IOCONTROL",
+        "url": "https://claroty.com/team82/research/inside-a-new-ot-iot-cyber-weapon-iocontrol",
+        "bibliography": "Claroty Team82. (2024, December 10). Inside a New OT/IoT Cyberweapon: IOCONTROL. Retrieved September 2, 2026.",
+        "expected_title": "Inside a New OT/IoT Cyberweapon: IOCONTROL",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--c2150a18-b5ef-4c79-84ea-b6f71b33ac5b@2026-10-08T22:20:54.930Z/external_references/1",
+        "key": "Armis-IOCONTROL",
+        "url": "https://www.armis.com/blog/iocontrol-malware-whats-new-whats-not/",
+        "bibliography": "Michael Freeman. (2024, December 16). IOControl Malware: What's New, What's Not?. Retrieved September 2, 2026.",
+        "expected_title": "IOControl Malware: What's New, What's Not?",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--0f38f2dd-e2cf-4571-bb6c-065e50412bac",
+    "revision": "2026-04-29T14:23:05.924Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "KEYPLUG",
+    "subject_id": "malware--6c575670-d14c-4c7f-9b9d-fd1b363e255d",
+    "subject_revision": "2024-04-11T01:46:20.169Z",
+    "subject_external_id": "S1051",
+    "description": "[KEYPLUG](https://attack.mitre.org/software/S1051) can obtain the current tick count of an infected computer.(Citation: Mandiant APT41)",
+    "description_sha256": "12badede21ff70d9b1079643e997710cc6e5c9ab681af6ebdd0fab6311604ef8",
+    "citations": [
+      {
+        "id": "relationship--0f38f2dd-e2cf-4571-bb6c-065e50412bac@2026-04-29T14:23:05.924Z/external_references/0",
+        "key": "Mandiant APT41",
+        "url": "https://www.mandiant.com/resources/apt41-us-state-governments",
+        "bibliography": "Rufus Brown, Van Ta, Douglas Bienstock, Geoff Ackerman, John Wolfram. (2022, March 8). Does This Look Infected? A Summary of APT41 Targeting U.S. State Governments. Retrieved July 8, 2022.",
+        "expected_title": "Does This Look Infected? A Summary of APT41 Targeting U.S. State Governments",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--ff10ec5e-5a02-4425-be2a-5e65325a94ee",
+    "revision": "2026-07-31T20:48:25.699Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Kimsuky",
+    "subject_id": "intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f",
+    "subject_revision": "2026-07-31T20:48:24.117Z",
+    "subject_external_id": "G0094",
+    "description": "[Kimsuky](https://attack.mitre.org/groups/G0094) has gathered the system time of the device using the PowerShell cmdlet `Get-Date`.(Citation: Aryaka Kimsuky July 2025)",
+    "description_sha256": "552cdb141579f6b6d514ff45993f1228370b3083561a77ef8510ad63ac29b0eb",
+    "citations": [
+      {
+        "id": "relationship--ff10ec5e-5a02-4425-be2a-5e65325a94ee@2026-07-31T20:48:25.699Z/external_references/0",
+        "key": "Aryaka Kimsuky July 2025",
+        "url": "https://www.aryaka.com/docs/reports/aryaka-kimsuky-apt-operational-blueprint.pdf",
+        "bibliography": "Varadharajan Krishnasamy, Aditya K Sood. (2025, July 29). From Reconnaissance  to Control: The Operational Blueprint of Kimsuky APT  for Cyber Espionage. Retrieved April 18, 2026.",
+        "expected_title": "From Reconnaissance  to Control: The Operational Blueprint of Kimsuky APT  for Cyber Espionage",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--d0327dce-ca02-48ba-8830-85fcc574113c",
+    "revision": "2026-07-31T20:48:47.174Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Lazarus Group",
+    "subject_id": "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a",
+    "subject_revision": "2026-07-31T20:48:46.106Z",
+    "subject_external_id": "G0032",
+    "description": "A Destover-like implant used by [Lazarus Group](https://attack.mitre.org/groups/G0032) can obtain the current system time and send it to the C2 server.(Citation: McAfee GhostSecret)",
+    "description_sha256": "9cf7b200acad754cbce32ab34b9ab9184910f26fb577b09ff495b93bfab215d1",
+    "citations": [
+      {
+        "id": "relationship--d0327dce-ca02-48ba-8830-85fcc574113c@2026-07-31T20:48:47.174Z/external_references/0",
+        "key": "McAfee GhostSecret",
+        "url": "https://securingtomorrow.mcafee.com/mcafee-labs/analyzing-operation-ghostsecret-attack-seeks-to-steal-data-worldwide/",
+        "bibliography": "Sherstobitoff, R., Malhotra, A. (2018, April 24). Analyzing Operation GhostSecret: Attack Seeks to Steal Data Worldwide. Retrieved May 16, 2018.",
+        "expected_title": "Analyzing Operation GhostSecret: Attack Seeks to Steal Data Worldwide",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--81b91e10-b98a-4064-995b-b48aa8ccc897",
+    "revision": "2026-04-29T14:23:06.103Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "LODEINFO",
+    "subject_id": "malware--7908f855-5b5b-4d6a-acbc-af6b45ec27ad",
+    "subject_revision": "2026-05-12T15:12:00.735Z",
+    "subject_external_id": "S9020",
+    "description": "[LODEINFO](https://attack.mitre.org/software/S9020) can capture system time to send to the C2.(Citation: Kaspersky LODEINFO Part II OCT 2022)",
+    "description_sha256": "b7e5369e5226c8de7f1b0de21388d0fd76de9b203cd15c24a629d3ff1242c8c1",
+    "citations": [
+      {
+        "id": "relationship--81b91e10-b98a-4064-995b-b48aa8ccc897@2026-04-29T14:23:06.103Z/external_references/0",
+        "key": "Kaspersky LODEINFO Part II OCT 2022",
+        "url": "https://securelist.com/apt10-tracking-down-lodeinfo-2022-part-ii/107745/",
+        "bibliography": "Ishimaru, S. (2022, October 31). APT10: Tracking down LODEINFO 2022, part II. Retrieved April 17, 2026.",
+        "expected_title": "APT10: Tracking down LODEINFO 2022, part II",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--d4d8ec73-d3ac-481d-81f7-5066bf4e9579",
+    "revision": "2026-04-29T14:23:06.216Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Medusa Ransomware",
+    "subject_id": "malware--28d93902-30e7-4436-8885-6d312c51c9a3",
+    "subject_revision": "2025-10-21T14:58:41.162Z",
+    "subject_external_id": "S1244",
+    "description": "[Medusa Ransomware](https://attack.mitre.org/software/S1244) has discovered device uptime through `GetTickCount()`.(Citation: Security Scorecard Medusa Ransomware January 2024)",
+    "description_sha256": "97ec3206166b213d4e41ce96ab14a4f84f87986f10ed8726a38beaa09cd1e0bf",
+    "citations": [
+      {
+        "id": "relationship--d4d8ec73-d3ac-481d-81f7-5066bf4e9579@2026-04-29T14:23:06.216Z/external_references/0",
+        "key": "Security Scorecard Medusa Ransomware January 2024",
+        "url": "https://securityscorecard.com/wp-content/uploads/2024/01/deep-dive-into-medusa-ransomware.pdf",
+        "bibliography": "Vlad Pasca. (2024, January 1). A Deep Dive into Medusa Ransomware. Retrieved October 15, 2025.",
+        "expected_title": "A Deep Dive into Medusa Ransomware",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--4a990ccb-7004-43b8-9328-37668e1a3b6d",
+    "revision": "2026-04-29T14:23:06.027Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Metamorfo",
+    "subject_id": "malware--81c57a96-fc8c-4f91-af8e-63e24c2927c2",
+    "subject_revision": "2024-04-11T00:44:30.028Z",
+    "subject_external_id": "S0455",
+    "description": "[Metamorfo](https://attack.mitre.org/software/S0455) uses JavaScript to get the system time.(Citation: Medium Metamorfo Apr 2020) ",
+    "description_sha256": "fa6c0dd3bb4ea4871f349c706656f6f4f662ad4f9b71da67255cfc447e77dff3",
+    "citations": [
+      {
+        "id": "relationship--4a990ccb-7004-43b8-9328-37668e1a3b6d@2026-04-29T14:23:06.027Z/external_references/0",
+        "key": "Medium Metamorfo Apr 2020",
+        "url": "https://medium.com/@chenerlich/the-avast-abuser-metamorfo-banking-malware-hides-by-abusing-avast-executable-ac9b8b392767",
+        "bibliography": "Erlich, C. (2020, April 3). The Avast Abuser: Metamorfo Banking Malware Hides By Abusing Avast Executable. Retrieved May 26, 2020.",
+        "expected_title": "The Avast Abuser: Metamorfo Banking Malware Hides By Abusing Avast Executable",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--6308284a-ac28-4943-b15f-368da34c01aa",
+    "revision": "2026-07-29T21:02:47.394Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Mini Shai-Hulud",
+    "subject_id": "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4",
+    "subject_revision": "2026-07-31T02:40:12.281Z",
+    "subject_external_id": "S9043",
+    "description": "[Mini Shai-Hulud](https://attack.mitre.org/software/S9043) has queried the system timezone configuration and timezone data files to include `/etc/localtime`, and locale settings to determine the geolocation of the compromised host.(Citation: Hunt.io TeamPCP Toolkit MAY 2026)(Citation: Phoenix TeamPCP 20 MAY 2026)",
+    "description_sha256": "80f2156f6e87f886e82e11e23e884d1911eee9090be44b5b9012fe36d836e323",
+    "citations": [
+      {
+        "id": "relationship--6308284a-ac28-4943-b15f-368da34c01aa@2026-07-29T21:02:47.394Z/external_references/0",
+        "key": "Hunt.io TeamPCP Toolkit MAY 2026",
+        "url": "https://hunt.io/blog/teampcp-python-toolkit-firescale-github-c2-takedown",
+        "bibliography": "Hunt.io. (2026, May 14). How TeamPCP's Python Toolkit Survives a C2 Takedown: FIRESCALE, GitHub, and the Victim's Own Account. Retrieved July 16, 2026.",
+        "expected_title": "How TeamPCP's Python Toolkit Survives a C2 Takedown: FIRESCALE, GitHub, and the Victim's Own Account",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--6308284a-ac28-4943-b15f-368da34c01aa@2026-07-29T21:02:47.394Z/external_references/1",
+        "key": "Phoenix TeamPCP 20 MAY 2026",
+        "url": "https://phoenix.security/teampcp-github-breach-durabletask-pypi-supply-chain-wave-four-2026/",
+        "bibliography": "Webb, M. (2026, May 20). TeamPCP Wave Four: GitHub Breach via Poisoned VS Code Extension, durabletask PyPI Worm, and ~4,000 Internal Repositories Exfiltrated. Retrieved July 16, 2026.",
+        "expected_title": "TeamPCP Wave Four: GitHub Breach via Poisoned VS Code Extension, durabletask PyPI Worm, and ~4,000 Internal Repositories Exfiltrated",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--77c63e89-71fe-47e3-babb-13e7722932ad",
+    "revision": "2026-04-29T14:23:06.089Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "MoonWind",
+    "subject_id": "malware--9ea525fa-b0a9-4dde-84f2-bcea0137b3c1",
+    "subject_revision": "2025-04-25T14:44:13.834Z",
+    "subject_external_id": "S0149",
+    "description": "[MoonWind](https://attack.mitre.org/software/S0149) obtains the victim's current time.(Citation: Palo Alto MoonWind March 2017)",
+    "description_sha256": "cf05c4ca0ea2a15ed39fac8462ccca38c8f69433e3ce7c492d149e378219c4ea",
+    "citations": [
+      {
+        "id": "relationship--77c63e89-71fe-47e3-babb-13e7722932ad@2026-04-29T14:23:06.089Z/external_references/0",
+        "key": "Palo Alto MoonWind March 2017",
+        "url": "http://researchcenter.paloaltonetworks.com/2017/03/unit42-trochilus-rat-new-moonwind-rat-used-attack-thai-utility-organizations/",
+        "bibliography": "Miller-Osborn, J. and Grunzweig, J.. (2017, March 30). Trochilus and New MoonWind RATs Used In Attack Against Thai Organizations. Retrieved March 30, 2017.",
+        "expected_title": "Trochilus and New MoonWind RATs Used In Attack Against Thai Organizations",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--12455fe5-42dd-420e-839e-8a96886488f7",
+    "revision": "2026-04-29T14:23:05.929Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Net",
+    "subject_id": "tool--03342581-f790-4f03-ba41-e82e67392e23",
+    "subject_revision": "2026-05-12T15:12:00.740Z",
+    "subject_external_id": "S0039",
+    "description": "The <code>net time</code> command can be used in [Net](https://attack.mitre.org/software/S0039) to determine the local or remote system time.(Citation: TechNet Net Time)",
+    "description_sha256": "fdd000cfd78880082e12c2c833d24de1d25c8e33ca12e8ff036a5751d6c0f1af",
+    "citations": [
+      {
+        "id": "relationship--12455fe5-42dd-420e-839e-8a96886488f7@2026-04-29T14:23:05.929Z/external_references/0",
+        "key": "TechNet Net Time",
+        "url": "https://technet.microsoft.com/bb490716.aspx",
+        "bibliography": "Microsoft. (n.d.). Net time. Retrieved November 25, 2016.",
+        "expected_title": "Net time",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--8fe98ea7-6bdc-4584-8020-f6668a402a70",
+    "revision": "2026-04-29T14:23:06.121Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Nightdoor",
+    "subject_id": "malware--51f78dfc-52f9-424e-8753-bb4246188313",
+    "subject_revision": "2025-10-21T23:09:37.402Z",
+    "subject_external_id": "S1147",
+    "description": "[Nightdoor](https://attack.mitre.org/software/S1147) can identify the system local time information.(Citation: ESET EvasivePanda 2024)",
+    "description_sha256": "86c979c95b17aed6ee2d5974b50b8efe1a819b9e87a803d2d8391e85c589dad9",
+    "citations": [
+      {
+        "id": "relationship--8fe98ea7-6bdc-4584-8020-f6668a402a70@2026-04-29T14:23:06.121Z/external_references/0",
+        "key": "ESET EvasivePanda 2024",
+        "url": "https://www.welivesecurity.com/en/eset-research/evasive-panda-leverages-monlam-festival-target-tibetans/",
+        "bibliography": "Ahn Ho, Facundo Muñoz, & Marc-Etienne M.Léveillé. (2024, March 7). Evasive Panda leverages Monlam Festival to target Tibetans. Retrieved July 25, 2024.",
+        "expected_title": "Evasive Panda leverages Monlam Festival to target Tibetans",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--4d9b9464-1ade-45e9-9d7b-1c4c967abd81",
+    "revision": "2026-04-29T14:23:06.031Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "NOKKI",
+    "subject_id": "malware--071d5d65-83ec-4a55-acfa-be7d5f28ba9a",
+    "subject_revision": "2025-10-22T03:14:37.092Z",
+    "subject_external_id": "S0353",
+    "description": "[NOKKI](https://attack.mitre.org/software/S0353) can collect the current timestamp of the victim's machine.(Citation: Unit 42 NOKKI Sept 2018)",
+    "description_sha256": "1961e86f04ee6416cc71f26d4853d70ba5a6fd568dafe6332f080fa19f429b4d",
+    "citations": [
+      {
+        "id": "relationship--4d9b9464-1ade-45e9-9d7b-1c4c967abd81@2026-04-29T14:23:06.031Z/external_references/0",
+        "key": "Unit 42 NOKKI Sept 2018",
+        "url": "https://researchcenter.paloaltonetworks.com/2018/09/unit42-new-konni-malware-attacking-eurasia-southeast-asia/",
+        "bibliography": "Grunzweig, J., Lee, B. (2018, September 27). New KONNI Malware attacking Eurasia and Southeast Asia. Retrieved November 5, 2018.",
+        "expected_title": "New KONNI Malware attacking Eurasia and Southeast Asia",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--e6f9ae1e-7002-4c62-be60-f45eca42061e",
+    "revision": "2026-04-29T14:23:06.239Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Okrum",
+    "subject_id": "malware--4b6ec280-7bbb-48ff-ae59-b189520ebe83",
+    "subject_revision": "2025-04-25T14:43:14.113Z",
+    "subject_external_id": "S0439",
+    "description": "[Okrum](https://attack.mitre.org/software/S0439) can obtain the date and time of the compromised system.(Citation: ESET Okrum July 2019)",
+    "description_sha256": "44712de14dbcfc82c7d3948246a2aed60c447521d9ac02c3f95cf173793e2de7",
+    "citations": [
+      {
+        "id": "relationship--e6f9ae1e-7002-4c62-be60-f45eca42061e@2026-04-29T14:23:06.239Z/external_references/0",
+        "key": "ESET Okrum July 2019",
+        "url": "https://www.welivesecurity.com/wp-content/uploads/2019/07/ESET_Okrum_and_Ketrican.pdf",
+        "bibliography": "Hromcova, Z. (2019, July). OKRUM AND KETRICAN: AN OVERVIEW OF RECENT KE3CHANG GROUP ACTIVITY. Retrieved May 6, 2020.",
+        "expected_title": "OKRUM AND KETRICAN: AN OVERVIEW OF RECENT KE3CHANG GROUP ACTIVITY",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--db4fbefd-e9ed-495a-89af-67c4b6780508",
+    "revision": "2026-04-29T14:23:06.225Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "OopsIE",
+    "subject_id": "malware--8e101fdd-9f7f-4916-bb04-6bd9e94c129c",
+    "subject_revision": "2025-04-25T14:44:01.012Z",
+    "subject_external_id": "S0264",
+    "description": "[OopsIE](https://attack.mitre.org/software/S0264) checks to see if the system is configured with \"Daylight\" time and checks for a specific region to be set for the timezone.(Citation: Unit 42 OilRig Sept 2018)",
+    "description_sha256": "7e7446e4607ffa74b835df4410f64f6bf8a404df8aa7f60881ecb8afd1d035e3",
+    "citations": [
+      {
+        "id": "relationship--db4fbefd-e9ed-495a-89af-67c4b6780508@2026-04-29T14:23:06.225Z/external_references/0",
+        "key": "Unit 42 OilRig Sept 2018",
+        "url": "https://researchcenter.paloaltonetworks.com/2018/09/unit42-oilrig-targets-middle-eastern-government-adds-evasion-techniques-oopsie/",
+        "bibliography": "Falcone, R., et al. (2018, September 04). OilRig Targets a Middle Eastern Government and Adds Evasion Techniques to OopsIE. Retrieved September 24, 2018.",
+        "expected_title": "OilRig Targets a Middle Eastern Government and Adds Evasion Techniques to OopsIE",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--23c72a20-1982-4207-9905-d3aa45f94c23",
+    "revision": "2026-07-31T18:47:28.196Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Operation CuckooBees",
+    "subject_id": "campaign--93c23946-49af-41f4-ac03-40f9ffc7419b",
+    "subject_revision": "2026-07-31T18:47:27.459Z",
+    "subject_external_id": "C0012",
+    "description": "During [Operation CuckooBees](https://attack.mitre.org/campaigns/C0012), the threat actors used the `net time` command as part of their advanced reconnaissance.(Citation: Cybereason OperationCuckooBees May 2022)",
+    "description_sha256": "92c20adb1f672919d0ef4fb0da985a34b14cebd1c2e3d75ec31a7b6962aff74f",
+    "citations": [
+      {
+        "id": "relationship--23c72a20-1982-4207-9905-d3aa45f94c23@2026-07-31T18:47:28.196Z/external_references/0",
+        "key": "Cybereason OperationCuckooBees May 2022",
+        "url": "https://www.cybereason.com/blog/operation-cuckoobees-deep-dive-into-stealthy-winnti-techniques",
+        "bibliography": "Cybereason Nocturnus. (2022, May 4). Operation CuckooBees: Deep-Dive into Stealthy Winnti Techniques. Retrieved September 22, 2022.",
+        "expected_title": "Operation CuckooBees: Deep-Dive into Stealthy Winnti Techniques",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--30ee835f-64a1-4e14-8c9c-648e24fc9b0b",
+    "revision": "2026-07-31T18:47:31.462Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Operation Wocao",
+    "subject_id": "campaign--b03d5112-e23a-4ac8-add0-be7502d24eff",
+    "subject_revision": "2026-07-31T18:47:30.910Z",
+    "subject_external_id": "C0014",
+    "description": "During [Operation Wocao](https://attack.mitre.org/campaigns/C0014), threat actors used the `time` command to retrieve the current time of a compromised system.(Citation: FoxIT Wocao December 2019)",
+    "description_sha256": "3e5a2d84389a49438fa8d4eefbfd12b7c3cf0fc531052fce7843badac938ae7f",
+    "citations": [
+      {
+        "id": "relationship--30ee835f-64a1-4e14-8c9c-648e24fc9b0b@2026-07-31T18:47:31.462Z/external_references/0",
+        "key": "FoxIT Wocao December 2019",
+        "url": "https://www.fox-it.com/media/kadlze5c/201912_report_operation_wocao.pdf",
+        "bibliography": "Dantzig, M. v., Schamper, E. (2019, December 19). Operation Wocao: Shining a light on one of China’s hidden hacking groups. Retrieved October 8, 2020.",
+        "expected_title": "Operation Wocao: Shining a light on one of China’s hidden hacking groups",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--fd5f7b22-1af7-40f7-a43f-47fd6352c634",
+    "revision": "2026-04-29T14:23:06.269Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "PAKLOG",
+    "subject_id": "malware--0bf64997-7ce1-43e5-b01a-bcd2bf5dc87f",
+    "subject_revision": "2025-10-21T16:53:47.769Z",
+    "subject_external_id": "S1233",
+    "description": "[PAKLOG](https://attack.mitre.org/software/S1233) has collected a timestamp to log the precise time a key was pressed, formatted as %Y-%m-%d %H:%M:%S.(Citation: Zscaler PAKLOG CorkLog SplatCloak Splatdropper April 2025)",
+    "description_sha256": "cf2b27e17e440e5620b141afec321d7674a010b873c58dc4dc278261fb831f95",
+    "citations": [
+      {
+        "id": "relationship--fd5f7b22-1af7-40f7-a43f-47fd6352c634@2026-04-29T14:23:06.269Z/external_references/0",
+        "key": "Zscaler PAKLOG CorkLog SplatCloak Splatdropper April 2025",
+        "url": "https://www.zscaler.com/blogs/security-research/latest-mustang-panda-arsenal-paklog-corklog-and-splatcloak-p2",
+        "bibliography": "Sudeep Singh. (2025, April 16). Latest Mustang Panda Arsenal: PAKLOG, CorKLOG, and SplatCloak | P2. Retrieved September 12, 2025.",
+        "expected_title": "Latest Mustang Panda Arsenal: PAKLOG, CorKLOG, and SplatCloak | P2",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--96f5f2ec-28e6-4ed4-853e-9c6cadbe3dda",
+    "revision": "2026-04-29T14:23:06.131Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "PipeMon",
+    "subject_id": "malware--8393dac0-0583-456a-9372-fd81691bca20",
+    "subject_revision": "2024-04-11T00:26:37.214Z",
+    "subject_external_id": "S0501",
+    "description": "[PipeMon](https://attack.mitre.org/software/S0501) can send time zone information from a compromised host to C2.(Citation: ESET PipeMon May 2020)",
+    "description_sha256": "eb2282f67f10d7e0c78e365a8987b729ee5050684831aaa455d529275702be57",
+    "citations": [
+      {
+        "id": "relationship--96f5f2ec-28e6-4ed4-853e-9c6cadbe3dda@2026-04-29T14:23:06.131Z/external_references/0",
+        "key": "ESET PipeMon May 2020",
+        "url": "https://www.welivesecurity.com/2020/05/21/no-game-over-winnti-group/",
+        "bibliography": "Tartare, M. et al. (2020, May 21). No “Game over” for the Winnti Group. Retrieved August 24, 2020.",
+        "expected_title": "No “Game over” for the Winnti Group",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--44de6f93-f752-41cd-9372-0e0280c51ee9",
+    "revision": "2026-04-29T14:23:06.019Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "PlugX",
+    "subject_id": "malware--64fa0de0-6240-41f4-8638-f4ca7ed528fd",
+    "subject_revision": "2026-05-12T15:12:00.734Z",
+    "subject_external_id": "S0013",
+    "description": "[PlugX](https://attack.mitre.org/software/S0013) has identified system time through its GetSystemInfo command.(Citation: Eset PlugX Korplug Mustang Panda March 2022)",
+    "description_sha256": "c2f0e2e84f72c9dddf6948f7c05858105f74dedab16077c783404bbe40acf8d3",
+    "citations": [
+      {
+        "id": "relationship--44de6f93-f752-41cd-9372-0e0280c51ee9@2026-04-29T14:23:06.019Z/external_references/0",
+        "key": "Eset PlugX Korplug Mustang Panda March 2022",
+        "url": "https://www.welivesecurity.com/2022/03/23/mustang-panda-hodur-old-tricks-new-korplug-variant/",
+        "bibliography": "Alexandre Cote Cyr. (2022, March 23). Mustang Panda’s Hodur: Old tricks, new Korplug variant. Retrieved September 9, 2025.",
+        "expected_title": "Mustang Panda’s Hodur: Old tricks, new Korplug variant",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--6b38f460-e309-4ab1-bbc9-bd0bb30f4af9",
+    "revision": "2026-04-29T14:23:06.071Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "PowerDuke",
+    "subject_id": "malware--00c3bfcb-99bd-4767-8c03-b08f585f5c8a",
+    "subject_revision": "2025-04-25T14:42:30.325Z",
+    "subject_external_id": "S0139",
+    "description": "[PowerDuke](https://attack.mitre.org/software/S0139) has commands to get the time the machine was built, the time, and the time zone.(Citation: Volexity PowerDuke November 2016)",
+    "description_sha256": "ce7929bdc6a52af32597f7a60170231621a9453277bf613877c134981d071924",
+    "citations": [
+      {
+        "id": "relationship--6b38f460-e309-4ab1-bbc9-bd0bb30f4af9@2026-04-29T14:23:06.071Z/external_references/0",
+        "key": "Volexity PowerDuke November 2016",
+        "url": "https://www.volexity.com/blog/2016/11/09/powerduke-post-election-spear-phishing-campaigns-targeting-think-tanks-and-ngos/",
+        "bibliography": "Adair, S.. (2016, November 9). PowerDuke: Widespread Post-Election Spear Phishing Campaigns Targeting Think Tanks and NGOs. Retrieved January 11, 2017.",
+        "expected_title": "PowerDuke: Widespread Post-Election Spear Phishing Campaigns Targeting Think Tanks and NGOs",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--d8427910-3c8f-4633-966f-e1a2a8d7c31c",
+    "revision": "2026-04-29T14:23:06.220Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Proxysvc",
+    "subject_id": "malware--069af411-9b24-4e85-b26c-623d035bbe84",
+    "subject_revision": "2025-10-22T03:00:39.798Z",
+    "subject_external_id": "S0238",
+    "description": "As part of the data reconnaissance phase, [Proxysvc](https://attack.mitre.org/software/S0238) grabs the system time to send back to the control server.(Citation: McAfee GhostSecret)",
+    "description_sha256": "66c5d8247e68223c5916f7b53840cce2f662707217aff3c18f3ce0926fc3388b",
+    "citations": [
+      {
+        "id": "relationship--d8427910-3c8f-4633-966f-e1a2a8d7c31c@2026-04-29T14:23:06.220Z/external_references/0",
+        "key": "McAfee GhostSecret",
+        "url": "https://securingtomorrow.mcafee.com/mcafee-labs/analyzing-operation-ghostsecret-attack-seeks-to-steal-data-worldwide/",
+        "bibliography": "Sherstobitoff, R., Malhotra, A. (2018, April 24). Analyzing Operation GhostSecret: Attack Seeks to Steal Data Worldwide. Retrieved May 16, 2018.",
+        "expected_title": "Analyzing Operation GhostSecret: Attack Seeks to Steal Data Worldwide",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--d579558d-586a-4d4c-a10e-9860d61c7232",
+    "revision": "2026-04-29T14:23:06.217Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "PUBLOAD",
+    "subject_id": "malware--3824852d-1957-4712-9da0-38143723c060",
+    "subject_revision": "2026-05-12T15:12:00.733Z",
+    "subject_external_id": "S1228",
+    "description": "[PUBLOAD](https://attack.mitre.org/software/S1228) has collected the machine’s tick count through the use of `GetTickCount`.(Citation: 2025_IBM_PUBLOAD_TONESHELL_HIUPAN_CLAIMLOADER_MUSTANG PANDA)",
+    "description_sha256": "aa316d5c6c3e9b980af6b4452fba6e32d376e3d0714941e2252df97291e94ca7",
+    "citations": [
+      {
+        "id": "relationship--d579558d-586a-4d4c-a10e-9860d61c7232@2026-04-29T14:23:06.217Z/external_references/0",
+        "key": "2025_IBM_PUBLOAD_TONESHELL_HIUPAN_CLAIMLOADER_MUSTANG PANDA",
+        "url": "https://www.ibm.com/think/x-force/hive0154-targeting-us-philippines-pakistan-taiwan",
+        "bibliography": "Golo Muhr, Joshua Chung. (2025, May 15). Hive0154 targeting US, Philippines, Pakistan and Taiwan in suspected espionage campaign. Retrieved August 4, 2025.",
+        "expected_title": "Hive0154 targeting US, Philippines, Pakistan and Taiwan in suspected espionage campaign",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--401790f5-abf5-4523-ac98-b200d3b34a7e",
+    "revision": "2026-04-29T14:23:06.012Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "QakBot",
+    "subject_id": "malware--edc5e045-5401-42bb-ad92-52b5b2ee0de9",
+    "subject_revision": "2024-11-17T13:02:32.758Z",
+    "subject_external_id": "S0650",
+    "description": "[QakBot](https://attack.mitre.org/software/S0650) can identify the system time on a targeted host.(Citation: Kaspersky QakBot September 2021)",
+    "description_sha256": "49f6a19a512a20955058eb859a2431b7053d1834da2d40e37ca671e62a82b5b8",
+    "citations": [
+      {
+        "id": "relationship--401790f5-abf5-4523-ac98-b200d3b34a7e@2026-04-29T14:23:06.012Z/external_references/0",
+        "key": "Kaspersky QakBot September 2021",
+        "url": "https://securelist.com/qakbot-technical-analysis/103931/",
+        "bibliography": "Kuzmenko, A. et al. (2021, September 2). QakBot technical analysis. Retrieved September 27, 2021.",
+        "expected_title": "QakBot technical analysis",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--5779f61c-d06b-424d-92b9-3690e5d42a42",
+    "revision": "2026-04-29T14:23:06.045Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Raccoon Stealer",
+    "subject_id": "malware--b5a8fb8b-4ff1-43e5-a1ad-75ae565f5175",
+    "subject_revision": "2025-10-14T21:40:02.258Z",
+    "subject_external_id": "S1148",
+    "description": "[Raccoon Stealer](https://attack.mitre.org/software/S1148) gathers victim machine timezone information.(Citation: S2W Racoon 2022)(Citation: Sekoia Raccoon2 2022)",
+    "description_sha256": "89e6ed83ac57e667d39beef37a2513926ccf3a073f137db1904bcbdb8944f4c1",
+    "citations": [
+      {
+        "id": "relationship--5779f61c-d06b-424d-92b9-3690e5d42a42@2026-04-29T14:23:06.045Z/external_references/0",
+        "key": "Sekoia Raccoon2 2022",
+        "url": "https://blog.sekoia.io/raccoon-stealer-v2-part-2-in-depth-analysis/",
+        "bibliography": "Pierre Le Bourhis, Quentin Bourgue, & Sekoia TDR. (2022, June 29). Raccoon Stealer v2 - Part 2: In-depth analysis. Retrieved August 1, 2024.",
+        "expected_title": "Raccoon Stealer v2 - Part 2: In-depth analysis",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--5779f61c-d06b-424d-92b9-3690e5d42a42@2026-04-29T14:23:06.045Z/external_references/1",
+        "key": "S2W Racoon 2022",
+        "url": "https://medium.com/s2wblog/raccoon-stealer-is-back-with-a-new-version-5f436e04b20d",
+        "bibliography": "S2W TALON. (2022, June 16). Raccoon Stealer is Back with a New Version. Retrieved August 1, 2024.",
+        "expected_title": "Raccoon Stealer is Back with a New Version",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--4c3890f0-378d-4cef-8db7-0258161ff3f7",
+    "revision": "2026-04-29T14:23:06.029Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "RTM",
+    "subject_id": "malware--92ec0cbd-2c30-44a2-b270-73f4ec949841",
+    "subject_revision": "2025-04-16T20:38:23.633Z",
+    "subject_external_id": "S0148",
+    "description": "[RTM](https://attack.mitre.org/software/S0148) can obtain the victim time zone.(Citation: ESET RTM Feb 2017)",
+    "description_sha256": "013b94f5a0613e5234b645dbb121112cd279ec164f7dc88eef851a1953a53d6d",
+    "citations": [
+      {
+        "id": "relationship--4c3890f0-378d-4cef-8db7-0258161ff3f7@2026-04-29T14:23:06.029Z/external_references/0",
+        "key": "ESET RTM Feb 2017",
+        "url": "https://www.welivesecurity.com/wp-content/uploads/2017/02/Read-The-Manual.pdf",
+        "bibliography": "Faou, M. and Boutin, J. (2017, February). Read The Manual: A Guide to the RTM Banking Trojan. Retrieved March 9, 2017.",
+        "expected_title": "Read The Manual: A Guide to the RTM Banking Trojan",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--088c3553-db7f-4e97-9f32-75e483d59cba",
+    "revision": "2026-04-29T14:23:05.915Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "ShadowPad",
+    "subject_id": "malware--ec9e00dd-0313-4d5b-8105-c20aa47abffc",
+    "subject_revision": "2025-10-22T03:18:16.948Z",
+    "subject_external_id": "S0596",
+    "description": "[ShadowPad](https://attack.mitre.org/software/S0596) has collected the current date and time of the victim system.(Citation: Kaspersky ShadowPad Aug 2017)",
+    "description_sha256": "8cb94931acda85c01123890f202955d1121f65cd0174bc0f8bdf15f5ebb90c22",
+    "citations": [
+      {
+        "id": "relationship--088c3553-db7f-4e97-9f32-75e483d59cba@2026-04-29T14:23:05.915Z/external_references/0",
+        "key": "Kaspersky ShadowPad Aug 2017",
+        "url": "https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2017/08/07172148/ShadowPad_technical_description_PDF.pdf",
+        "bibliography": "Kaspersky Lab. (2017, August). ShadowPad: popular server management software hit in supply chain attack. Retrieved March 22, 2021.",
+        "expected_title": "ShadowPad: popular server management software hit in supply chain attack",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--0024d82d-97ea-4dc5-81a1-8738862e1f3b",
+    "revision": "2026-04-29T14:23:05.903Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Shamoon",
+    "subject_id": "malware--8901ac23-6b50-410c-b0dd-d8174a86f9b3",
+    "subject_revision": "2024-11-17T16:07:44.262Z",
+    "subject_external_id": "S0140",
+    "description": "[Shamoon](https://attack.mitre.org/software/S0140) obtains the system time and will only activate if it is greater than a preset date.(Citation: Palo Alto Shamoon Nov 2016)(Citation: Unit 42 Shamoon3 2018)",
+    "description_sha256": "c5b693dc9d12357846ad207f2e3ba833b12a89d1540e6a1d5f8cf5fc1cd0f9d3",
+    "citations": [
+      {
+        "id": "relationship--0024d82d-97ea-4dc5-81a1-8738862e1f3b@2026-04-29T14:23:05.903Z/external_references/0",
+        "key": "Palo Alto Shamoon Nov 2016",
+        "url": "http://researchcenter.paloaltonetworks.com/2016/11/unit42-shamoon-2-return-disttrack-wiper/",
+        "bibliography": "Falcone, R.. (2016, November 30). Shamoon 2: Return of the Disttrack Wiper. Retrieved January 11, 2017.",
+        "expected_title": "Shamoon 2: Return of the Disttrack Wiper",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--0024d82d-97ea-4dc5-81a1-8738862e1f3b@2026-04-29T14:23:05.903Z/external_references/1",
+        "key": "Unit 42 Shamoon3 2018",
+        "url": "https://unit42.paloaltonetworks.com/shamoon-3-targets-oil-gas-organization/",
+        "bibliography": "Falcone, R. (2018, December 13). Shamoon 3 Targets Oil and Gas Organization. Retrieved March 14, 2019.",
+        "expected_title": "Shamoon 3 Targets Oil and Gas Organization",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--e0b5c501-c949-4b60-8e2e-37a584dba8fe",
+    "revision": "2026-04-29T14:23:06.231Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "SHARPSTATS",
+    "subject_id": "malware--73c4711b-407a-449d-b269-e3b1531fe7a9",
+    "subject_revision": "2025-04-16T20:38:17.168Z",
+    "subject_external_id": "S0450",
+    "description": "[SHARPSTATS](https://attack.mitre.org/software/S0450) has the ability to identify the current date and time on the compromised host.(Citation: TrendMicro POWERSTATS V3 June 2019)",
+    "description_sha256": "450ced564034262ebbd89133b5e7fcb83e1fad9dcbf138d20fce5c15c2d07be2",
+    "citations": [
+      {
+        "id": "relationship--e0b5c501-c949-4b60-8e2e-37a584dba8fe@2026-04-29T14:23:06.231Z/external_references/0",
+        "key": "TrendMicro POWERSTATS V3 June 2019",
+        "url": "https://blog.trendmicro.com/trendlabs-security-intelligence/muddywater-resurfaces-uses-multi-stage-backdoor-powerstats-v3-and-new-post-exploitation-tools/",
+        "bibliography": "Lunghi, D. and Horejsi, J.. (2019, June 10). MuddyWater Resurfaces, Uses Multi-Stage Backdoor POWERSTATS V3 and New Post-Exploitation Tools. Retrieved May 14, 2020.",
+        "expected_title": "MuddyWater Resurfaces, Uses Multi-Stage Backdoor POWERSTATS V3 and New Post-Exploitation Tools",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--01091a22-80ad-490b-bcc6-5bb5c8b1c9c5",
+    "revision": "2026-04-29T14:23:05.904Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "ShrinkLocker",
+    "subject_id": "malware--3fc44c12-b16e-4de1-8869-cf0eb4446070",
+    "subject_revision": "2026-05-12T15:12:00.733Z",
+    "subject_external_id": "S1178",
+    "description": "[ShrinkLocker](https://attack.mitre.org/software/S1178) retrieves a system timestamp that is used in generating an encryption key.(Citation: Splunk ShrinkLocker 2024)",
+    "description_sha256": "f2392c63fec947bd50d4eef9d7b7cffd67abc39024f829c3475b830f42801563",
+    "citations": [
+      {
+        "id": "relationship--01091a22-80ad-490b-bcc6-5bb5c8b1c9c5@2026-04-29T14:23:05.904Z/external_references/0",
+        "key": "Splunk ShrinkLocker 2024",
+        "url": "https://www.splunk.com/en_us/blog/security/shrinklocker-malware-abusing-bitlocker-to-lock-your-data.html",
+        "bibliography": "Splunk Threat Research Team , Teoderick Contreras. (2024, September 5). ShrinkLocker Malware: Abusing BitLocker to Lock Your Data. Retrieved December 7, 2024.",
+        "expected_title": "ShrinkLocker Malware: Abusing BitLocker to Lock Your Data",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--10cf6efc-6415-4a80-834a-565057e76474",
+    "revision": "2026-07-31T18:47:51.712Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Sidewinder",
+    "subject_id": "intrusion-set--3fc023b2-c5cc-481d-9c3e-70141ae1a87e",
+    "subject_revision": "2026-07-31T18:47:50.955Z",
+    "subject_external_id": "G0121",
+    "description": "[Sidewinder](https://attack.mitre.org/groups/G0121) has used tools to obtain the current system time.(Citation: ATT Sidewinder January 2021)",
+    "description_sha256": "dd9650dc46a298930428248229cf0fe9cfcf7f85e0942b00f7fcf4901fffe327",
+    "citations": [
+      {
+        "id": "relationship--10cf6efc-6415-4a80-834a-565057e76474@2026-07-31T18:47:51.712Z/external_references/0",
+        "key": "ATT Sidewinder January 2021",
+        "url": "https://cdn-cybersecurity.att.com/docs/global-perspective-of-the-sidewinder-apt.pdf",
+        "bibliography": "Hegel, T. (2021, January 13). A Global Perspective of the SideWinder APT. Retrieved January 27, 2021.",
+        "expected_title": "A Global Perspective of the SideWinder APT",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--fe1e198f-8345-4301-a4a2-17c56de0fc52",
+    "revision": "2026-09-28T16:47:22.879Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "SIGHTGRAB",
+    "subject_id": "malware--53450019-1b2f-4912-bb3a-004bb1d7f177",
+    "subject_revision": "2026-10-01T22:15:12.580Z",
+    "subject_external_id": "S9058",
+    "description": "[SIGHTGRAB](https://attack.mitre.org/software/S9058) has gathered the compromised victims time to be used in the naming conventions of created folders.(Citation: Mandiant_UNC1549_Nov2025) ",
+    "description_sha256": "ee88843895efd5aa58a42b04c4d7ec08381bb2130e51f419e520d8126e045714",
+    "citations": [
+      {
+        "id": "relationship--fe1e198f-8345-4301-a4a2-17c56de0fc52@2026-09-28T16:47:22.879Z/external_references/0",
+        "key": "Mandiant_UNC1549_Nov2025",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/analysis-of-unc1549-ttps-targeting-aerospace-defense",
+        "bibliography": "El-Banna, M., et al. (2025, November 17). Frontline Intelligence: Analysis of UNC1549 TTPs, Custom Tools, and Malware Targeting the Aerospace and Defense Ecosystem. Retrieved September 28, 2026.",
+        "expected_title": "Frontline Intelligence: Analysis of UNC1549 TTPs, Custom Tools, and Malware Targeting the Aerospace and Defense Ecosystem",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--6316bedb-6962-4da1-8714-08b414fa7c73",
+    "revision": "2026-04-29T14:23:06.060Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "SILENTTRINITY",
+    "subject_id": "tool--1244e058-fa10-48cb-b484-0bcf671107ae",
+    "subject_revision": "2025-04-30T13:26:45.728Z",
+    "subject_external_id": "S0692",
+    "description": "[SILENTTRINITY](https://attack.mitre.org/software/S0692) can collect start time information from a compromised host.(Citation: GitHub SILENTTRINITY Modules July 2019)",
+    "description_sha256": "d1dcc05fda4800159fe9e7ea0561e9888c356eda217e858c7a1678e1464f1db9",
+    "citations": [
+      {
+        "id": "relationship--6316bedb-6962-4da1-8714-08b414fa7c73@2026-04-29T14:23:06.060Z/external_references/0",
+        "key": "GitHub SILENTTRINITY Modules July 2019",
+        "url": "https://github.com/byt3bl33d3r/SILENTTRINITY/tree/master/silenttrinity/core/teamserver/modules/boo",
+        "bibliography": "Salvati, M. (2019, August 6). SILENTTRINITY Modules. Retrieved March 24, 2022.",
+        "expected_title": "SILENTTRINITY Modules",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--14e836d1-af9e-423e-8a8d-ad2ab169667f",
+    "revision": "2026-04-29T14:23:05.933Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "SombRAT",
+    "subject_id": "malware--425771c5-48b4-4ecd-9f95-74ed3fc9da59",
+    "subject_revision": "2025-04-16T20:38:04.000Z",
+    "subject_external_id": "S0615",
+    "description": "[SombRAT](https://attack.mitre.org/software/S0615) can execute <code>getinfo</code>  to discover the current time on a compromised host.(Citation: BlackBerry CostaRicto November 2020)(Citation: CISA AR21-126A FIVEHANDS May 2021)",
+    "description_sha256": "3f53a564301ebd52cc6f50537915d4491e668c8f87a155fa4295d280578bee12",
+    "citations": [
+      {
+        "id": "relationship--14e836d1-af9e-423e-8a8d-ad2ab169667f@2026-04-29T14:23:05.933Z/external_references/0",
+        "key": "BlackBerry CostaRicto November 2020",
+        "url": "https://blogs.blackberry.com/en/2020/11/the-costaricto-campaign-cyber-espionage-outsourced",
+        "bibliography": "The BlackBerry Research and Intelligence Team. (2020, November 12). The CostaRicto Campaign: Cyber-Espionage Outsourced. Retrieved May 24, 2021.",
+        "expected_title": "The CostaRicto Campaign: Cyber-Espionage Outsourced",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--14e836d1-af9e-423e-8a8d-ad2ab169667f@2026-04-29T14:23:05.933Z/external_references/1",
+        "key": "CISA AR21-126A FIVEHANDS May 2021",
+        "url": "https://us-cert.cisa.gov/ncas/analysis-reports/ar21-126a",
+        "bibliography": "CISA. (2021, May 6). Analysis Report (AR21-126A) FiveHands Ransomware. Retrieved June 7, 2021.",
+        "expected_title": "Analysis Report (AR21-126A) FiveHands Ransomware",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--6e9690c6-f3d0-476a-969e-9d56e12c8b95",
+    "revision": "2026-04-29T14:23:06.076Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "StarProxy",
+    "subject_id": "malware--e91d3543-ca5d-474b-8b20-5a753ebc6e49",
+    "subject_revision": "2025-10-21T22:47:13.304Z",
+    "subject_external_id": "S1227",
+    "description": "[StarProxy](https://attack.mitre.org/software/S1227) has utilized the windows API call `GetLocalTime()` to retrieve a SystemTime structure to generate a seed value.(Citation: Zscaler)",
+    "description_sha256": "4c87e801f28d33bd53465b4a3c9386cc2665b8fb918c28c9eb16034a046e64d8",
+    "citations": [
+      {
+        "id": "relationship--6e9690c6-f3d0-476a-969e-9d56e12c8b95@2026-04-29T14:23:06.076Z/external_references/0",
+        "key": "Zscaler",
+        "url": "https://www.zscaler.com/blogs/security-research/latest-mustang-panda-arsenal-toneshell-and-starproxy-p1",
+        "bibliography": "Sudeep Singh. (2025, April 16). Latest Mustang Panda Arsenal: ToneShell and StarProxy | P1. Retrieved July 21, 2025.",
+        "expected_title": "Latest Mustang Panda Arsenal: ToneShell and StarProxy | P1",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--54399f5a-a8ee-4f77-a363-23dd0033af12",
+    "revision": "2026-04-29T14:23:06.040Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "StoneDrill",
+    "subject_id": "malware--8dbadf80-468c-4a62-b817-4e4d8b606887",
+    "subject_revision": "2024-04-11T00:00:54.356Z",
+    "subject_external_id": "S0380",
+    "description": "[StoneDrill](https://attack.mitre.org/software/S0380) can obtain the current date and time of the victim machine.(Citation: Kaspersky StoneDrill 2017)\t",
+    "description_sha256": "50b4df3cf45a24c6c6467dbfaca9cdf74a9e76e34417de3c8d5ffe3afd84039c",
+    "citations": [
+      {
+        "id": "relationship--54399f5a-a8ee-4f77-a363-23dd0033af12@2026-04-29T14:23:06.040Z/external_references/0",
+        "key": "Kaspersky StoneDrill 2017",
+        "url": "https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2018/03/07180722/Report_Shamoon_StoneDrill_final.pdf",
+        "bibliography": "Kaspersky Lab. (2017, March 7). From Shamoon to StoneDrill: Wipers attacking Saudi organizations and beyond. Retrieved March 14, 2019.",
+        "expected_title": "From Shamoon to StoneDrill: Wipers attacking Saudi organizations and beyond",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--8dc0845d-c807-4e30-ac26-086f086b248f",
+    "revision": "2026-04-29T14:23:06.118Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "StrifeWater",
+    "subject_id": "malware--fb78294a-7d7a-4d38-8ad0-92e67fddc9f0",
+    "subject_revision": "2025-06-06T14:56:56.321Z",
+    "subject_external_id": "S1034",
+    "description": "[StrifeWater](https://attack.mitre.org/software/S1034) can collect the time zone from the victim's machine.(Citation: Cybereason StrifeWater Feb 2022)",
+    "description_sha256": "98dd6d86ccde9a3b79d0f77258e69faa0cb00026345556cabc2f0d5d99ad3f3c",
+    "citations": [
+      {
+        "id": "relationship--8dc0845d-c807-4e30-ac26-086f086b248f@2026-04-29T14:23:06.118Z/external_references/0",
+        "key": "Cybereason StrifeWater Feb 2022",
+        "url": "https://www.cybereason.com/blog/research/strifewater-rat-iranian-apt-moses-staff-adds-new-trojan-to-ransomware-operations",
+        "bibliography": "Cybereason Nocturnus. (2022, February 1). StrifeWater RAT: Iranian APT Moses Staff Adds New Trojan to Ransomware Operations. Retrieved August 15, 2022.",
+        "expected_title": "StrifeWater RAT: Iranian APT Moses Staff Adds New Trojan to Ransomware Operations",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--ce1c1257-f244-4844-8aa5-16992430f9ef",
+    "revision": "2026-04-29T14:23:06.207Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Stuxnet",
+    "subject_id": "malware--088f1d6e-0783-47c6-9923-9c79b2af43d4",
+    "subject_revision": "2026-04-24T02:36:25.135Z",
+    "subject_external_id": "S0603",
+    "description": "[Stuxnet](https://attack.mitre.org/software/S0603) collects the time and date of a system when it is infected.(Citation: Nicolas Falliere, Liam O Murchu, Eric Chien February 2011)",
+    "description_sha256": "717766bf8fec0d431404b45d7b7a42d168b365adfb4d37473d14f13e312d7d27",
+    "citations": [
+      {
+        "id": "relationship--ce1c1257-f244-4844-8aa5-16992430f9ef@2026-04-29T14:23:06.207Z/external_references/0",
+        "key": "Nicolas Falliere, Liam O Murchu, Eric Chien February 2011",
+        "url": "https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en",
+        "bibliography": "Nicolas Falliere, Liam O Murchu, Eric Chien 2011, February W32.Stuxnet Dossier (Version 1.4) Retrieved November 17, 2024.",
+        "expected_title": "",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--544e4a14-6aae-4950-8fed-d1246a98ed06",
+    "revision": "2026-04-29T14:23:06.040Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "SUNBURST",
+    "subject_id": "malware--a8839c95-029f-44cf-8f3d-a3cf2039e927",
+    "subject_revision": "2023-12-26T19:44:49.643Z",
+    "subject_external_id": "S0559",
+    "description": "[SUNBURST](https://attack.mitre.org/software/S0559) collected device `UPTIME`.(Citation: FireEye SUNBURST Backdoor December 2020)(Citation: Microsoft Analyzing Solorigate Dec 2020)",
+    "description_sha256": "8a9ec8ffc1b00029129eef1731430b075f882c61ae7bbd748f947eac602c17c9",
+    "citations": [
+      {
+        "id": "relationship--544e4a14-6aae-4950-8fed-d1246a98ed06@2026-04-29T14:23:06.040Z/external_references/0",
+        "key": "FireEye SUNBURST Backdoor December 2020",
+        "url": "https://www.fireeye.com/blog/threat-research/2020/12/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor.html",
+        "bibliography": "FireEye. (2020, December 13). Highly Evasive Attacker Leverages SolarWinds Supply Chain to Compromise Multiple Global Victims With SUNBURST Backdoor. Retrieved January 4, 2021.",
+        "expected_title": "Highly Evasive Attacker Leverages SolarWinds Supply Chain to Compromise Multiple Global Victims With SUNBURST Backdoor",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--544e4a14-6aae-4950-8fed-d1246a98ed06@2026-04-29T14:23:06.040Z/external_references/1",
+        "key": "Microsoft Analyzing Solorigate Dec 2020",
+        "url": "https://www.microsoft.com/security/blog/2020/12/18/analyzing-solorigate-the-compromised-dll-file-that-started-a-sophisticated-cyberattack-and-how-microsoft-defender-helps-protect/",
+        "bibliography": "MSTIC. (2020, December 18). Analyzing Solorigate, the compromised DLL file that started a sophisticated cyberattack, and how Microsoft Defender helps protect customers . Retrieved January 5, 2021.",
+        "expected_title": "Analyzing Solorigate, the compromised DLL file that started a sophisticated cyberattack, and how Microsoft Defender helps protect customers ",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--9414386b-adbf-4117-ba5b-81a242714d83",
+    "revision": "2026-04-29T14:23:06.127Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "SVCReady",
+    "subject_id": "malware--7230ded7-3b1a-4d6e-9735-d0ffd47af9f6",
+    "subject_revision": "2025-04-16T20:38:16.488Z",
+    "subject_external_id": "S1064",
+    "description": "[SVCReady](https://attack.mitre.org/software/S1064) can collect time zone information.(Citation: HP SVCReady Jun 2022)",
+    "description_sha256": "a5196acb48240b75a3ad44f1ba42f65e7b8a323ed5ccbf5ea6f82a6869c9baa6",
+    "citations": [
+      {
+        "id": "relationship--9414386b-adbf-4117-ba5b-81a242714d83@2026-04-29T14:23:06.127Z/external_references/0",
+        "key": "HP SVCReady Jun 2022",
+        "url": "https://threatresearch.ext.hp.com/svcready-a-new-loader-reveals-itself/",
+        "bibliography": "Schlapfer, Patrick. (2022, June 6). A New Loader Gets Ready. Retrieved December 13, 2022.",
+        "expected_title": "A New Loader Gets Ready",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--17efbe51-6bd0-458f-98f3-f841b105d7bf",
+    "revision": "2026-04-29T14:23:05.937Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "SystemBC",
+    "subject_id": "malware--39643fb9-00c1-4a45-85e5-801a3f2665d1",
+    "subject_revision": "2026-04-23T03:17:29.350Z",
+    "subject_external_id": "S9001",
+    "description": "[SystemBC](https://attack.mitre.org/software/S9001) has leveraged the time of the device to create a text file with a filename that uses the function of `uniqid(time()).‘.txt`, consisting of the 10 character UNIX timestamp and 13 hexadecimal characters.(Citation: TrumanKroll_SYSTEMBCServer_Jan2024)",
+    "description_sha256": "d9cafb3747f0fcf3502bde8e2e23c178b9653d350386bd0dba9a3314714704c2",
+    "citations": [
+      {
+        "id": "relationship--17efbe51-6bd0-458f-98f3-f841b105d7bf@2026-04-29T14:23:05.937Z/external_references/0",
+        "key": "TrumanKroll_SYSTEMBCServer_Jan2024",
+        "url": "https://www.kroll.com/en/publications/cyber/inside-the-systembc-malware-server",
+        "bibliography": "Truman, D. (2024, January 19). Inside the SYSTEMBC Command-and-Control Server. Retrieved June 18, 2025.",
+        "expected_title": "Inside the SYSTEMBC Command-and-Control Server",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--0d2a66c5-fb8e-4cbb-9526-579b5c9c881c",
+    "revision": "2026-04-29T14:23:05.921Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "T9000",
+    "subject_id": "malware--876f6a77-fbc5-4e13-ab1a-5611986730a3",
+    "subject_revision": "2025-04-25T14:43:55.595Z",
+    "subject_external_id": "S0098",
+    "description": "[T9000](https://attack.mitre.org/software/S0098) gathers and beacons the system time during installation.(Citation: Palo Alto T9000 Feb 2016)",
+    "description_sha256": "02a7eaca497dccd5976eaca54568d8145314bdc8ee2f3f571eb58d14dff33079",
+    "citations": [
+      {
+        "id": "relationship--0d2a66c5-fb8e-4cbb-9526-579b5c9c881c@2026-04-29T14:23:05.921Z/external_references/0",
+        "key": "Palo Alto T9000 Feb 2016",
+        "url": "http://researchcenter.paloaltonetworks.com/2016/02/t9000-advanced-modular-backdoor-uses-complex-anti-analysis-techniques/",
+        "bibliography": "Grunzweig, J. and Miller-Osborn, J.. (2016, February 4). T9000: Advanced Modular Backdoor Uses Complex Anti-Analysis Techniques. Retrieved April 15, 2016.",
+        "expected_title": "T9000: Advanced Modular Backdoor Uses Complex Anti-Analysis Techniques",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--08d7395b-b3e6-4ae2-be46-31347d1d5eaa",
+    "revision": "2026-04-29T14:23:05.915Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Taidoor",
+    "subject_id": "malware--b143dfa4-e944-43ff-8429-bfffc308c517",
+    "subject_revision": "2024-04-10T22:36:03.362Z",
+    "subject_external_id": "S0011",
+    "description": "[Taidoor](https://attack.mitre.org/software/S0011) can use <code>GetLocalTime</code> and <code>GetSystemTime</code> to collect system time.(Citation: CISA MAR-10292089-1.v2 TAIDOOR August 2021)",
+    "description_sha256": "a00a6b7bfdef88966f72d99f5e404d186e6a5940b8a4ed7336bd720d6c05e687",
+    "citations": [
+      {
+        "id": "relationship--08d7395b-b3e6-4ae2-be46-31347d1d5eaa@2026-04-29T14:23:05.915Z/external_references/0",
+        "key": "CISA MAR-10292089-1.v2 TAIDOOR August 2021",
+        "url": "https://us-cert.cisa.gov/ncas/analysis-reports/ar20-216a",
+        "bibliography": "CISA, FBI, DOD. (2021, August). MAR-10292089-1.v2 – Chinese Remote Access Trojan: TAIDOOR. Retrieved August 24, 2021.",
+        "expected_title": "MAR-10292089-1.v2 – Chinese Remote Access Trojan: TAIDOOR",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--bff9fc96-0b27-4c84-ad42-dcea53b907bf",
+    "revision": "2026-04-29T14:23:06.188Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "TAINTEDSCRIBE",
+    "subject_id": "malware--7f4bbe05-1674-4087-8a16-8f1ad61b6152",
+    "subject_revision": "2025-04-25T14:43:52.174Z",
+    "subject_external_id": "S0586",
+    "description": "[TAINTEDSCRIBE](https://attack.mitre.org/software/S0586) can execute <code>GetLocalTime</code> for time discovery.(Citation: CISA MAR-10288834-2.v1  TAINTEDSCRIBE MAY 2020)",
+    "description_sha256": "8fbdfa9a68c543bc1339c644c7bb9c2784a25628636926149746801b62f535e5",
+    "citations": [
+      {
+        "id": "relationship--bff9fc96-0b27-4c84-ad42-dcea53b907bf@2026-04-29T14:23:06.188Z/external_references/0",
+        "key": "CISA MAR-10288834-2.v1  TAINTEDSCRIBE MAY 2020",
+        "url": "https://us-cert.cisa.gov/ncas/analysis-reports/ar20-133b",
+        "bibliography": "USG. (2020, May 12). MAR-10288834-2.v1 – North Korean Trojan: TAINTEDSCRIBE. Retrieved March 5, 2021.",
+        "expected_title": "MAR-10288834-2.v1 – North Korean Trojan: TAINTEDSCRIBE",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--5c160f0c-1c12-4ab0-bd6e-a30f8d5bc168",
+    "revision": "2026-04-29T14:23:06.051Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "TajMahal",
+    "subject_id": "malware--b51797f7-57da-4210-b8ac-b8632ee75d70",
+    "subject_revision": "2025-04-25T14:44:28.616Z",
+    "subject_external_id": "S0467",
+    "description": "[TajMahal](https://attack.mitre.org/software/S0467) has the ability to determine local time on a compromised host.(Citation: Kaspersky TajMahal April 2019)",
+    "description_sha256": "b83a77ca8e665558cd6b82dda352a46b56f1a936ae4dd1702d2c3b1a76352c32",
+    "citations": [
+      {
+        "id": "relationship--5c160f0c-1c12-4ab0-bd6e-a30f8d5bc168@2026-04-29T14:23:06.051Z/external_references/0",
+        "key": "Kaspersky TajMahal April 2019",
+        "url": "https://securelist.com/project-tajmahal/90240/",
+        "bibliography": "GReAT. (2019, April 10). Project TajMahal – a sophisticated new APT framework. Retrieved October 14, 2019.",
+        "expected_title": "Project TajMahal – a sophisticated new APT framework",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--f368f221-bcd5-400d-b350-83173de26423",
+    "revision": "2026-07-31T18:47:59.916Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "The White Company",
+    "subject_id": "intrusion-set--6688d679-ccdb-4f12-abf6-c7545dd767a4",
+    "subject_revision": "2026-07-31T18:47:59.296Z",
+    "subject_external_id": "G0089",
+    "description": "[The White Company](https://attack.mitre.org/groups/G0089) has checked the current date on the victim system.(Citation: Cylance Shaheen Nov 2018)",
+    "description_sha256": "e4e2dd8b864021d712e6c0ac2be8d92342bb6588ee90d6a60f863e4a55b999d9",
+    "citations": [
+      {
+        "id": "relationship--f368f221-bcd5-400d-b350-83173de26423@2026-07-31T18:47:59.916Z/external_references/0",
+        "key": "Cylance Shaheen Nov 2018",
+        "url": "https://www.cylance.com/content/dam/cylance-web/en-us/resources/knowledge-center/resource-library/reports/WhiteCompanyOperationShaheenReport.pdf?_ga=2.161661948.1943296560.1555683782-1066572390.1555511517",
+        "bibliography": "Livelli, K, et al. (2018, November 12). Operation Shaheen. Retrieved May 1, 2019.",
+        "expected_title": "Operation Shaheen",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--1a192f9a-d515-4d5c-9c52-e904bac96f61",
+    "revision": "2026-04-29T14:23:05.940Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Torisma",
+    "subject_id": "malware--0715560d-4299-4e84-9e20-6e80ab57e4f2",
+    "subject_revision": "2024-04-10T22:31:28.094Z",
+    "subject_external_id": "S0678",
+    "description": "[Torisma](https://attack.mitre.org/software/S0678) can collect the current time on a victim machine.(Citation: McAfee Lazarus Nov 2020)",
+    "description_sha256": "68ab711533dc1f3f3145b12707635d39bfdc567be48377bece6209cb26ed9f75",
+    "citations": [
+      {
+        "id": "relationship--1a192f9a-d515-4d5c-9c52-e904bac96f61@2026-04-29T14:23:05.940Z/external_references/0",
+        "key": "McAfee Lazarus Nov 2020",
+        "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/operation-north-star-behind-the-scenes/",
+        "bibliography": "Beek, C. (2020, November 5). Operation North Star: Behind The Scenes. Retrieved December 20, 2021.",
+        "expected_title": "Operation North Star: Behind The Scenes",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--87b74ba7-99c4-464c-86d2-1dd8c8b578b1",
+    "revision": "2026-07-31T18:48:04.095Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Turla",
+    "subject_id": "intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6",
+    "subject_revision": "2026-07-31T18:48:02.956Z",
+    "subject_external_id": "G0010",
+    "description": "[Turla](https://attack.mitre.org/groups/G0010) surveys a system upon check-in to discover the system time by using the <code>net time</code> command.(Citation: Kaspersky Turla)",
+    "description_sha256": "333759234ad77a1a54fccea8f0253680a3794d804a9cc7eb32b034ff92ad45ab",
+    "citations": [
+      {
+        "id": "relationship--87b74ba7-99c4-464c-86d2-1dd8c8b578b1@2026-07-31T18:48:04.095Z/external_references/0",
+        "key": "Kaspersky Turla",
+        "url": "https://securelist.com/the-epic-turla-operation/65545/",
+        "bibliography": "Kaspersky Lab's Global Research and Analysis Team. (2014, August 7). The Epic Turla Operation: Solving some of the mysteries of Snake/Uroburos. Retrieved December 11, 2014.",
+        "expected_title": "The Epic Turla Operation: Solving some of the mysteries of Snake/Uroburos",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--be91925a-6d23-4d1d-a2e6-862ff823e010",
+    "revision": "2026-07-31T18:47:54.138Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "UNC3886",
+    "subject_id": "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630",
+    "subject_revision": "2026-07-31T18:47:52.855Z",
+    "subject_external_id": "G1048",
+    "description": "[UNC3886](https://attack.mitre.org/groups/G1048) has used installation scripts to collect the system time on targeted ESXi hosts.(Citation: Google Cloud Threat Intelligence VMWare ESXi Zero-Day 2023)",
+    "description_sha256": "ac3a8f094ff2614b1aa2736075f741981e059199149a1ae08a3299dfc21b5941",
+    "citations": [
+      {
+        "id": "relationship--be91925a-6d23-4d1d-a2e6-862ff823e010@2026-07-31T18:47:54.138Z/external_references/0",
+        "key": "Google Cloud Threat Intelligence VMWare ESXi Zero-Day 2023",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/vmware-esxi-zero-day-bypass/",
+        "bibliography": "Alexander Marvi, Brad Slaybaugh, Ron Craft, and Rufus Brown. (2023, June 13). VMware ESXi Zero-Day Used by Chinese Espionage Actor to Perform Privileged Guest Operations on Compromised Hypervisors. Retrieved March 26, 2025.",
+        "expected_title": "VMware ESXi Zero-Day Used by Chinese Espionage Actor to Perform Privileged Guest Operations on Compromised Hypervisors",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--242236fe-a0b6-4cf0-b604-beb57ce9925a",
+    "revision": "2026-04-29T14:23:05.955Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "UPPERCUT",
+    "subject_id": "malware--fb4e3792-e915-4fdd-a9cd-92dfa2ace7aa",
+    "subject_revision": "2026-05-12T15:12:00.740Z",
+    "subject_external_id": "S0275",
+    "description": "[UPPERCUT](https://attack.mitre.org/software/S0275) has the capability to obtain the time zone information and the current timestamp of the victim’s machine.(Citation: FireEye APT10 Sept 2018)",
+    "description_sha256": "47b992246ff70654072cc4e87fa61f29ed0b3bfd968078ecc403b9e004cb1636",
+    "citations": [
+      {
+        "id": "relationship--242236fe-a0b6-4cf0-b604-beb57ce9925a@2026-04-29T14:23:05.955Z/external_references/0",
+        "key": "FireEye APT10 Sept 2018",
+        "url": "https://www.fireeye.com/blog/threat-research/2018/09/apt10-targeting-japanese-corporations-using-updated-ttps.html",
+        "bibliography": "Matsuda, A., Muhammad I. (2018, September 13). APT10 Targeting Japanese Corporations Using Updated TTPs. Retrieved September 17, 2018.",
+        "expected_title": "APT10 Targeting Japanese Corporations Using Updated TTPs",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--80d83fb7-2511-43cc-833a-6be1825a41ed",
+    "revision": "2026-09-11T19:39:35.553Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Vidar",
+    "subject_id": "malware--947119be-4875-49aa-8247-776c34233063",
+    "subject_revision": "2026-09-23T18:54:28.219Z",
+    "subject_external_id": "S9050",
+    "description": "[Vidar](https://attack.mitre.org/software/S9050) has used the `GetSystemTimeAsFileTime` function to retrieve the current system date and time of the victim machine.(Citation: Cyfirma_Vidar_June2024)",
+    "description_sha256": "f639ad36f6611457d411f0fc1f55e04bde97d8d0005d79099956a92242b60fe5",
+    "citations": [
+      {
+        "id": "relationship--80d83fb7-2511-43cc-833a-6be1825a41ed@2026-09-11T19:39:35.553Z/external_references/0",
+        "key": "Cyfirma_Vidar_June2024",
+        "url": "https://www.cyfirma.com/research/vidar-stealer-an-in-depth-analysis-of-an-information-stealing-malware/",
+        "bibliography": "CYFIRMA. (2024, June 3). Vidar Stealer: An In-depth Analysis of an Information-Stealing Malware. Retrieved August 13, 2026.",
+        "expected_title": "Vidar Stealer: An In-depth Analysis of an Information-Stealing Malware",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--3e0fc6a8-83df-41da-ac13-0e37e4cfe89f",
+    "revision": "2026-07-31T18:47:40.048Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Volt Typhoon",
+    "subject_id": "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2",
+    "subject_revision": "2026-07-31T18:47:38.941Z",
+    "subject_external_id": "G1017",
+    "description": "\n[Volt Typhoon](https://attack.mitre.org/groups/G1017) has obtained the victim's system timezone.(Citation: CISA AA24-038A PRC Critical Infrastructure February 2024)",
+    "description_sha256": "6e9ca4c531b1b978fbcf27e7f0743e674f155134dfb204ccfee6322d7f2524eb",
+    "citations": [
+      {
+        "id": "relationship--3e0fc6a8-83df-41da-ac13-0e37e4cfe89f@2026-07-31T18:47:40.048Z/external_references/0",
+        "key": "CISA AA24-038A PRC Critical Infrastructure February 2024",
+        "url": "https://www.cisa.gov/sites/default/files/2024-03/aa24-038a_csa_prc_state_sponsored_actors_compromise_us_critical_infrastructure_3.pdf",
+        "bibliography": "CISA et al.. (2024, February 7). PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure. Retrieved May 15, 2024.",
+        "expected_title": "PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--ff019484-a6dc-4250-a9eb-9094f5c9d30f",
+    "revision": "2026-04-29T14:23:06.271Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "WindTail",
+    "subject_id": "malware--0d1f9f5b-11ea-42c3-b5f4-63cce0122541",
+    "subject_revision": "2024-11-17T14:15:51.851Z",
+    "subject_external_id": "S0466",
+    "description": "[WindTail](https://attack.mitre.org/software/S0466) has the ability to generate the current date and time.(Citation: objective-see windtail1 dec 2018)",
+    "description_sha256": "2d0ca8e68f8d98bd94f74589e8ed57426cf74eacb50b2aecddcb01d2f42be0b6",
+    "citations": [
+      {
+        "id": "relationship--ff019484-a6dc-4250-a9eb-9094f5c9d30f@2026-04-29T14:23:06.271Z/external_references/0",
+        "key": "objective-see windtail1 dec 2018",
+        "url": "https://objective-see.com/blog/blog_0x3B.html",
+        "bibliography": "Wardle, Patrick. (2018, December 20). Middle East Cyber-Espionage analyzing WindShift's implant: OSX.WindTail (part 1). Retrieved October 3, 2019.",
+        "expected_title": "Middle East Cyber-Espionage analyzing WindShift's implant: OSX.WindTail (part 1)",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--07eea18c-048c-4187-a6f1-ca97e9bfc846",
+    "revision": "2026-04-29T14:23:05.914Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Zebrocy",
+    "subject_id": "malware--a4f57468-fbd5-49e4-8476-52088220b92d",
+    "subject_revision": "2025-10-22T02:49:35.030Z",
+    "subject_external_id": "S0251",
+    "description": "[Zebrocy](https://attack.mitre.org/software/S0251) gathers the current time zone and date information from the system.(Citation: ESET Zebrocy Nov 2018)(Citation: CISA Zebrocy Oct 2020)",
+    "description_sha256": "53cccc9f29daecd652f9a087c42270c30795cdc836ddbceb0d32e3747e955cb7",
+    "citations": [
+      {
+        "id": "relationship--07eea18c-048c-4187-a6f1-ca97e9bfc846@2026-04-29T14:23:05.914Z/external_references/0",
+        "key": "ESET Zebrocy Nov 2018",
+        "url": "https://www.welivesecurity.com/2018/11/20/sednit-whats-going-zebrocy/",
+        "bibliography": "ESET. (2018, November 20). Sednit: What’s going on with Zebrocy?. Retrieved February 12, 2019.",
+        "expected_title": "Sednit: What’s going on with Zebrocy?",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--07eea18c-048c-4187-a6f1-ca97e9bfc846@2026-04-29T14:23:05.914Z/external_references/1",
+        "key": "CISA Zebrocy Oct 2020",
+        "url": "https://us-cert.cisa.gov/ncas/analysis-reports/ar20-303b",
+        "bibliography": "CISA. (2020, October 29). Malware Analysis Report (AR20-303B). Retrieved December 9, 2020.",
+        "expected_title": "Malware Analysis Report (AR20-303B)",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--9494b0d8-26d9-48ae-8dd1-c9d8966b23a0",
+    "revision": "2026-04-29T14:23:06.128Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "Zeus Panda",
+    "subject_id": "malware--198db886-47af-4f4c-bff5-11b891f85946",
+    "subject_revision": "2024-04-10T20:31:00.234Z",
+    "subject_external_id": "S0330",
+    "description": "[Zeus Panda](https://attack.mitre.org/software/S0330) collects the current system time (UTC) and sends it back to the C2 server.(Citation: GDATA Zeus Panda June 2017)",
+    "description_sha256": "fe9b9ec5bc6b2910a7461b4f64cec01bd2305e63c4057c8b80fe9f7ba0703eda",
+    "citations": [
+      {
+        "id": "relationship--9494b0d8-26d9-48ae-8dd1-c9d8966b23a0@2026-04-29T14:23:06.128Z/external_references/0",
+        "key": "GDATA Zeus Panda June 2017",
+        "url": "https://cyberwtf.files.wordpress.com/2017/07/panda-whitepaper.pdf",
+        "bibliography": "Ebach, L. (2017, June 22). Analysis Results of Zeus.Variant.Panda. Retrieved November 5, 2018.",
+        "expected_title": "Analysis Results of Zeus.Variant.Panda",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--576c98f3-5753-4242-a5e3-7c0f769c27a1",
+    "revision": "2026-07-31T18:47:52.233Z",
+    "technique": "T1124",
+    "technique_name": "System Time Discovery",
+    "technique_id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+    "technique_revision": "2026-09-11T19:39:36.116Z",
+    "subject": "ZIRCONIUM",
+    "subject_id": "intrusion-set--4283ae19-69c7-4347-a35e-b56f08eb660b",
+    "subject_revision": "2026-07-31T18:47:51.321Z",
+    "subject_external_id": "G0128",
+    "description": "[ZIRCONIUM](https://attack.mitre.org/groups/G0128) has used a tool to capture the time on a compromised host in order to register it with C2.(Citation: Zscaler APT31 Covid-19 October 2020)",
+    "description_sha256": "6420707e3ed4efbb6b5a2898c19549f8e4772675dd4a2809ef26d0757701bc6f",
+    "citations": [
+      {
+        "id": "relationship--576c98f3-5753-4242-a5e3-7c0f769c27a1@2026-07-31T18:47:52.233Z/external_references/0",
+        "key": "Zscaler APT31 Covid-19 October 2020",
+        "url": "https://www.zscaler.com/blogs/security-research/apt-31-leverages-covid-19-vaccine-theme-and-abuses-legitimate-online",
+        "bibliography": "Singh, S. and Antil, S. (2020, October 27). APT-31 Leverages COVID-19 Vaccine Theme and Abuses Legitimate Online Services. Retrieved March 24, 2021.",
+        "expected_title": "APT-31 Leverages COVID-19 Vaccine Theme and Abuses Legitimate Online Services",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  }
+]

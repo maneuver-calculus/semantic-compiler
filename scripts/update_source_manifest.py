@@ -4,11 +4,14 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 PARENT = ROOT / "provenance/r5/MANIFEST.json"
 PARENT_SHA256 = "42a72bd50188145364da698a6babcb5342a26a8abee69d8cb232d7dd47cad99a"
 IDENTITY = "mc-research-alpha-2026-10-20-r5-public-repository"
+PROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+DISTRIBUTION = {k: PROJECT[k] for k in ("name", "version")}
 
 
 def sha(data):
@@ -35,6 +38,8 @@ def main():
         raise ValueError("Stage the intended source files before updating the manifest")
     if args.check:
         current = json.loads((ROOT / "MANIFEST.json").read_bytes())
+        if current.get("python_distribution") != DISTRIBUTION:
+            raise ValueError("Public manifest distribution differs from pyproject.toml")
         expected = set(names) - {"MANIFEST.json"}
         if set(current["files"]) != expected:
             raise ValueError("Public manifest membership differs from tracked files")
@@ -67,7 +72,7 @@ def main():
     write("CHANGES.json", {
         "distribution": IDENTITY,
         "parent_source_manifest_sha256": PARENT_SHA256,
-        "change_scope": "Public repository documentation, packaging links, CI and publication screening.",
+        "change_scope": "Public repository, packaging, CI, maneuver mapping library, Enterprise Navigator, reviewed examples, dependency-free packaging and profile tests.",
         "changed_payloads": changed,
         "removed_payloads": removed,
         "excluded_from_change_list": ["MANIFEST.json", "CHANGES.json"],
@@ -75,14 +80,18 @@ def main():
     manifest = {key: value for key, value in parent.items() if key != "files"}
     manifest.update(
         distribution=IDENTITY,
+        python_distribution=DISTRIBUTION,
+        components={**parent["components"], "mapping": "mc-tag-review/1 + mc-tag-atlas/1",
+                    "navigator": "mc-implementation-evidence/1",
+                    "enterprise": json.loads((ROOT / "semantic_core/mc_atlas/data/enterprise-manifest.json").read_bytes())["release"]},
         parent_distribution=parent["distribution"],
         parent_manifest_sha256=PARENT_SHA256,
         parent_archive_sha256="78e333e3a82f3474b3ba6d9ec80d07ffab5857833769ed364c59158fc9d1bf41",
         parent_source_manifest_sha256=PARENT_SHA256,
         publication_status="Public source repository; PyPI account registration and upload remain separate.",
-        change_scope="Public repository derivative; runtime algorithms, source pins and fixtures unchanged.",
-        runtime_behavior_changes_by_packaging=False,
-        runtime_behavior_change_scope="No runtime changes relative to the r5 parent.",
+        change_scope="Added mapping, Enterprise corpus, Navigator and examples. Separated provider loading from frozen execution and retained source identities.",
+        runtime_behavior_changes_by_packaging=True,
+        runtime_behavior_change_scope="Adds mc_atlas, mc_corpus and mc-map. Explicit ontology dependencies, early admission checks and explicit adapter baseline injection.",
         files={},
     )
     for name in names:

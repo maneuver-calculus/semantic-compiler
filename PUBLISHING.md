@@ -1,111 +1,99 @@
-# Release workflow and PyPI setup
+# Research alpha release
 
-The public repository is
-[`maneuver-calculus/semantic-compiler`](https://github.com/maneuver-calculus/semantic-compiler).
-The Python distribution remains **`maneuver-calculus==0.1.0a2`**.
-The release workflow builds and checks the distributions before uploading the
-tested artifacts through the GitHub OIDC publisher described below.
+The only publishing route is [MC research alpha](.github/workflows/publish.yml).
+Run it manually on protected main with the full reviewed commit and the exact
+alpha version from pyproject.toml. Promotion defaults to false. Ordinary CI
+and a dry dispatch have no publishing job. A dry run cannot be promoted.
 
-## Distribution identity
+## Prepare and test
 
-| Field | Value |
-| --- | --- |
-| Python distribution | `maneuver-calculus` |
-| Distribution version | `0.1.0a2` |
-| Wheel | `maneuver_calculus-0.1.0a2-py3-none-any.whl` |
-| Source distribution | `maneuver_calculus-0.1.0a2.tar.gz` |
-| Python requirement | `>=3.12` |
-| License | `Apache-2.0`; Copyright 2026 Jacob Schorr |
-| Native compiler | `mc-mvp-core/1.0.1` |
-| Ontology compiler | `mc-ontology-core/0.3.1-public.2` |
+Use Python 3.12. Review each changed path, the release notes, dependency locks,
+generated inventories, legal notices and the intended public Git history before
+making source visible. Stage the intended source paths before regenerating
+CHANGES.json and MANIFEST.json with `python -IB scripts/update_source_manifest.py`.
+Use a clean checkout for CI. Keep all maintainer review inputs outside the tree.
 
-The public repository changes documentation, repository metadata, and release
-automation from the reviewed r5 candidate. New builds therefore have new artifact
-hashes. The original candidate hashes describe that earlier build; release
-artifact hashes come from the corresponding publication workflow. See
-[SOURCE_IDENTITY.md](SOURCE_IDENTITY.md).
+The [reusable workflow](.github/workflows/build-test.yml) runs on pull requests,
+main pushes and candidate dispatches. It tests the whole export, runs the
+source and browser suites, checks the dependency inventories against current
+advisories, and builds the wheel from one sdist. Review lock pins in
+scripts/lock_guard.py when updating locks. Review both the advisory and
+the upstream version before any change. Every open advisory blocks, including
+unknown severity. Assign the release maintainer to revisit it before retrying.
+The public generic secret check uses exact content digests and specific JSON
+fields to distinguish existing catalog and source checksums from API keys.
+Any new finding requires review and a new clean run.
 
-## PyPI publisher identity
-
-The GitHub Actions trusted publisher uses these exact fields in PyPI's
-**Publishing** settings:
-
-| PyPI field | Value |
-| --- | --- |
-| PyPI project name | `maneuver-calculus` |
-| Repository owner | `maneuver-calculus` |
-| Repository name | `semantic-compiler` |
-| Workflow name | `publish.yml` |
-| Environment name | `pypi` |
-
-Enter only `publish.yml` in the workflow field, corresponding to
-[.github/workflows/publish.yml](.github/workflows/publish.yml).
-A pending publisher creates the project on its first successful publication;
-registering it does not reserve the project name. If the owner already controls
-the PyPI project, add the same publisher through that project's Publishing
-settings instead. See PyPI's
-[pending publisher guide](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
-and [existing project guide](https://docs.pypi.org/trusted-publishers/adding-a-publisher/).
-
-The workflow uses GitHub OIDC with the `pypi` environment. It does not require a
-long-lived PyPI API token in repository secrets. Configure any desired required
-reviewers on the GitHub `pypi` environment before releasing.
-
-## Build and check
-
-Use Python 3.12 or newer in a dedicated environment. Build from a disposable
-source copy; build tools generate files beyond the source manifest's inventory.
-The default build creates an sdist and builds its wheel from that sdist:
+For local packaging from a disposable source copy, put the reviewed tools in a
+separate fresh virtual environment and keep its wheelhouse outside the export.
 
 ```sh
-python -m pip install build twine
-python -m build --outdir ../dist .
-python -m twine check --strict ../dist/maneuver_calculus-0.1.0a2-py3-none-any.whl ../dist/maneuver_calculus-0.1.0a2.tar.gz
-```
-
-In a second fresh environment, install the wheel with dependencies and run the
-installed check from outside the checkout. Copy
-`release_tests/verify_installed.py` into that working directory first:
-
-```sh
-python -m pip install ../dist/maneuver_calculus-0.1.0a2-py3-none-any.whl
+python -IB scripts/update_source_manifest.py --check
+python -IB scripts/lock_guard.py
+python -m pip download --only-binary=:all: --require-hashes -r locks/release.lock -d ../tools
+python -m pip install --no-index --find-links ../tools --only-binary=:all: --require-hashes -r locks/release.lock
 python -m pip check
-python -I -B -X utf8 ./verify_installed.py --out ./mc-install-check
+mkdir dist
+python -m build --no-isolation --outdir dist
+python -m twine check --strict dist/*
+python -IB scripts/check_publication.py dist/*
+python -IB scripts/check_release_tag.py --dist dist
+python -IB scripts/audit_distribution.py dist
 ```
 
-The installed check verifies dependency/import identity, current source assets,
-retired-version refusal, native execution, authored computation and fresh replay,
-and Research SWSS initialization/restoration. It uses a 120-second shared budget
-and makes no provider calls. [SETUP.md](SETUP.md) describes its scope and optional
-source checks.
+The standard profile installs that wheel offline without runtime dependencies
+or extras. The ontology profile separately provisions the reviewed provider
+wheels. Both run on Ubuntu and Windows. See [profiles](DEPENDENCIES.md) and
+[scope](KNOWN_LIMITATIONS.md). CI compares the retained fixture mismatches
+by case and actual result. A fix also requires a baseline review. A green
+release gate does not imply full source conformance. The historical identity
+probe, capability envelope, schedule builder and authority captures are
+outside the public export.
 
-## Publish a reviewed release
+## One-time setup
 
-The [publication workflow](.github/workflows/publish.yml) runs when a GitHub
-release is **published**. Its tag must exactly match `v` followed by the version
-in `pyproject.toml`: **`v0.1.0a2`** for this release. Creating a draft release or
-pushing an ordinary commit is preparation, not a PyPI upload.
+Protect main, require **Alpha release gate** from CI, restrict workflow, guard
+and lock changes and protect release tags against replacement and deletion.
+Enable push protection, secret scanning and immutable releases where available.
+Permit only the intended finalizer to create release tags. Configure the
+GitHub environment `pypi` with one required human reviewer and the single
+custom deployment branch rule `main`. Set `MC_ALPHA_REVIEWER_ID` to that
+user's numeric GitHub ID. Check bypass permissions and self-review eligibility.
 
-The workflow builds the artifacts, checks metadata, and tests the same wheel on
-Ubuntu and Windows with Python 3.12. The publishing job uses those tested
-artifacts after successful checks and any configured `pypi` environment approval.
-PyPI must also accept the owner's publisher registration and project name.
+Configure [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/adding-a-publisher/)
+for project `maneuver-calculus`, repository `maneuver-calculus/semantic-compiler`,
+workflow `publish.yml` and environment `pypi`. Remove obsolete routes. No
+stored upload token is needed. Verify a hosted dry dispatch and every setting
+before the maintainer sets `MC_ALPHA_PUBLISH_ENABLED` to the literal `true`.
 
-Before publishing the GitHub release, review its commit, version, checks, and
-artifact hashes, and verify the matching PyPI publisher configuration.
-Refresh the repository derivative
-manifest using the maintained source-inventory workflow; preserve the original
-records under `provenance/r5/`. Publishing the GitHub release initiates the upload.
-Confirm the workflow result and the exact version on PyPI after the upload.
+## Promote once
 
-After a successful upload, check the released distribution in a fresh environment:
+After green main push CI, dispatch a fresh run with promotion requested.
+Use the summary to check the run ID, artifact ID and separate receipt SHA-256.
+Independently compare both downloaded distributions against the approved
+commit and retain them with release.json. Inspect the complete final public
+surface. Approve the waiting deployment once only if every check agrees.
+Cancel on drift, ambiguity or a wait approaching 24 hours. The workflow
+cannot establish that a human performed the independent comparison.
 
-```sh
-python -m pip install "maneuver-calculus==0.1.0a2"
-python -m pip check
-python -I -B -X utf8 -m mc_mvp demo --output ./mc-pypi-demo
-```
+The isolated publisher checks main, tag absence, version availability and
+both file hashes again. A separate reader verifies the actual index bytes,
+[attestations](https://docs.pypi.org/attestations/consuming-attestations/)
+and a clean hash-pinned install. Only then may the GitHub writer create a
+prerelease draft with the committed RELEASE_NOTES.md, both files, SHA256SUMS
+and the canonical receipt. Check the published tag and all four downloads.
 
-Retain the workflow reports and actual artifact hashes with the release. Passing
-installation checks does not resolve the documented semantic defects or establish
-universal MC-SPEC conformance.
+## Interrupted publication
+
+Stop and preserve the original artifacts. Compare downloaded bytes, sizes
+and names with the reviewed receipt. Freeze the version on any conflict.
+Do not rerun a failed job or change a tag. When no upload occurred and no
+draft or tag exists, start a new reviewed candidate. For a matching partial
+or complete index upload, dispatch a recovery dry run on the same commit
+and version with `recovery_run` and `retained_receipt` from the original
+failed publication. The plan names the single missing file or says `none`
+for GitHub-only recovery. Check the original receipt and retained bytes again.
+Request a separate live recovery only for that plan. A matching incomplete
+draft may be resumed. Existing tag, conflicting draft, expired artifacts or
+main drift require maintainer investigation. Never rebuild to fill a partial
+release. Retain the original pair and receipt beyond the 30-day artifact window.

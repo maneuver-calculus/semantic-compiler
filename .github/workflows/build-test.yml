@@ -1,106 +1,250 @@
 name: Build and test distributions
-
 on:
   workflow_call:
     inputs:
       release-tag:
-        description: Optional release tag that must equal v plus the package version
-        required: false
-        default: ""
         type: string
+        default: ""
+    outputs:
+      artifact-id:
+        value: ${{ jobs.build.outputs.artifact }}
+      receipt-id:
+        value: ${{ jobs.record.outputs.receipt-id }}
+      wheel-sha256:
+        value: ${{ jobs.record.outputs.wheel }}
+      sdist-sha256:
+        value: ${{ jobs.record.outputs.sdist }}
+      receipt-sha256:
+        value: ${{ jobs.record.outputs.receipt }}
+      ready:
+        value: ${{ jobs.gate.outputs.ready }}
 
 permissions:
   contents: read
 
 jobs:
-  build:
-    name: Build and inspect distributions
+  security:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check out the triggering commit
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: "3.12"
-      - name: Check publication content and release guards
+      - name: Clean source, redacted secrets, static checks and current advisories
         run: |
-          python -I -B scripts/update_source_manifest.py --check
-          python -I -B scripts/check_publication.py
-          python -I -B -m unittest discover -s scripts -p "test_*.py" -v
-          python -I -B -m unittest discover -s release_tests -p "test_check_publication.py" -v
-      - name: Install release tools
-        run: python -m pip install "build==1.6.1" "twine==7.0.0" "setuptools==84.2.0"
-      - name: Build the sdist, then build the wheel from it
-        run: python -m build --no-isolation --outdir dist
-      - name: Check distribution metadata, content, and release identity
+          python -IB scripts/update_source_manifest.py --check
+          python -IB scripts/security_checks.py
+          python -IB scripts/lock_guard.py --audit
+
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Provision the isolated development environment
+        run: |
+          python -IB scripts/lock_guard.py
+          python -m venv "$RUNNER_TEMP/dev"
+          source "$RUNNER_TEMP/dev/bin/activate"
+          python -m pip download --only-binary=:all: --require-hashes -r locks/development.lock -d "$RUNNER_TEMP/providers"
+          python -m pip install --no-index --find-links "$RUNNER_TEMP/providers" --only-binary=:all: --require-hashes -r locks/development.lock
+          python -m pip check
+          echo "$RUNNER_TEMP/dev/bin" >> "$GITHUB_PATH"
+      - name: Native, ontology, research and adapter boundary
+        working-directory: semantic_core
+        run: |
+          python -B -m unittest discover -s tests
+          python -B -m unittest discover -s research_swss/tests
+          python -B -m unittest discover -s mc_adapter/tests -p test_provider_boundary.py
+          node --test research_swss/tests/*.test.cjs
+      - name: Public world suites and case-level source diagnostics
+        run: |
+          python -IB scripts/alpha_suites.py world
+          python -IB scripts/alpha_suites.py conformance
+      - name: Offline browser regressions
+        run: |
+          mkdir "$RUNNER_TEMP/browser"
+          cp locks/package*.json "$RUNNER_TEMP/browser"
+          npm ci --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules" CHROMIUM="$(command -v google-chrome)"
+          test -x "$CHROMIUM"
+          python -IB scripts/browser_checks.py
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      artifact: ${{ steps.pair.outputs.artifact-id }}
+      version: ${{ steps.identity.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Exact public tree and all release tests
+        run: |
+          python -IB scripts/lock_guard.py
+          python -IB scripts/update_source_manifest.py --check
+          python -IB scripts/check_publication.py
+          python -IB -m unittest discover -s scripts -p 'test_*.py' -v
+          python -IB -m unittest discover -s release_tests -p 'test_*.py' -v
+      - id: identity
+        name: Build once from the source distribution and verify both archives
         env:
           RELEASE_TAG: ${{ inputs.release-tag }}
         run: |
+          python -m venv "$RUNNER_TEMP/build-env"
+          source "$RUNNER_TEMP/build-env/bin/activate"
+          python -m pip download --only-binary=:all: --require-hashes -r locks/release.lock -d "$RUNNER_TEMP/tools"
+          python -m pip install --no-index --find-links "$RUNNER_TEMP/tools" --only-binary=:all: --require-hashes -r locks/release.lock
+          python -m pip check
+          mkdir dist
+          python -m build --no-isolation --outdir dist
           python -m twine check --strict dist/*
-          python -I -B scripts/check_publication.py dist/*
-          python -I -B scripts/check_release_tag.py --tag "$RELEASE_TAG" --dist dist
-      - name: Retain only the inspected distributions
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          python -IB scripts/check_publication.py dist/*
+          python -IB scripts/audit_distribution.py dist
+          python -IB scripts/check_release_tag.py --tag "$RELEASE_TAG" --dist dist
+          python -IB -c 'import tomllib; print("version="+tomllib.load(open("pyproject.toml","rb"))["project"]["version"])' >> "$GITHUB_OUTPUT"
+      - id: pair
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: python-distributions
           path: |
             dist/*.whl
             dist/*.tar.gz
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
           compression-level: 0
 
-  installed:
-    name: Installed wheel / ${{ matrix.os }} / Python ${{ matrix.python }}
+  record:
     needs: build
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-        python: ["3.12"]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      receipt-id: ${{ steps.upload.outputs.artifact-id }}
+      receipt: ${{ steps.hash.outputs.receipt_sha256 }}
+      wheel: ${{ steps.hash.outputs.wheel_sha256 }}
+      sdist: ${{ steps.hash.outputs.sdist_sha256 }}
     steps:
-      - name: Check out the matching installed verifier
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
-          python-version: ${{ matrix.python }}
-      - name: Download the exact inspected distributions
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: python-distributions
-          path: ${{ runner.temp }}/distributions
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          merge-multiple: true
+          path: dist
           digest-mismatch: error
-      - name: Install and verify outside the checkout
-        shell: python
+      - id: hash
+        env:
+          ID: ${{ needs.build.outputs.artifact }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
-          import os
-          from pathlib import Path
-          import shutil
-          import subprocess
-          import venv
+          python -IB scripts/release_pair.py record --dist dist --receipt release.json \
+            --version "$VERSION" --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --artifact-id "$ID" >> "$GITHUB_OUTPUT"
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: release-receipt
+          path: release.json
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
 
-          root = Path(os.environ["RUNNER_TEMP"]) / "installed-wheel-check"
-          root.mkdir()
-          venv.create(root / "env", with_pip=True)
-          executable = root / "env" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-          wheel, = (Path(os.environ["RUNNER_TEMP"]) / "distributions").glob("*.whl")
-          verifier = root / "verify_installed.py"
-          shutil.copyfile(Path(os.environ["GITHUB_WORKSPACE"]) / "release_tests/verify_installed.py", verifier)
-          subprocess.run([str(executable), "-m", "pip", "install", str(wheel)], cwd=root, check=True)
-          subprocess.run([str(executable), "-m", "pip", "check"], cwd=root, check=True)
-          subprocess.run(
-              [str(executable), "-I", "-B", "-X", "utf8", str(verifier), "--out", str(root / "result")],
-              cwd=root, check=True,
-          )
-          # Generated worlds and logs remain on this runner; only distributions are uploaded.
+  installed:
+    needs: [build, record]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu, windows]
+        profile: [standard, ontology]
+    runs-on: ${{ matrix.os }}-latest
+    timeout-minutes: 25
+    outputs:
+      ubuntu_standard: ${{ steps.test.outputs.ubuntu_standard }}
+      ubuntu_ontology: ${{ steps.test.outputs.ubuntu_ontology }}
+      windows_standard: ${{ steps.test.outputs.windows_standard }}
+      windows_ontology: ${{ steps.test.outputs.windows_ontology }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          merge-multiple: true
+          path: dist
+          digest-mismatch: error
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.record.outputs.receipt-id }}
+          merge-multiple: true
+          path: receipt
+          digest-mismatch: error
+      - id: test
+        shell: bash
+        env:
+          ID: ${{ needs.build.outputs.artifact }}
+          VERSION: ${{ needs.build.outputs.version }}
+          PIN: ${{ needs.record.outputs.receipt }}
+          WHEEL: ${{ needs.record.outputs.wheel }}
+          PROFILE: ${{ matrix.profile }}
+          OS_NAME: ${{ matrix.os }}
+        run: |
+          set -euo pipefail
+          verify() {
+            python -IB scripts/release_pair.py verify --dist dist --receipt receipt/release.json \
+              --version "$VERSION" --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --artifact-id "$ID" --expected-digest "$PIN"
+          }
+          verify
+          options=()
+          if [[ "$PROFILE" == ontology ]]; then
+            python -IB scripts/lock_guard.py
+            python -m pip download --only-binary=:all: --require-hashes -r locks/ontology.lock -d providers
+            options=(--wheelhouse providers --lock locks/ontology.lock)
+          fi
+          python -IB scripts/installed_profile.py --profile "$PROFILE" --wheel dist/*.whl --sha256 "$WHEEL" \
+            --version "$VERSION" --verifier release_tests/verify_installed.py --mapping release_tests/mapping "${options[@]}"
+          verify
+          echo "${OS_NAME}_${PROFILE}=passed" >> "$GITHUB_OUTPUT"
+
+  gate:
+    name: Alpha checks
+    if: always()
+    needs: [security, source, build, record, installed]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ready: ${{ steps.final.outputs.ready }}
+    steps:
+      - id: final
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: |
+          jq -e 'length == 5 and all(.[]; .result == "success") and
+            (.installed.outputs | [.ubuntu_standard,.ubuntu_ontology,.windows_standard,.windows_ontology] | all(. == "passed")) and
+            (.build.outputs.artifact | test("^[1-9][0-9]*$")) and (.record.outputs["receipt-id"] | test("^[1-9][0-9]*$")) and
+            (.record.outputs | [.receipt,.wheel,.sdist] | all(test("^[a-f0-9]{64}$")))' <<< "$JOBS"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo 'All four installed profiles passed. Source conformance remains partial (44/45 active, 2/5 alpha expectations).' >> "$GITHUB_STEP_SUMMARY"

@@ -246,7 +246,8 @@ class CheckRunner:
 def main():
     started = time.monotonic()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--python', type=Path, default=Path(sys.executable), help='Trusted Python 3.12+ environment with exact requirements.txt dependencies, outside the package')
+    parser.add_argument('--profile', choices=('standard', 'ontology'), default='standard')
+    parser.add_argument('--python', type=Path, default=Path(sys.executable), help='Trusted Python 3.12+ environment for the selected profile, outside the package')
     parser.add_argument('--out', type=Path, required=True, help='Fresh output directory outside the extracted package')
     parser.add_argument('--examples', action='store_true', help='also run all nine ordinary examples and their fresh-process replays')
     parser.add_argument('--tests', action='store_true', help='also run native, ontology-world and Research SWSS suites, with verbose output and no failfast')
@@ -256,6 +257,9 @@ def main():
     parser.add_argument('--total-timeout-seconds', type=float, help='One total budget for all selected checks and cleanup; default 120 for smoke, 600 with any extended option')
     args = parser.parse_args()
     extended = args.full or args.examples or args.tests or args.source_conformance
+    ontology = args.profile == 'ontology'
+    if extended and not ontology:
+        parser.error('The extended source suites require --profile ontology. See DEPENDENCIES.md.')
     timeout = args.timeout_seconds if args.timeout_seconds is not None else (300 if extended else 60)
     total = args.total_timeout_seconds if args.total_timeout_seconds is not None else (600 if extended else 120)
     for name, value in (('--timeout-seconds', timeout), ('--total-timeout-seconds', total)):
@@ -273,7 +277,7 @@ def main():
     except OSError as error:
         parser.error('Cannot create fresh --out directory: ' + str(error))
     selected = {
-        'runtime': True, 'independent-authoring': True, 'independent-computation': True, 'independent-replay': True,
+        'runtime': True, 'independent-authoring': ontology, 'independent-computation': ontology, 'independent-replay': ontology,
         'ordinary-examples': args.examples or args.full, 'native-tests': args.tests or args.full,
         'ontology-world-tests': args.tests or args.full, 'research-swss-tests': args.tests or args.full,
         'source-conformance': args.source_conformance or args.full}
@@ -292,6 +296,10 @@ def main():
                                            'lost_continuations': ['urn:alpha-independent:target']}},
               'omitted': ['authenticated model runs', 'full historical world fixture suites', 'legacy adapter/practitioner qualification',
                           'browser interaction', 'unratified source amendments']}
+    report['profile'] = args.profile
+    if not ontology:
+        report.pop('authored_case')
+        report['scope'] = 'Package integrity, source locks, standard imports, native demo and research restoration.'
     runner = CheckRunner(interpreter, out, report, timeout, total, started)
     runner.save()
     admission_started = time.monotonic()
@@ -310,31 +318,34 @@ def main():
 
     if report['admitted']:
         try:
-            runner.run('runtime', 'script', ROOT / 'runtime_checks.py', ['--out', out / 'runtime'])
-            authored, requests = out / 'authored-source.ttl', out / 'authored-requests.json'
+            runner.run('runtime', 'script', ROOT / 'runtime_checks.py', ['--out', out / 'runtime', '--profile', args.profile])
+            if not ontology:
+                runner.run('native-demo', 'module', 'mc_mvp', ['demo', '--output', out / 'native'])
+            else:
+                authored, requests = out / 'authored-source.ttl', out / 'authored-requests.json'
 
-            def prepare_authoring():
-                authored.write_text((ROOT / 'semantic_core/mc_ontology/examples/required-yields.ttl').read_text(encoding='utf-8')
-                                    .replace('urn:required-yields:test:', 'urn:alpha-independent:'), encoding='utf-8')
-                requests.write_text(json.dumps([{'operation': 'required_yields', 'record': 'urn:alpha-independent:source',
-                                                  'library_scope': 'urn:alpha-independent:scope'}], indent=2) + '\n', encoding='utf-8')
-                report['authored_case']['input_sha256'] = {path.name: digest(path) for path in (authored, requests)}
+                def prepare_authoring():
+                    authored.write_text((ROOT / 'semantic_core/mc_ontology/examples/required-yields.ttl').read_text(encoding='utf-8')
+                                        .replace('urn:required-yields:test:', 'urn:alpha-independent:'), encoding='utf-8')
+                    requests.write_text(json.dumps([{'operation': 'required_yields', 'record': 'urn:alpha-independent:source',
+                                                      'library_scope': 'urn:alpha-independent:scope'}], indent=2) + '\n', encoding='utf-8')
+                    report['authored_case']['input_sha256'] = {path.name: digest(path) for path in (authored, requests)}
 
-            runner.run('independent-authoring', 'script', ROOT / 'author_case.py',
-                       ['--source', authored, '--requests', requests, '--context', 'urn:alpha:independent-context',
-                        '--at', '10', '--out', out / 'authored-case'], prepare=prepare_authoring)
+                runner.run('independent-authoring', 'script', ROOT / 'author_case.py',
+                           ['--source', authored, '--requests', requests, '--context', 'urn:alpha:independent-context',
+                            '--at', '10', '--out', out / 'authored-case'], prepare=prepare_authoring)
 
-            def verify_computation():
-                query = json.loads((out / 'authored-case/query-01.json').read_text(encoding='utf-8'))
-                result = query['contexts'][0]['analyses'][0]['result']
-                actual = {'required_patterns': result['required_patterns'], 'lost_continuations': result['patterns'][0]['lost_continuations']}
-                if actual != report['authored_case']['oracle']:
-                    raise CheckFailure('Authored required-yields computation mismatch: ' + repr(actual))
-                return actual
+                def verify_computation():
+                    query = json.loads((out / 'authored-case/query-01.json').read_text(encoding='utf-8'))
+                    result = query['contexts'][0]['analyses'][0]['result']
+                    actual = {'required_patterns': result['required_patterns'], 'lost_continuations': result['patterns'][0]['lost_continuations']}
+                    if actual != report['authored_case']['oracle']:
+                        raise CheckFailure('Authored required-yields computation mismatch: ' + repr(actual))
+                    return actual
 
-            runner.local('independent-computation', verify_computation, prerequisites=('independent-authoring',))
-            runner.run('independent-replay', 'script', ROOT / 'author_case.py', ['--replay', out / 'authored-case'],
-                       prerequisites=('independent-authoring',))
+                runner.local('independent-computation', verify_computation, prerequisites=('independent-authoring',))
+                runner.run('independent-replay', 'script', ROOT / 'author_case.py', ['--replay', out / 'authored-case'],
+                           prerequisites=('independent-authoring',))
             if selected['ordinary-examples']:
                 runner.run('ordinary-examples', 'script', ROOT / 'docs/ontology/2026-10-12/run_examples.py', ['--output', out / 'examples'])
             if selected['native-tests']:
@@ -365,7 +376,7 @@ def main():
     recorded = {entry['name'] for entry in report['checks']}
     for name, requested in selected.items():
         if name not in recorded:
-            runner.skip(name, 'Not selected; opt in with --examples, --tests, --source-conformance or --full' if not requested else
+            runner.skip(name, 'Not selected for this profile and options' if not requested else
                         'Package admission failed; no child execution is allowed' if not report['admitted'] else 'Verification was interrupted before this check',
                         'not_requested' if not requested else 'admission_failed' if not report['admitted'] else 'verification_interrupted',
                         requested=bool(requested), diagnostic_only=name == 'source-conformance')

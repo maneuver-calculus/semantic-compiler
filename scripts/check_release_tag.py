@@ -43,12 +43,17 @@ def distribution_identity(path: Path) -> tuple[str, str]:
     metadata = BytesParser().parsebytes(content, headersonly=True)
     if len(metadata.get_all("Name", [])) != 1 or len(metadata.get_all("Version", [])) != 1:
         raise ValueError("Distribution metadata must contain exactly one Name and Version")
+    if "Requires-Dist" in metadata or "Provides-Extra" in metadata:
+        raise ValueError("Public distributions must declare zero dependencies and zero extras")
     return normalized(metadata["Name"]), metadata["Version"]
 
 
 def check_release(project: Path, directory: Path, tag: str = "") -> tuple[str, str]:
     with project.open("rb") as stream:
         settings = tomllib.load(stream)["project"]
+    if settings.get("dependencies") or settings.get("optional-dependencies") or (
+            {"dependencies", "optional-dependencies"} & set(settings.get("dynamic", []))):
+        raise ValueError("Public dependencies and extras must be statically empty")
     name, version = normalized(settings["name"]), settings["version"]
     if tag and tag != "v" + version:
         raise ValueError("Release tag must equal v plus the pyproject.toml version")

@@ -1,0 +1,326 @@
+{
+  "bibliography_titles": {
+    "DigiTrust Agent Tesla Jan 2017": "The Rise of Agent Tesla",
+    "ESET Contagious Interview BeaverTail InvisibleFerret February 2025": "DeceptiveDevelopment targets freelance developers"
+  },
+  "bundle_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+  "collection_id": "x-mitre-collection--1f5f1533-f617-4ca8-9ab4-6a02367fa019",
+  "collection_manifest_members": 26697,
+  "collection_revision": "2026-11-05T15:11:27.678Z",
+  "commit": "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7",
+  "coverage": {
+    "distinct_procedure_urls": 116,
+    "distinct_technique_and_procedure_urls": 128,
+    "distinct_technique_description_urls": 12,
+    "eligible_procedures": 104,
+    "procedure_bibliography_entries": 119,
+    "procedure_eligibility": "Active direct uses from an active group, campaign, malware, or tool in the pinned Enterprise collection.",
+    "selected_distinct_urls": 2,
+    "selected_procedure_bibliography_entries": 2,
+    "selected_procedures": 2,
+    "selection_basis": "Two named examples of timestamp reporting under one technique, from the design regression cases.",
+    "technique": "T1124",
+    "technique_description_cited_bibliography_entries": 12,
+    "unselected_procedures": 102,
+    "unselected_status": "Outside pilot scope; no retrieval or semantic review attempted."
+  },
+  "domain": "enterprise-attack",
+  "format": "mc-attack-selection/2",
+  "markings": [
+    {
+      "created": "2017-06-01T00:00:00.000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "definition": {
+        "statement": "Copyright 2015-2026, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      },
+      "definition_type": "statement",
+      "id": "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168",
+      "spec_version": "2.1",
+      "type": "marking-definition"
+    }
+  ],
+  "objects": [
+    {
+      "created": "2017-05-31T21:31:37.450Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "description": "An adversary may gather the system time and/or time zone settings from a local or remote system. The system time is set and stored by services, such as the Windows Time Service on Windows or <code>systemsetup</code> on macOS.(Citation: MSDN System Time)(Citation: Technet Windows Time Service)(Citation: systemsetup mac time) These time settings may also be synchronized between systems and services in an enterprise network, typically accomplished with a network time server within a domain.(Citation: Mac Time Sync)(Citation: linux system time)\n\nSystem time information may be gathered in a number of ways, such as with [Net](https://attack.mitre.org/software/S0039) on Windows by performing <code>net time \\\\hostname</code> to gather the system time on a remote system. The victim's time zone may also be inferred from the current system time or gathered by using <code>w32tm /tz</code>.(Citation: Technet Windows Time Service) In addition, adversaries can discover device uptime through functions such as <code>GetTickCount()</code> to determine how long it has been since the system booted up.(Citation: Virtualization/Sandbox Evasion)\n\nOn network devices, [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) commands such as `show clock detail` can be used to see the current time configuration.(Citation: show_clock_detail_cisco_cmd) On ESXi servers, `esxcli system clock get` can be used for the same purpose.\n\nIn addition, system calls – such as <code>time()</code> – have been used to collect the current time on Linux devices.(Citation: MAGNET GOBLIN) On macOS systems, adversaries may use commands such as <code>systemsetup -gettimezone</code> or <code>timeIntervalSinceNow</code> to gather current time zone information or current date and time.(Citation: System Information Discovery Technique)(Citation: ESET DazzleSpy Jan 2022)\n\nThis information could be useful for performing other techniques, such as executing a file with a [Scheduled Task/Job](https://attack.mitre.org/techniques/T1053)(Citation: RSA EU12 They're Inside), or to discover locality information based on time zone to assist in victim targeting (i.e. [System Location Discovery](https://attack.mitre.org/techniques/T1614)). Adversaries may also use knowledge of system time as part of a time bomb, or delaying execution until a specified date/time.(Citation: AnyRun TimeBomb)",
+      "external_references": [
+        {
+          "external_id": "T1124",
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1124"
+        },
+        {
+          "description": "Apple Support. (n.d.). About systemsetup in Remote Desktop. Retrieved March 27, 2024.",
+          "source_name": "systemsetup mac time",
+          "url": "https://support.apple.com/en-gb/guide/remote-desktop/apd95406b8d/mac"
+        },
+        {
+          "description": "ArchLinux. (2024, February 1). System Time. Retrieved March 27, 2024.",
+          "source_name": "linux system time",
+          "url": "https://wiki.archlinux.org/title/System_time"
+        },
+        {
+          "description": "Check Point Research. (2024, March 8). MAGNET GOBLIN TARGETS PUBLICLY FACING SERVERS USING 1-DAY VULNERABILITIES. Retrieved March 27, 2024.",
+          "source_name": "MAGNET GOBLIN",
+          "url": "https://research.checkpoint.com/2024/magnet-goblin-targets-publicly-facing-servers-using-1-day-vulnerabilities/"
+        },
+        {
+          "description": "Cisco. (2023, March 6). show clock detail - Cisco IOS Security Command Reference: Commands S to Z . Retrieved July 13, 2022.",
+          "source_name": "show_clock_detail_cisco_cmd",
+          "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/s1/sec-s1-cr-book/sec-cr-s2.html#wp1896741674"
+        },
+        {
+          "description": "Cone, Matt. (2021, January 14). Synchronize your Mac's Clock with a Time Server. Retrieved March 27, 2024.",
+          "source_name": "Mac Time Sync",
+          "url": "https://www.macinstruct.com/tutorials/synchronize-your-macs-clock-with-a-time-server/"
+        },
+        {
+          "description": "M.Léveillé, M., Cherepanov, A.. (2022, January 25). Watering hole deploys new macOS malware, DazzleSpy, in Asia. Retrieved May 6, 2022.",
+          "source_name": "ESET DazzleSpy Jan 2022",
+          "url": "https://www.welivesecurity.com/2022/01/25/watering-hole-deploys-new-macos-malware-dazzlespy-asia/"
+        },
+        {
+          "description": "Malicious History. (2020, September 17). Time Bombs: Malware With Delayed Execution. Retrieved April 22, 2021.",
+          "source_name": "AnyRun TimeBomb",
+          "url": "https://any.run/cybersecurity-blog/time-bombs-malware-with-delayed-execution/"
+        },
+        {
+          "description": "Mathers, B. (2016, September 30). Windows Time Service Tools and Settings. Retrieved November 25, 2016.",
+          "source_name": "Technet Windows Time Service",
+          "url": "https://technet.microsoft.com/windows-server-docs/identity/ad-ds/get-started/windows-time-service/windows-time-service-tools-and-settings"
+        },
+        {
+          "description": "Microsoft. (n.d.). System Time. Retrieved November 25, 2016.",
+          "source_name": "MSDN System Time",
+          "url": "https://msdn.microsoft.com/ms724961.aspx"
+        },
+        {
+          "description": "Rivner, U., Schwartz, E. (2012). They’re Inside… Now What?. Retrieved November 25, 2016.",
+          "source_name": "RSA EU12 They're Inside",
+          "url": "https://www.rsaconference.com/writable/presentations/file_upload/ht-209_rivner_schwartz.pdf"
+        },
+        {
+          "description": "YUCEEL, Huseyin Can. Picus Labs. (2022, June 9). The System Information Discovery Technique Explained - MITRE ATT&CK T1082. Retrieved March 27, 2024.",
+          "source_name": "System Information Discovery Technique",
+          "url": "https://www.picussecurity.com/resource/the-system-information-discovery-technique-explained-mitre-attack-t1082"
+        },
+        {
+          "description": "YUCEEL, Huseyin Can. Picus Labs. (2022, June 9). Virtualization/Sandbox Evasion - How Attackers Avoid Malware Analysis. Retrieved December 26, 2023.",
+          "source_name": "Virtualization/Sandbox Evasion",
+          "url": "https://www.picussecurity.com/resource/virtualization/sandbox-evasion-how-attackers-avoid-malware-analysis"
+        }
+      ],
+      "id": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "discovery"
+        }
+      ],
+      "modified": "2026-09-11T19:39:36.116Z",
+      "name": "System Time Discovery",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "revoked": false,
+      "spec_version": "2.1",
+      "type": "attack-pattern",
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "FIRST.ORG's Cyber Threat Intelligence SIG",
+        "Austin Clark, @c2defense"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ],
+      "x_mitre_version": "1.5"
+    },
+    {
+      "created": "2025-10-19T17:13:08.728Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "description": "[BeaverTail](https://attack.mitre.org/software/S1246) is a malware that has both a JavaScript and C++ variant.  Active since 2022, [BeaverTail](https://attack.mitre.org/software/S1246) is capable of stealing logins from browsers and serves as a downloader for second stage payloads. [BeaverTail](https://attack.mitre.org/software/S1246) has previously been leveraged by North Korea-affiliated actors identified as DeceptiveDevelopment or [Contagious Interview](https://attack.mitre.org/groups/G1052). [BeaverTail](https://attack.mitre.org/software/S1246) has been delivered to victims through code repository sites and has been embedded within malicious attachments.(Citation: PaloAlto ContagiousInterview BeaverTail InvisibleFerret November 2023)(Citation: Esentire ContagiousInterview BeaverTail InvisibleFerret November 2024)(Citation: ESET Contagious Interview BeaverTail InvisibleFerret February 2025)(Citation: Zscaler ContagiousInterview BeaverTail InvisibleFerret November 2024)",
+      "external_references": [
+        {
+          "external_id": "S1246",
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/software/S1246"
+        },
+        {
+          "description": "eSentire Threat Response Unit (TRU). (2024, November 14). Bored BeaverTail & InvisibleFerret Yacht Club – A Lazarus Lure Pt.2. Retrieved October 17, 2025.",
+          "source_name": "Esentire ContagiousInterview BeaverTail InvisibleFerret November 2024",
+          "url": "https://www.esentire.com/blog/bored-beavertail-invisibleferret-yacht-club-a-lazarus-lure-pt-2"
+        },
+        {
+          "description": "Matej Havranek. (2025, February 20). DeceptiveDevelopment targets freelance developers. Retrieved October 17, 2025.",
+          "source_name": "ESET Contagious Interview BeaverTail InvisibleFerret February 2025",
+          "url": "https://www.welivesecurity.com/en/eset-research/deceptivedevelopment-targets-freelance-developers/"
+        },
+        {
+          "description": "Seongsu Park. (2024, November 4). From Pyongyang to Your Payroll: The Rise of North Korean Remote Workers in the West. Retrieved October 17, 2025.",
+          "source_name": "Zscaler ContagiousInterview BeaverTail InvisibleFerret November 2024",
+          "url": "https://www.zscaler.com/blogs/security-research/pyongyang-your-payroll-rise-north-korean-remote-workers-west"
+        },
+        {
+          "description": "Unit 42. (2023, November 21). Hacking Employers and Seeking Employment: Two Job-Related Campaigns Bear Hallmarks of North Korean Threat Actors. Retrieved October 17, 2025.",
+          "source_name": "PaloAlto ContagiousInterview BeaverTail InvisibleFerret November 2023",
+          "url": "https://unit42.paloaltonetworks.com/two-campaigns-by-north-korea-bad-actors-target-job-hunters/"
+        }
+      ],
+      "id": "malware--6055aee2-d1c6-4877-94e9-a3bde9936470",
+      "is_family": true,
+      "modified": "2025-10-24T00:40:04.709Z",
+      "name": "BeaverTail",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "revoked": false,
+      "spec_version": "2.1",
+      "type": "malware",
+      "x_mitre_aliases": [
+        "BeaverTail"
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.0"
+    },
+    {
+      "created": "2019-01-29T18:44:04.748Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "description": "[Agent Tesla](https://attack.mitre.org/software/S0331) is a spyware Trojan written for the .NET framework that has been observed since at least 2014.(Citation: Fortinet Agent Tesla April 2018)(Citation: Bitdefender Agent Tesla April 2020)(Citation: Malwarebytes Agent Tesla April 2020)",
+      "external_references": [
+        {
+          "external_id": "S0331",
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/software/S0331"
+        },
+        {
+          "description": "(Citation: Fortinet Agent Tesla April 2018)(Citation: Talos Agent Tesla Oct 2018)(Citation: DigiTrust Agent Tesla Jan 2017)",
+          "source_name": "Agent Tesla"
+        },
+        {
+          "description": "Arsene, L. (2020, April 21). Oil & Gas Spearphishing Campaigns Drop Agent Tesla Spyware in Advance of Historic OPEC+ Deal. Retrieved May 19, 2020.",
+          "source_name": "Bitdefender Agent Tesla April 2020",
+          "url": "https://labs.bitdefender.com/2020/04/oil-gas-spearphishing-campaigns-drop-agent-tesla-spyware-in-advance-of-historic-opec-deal/"
+        },
+        {
+          "description": "Brumaghin, E., et al. (2018, October 15). Old dog, new tricks - Analysing new RTF-based campaign distributing Agent Tesla, Loki with PyREbox. Retrieved November 5, 2018.",
+          "source_name": "Talos Agent Tesla Oct 2018",
+          "url": "https://blog.talosintelligence.com/2018/10/old-dog-new-tricks-analysing-new-rtf_15.html"
+        },
+        {
+          "description": "Jazi, H. (2020, April 16). New AgentTesla variant steals WiFi credentials. Retrieved May 19, 2020.",
+          "source_name": "Malwarebytes Agent Tesla April 2020",
+          "url": "https://blog.malwarebytes.com/threat-analysis/2020/04/new-agenttesla-variant-steals-wifi-credentials/"
+        },
+        {
+          "description": "The DigiTrust Group. (2017, January 12). The Rise of Agent Tesla. Retrieved November 5, 2018.",
+          "source_name": "DigiTrust Agent Tesla Jan 2017",
+          "url": "https://www.digitrustgroup.com/agent-tesla-keylogger/"
+        },
+        {
+          "description": "Zhang, X. (2018, April 05). Analysis of New Agent Tesla Spyware Variant. Retrieved November 5, 2018.",
+          "source_name": "Fortinet Agent Tesla April 2018",
+          "url": "https://www.fortinet.com/blog/threat-research/analysis-of-new-agent-tesla-spyware-variant.html"
+        }
+      ],
+      "id": "malware--e7a5229f-05eb-440e-b982-9a6d2b2b87c8",
+      "is_family": true,
+      "modified": "2025-04-16T20:38:40.678Z",
+      "name": "Agent Tesla",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "revoked": false,
+      "spec_version": "2.1",
+      "type": "malware",
+      "x_mitre_aliases": [
+        "Agent Tesla"
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Windows"
+      ],
+      "x_mitre_version": "1.3"
+    },
+    {
+      "created": "2019-01-29T18:44:04.949Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "description": "[Agent Tesla](https://attack.mitre.org/software/S0331) can collect the timestamp from the victim’s machine.(Citation: DigiTrust Agent Tesla Jan 2017)",
+      "external_references": [
+        {
+          "description": "The DigiTrust Group. (2017, January 12). The Rise of Agent Tesla. Retrieved November 5, 2018.",
+          "source_name": "DigiTrust Agent Tesla Jan 2017",
+          "url": "https://www.digitrustgroup.com/agent-tesla-keylogger/"
+        }
+      ],
+      "id": "relationship--38248217-7c11-4ae9-a13e-7296dead0df8",
+      "modified": "2026-04-29T14:23:05.996Z",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "relationship_type": "uses",
+      "revoked": false,
+      "source_ref": "malware--e7a5229f-05eb-440e-b982-9a6d2b2b87c8",
+      "spec_version": "2.1",
+      "target_ref": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+      "type": "relationship",
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5"
+    },
+    {
+      "created": "2025-10-19T18:18:21.708Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "description": "[BeaverTail](https://attack.mitre.org/software/S1246) has obtained and sent the current timestamp associated with the victim device to C2.(Citation: ESET Contagious Interview BeaverTail InvisibleFerret February 2025)",
+      "external_references": [
+        {
+          "description": "Matej Havranek. (2025, February 20). DeceptiveDevelopment targets freelance developers. Retrieved October 17, 2025.",
+          "source_name": "ESET Contagious Interview BeaverTail InvisibleFerret February 2025",
+          "url": "https://www.welivesecurity.com/en/eset-research/deceptivedevelopment-targets-freelance-developers/"
+        }
+      ],
+      "id": "relationship--73fdccb0-fbf6-4d38-b935-65bb00fd193a",
+      "modified": "2026-04-29T14:23:06.084Z",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "relationship_type": "uses",
+      "revoked": false,
+      "source_ref": "malware--6055aee2-d1c6-4877-94e9-a3bde9936470",
+      "spec_version": "2.1",
+      "target_ref": "attack-pattern--f3c544dc-673c-4ef3-accb-53229f1ae077",
+      "type": "relationship",
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5"
+    }
+  ],
+  "release": "20.1",
+  "source_url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/enterprise-attack/enterprise-attack-20.1.json",
+  "upstream_bundle_id": "bundle--334dd54f-ac9f-4990-9d9e-e51ecfff5430"
+}

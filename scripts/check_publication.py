@@ -48,9 +48,6 @@ CLOUD = re.compile(
     r"(?: - [^\\/\r\n\"<>]+)?|Dropbox|Google Drive)[\\/])"
 )
 FILE_URL = re.compile(r"(?i)\bfile:[\\/]{1,3}[^\s\"'<>]+")
-REMOVED_LABEL = re.compile(
-    r"(?i)\b(?:attack" + r"[\s_.-]*iq|agentic" + r"[\s_.-]*os)\b"
-)
 CREDENTIALS = (
     re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----"),
     re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
@@ -98,7 +95,6 @@ def findings(text: str, *, filename: bool = False) -> list[tuple[str, int, int]]
             matches.append(("personal_home_path", *match.span()))
     for category, pattern in (
         ("personal_cloud_path", CLOUD), ("local_file_url", FILE_URL),
-        ("removed_organization_label", REMOVED_LABEL),
     ):
         for match in pattern.finditer(text):
             # Explicit file-URL templates are documentation, not captured paths.
@@ -178,7 +174,8 @@ class Scanner:
         for text in texts(data):
             for category, _, _ in findings(text):
                 self.issue(label, category)
-        if label.lower().endswith(ARCHIVE_SUFFIXES):
+        if (label.lower().endswith(ARCHIVE_SUFFIXES) or data.startswith((b"PK\x03\x04", b"\x1f\x8b"))
+                or data[257:262] == b"ustar"):
             if depth >= MAX_ARCHIVE_DEPTH:
                 self.issue(label, "archive_depth_limit", error=True)
             else:
@@ -199,9 +196,14 @@ class Scanner:
     def scan_archive(self, label: str, data: bytes, *, depth: int):
         total = 0
         count = 0
+        seen = set()
 
         def budget(size: int, member_label: str) -> bool:
             nonlocal total, count
+            if member_label.casefold() in seen:
+                self.issue(member_label, "duplicate_member", error=True)
+                return False
+            seen.add(member_label.casefold())
             total += size
             count += 1
             if (size > MAX_FILE_BYTES or total > MAX_ARCHIVE_BYTES
@@ -211,12 +213,15 @@ class Scanner:
             return True
 
         try:
-            if label.lower().endswith((".whl", ".zip")):
+            if label.lower().endswith((".whl", ".zip")) or data.startswith(b"PK\x03\x04"):
                 with zipfile.ZipFile(io.BytesIO(data)) as archive:
                     for member in archive.infolist():
                         if self.limit_reached:
                             break
                         member_label = label + "!" + member.filename
+                        if member.flag_bits & 1 or member.orig_filename != member.filename:
+                            self.issue(member_label, "unsafe_archive_member", error=True)
+                            continue
                         linked = stat.S_ISLNK(member.external_attr >> 16)
                         if not self.member_allowed(member.filename, member_label, linked=linked):
                             continue

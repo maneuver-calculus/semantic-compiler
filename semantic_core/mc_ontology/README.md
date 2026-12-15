@@ -14,11 +14,11 @@ A source registry inventory is not a completion percentage.
 ## Run locally
 
 Use Python 3.12+ and the exact dependencies in
-[requirements-ontology.txt](../requirements-ontology.txt):
+[the consumer-supplied environment](../../DEPENDENCIES.md).
 
 ```sh
 python3 -m venv .venv-ontology
-.venv-ontology/bin/python -m pip install -r semantic_core/requirements-ontology.txt
+.venv-ontology/bin/python -m pip install --require-hashes --only-binary=:all: -r locks/ontology.lock
 export PYTHONPATH="$PWD/semantic_core"
 export PYTHONDONTWRITEBYTECODE=1
 ```

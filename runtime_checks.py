@@ -11,20 +11,20 @@ sys.path.insert(0, str(ROOT / 'semantic_core'))
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--profile', choices=('standard', 'ontology'), default='standard')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     if sys.version_info < (3, 12):
         raise ValueError('Python 3.12 or newer is required')
-    dependencies = {}
-    for line in (ROOT / 'requirements.txt').read_text().splitlines():
-        name, expected = line.split('==')
-        actual = importlib.metadata.version(name)
-        dependencies[name] = actual
-        if actual != expected:
-            raise ValueError(f'Dependency version mismatch: {name}: {actual} != {expected}')
     import mc_mvp, mc_world.pipeline, mc_ontology
-    from mc_ontology.package import package, locked_profile
+    dependencies = {}
+    if args.profile == 'ontology':
+        mc_ontology.require_ontology()
+        dependencies = {key: importlib.metadata.version(key) for key in mc_ontology.TESTED}
+        if dependencies != mc_ontology.TESTED:
+            raise ValueError(f'Unexpected ontology dependency versions: {dependencies}')
+    from mc_ontology import locked_profile
     module_paths = {m.__name__: str(Path(m.__file__).resolve()) for m in (mc_mvp, mc_world.pipeline, mc_ontology)}
     if not all(Path(p).is_relative_to(ROOT / 'semantic_core') for p in module_paths.values()):
         raise ValueError('Imported a product module outside the extracted package')
@@ -34,8 +34,13 @@ def main():
     profile = locked_profile()
     if profile['digest'] != manifest['ontology_source_manifest_sha256']:
         raise ValueError('Ontology profile does not match release identity')
-    loaded = package()
-    if not loaded.core or not loaded.shapes:
+    loaded = None
+    if args.profile == 'ontology':
+        from mc_ontology.package import package
+        loaded = package()
+    elif set(sys.modules).intersection(mc_ontology.TESTED):
+        raise ValueError('Unexpected dependency during standard imports')
+    if loaded is not None and (not loaded.core or not loaded.shapes):
         raise ValueError('Ontology graph or shapes were not loaded')
     ontology_root = ROOT / 'semantic_core/mc_ontology'
     source_manifest = json.loads((ontology_root / 'sources/manifest.json').read_text(encoding='utf-8'))
@@ -67,8 +72,8 @@ def main():
             raise ValueError('Research SWSS restoration mismatch')
         swss.update(source_revisions=2, old_revision_retained=True, restored=True, provider_calls=0)
     result = {'python': sys.version, 'executable': sys.executable, 'dependencies': dependencies,
-              'imports': module_paths, 'ontology_profile': profile, 'core_triples': len(loaded.core),
-              'shape_triples': len(loaded.shapes), 'source_assets': source_assets,
+              'imports': module_paths, 'ontology_profile': profile, 'profile': args.profile, 'core_triples': len(loaded.core) if loaded else None,
+              'shape_triples': len(loaded.shapes) if loaded else None, 'source_assets': source_assets,
               'historical_ontology_runtimes_included': False, 'research_swss': swss,
               'full_ontology_verified': False, 'provider_calls': 0}
     (args.out / 'report.json').write_text(json.dumps(result, indent=2, sort_keys=True) + '\n', encoding='utf-8')

@@ -1,0 +1,20 @@
+{
+  "T1124": {
+    "catalog": "catalog.json",
+    "catalog_sha256": "b4df1ed712f3e65a8ff36ca77a89ca0a5ed88d6b406ec453fdb0e43b0b76ad31",
+    "selection": "selection.json",
+    "profile": "profile.json"
+  },
+  "T1082": {
+    "catalog": "system-info.catalog.json",
+    "catalog_sha256": "b06b64a4feab1955c5bf15af5f22951fdb7302cb3b4e6fabbecae49232b26d1f",
+    "selection": "system-info.selection.json",
+    "profile": "system-info.profile.json"
+  },
+  "T1614.001": {
+    "catalog": "language.catalog.json",
+    "catalog_sha256": "861b6d196566ddbe2bdfd7337b48c232b7463364c8b82e344a4d82c8c5f65a5a",
+    "selection": "language.selection.json",
+    "profile": "language.profile.json"
+  }
+}

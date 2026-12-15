@@ -11,6 +11,9 @@ dist/
 .pytest_cache/
 .coverage
 htmlcov/
+mappings/
+.atlas-catalog/
+.atlas-work/
 mc-demo/
 mc-install-check/
 mc-research/

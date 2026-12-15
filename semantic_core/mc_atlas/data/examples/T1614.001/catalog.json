@@ -1,0 +1,1108 @@
+[
+  {
+    "id": "relationship--1d47e8c0-9f0d-41d1-a889-609025b42298",
+    "revision": "2026-04-29T14:23:05.945Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Avaddon",
+    "subject_id": "malware--58c5a3a1-928f-4094-9e98-a5a4e56dd5f3",
+    "subject_revision": "2025-04-25T14:43:26.180Z",
+    "subject_external_id": "S0640",
+    "description": "[Avaddon](https://attack.mitre.org/software/S0640) checks for specific keyboard layouts and OS languages to avoid targeting Commonwealth of Independent States (CIS) entities.(Citation: Arxiv Avaddon Feb 2021)",
+    "description_sha256": "ad412016c531390a618df0842947a1344a06beb8098d73f7eac17d2e98bb641c",
+    "citations": [
+      {
+        "id": "relationship--1d47e8c0-9f0d-41d1-a889-609025b42298@2026-04-29T14:23:05.945Z/external_references/0",
+        "key": "Arxiv Avaddon Feb 2021",
+        "url": "https://arxiv.org/pdf/2102.04796.pdf",
+        "bibliography": "Yuste, J. Pastrana, S. (2021, February 9). Avaddon ransomware: an in-depth analysis and decryption of infected systems. Retrieved August 19, 2021.",
+        "expected_title": "Avaddon ransomware: an in-depth analysis and decryption of infected systems",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--682dad6a-277f-46ae-8416-cba070ff5738",
+    "revision": "2026-04-29T14:23:06.067Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Bazar",
+    "subject_id": "malware--99fdf3b4-96ef-4ab9-b191-fc683441cad0",
+    "subject_revision": "2023-12-04T19:42:13.073Z",
+    "subject_external_id": "S0534",
+    "description": "[Bazar](https://attack.mitre.org/software/S0534) can perform a check to ensure that the operating system's keyboard and language settings are not set to Russian.(Citation: NCC Group Team9 June 2020)",
+    "description_sha256": "231c35bbf3bae24602c6709a6ceed174d503aa10529784eca7fd9aade2469df3",
+    "citations": [
+      {
+        "id": "relationship--682dad6a-277f-46ae-8416-cba070ff5738@2026-04-29T14:23:06.067Z/external_references/0",
+        "key": "NCC Group Team9 June 2020",
+        "url": "https://research.nccgroup.com/2020/06/02/in-depth-analysis-of-the-new-team9-malware-family/",
+        "bibliography": "Pantazopoulos, N. (2020, June 2). In-depth analysis of the new Team9 malware family. Retrieved December 1, 2020.",
+        "expected_title": "In-depth analysis of the new Team9 malware family",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--433a58df-14b4-4fc1-ace7-7610369b7094",
+    "revision": "2026-07-31T18:47:35.849Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "BlackByte",
+    "subject_id": "intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a",
+    "subject_revision": "2026-07-31T18:47:34.923Z",
+    "subject_external_id": "G1043",
+    "description": "[BlackByte](https://attack.mitre.org/groups/G1043) identified system language settings to determine follow-on execution.(Citation: Picus BlackByte 2022)",
+    "description_sha256": "a140fc03eb474c00faa6ed022f038304f7dad365080b4aa916c39f586587b2a8",
+    "citations": [
+      {
+        "id": "relationship--433a58df-14b4-4fc1-ace7-7610369b7094@2026-07-31T18:47:35.849Z/external_references/0",
+        "key": "Picus BlackByte 2022",
+        "url": "https://www.picussecurity.com/resource/ttps-used-by-blackbyte-ransomware-targeting-critical-infrastructure",
+        "bibliography": "Huseyin Can Yuceel. (2022, February 21). TTPs used by BlackByte Ransomware Targeting Critical Infrastructure. Retrieved December 16, 2024.",
+        "expected_title": "TTPs used by BlackByte Ransomware Targeting Critical Infrastructure",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--eac4ee74-494e-41fb-930b-096c5a392e66",
+    "revision": "2026-04-29T14:23:06.245Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "BlackByte Ransomware",
+    "subject_id": "malware--9454bb5d-3bdb-40f9-a878-b5fb446ded3d",
+    "subject_revision": "2024-12-17T02:00:37.437Z",
+    "subject_external_id": "S1180",
+    "description": "[BlackByte Ransomware](https://attack.mitre.org/software/S1180) identifies the language on the victim system.(Citation: Trustwave BlackByte 2021)",
+    "description_sha256": "457dbe838794af87add5f9a4935955ddf0039864bca117c64d449227411d6e0c",
+    "citations": [
+      {
+        "id": "relationship--eac4ee74-494e-41fb-930b-096c5a392e66@2026-04-29T14:23:06.245Z/external_references/0",
+        "key": "Trustwave BlackByte 2021",
+        "url": "https://www.trustwave.com/en-us/resources/blogs/spiderlabs-blog/blackbyte-ransomware-pt-1-in-depth-analysis/",
+        "bibliography": "Rodel Mendrez & Lloyd Macrohon. (2021, October 15). BlackByte Ransomware – Pt. 1 In-depth Analysis. Retrieved December 16, 2024.",
+        "expected_title": "BlackByte Ransomware – Pt. 1 In-depth Analysis",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--faccdb82-54fb-4d6c-a2ec-7cbfc9e5cc13",
+    "revision": "2026-07-31T02:36:40.702Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "CanisterWorm",
+    "subject_id": "malware--5b30f717-1d7b-4e91-a97d-be361d00aa5e",
+    "subject_revision": "2026-07-31T02:39:34.113Z",
+    "subject_external_id": "S9042",
+    "description": "[CanisterWorm](https://attack.mitre.org/software/S9042) has checked the target system's timezone `(/etc/timezone, timedatectl)` for `Asia/Tehran` or `Iran` and the `LANG` environment variable for `fa_IR` to identify systems matching an Iranian locale prior to deploying its destructive wiper component.(Citation: Palo Alto TeamPCP MAR 2026)(Citation: Aikido CanisterWorm MAR 2026)",
+    "description_sha256": "7264cd6ef495c40b4b44c139139ef1505142b8506cf227723dc3bb991a02c8e8",
+    "citations": [
+      {
+        "id": "relationship--faccdb82-54fb-4d6c-a2ec-7cbfc9e5cc13@2026-07-31T02:36:40.702Z/external_references/0",
+        "key": "Aikido CanisterWorm MAR 2026",
+        "url": "https://www.aikido.dev/blog/teampcp-stage-payload-canisterworm-iran",
+        "bibliography": "Eriksen, C. (2026, March 22). CanisterWorm Gets Teeth: TeamPCP's Kubernetes Wiper Targets Iran. Retrieved July 27, 2026.",
+        "expected_title": "CanisterWorm Gets Teeth: TeamPCP's Kubernetes Wiper Targets Iran",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--faccdb82-54fb-4d6c-a2ec-7cbfc9e5cc13@2026-07-31T02:36:40.702Z/external_references/1",
+        "key": "Palo Alto TeamPCP MAR 2026",
+        "url": "https://unit42.paloaltonetworks.com/teampcp-supply-chain-attacks/",
+        "bibliography": "Unit 42. (2026, March 31). Weaponizing the Protectors: TeamPCP’s Multi-Stage Supply Chain Attack on Security Infrastructure. Retrieved July 1, 2026.",
+        "expected_title": "Weaponizing the Protectors: TeamPCP’s Multi-Stage Supply Chain Attack on Security Infrastructure",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--7a64941e-c585-4ded-b0d7-2d7f3d71eaa8",
+    "revision": "2026-04-29T14:23:06.093Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Clop",
+    "subject_id": "malware--cad3ba95-8c89-4146-ab10-08daa813f9de",
+    "subject_revision": "2025-04-25T14:44:41.142Z",
+    "subject_external_id": "S0611",
+    "description": "[Clop](https://attack.mitre.org/software/S0611) has checked the keyboard language using the GetKeyboardLayout() function to avoid installation on Russian-language or other Commonwealth of Independent States-language machines; it will also check the <code>GetTextCharset</code> function.(Citation: Mcafee Clop Aug 2019) ",
+    "description_sha256": "ca7a353109ad9bbef9d581fdcc7af6172d35777b89b32b2b21f9a19b7db5673f",
+    "citations": [
+      {
+        "id": "relationship--7a64941e-c585-4ded-b0d7-2d7f3d71eaa8@2026-04-29T14:23:06.093Z/external_references/0",
+        "key": "Mcafee Clop Aug 2019",
+        "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/clop-ransomware/",
+        "bibliography": "Mundo, A. (2019, August 1). Clop Ransomware. Retrieved May 10, 2021.",
+        "expected_title": "Clop Ransomware",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--19f3cd7b-3a05-452f-8198-1efdf8207684",
+    "revision": "2026-04-29T14:23:05.940Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Cuba",
+    "subject_id": "malware--6cd07296-14aa-403d-9229-6343d03d4752",
+    "subject_revision": "2025-04-25T14:43:42.282Z",
+    "subject_external_id": "S0625",
+    "description": "[Cuba](https://attack.mitre.org/software/S0625) can check if Russian language is installed on the infected machine by using the function <code>GetKeyboardLayoutList</code>.(Citation: McAfee Cuba April 2021) ",
+    "description_sha256": "3b891f4ae51fa60c8ff903738b5f1fa6e34a3ee46fdce803acf49b9f2c731d3f",
+    "citations": [
+      {
+        "id": "relationship--19f3cd7b-3a05-452f-8198-1efdf8207684@2026-04-29T14:23:05.940Z/external_references/0",
+        "key": "McAfee Cuba April 2021",
+        "url": "https://www.mcafee.com/enterprise/en-us/assets/reports/rp-cuba-ransomware.pdf",
+        "bibliography": "Roccio, T., et al. (2021, April). Technical Analysis of Cuba Ransomware. Retrieved June 18, 2021.",
+        "expected_title": "Technical Analysis of Cuba Ransomware",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--1285411e-83a3-456a-a211-56896dba2942",
+    "revision": "2026-04-29T14:23:05.929Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Cuckoo Stealer",
+    "subject_id": "malware--457a5e8d-d964-4130-bde3-c07bb41a093e",
+    "subject_revision": "2024-10-28T16:22:59.359Z",
+    "subject_external_id": "S1153",
+    "description": "[Cuckoo Stealer](https://attack.mitre.org/software/S1153) can check the systems `LANG` environmental variable to prevent infecting devices from Armenia (`hy_AM`), Belarus (`be_BY`), Kazakhstan (`kk_KZ`), Russia (`ru_RU`), and Ukraine (`uk_UA`).(Citation: Kandji Cuckoo April 2024)",
+    "description_sha256": "a423c5da61b92d9e5a714a923b6ff7ba343b2c0b98381864595c6223f033f4d3",
+    "citations": [
+      {
+        "id": "relationship--1285411e-83a3-456a-a211-56896dba2942@2026-04-29T14:23:05.929Z/external_references/0",
+        "key": "Kandji Cuckoo April 2024",
+        "url": "https://www.kandji.io/blog/malware-cuckoo-infostealer-spyware",
+        "bibliography": "Kohler, A. and Lopez, C. (2024, April 30). Malware: Cuckoo Behaves Like Cross Between Infostealer and Spyware. Retrieved August 20, 2024.",
+        "expected_title": "Malware: Cuckoo Behaves Like Cross Between Infostealer and Spyware",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--6b59ebb4-4993-4a88-96ed-a25d21382d29",
+    "revision": "2026-04-29T14:23:06.071Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "DEATHRANSOM",
+    "subject_id": "malware--6de9cad1-eed2-4e27-b0b5-39fa29349ea0",
+    "subject_revision": "2025-04-25T14:43:42.648Z",
+    "subject_external_id": "S0616",
+    "description": "Some versions of [DEATHRANSOM](https://attack.mitre.org/software/S0616) have performed language ID and keyboard layout checks; if either of these matched Russian, Kazakh, Belarusian, Ukrainian or Tatar [DEATHRANSOM](https://attack.mitre.org/software/S0616) would exit.(Citation: FireEye FiveHands April 2021)",
+    "description_sha256": "48b8d52c626c2957dee9e88c7c77168dfe7ce47f553e0b0fba0d36bdc97740b7",
+    "citations": [
+      {
+        "id": "relationship--6b59ebb4-4993-4a88-96ed-a25d21382d29@2026-04-29T14:23:06.071Z/external_references/0",
+        "key": "FireEye FiveHands April 2021",
+        "url": "https://www.fireeye.com/blog/threat-research/2021/04/unc2447-sombrat-and-fivehands-ransomware-sophisticated-financial-threat.html",
+        "bibliography": "McLellan, T.  and Moore, J. et al. (2021, April 29). UNC2447 SOMBRAT and FIVEHANDS Ransomware: A Sophisticated Financial Threat. Retrieved June 2, 2021.",
+        "expected_title": "UNC2447 SOMBRAT and FIVEHANDS Ransomware: A Sophisticated Financial Threat",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--b0b2abea-e4a0-4e96-8e71-9ff49b4759f7",
+    "revision": "2026-04-29T14:23:06.166Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "DropBook",
+    "subject_id": "malware--3ae6097d-d700-46c6-8b21-42fc0bcb48fa",
+    "subject_revision": "2025-04-25T14:43:03.619Z",
+    "subject_external_id": "S0547",
+    "description": "[DropBook](https://attack.mitre.org/software/S0547) has checked for the presence of Arabic language in the infected machine's settings.(Citation: BleepingComputer Molerats Dec 2020)",
+    "description_sha256": "10671bda4f1f164f43ea9df2feab8aaede71d7b14ddcdc1241d32d9defa9a67b",
+    "citations": [
+      {
+        "id": "relationship--b0b2abea-e4a0-4e96-8e71-9ff49b4759f7@2026-04-29T14:23:06.166Z/external_references/0",
+        "key": "BleepingComputer Molerats Dec 2020",
+        "url": "https://www.bleepingcomputer.com/news/security/hacking-group-s-new-malware-abuses-google-and-facebook-services/",
+        "bibliography": "Ilascu, I. (2020, December 14). Hacking group’s new malware abuses Google and Facebook services. Retrieved December 28, 2020.",
+        "expected_title": "Hacking group’s new malware abuses Google and Facebook services",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--1a67b676-a119-4968-a0ce-9f6f48b481de",
+    "revision": "2026-04-29T14:23:05.941Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Flagpro",
+    "subject_id": "malware--592260fb-dd5c-4a30-8d99-106a0485be0d",
+    "subject_revision": "2025-04-25T19:04:04.232Z",
+    "subject_external_id": "S0696",
+    "description": "[Flagpro](https://attack.mitre.org/software/S0696) can check whether the target system is using Japanese, Taiwanese, or English through detection of specific Windows Security and Internet Explorer dialog.(Citation: NTT Security Flagpro new December 2021) ",
+    "description_sha256": "1eed2fcb26b95a0d57558d3bddc9282fe87630f365f9e01841d6de1f4803ab4f",
+    "citations": [
+      {
+        "id": "relationship--1a67b676-a119-4968-a0ce-9f6f48b481de@2026-04-29T14:23:05.941Z/external_references/0",
+        "key": "NTT Security Flagpro new December 2021",
+        "url": "https://insight-jp.nttsecurity.com/post/102hf3q/flagpro-the-new-malware-used-by-blacktech",
+        "bibliography": "Hada, H. (2021, December 28).  Flagpro The new malware used by BlackTech. Retrieved March 25, 2022.",
+        "expected_title": "Flagpro The new malware used by BlackTech",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--ab0a634d-8b55-4f66-b800-e4d48ebcd7cc",
+    "revision": "2026-04-29T14:23:06.158Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "GlassWorm",
+    "subject_id": "malware--809bc57b-4d4c-43de-b698-448334ed8185",
+    "subject_revision": "2026-04-24T02:39:02.116Z",
+    "subject_external_id": "S9010",
+    "description": "[GlassWorm](https://attack.mitre.org/software/S9010) has identified the system language settings by checking for `ru_RU`, `ru-RU`, `ru`, and `Russian` to prevent execution in a Russian associated device.(Citation: Socket GlassWorm January 2026)",
+    "description_sha256": "8114a7d89e6d19b5d862f057c0cd7a118d88f8df494a3bfb996fcfa542e9001c",
+    "citations": [
+      {
+        "id": "relationship--ab0a634d-8b55-4f66-b800-e4d48ebcd7cc@2026-04-29T14:23:06.158Z/external_references/0",
+        "key": "Socket GlassWorm January 2026",
+        "url": "https://socket.dev/blog/glassworm-loader-hits-open-vsx-via-suspected-developer-account-compromise",
+        "bibliography": "Kirill Boychenko. (2026, January 31). GlassWorm Loader Hits Open VSX via Developer Account Compromise. Retrieved April 10, 2026.",
+        "expected_title": "GlassWorm Loader Hits Open VSX via Developer Account Compromise",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--5c12d816-bb1e-4f3b-8247-7a1780d2db01",
+    "revision": "2026-04-29T14:23:06.051Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Gootloader",
+    "subject_id": "malware--396c18b9-26fb-4435-8589-fb856502e4c4",
+    "subject_revision": "2024-06-19T20:03:19.442Z",
+    "subject_external_id": "S1138",
+    "description": "[Gootloader](https://attack.mitre.org/software/S1138) can determine if a victim's computer is running an operating system with specific language preferences.(Citation: Sophos Gootloader)",
+    "description_sha256": "53577022f0742cc006b6c94c92c4aa0f9d4b3f8062679d5f5c4477fe15ae2bc2",
+    "citations": [
+      {
+        "id": "relationship--5c12d816-bb1e-4f3b-8247-7a1780d2db01@2026-04-29T14:23:06.051Z/external_references/0",
+        "key": "Sophos Gootloader",
+        "url": "https://news.sophos.com/en-us/2021/03/01/gootloader-expands-its-payload-delivery-options/",
+        "bibliography": "Szappanos, G. & Brandt, A. (2021, March 1). “Gootloader” expands its payload delivery options. Retrieved September 30, 2022.",
+        "expected_title": "“Gootloader” expands its payload delivery options",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--ac01b568-6d51-415f-8dd4-0d148fa204fb",
+    "revision": "2026-04-29T14:23:06.159Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "GrimAgent",
+    "subject_id": "malware--c9b99d03-ff11-4a48-95f0-82660d582c25",
+    "subject_revision": "2024-09-19T14:32:39.426Z",
+    "subject_external_id": "S0632",
+    "description": "[GrimAgent](https://attack.mitre.org/software/S0632) has used <code>Accept-Language</code> to identify hosts in the United Kingdom, United States, France, and Spain.(Citation: Group IB GrimAgent July 2021) ",
+    "description_sha256": "1e312f18be2019ec49a919f641dd97929535b5bb4159505ada19688e50698b81",
+    "citations": [
+      {
+        "id": "relationship--ac01b568-6d51-415f-8dd4-0d148fa204fb@2026-04-29T14:23:06.159Z/external_references/0",
+        "key": "Group IB GrimAgent July 2021",
+        "url": "https://www.group-ib.com/blog/grimagent/",
+        "bibliography": "Priego, A. (2021, July). THE BROTHERS GRIM: THE REVERSING TALE OF GRIMAGENT MALWARE USED BY RYUK. Retrieved September 19, 2024.",
+        "expected_title": "THE BROTHERS GRIM: THE REVERSING TALE OF GRIMAGENT MALWARE USED BY RYUK",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--1cce3898-db84-438a-9a7a-5cea536e00e2",
+    "revision": "2026-04-29T14:23:05.944Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "IcedID",
+    "subject_id": "malware--5147ef15-1cae-4707-8ea1-bee8d98b7f1d",
+    "subject_revision": "2025-04-22T22:16:09.049Z",
+    "subject_external_id": "S0483",
+    "description": "[IcedID](https://attack.mitre.org/software/S0483) used the following command to check the country/language of the active console: \n` cmd.exe /c chcp >&2`.(Citation: DFIR_Quantum_Ransomware)\n",
+    "description_sha256": "7c01ade1ac5d966559c1c4ed1c24231a4fccadc572aed3eda67a04baba0cb766",
+    "citations": [
+      {
+        "id": "relationship--1cce3898-db84-438a-9a7a-5cea536e00e2@2026-04-29T14:23:05.944Z/external_references/0",
+        "key": "DFIR_Quantum_Ransomware",
+        "url": "https://thedfirreport.com/2022/04/25/quantum-ransomware/",
+        "bibliography": "DFIR. (2022, April 25). Quantum Ransomware. Retrieved July 26, 2024.",
+        "expected_title": "Quantum Ransomware",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--1a15d017-485e-403b-bad8-da8da074ffed",
+    "revision": "2026-07-31T18:48:00.468Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Ke3chang",
+    "subject_id": "intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c",
+    "subject_revision": "2026-07-31T18:47:59.619Z",
+    "subject_external_id": "G0004",
+    "description": "[Ke3chang](https://attack.mitre.org/groups/G0004) has used implants to collect the system language ID of a compromised machine.(Citation: Microsoft NICKEL December 2021)",
+    "description_sha256": "3483f0ddf689dec944ef87bd43b3174eb5dbec3e3870dd903a408fb70615733f",
+    "citations": [
+      {
+        "id": "relationship--1a15d017-485e-403b-bad8-da8da074ffed@2026-07-31T18:48:00.468Z/external_references/0",
+        "key": "Microsoft NICKEL December 2021",
+        "url": "https://www.microsoft.com/security/blog/2021/12/06/nickel-targeting-government-organizations-across-latin-america-and-europe",
+        "bibliography": "MSTIC. (2021, December 6). NICKEL targeting government organizations across Latin America and Europe. Retrieved March 18, 2022.",
+        "expected_title": "NICKEL targeting government organizations across Latin America and Europe",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--b4e02911-e7de-4561-a20d-56ddfd7eab44",
+    "revision": "2026-04-29T14:23:06.172Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "LockBit 2.0",
+    "subject_id": "malware--a4578560-42cf-4075-9fa2-056f0058c881",
+    "subject_revision": "2025-10-21T17:57:24.341Z",
+    "subject_external_id": "S1199",
+    "description": "[LockBit 2.0](https://attack.mitre.org/software/S1199) can check if a targeted machine is using a set of Eastern European languages and exit without infection if so.(Citation: FBI Lockbit 2.0 FEB 2022)(Citation: Palo Alto Lockbit 2.0 JUN 2022)",
+    "description_sha256": "2f688cc111bf4188e52637f6dfb8a684e5ec09964a2626019afdde5517f12b89",
+    "citations": [
+      {
+        "id": "relationship--b4e02911-e7de-4561-a20d-56ddfd7eab44@2026-04-29T14:23:06.172Z/external_references/0",
+        "key": "Palo Alto Lockbit 2.0 JUN 2022",
+        "url": "https://unit42.paloaltonetworks.com/lockbit-2-ransomware/",
+        "bibliography": "Elsad, A. et al. (2022, June 9). LockBit 2.0: How This RaaS Operates and How to Protect Against It. Retrieved January 24, 2025.",
+        "expected_title": "LockBit 2.0: How This RaaS Operates and How to Protect Against It",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--b4e02911-e7de-4561-a20d-56ddfd7eab44@2026-04-29T14:23:06.172Z/external_references/1",
+        "key": "FBI Lockbit 2.0 FEB 2022",
+        "url": "https://www.ic3.gov/CSA/2022/220204.pdf",
+        "bibliography": "FBI. (2022, February 4). Indicators of Compromise Associated with LockBit 2.0 Ransomware. Retrieved January 24, 2025.",
+        "expected_title": "Indicators of Compromise Associated with LockBit 2.0 Ransomware",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--cf534a00-489d-4980-b647-e4ff020b96d1",
+    "revision": "2026-04-29T14:23:06.209Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "LockBit 3.0",
+    "subject_id": "malware--71fe9df1-1c6f-430c-ab9b-ff3c11074e52",
+    "subject_revision": "2025-10-21T23:34:46.898Z",
+    "subject_external_id": "S1202",
+    "description": "[LockBit 3.0](https://attack.mitre.org/software/S1202) will not affect machines with language settings matching a defined exlusion list of mainly Eastern European languages.(Citation: Joint Cybersecurity Advisory LockBit JUN 2023)(Citation: Joint Cybersecurity Advisory LockBit 3.0 MAR 2023)",
+    "description_sha256": "6a796dd4954ba10ed80d6d8ff900184d950dfafc182feb72fed82c3a266a70e5",
+    "citations": [
+      {
+        "id": "relationship--cf534a00-489d-4980-b647-e4ff020b96d1@2026-04-29T14:23:06.209Z/external_references/0",
+        "key": "Joint Cybersecurity Advisory LockBit JUN 2023",
+        "url": "https://www.cisa.gov/sites/default/files/2023-06/aa23-165a_understanding_TA_LockBit_0.pdf",
+        "bibliography": "CISA et al. (2023, June 14). UNDERSTANDING RANSOMWARE THREAT ACTORS: LOCKBIT. Retrieved February 5, 2025.",
+        "expected_title": "UNDERSTANDING RANSOMWARE THREAT ACTORS: LOCKBIT",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--cf534a00-489d-4980-b647-e4ff020b96d1@2026-04-29T14:23:06.209Z/external_references/1",
+        "key": "Joint Cybersecurity Advisory LockBit 3.0 MAR 2023",
+        "url": "https://www.cisa.gov/sites/default/files/2023-03/aa23-075a-stop-ransomware-lockbit.pdf",
+        "bibliography": "FBI et al. (2023, March 16). #StopRansomware: LockBit 3.0. Retrieved February 5, 2025.",
+        "expected_title": "#StopRansomware: LockBit 3.0",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--602eff7d-5d1c-4023-9fae-a4125df43461",
+    "revision": "2026-04-29T14:23:06.056Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "LODEINFO",
+    "subject_id": "malware--7908f855-5b5b-4d6a-acbc-af6b45ec27ad",
+    "subject_revision": "2026-05-12T15:12:00.735Z",
+    "subject_external_id": "S9020",
+    "description": "[LODEINFO](https://attack.mitre.org/software/S9020) can looks for the “en_US” locale on the victim’s machine.(Citation: Kaspersky LODEINFO Part II OCT 2022)",
+    "description_sha256": "b73064175293f6a93b0677b4d6ec9e3e4ef8543e194c493aac0fef587b6d69e0",
+    "citations": [
+      {
+        "id": "relationship--602eff7d-5d1c-4023-9fae-a4125df43461@2026-04-29T14:23:06.056Z/external_references/0",
+        "key": "Kaspersky LODEINFO Part II OCT 2022",
+        "url": "https://securelist.com/apt10-tracking-down-lodeinfo-2022-part-ii/107745/",
+        "bibliography": "Ishimaru, S. (2022, October 31). APT10: Tracking down LODEINFO 2022, part II. Retrieved April 17, 2026.",
+        "expected_title": "APT10: Tracking down LODEINFO 2022, part II",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--f70697d6-11d6-4f1d-81ab-65bbe0d4e80c",
+    "revision": "2026-07-31T18:48:16.190Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Malteiro",
+    "subject_id": "intrusion-set--bf668120-e9a6-4017-a014-bfc0f5232656",
+    "subject_revision": "2026-07-31T18:48:14.986Z",
+    "subject_external_id": "G1026",
+    "description": "[Malteiro](https://attack.mitre.org/groups/G1026) will terminate [Mispadu](https://attack.mitre.org/software/S1122)'s infection process if the language of the victim machine is not Spanish or Portuguese.(Citation: SCILabs Malteiro 2021)",
+    "description_sha256": "339d9f8b938d515c98cdd02fa47943dc912fa60728c05391d2203fccf72769a5",
+    "citations": [
+      {
+        "id": "relationship--f70697d6-11d6-4f1d-81ab-65bbe0d4e80c@2026-07-31T18:48:16.190Z/external_references/0",
+        "key": "SCILabs Malteiro 2021",
+        "url": "https://blog.scilabs.mx/en/cyber-threat-profile-malteiro/",
+        "bibliography": "SCILabs. (2021, December 23). Cyber Threat Profile Malteiro. Retrieved March 13, 2024.",
+        "expected_title": "Cyber Threat Profile Malteiro",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--149fbbae-8c2e-4391-bb93-47375d4a68be",
+    "revision": "2026-04-29T14:23:05.932Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "MarkiRAT",
+    "subject_id": "malware--532c6004-b1e8-415b-9516-f7c14ba783b1",
+    "subject_revision": "2025-04-25T14:43:19.128Z",
+    "subject_external_id": "S0652",
+    "description": "[MarkiRAT](https://attack.mitre.org/software/S0652) can use the <code>GetKeyboardLayout</code> API to check if a compromised host's keyboard is set to Persian.(Citation: Kaspersky Ferocious Kitten Jun 2021)",
+    "description_sha256": "feab5ebf302de63cdce4a6b574e560b7e44b886a2c83aea142150bbb5aea1f92",
+    "citations": [
+      {
+        "id": "relationship--149fbbae-8c2e-4391-bb93-47375d4a68be@2026-04-29T14:23:05.932Z/external_references/0",
+        "key": "Kaspersky Ferocious Kitten Jun 2021",
+        "url": "https://securelist.com/ferocious-kitten-6-years-of-covert-surveillance-in-iran/102806/",
+        "bibliography": "GReAT. (2021, June 16). Ferocious Kitten: 6 Years of Covert Surveillance in Iran. Retrieved September 22, 2021.",
+        "expected_title": "Ferocious Kitten: 6 Years of Covert Surveillance in Iran",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--21409e96-7a2f-4109-b23e-1b43005aaaa4",
+    "revision": "2026-04-29T14:23:05.950Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Maze",
+    "subject_id": "malware--d9f7383c-95ec-4080-bbce-121c9384457b",
+    "subject_revision": "2025-04-25T14:44:49.604Z",
+    "subject_external_id": "S0449",
+    "description": "[Maze](https://attack.mitre.org/software/S0449) has checked the language of the machine with function <code>GetUserDefaultUILanguage</code> and terminated execution if the language matches with an entry in the predefined list.(Citation: McAfee Maze March 2020)",
+    "description_sha256": "d3dcb914d79a360b1492a0771fb6ce7474e368c5dda27209b9df723e5db79e5f",
+    "citations": [
+      {
+        "id": "relationship--21409e96-7a2f-4109-b23e-1b43005aaaa4@2026-04-29T14:23:05.950Z/external_references/0",
+        "key": "McAfee Maze March 2020",
+        "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/ransomware-maze/",
+        "bibliography": "Mundo, A. (2020, March 26). Ransomware Maze. Retrieved May 18, 2020.",
+        "expected_title": "Ransomware Maze",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--5c316caa-ecd9-4185-bd42-16b16343d405",
+    "revision": "2026-07-29T20:41:28.009Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Mini Shai-Hulud",
+    "subject_id": "malware--7f211b2e-c008-4cac-9ea8-29bd7edd50a4",
+    "subject_revision": "2026-07-31T02:40:12.281Z",
+    "subject_external_id": "S9043",
+    "description": "[Mini Shai-Hulud](https://attack.mitre.org/software/S9043) has the ability to check system details for its language configuration and terminates actions when the system is configured for the Russian language.(Citation: Wiz Mini Shai-Hulud MAY 2026)(Citation: Phoenix TeamPCP 20 MAY 2026)",
+    "description_sha256": "dbbbd4ac66d9d8f800a2520458392e88131c238536f6c20fc8c159a9e97064f4",
+    "citations": [
+      {
+        "id": "relationship--5c316caa-ecd9-4185-bd42-16b16343d405@2026-07-29T20:41:28.009Z/external_references/0",
+        "key": "Wiz Mini Shai-Hulud MAY 2026",
+        "url": "https://www.wiz.io/blog/mini-shai-hulud-strikes-again-tanstack-more-npm-packages-compromised",
+        "bibliography": "McCarthy, R., Cohen, A., and Read, B. (2026, May 12). Mini Shai-Hulud Strikes Again: TanStack + more npm Packages Compromised. Retrieved July 16, 2026.",
+        "expected_title": "Mini Shai-Hulud Strikes Again: TanStack + more npm Packages Compromised",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--5c316caa-ecd9-4185-bd42-16b16343d405@2026-07-29T20:41:28.009Z/external_references/1",
+        "key": "Phoenix TeamPCP 20 MAY 2026",
+        "url": "https://phoenix.security/teampcp-github-breach-durabletask-pypi-supply-chain-wave-four-2026/",
+        "bibliography": "Webb, M. (2026, May 20). TeamPCP Wave Four: GitHub Breach via Poisoned VS Code Extension, durabletask PyPI Worm, and ~4,000 Internal Repositories Exfiltrated. Retrieved July 16, 2026.",
+        "expected_title": "TeamPCP Wave Four: GitHub Breach via Poisoned VS Code Extension, durabletask PyPI Worm, and ~4,000 Internal Repositories Exfiltrated",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--23d11b47-6a99-47ee-bdb5-c6d1dc558782",
+    "revision": "2026-07-31T18:48:08.311Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "MirrorFace",
+    "subject_id": "intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f",
+    "subject_revision": "2026-07-31T18:48:07.598Z",
+    "subject_external_id": "G1054",
+    "description": "[MirrorFace](https://attack.mitre.org/groups/G1054) has deployed shellcode to check for Japanese Microsoft Office settings.(Citation: ITOCHU LODEINFO JAN 2024)",
+    "description_sha256": "5328b0c65e8b8f4b13b27499d77eed73b6730e0b95a8e124248b3481d47d917d",
+    "citations": [
+      {
+        "id": "relationship--23d11b47-6a99-47ee-bdb5-c6d1dc558782@2026-07-31T18:48:08.311Z/external_references/0",
+        "key": "ITOCHU LODEINFO JAN 2024",
+        "url": "https://blog-en.itochuci.co.jp/entry/2024/01/24/134100",
+        "bibliography": "ITOCHU. (2024, January 24). The Endless Struggle Against APT10: Insights from LODEINFO v0.6.6 - v0.7.3 Analysis. Retrieved April 17, 2026.",
+        "expected_title": "The Endless Struggle Against APT10: Insights from LODEINFO v0.6.6 - v0.7.3 Analysis",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--d90f6beb-0936-40ca-b38c-269094d4ed02",
+    "revision": "2026-04-29T14:23:06.221Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Misdat",
+    "subject_id": "malware--0db09158-6e48-4e7c-8ce7-2b10b9c0c039",
+    "subject_revision": "2025-04-16T20:37:55.806Z",
+    "subject_external_id": "S0083",
+    "description": "[Misdat](https://attack.mitre.org/software/S0083) has attempted to detect if a compromised host had a Japanese keyboard via the Windows API call `GetKeyboardType`.(Citation: Cylance Dust Storm)",
+    "description_sha256": "740b68e075631aed8771660957ca3d1949453a9088d6a18b59a2d76b39e413cb",
+    "citations": [
+      {
+        "id": "relationship--d90f6beb-0936-40ca-b38c-269094d4ed02@2026-04-29T14:23:06.221Z/external_references/0",
+        "key": "Cylance Dust Storm",
+        "url": "https://s7d2.scene7.com/is/content/cylance/prod/cylance-web/en-us/resources/knowledge-center/resource-library/reports/Op_Dust_Storm_Report.pdf",
+        "bibliography": "Gross, J. (2016, February 23). Operation Dust Storm. Retrieved December 22, 2021.",
+        "expected_title": "Operation Dust Storm",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--29639eea-ddaf-44ce-95d3-053ba8a9eeb9",
+    "revision": "2026-04-29T14:23:05.961Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Mispadu",
+    "subject_id": "malware--4e6464d2-69df-4e56-8d4c-1973f84d7b80",
+    "subject_revision": "2024-04-18T14:15:33.229Z",
+    "subject_external_id": "S1122",
+    "description": "[Mispadu](https://attack.mitre.org/software/S1122) checks and will terminate execution if the compromised system’s language ID is not Spanish or Portuguese.(Citation: Segurança Informática URSA Sophisticated Loader 2020)(Citation: SCILabs Malteiro 2021)",
+    "description_sha256": "1d6e28227695605db97b84325c9eed6dcab856042088c9c60bd56dc98af2b26a",
+    "citations": [
+      {
+        "id": "relationship--29639eea-ddaf-44ce-95d3-053ba8a9eeb9@2026-04-29T14:23:05.961Z/external_references/0",
+        "key": "Segurança Informática URSA Sophisticated Loader 2020",
+        "url": "https://seguranca-informatica.pt/threat-analysis-the-emergent-ursa-trojan-impacts-many-countries-using-a-sophisticated-loader/",
+        "bibliography": "Pedro Tavares (Segurança Informática). (2020, September 15). Threat analysis: The emergent URSA trojan impacts many countries using a sophisticated loader. Retrieved March 13, 2024.",
+        "expected_title": "(2020, September 15). Threat analysis: The emergent URSA trojan impacts many countries using a sophisticated loader",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--29639eea-ddaf-44ce-95d3-053ba8a9eeb9@2026-04-29T14:23:05.961Z/external_references/1",
+        "key": "SCILabs Malteiro 2021",
+        "url": "https://blog.scilabs.mx/en/cyber-threat-profile-malteiro/",
+        "bibliography": "SCILabs. (2021, December 23). Cyber Threat Profile Malteiro. Retrieved March 13, 2024.",
+        "expected_title": "Cyber Threat Profile Malteiro",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--746c2ff0-e5a1-494f-a9c9-bc45faceb5c5",
+    "revision": "2026-04-29T14:23:06.084Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Neoichor",
+    "subject_id": "malware--4d7bf2ac-f953-4907-b114-be44dc174d67",
+    "subject_revision": "2025-04-16T20:38:06.261Z",
+    "subject_external_id": "S0691",
+    "description": "[Neoichor](https://attack.mitre.org/software/S0691) can identify the system language on a compromised host.(Citation: Microsoft NICKEL December 2021)",
+    "description_sha256": "bcbaaa8f94e3101a123813ab58bc09b2a908c9bd6ed9a61343feee0ef79fa857",
+    "citations": [
+      {
+        "id": "relationship--746c2ff0-e5a1-494f-a9c9-bc45faceb5c5@2026-04-29T14:23:06.084Z/external_references/0",
+        "key": "Microsoft NICKEL December 2021",
+        "url": "https://www.microsoft.com/security/blog/2021/12/06/nickel-targeting-government-organizations-across-latin-america-and-europe",
+        "bibliography": "MSTIC. (2021, December 6). NICKEL targeting government organizations across Latin America and Europe. Retrieved March 18, 2022.",
+        "expected_title": "NICKEL targeting government organizations across Latin America and Europe",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--51eb6034-e6a2-4917-9276-65eb157afacc",
+    "revision": "2026-07-31T18:47:24.480Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Operation Digital Eye",
+    "subject_id": "campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c",
+    "subject_revision": "2026-07-31T18:47:23.901Z",
+    "subject_external_id": "C0061",
+    "description": "During [Operation Digital Eye](https://attack.mitre.org/campaigns/C0061), threat actors used the local language of targeted organizations to disguise file system activity.(Citation: sentinelone operationDigitalEye Dec 2024)",
+    "description_sha256": "aa1d90c9649ac6895a8fa0dfd9e53a0461cc1693e29b896d9aba750027561c6d",
+    "citations": [
+      {
+        "id": "relationship--51eb6034-e6a2-4917-9276-65eb157afacc@2026-07-31T18:47:24.480Z/external_references/0",
+        "key": "sentinelone operationDigitalEye Dec 2024",
+        "url": "https://www.sentinelone.com/labs/operation-digital-eye-chinese-apt-compromises-critical-digital-infrastructure-via-visual-studio-code-tunnels/",
+        "bibliography": "Aleksandar Milenkoski, Luigi Martire. (2024, December 10). Operation Digital Eye | Chinese APT Compromises Critical Digital Infrastructure via Visual Studio Code Tunnels. Retrieved February 27, 2025.",
+        "expected_title": "Operation Digital Eye | Chinese APT Compromises Critical Digital Infrastructure via Visual Studio Code Tunnels",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--04791b5e-1795-4a1c-a10d-71f919fc420e",
+    "revision": "2026-07-31T21:14:22.369Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Operation Dream Job",
+    "subject_id": "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b",
+    "subject_revision": "2026-07-31T21:14:21.859Z",
+    "subject_external_id": "C0022",
+    "description": "During [Operation Dream Job](https://attack.mitre.org/campaigns/C0022), [Lazarus Group](https://attack.mitre.org/groups/G0032) deployed malware designed not to run on computers set to Korean, Japanese, or Chinese in Windows language preferences.(Citation: ClearSky Lazarus Aug 2020)",
+    "description_sha256": "3d8bac8a1884f32914f483e23b3614c6a8817558c4e520f1b4c5c72e64ac6125",
+    "citations": [
+      {
+        "id": "relationship--04791b5e-1795-4a1c-a10d-71f919fc420e@2026-07-31T21:14:22.369Z/external_references/0",
+        "key": "ClearSky Lazarus Aug 2020",
+        "url": "https://www.clearskysec.com/wp-content/uploads/2020/08/Dream-Job-Campaign.pdf",
+        "bibliography": "ClearSky Research Team. (2020, August 13). Operation 'Dream Job' Widespread North Korean Espionage Campaign. Retrieved December 20, 2021.",
+        "expected_title": "Operation 'Dream Job' Widespread North Korean Espionage Campaign",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--39aa1d6a-fbd7-40cf-90ea-4e83ba2c45cd",
+    "revision": "2026-04-29T14:23:05.999Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "PUBLOAD",
+    "subject_id": "malware--3824852d-1957-4712-9da0-38143723c060",
+    "subject_revision": "2026-05-12T15:12:00.733Z",
+    "subject_external_id": "S1228",
+    "description": "[PUBLOAD](https://attack.mitre.org/software/S1228) has checked supported languages on the compromised system.(Citation: CSIRT CTI MUSTANG PANDA PUBLOAD TONESHELL JAN 2024)",
+    "description_sha256": "692d9f0aef96481939e9bf0fc2a366b3e0962d4e8b4ba00f568177129f7a485a",
+    "citations": [
+      {
+        "id": "relationship--39aa1d6a-fbd7-40cf-90ea-4e83ba2c45cd@2026-04-29T14:23:05.999Z/external_references/0",
+        "key": "CSIRT CTI MUSTANG PANDA PUBLOAD TONESHELL JAN 2024",
+        "url": "https://csirt-cti.net/2024/01/23/stately-taurus-targets-myanmar/",
+        "bibliography": "CSIRT CTI. (2024, January 23). Stately Taurus Targets Myanmar Amidst Concerns over Military Junta’s Handling of Rebel Attacks. Retrieved August 4, 2025.",
+        "expected_title": "Stately Taurus Targets Myanmar Amidst Concerns over Military Junta’s Handling of Rebel Attacks",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--7e3b8db0-f8bf-4f61-bfc8-b87b5e42a998",
+    "revision": "2026-04-29T14:23:06.098Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "RedLine Stealer",
+    "subject_id": "malware--8c8e8b01-b4b1-479b-a7a9-78c40a12b916",
+    "subject_revision": "2025-10-24T03:03:55.275Z",
+    "subject_external_id": "S1240",
+    "description": "[RedLine Stealer](https://attack.mitre.org/software/S1240) can retrieve system default language and time zone.(Citation: Splunk RedLine Stealer June 2023)",
+    "description_sha256": "0a8418dcd23dc7b7d7d30f2b1cb1306405c99ec9897df9addd4867e713809ab2",
+    "citations": [
+      {
+        "id": "relationship--7e3b8db0-f8bf-4f61-bfc8-b87b5e42a998@2026-04-29T14:23:06.098Z/external_references/0",
+        "key": "Splunk RedLine Stealer June 2023",
+        "url": "https://www.splunk.com/en_us/blog/security/do-not-cross-the-redline-stealer-detections-and-analysis.html",
+        "bibliography": "Splunk Threat Research Team. (2023, June 1). Do Not Cross The 'RedLine' Stealer: Detections and Analysis. Retrieved September 17, 2025.",
+        "expected_title": "Do Not Cross The 'RedLine' Stealer: Detections and Analysis",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--b6bce22a-7318-483d-a7dc-0edf32814ee5",
+    "revision": "2026-04-29T14:23:06.175Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "REvil",
+    "subject_id": "malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5",
+    "subject_revision": "2025-10-22T02:14:27.600Z",
+    "subject_external_id": "S0496",
+    "description": "[REvil](https://attack.mitre.org/software/S0496) can check the system language using <code>GetUserDefaultUILanguage</code> and <code>GetSystemDefaultUILanguage</code>. If the language is found in the list, the process terminates.(Citation: Kaspersky Sodin July 2019)\n",
+    "description_sha256": "5c4c2cc9d4e2161b795a765cbb2cb324d6b3c03888bfad1d2656df308648639b",
+    "citations": [
+      {
+        "id": "relationship--b6bce22a-7318-483d-a7dc-0edf32814ee5@2026-04-29T14:23:06.175Z/external_references/0",
+        "key": "Kaspersky Sodin July 2019",
+        "url": "https://securelist.com/sodin-ransomware/91473/",
+        "bibliography": "Mamedov, O, et al. (2019, July 3). Sodin ransomware exploits Windows vulnerability and processor architecture. Retrieved August 4, 2020.",
+        "expected_title": "Sodin ransomware exploits Windows vulnerability and processor architecture",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--4e1f3e6e-33b5-475d-b19b-d9a43227cf1c",
+    "revision": "2026-04-29T14:23:06.031Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Ryuk",
+    "subject_id": "malware--a020a61c-423f-4195-8c46-ba1d21abba37",
+    "subject_revision": "2025-04-22T22:21:23.589Z",
+    "subject_external_id": "S0446",
+    "description": "[Ryuk](https://attack.mitre.org/software/S0446) has been observed to query the registry key <code>HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Nls\\Language</code> and the value <code>InstallLanguage</code>. If the machine has the value 0x419 (Russian), 0x422 (Ukrainian), or 0x423 (Belarusian), it stops execution.(Citation: CrowdStrike Ryuk January 2019)",
+    "description_sha256": "2294adcc4ce829a453c0523ca646363d011e4655b80803d74464f7d302ada156",
+    "citations": [
+      {
+        "id": "relationship--4e1f3e6e-33b5-475d-b19b-d9a43227cf1c@2026-04-29T14:23:06.031Z/external_references/0",
+        "key": "CrowdStrike Ryuk January 2019",
+        "url": "https://www.crowdstrike.com/blog/big-game-hunting-with-ryuk-another-lucrative-targeted-ransomware/",
+        "bibliography": "Hanel, A. (2019, January 10). Big Game Hunting with Ryuk: Another Lucrative Targeted Ransomware. Retrieved May 12, 2020.",
+        "expected_title": "Big Game Hunting with Ryuk: Another Lucrative Targeted Ransomware",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--602c1dc8-314c-4149-805a-a9a741aa074e",
+    "revision": "2026-04-29T14:23:06.056Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "S-Type",
+    "subject_id": "malware--66b1dcde-17a0-4c7b-95fa-b08d430c2131",
+    "subject_revision": "2025-04-16T20:38:13.738Z",
+    "subject_external_id": "S0085",
+    "description": "[S-Type](https://attack.mitre.org/software/S0085) has attempted to determine if a compromised system was using a Japanese keyboard via the `GetKeyboardType` API call.(Citation: Cylance Dust Storm)",
+    "description_sha256": "4618310f10b122e07107b1bc9df4d628ef6c90ee46f0e60b8b39667cb416ff89",
+    "citations": [
+      {
+        "id": "relationship--602c1dc8-314c-4149-805a-a9a741aa074e@2026-04-29T14:23:06.056Z/external_references/0",
+        "key": "Cylance Dust Storm",
+        "url": "https://s7d2.scene7.com/is/content/cylance/prod/cylance-web/en-us/resources/knowledge-center/resource-library/reports/Op_Dust_Storm_Report.pdf",
+        "bibliography": "Gross, J. (2016, February 23). Operation Dust Storm. Retrieved December 22, 2021.",
+        "expected_title": "Operation Dust Storm",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--dbe09d1f-9826-448d-83e0-5712f575fe76",
+    "revision": "2026-04-29T14:23:06.225Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "SharpStage",
+    "subject_id": "malware--0ba9281c-93fa-4b29-8e9e-7ef918c7b13a",
+    "subject_revision": "2025-04-25T14:42:40.376Z",
+    "subject_external_id": "S0546",
+    "description": "[SharpStage](https://attack.mitre.org/software/S0546)  has been used to target Arabic-speaking users and used code that checks if the compromised machine has the Arabic language installed.(Citation: BleepingComputer Molerats Dec 2020)",
+    "description_sha256": "93c1766bceb699f6f34432ac6a8a7b764cf40dbe734219c6383c4e31e20b1a98",
+    "citations": [
+      {
+        "id": "relationship--dbe09d1f-9826-448d-83e0-5712f575fe76@2026-04-29T14:23:06.225Z/external_references/0",
+        "key": "BleepingComputer Molerats Dec 2020",
+        "url": "https://www.bleepingcomputer.com/news/security/hacking-group-s-new-malware-abuses-google-and-facebook-services/",
+        "bibliography": "Ilascu, I. (2020, December 14). Hacking group’s new malware abuses Google and Facebook services. Retrieved December 28, 2020.",
+        "expected_title": "Hacking group’s new malware abuses Google and Facebook services",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--392980d3-6cac-4740-824c-4911ab10f135",
+    "revision": "2026-04-29T14:23:05.998Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Spark",
+    "subject_id": "malware--03ea629c-517a-41e3-94f8-c7e5368cf8f4",
+    "subject_revision": "2025-04-25T14:42:31.753Z",
+    "subject_external_id": "S0543",
+    "description": "[Spark](https://attack.mitre.org/software/S0543) has checked the results of the <code>GetKeyboardLayoutList</code> and the language name returned by <code>GetLocaleInfoA</code> to make sure they contain the word “Arabic” before executing.(Citation: Unit42 Molerat Mar 2020)",
+    "description_sha256": "b722f3bbc01accadcb40aa00e635a4f941e669b7f745252650ecdabe8980587b",
+    "citations": [
+      {
+        "id": "relationship--392980d3-6cac-4740-824c-4911ab10f135@2026-04-29T14:23:05.998Z/external_references/0",
+        "key": "Unit42 Molerat Mar 2020",
+        "url": "https://unit42.paloaltonetworks.com/molerats-delivers-spark-backdoor/",
+        "bibliography": "Falcone, R., et al. (2020, March 3). Molerats Delivers Spark Backdoor to Government and Telecommunications Organizations. Retrieved December 14, 2020.",
+        "expected_title": "Molerats Delivers Spark Backdoor to Government and Telecommunications Organizations",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--be1a4757-08b1-4fdc-95b5-cb3cc57da2d3",
+    "revision": "2026-04-29T14:23:06.185Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "StealBit",
+    "subject_id": "malware--cf8b27df-c494-4a0c-b093-556a80ad2bcf",
+    "subject_revision": "2025-01-29T20:17:12.643Z",
+    "subject_external_id": "S1200",
+    "description": "[StealBit](https://attack.mitre.org/software/S1200) can determine system location based on the default language setting and will not execute on systems located in former Soviet countries.(Citation: Cybereason StealBit Exfiltration Tool)",
+    "description_sha256": "4540d53641652d43a3f07dd5bce90b7587281d45d602969093b4ba6b18868aea",
+    "citations": [
+      {
+        "id": "relationship--be1a4757-08b1-4fdc-95b5-cb3cc57da2d3@2026-04-29T14:23:06.185Z/external_references/0",
+        "key": "Cybereason StealBit Exfiltration Tool",
+        "url": "https://www.cybereason.com/blog/research/threat-analysis-report-inside-the-lockbit-arsenal-the-stealbit-exfiltration-tool",
+        "bibliography": "Cybereason Global SOC Team. (n.d.). THREAT ANALYSIS REPORT: Inside the LockBit Arsenal - The StealBit Exfiltration Tool. Retrieved January 29, 2025.",
+        "expected_title": "THREAT ANALYSIS REPORT: Inside the LockBit Arsenal - The StealBit Exfiltration Tool",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--c4902c5f-62a8-4eb7-b86a-fb701ce8fc5f",
+    "revision": "2026-07-31T18:48:03.939Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Storm-0501",
+    "subject_id": "intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97",
+    "subject_revision": "2026-07-31T18:48:03.011Z",
+    "subject_external_id": "G1053",
+    "description": "[Storm-0501](https://attack.mitre.org/groups/G1053) has identified system language codes on a compromised host to determine if the victim falls under a non-supported language code that is prohibited for targeting, including victims associated with Russia and other Commonwealth of Independent States (CIS) that may draw attention of law enforcement in countries where the ransomware operator or affiliates may reside/operate from.(Citation: Avertium Storm-0501 Sabbath Ransomware Arcane January 2022)(Citation: Google Mandiant Storm-0501 Sabbath Ransomware November 2021)",
+    "description_sha256": "eaeeac7cd64057f81b74135463b588f7edea6a5ae33cacbf70e4ad550e58f00f",
+    "citations": [
+      {
+        "id": "relationship--c4902c5f-62a8-4eb7-b86a-fb701ce8fc5f@2026-07-31T18:48:03.939Z/external_references/0",
+        "key": "Avertium Storm-0501 Sabbath Ransomware Arcane January 2022",
+        "url": "https://www.avertium.com/resources/threat-reports/in-depth-look-at-sabbath-ransomware-gang",
+        "bibliography": "Avertium. (2022, January 11). An In-Depth Look at Ransomware Gang, Sabbath. Retrieved October 19, 2025.",
+        "expected_title": "An In-Depth Look at Ransomware Gang, Sabbath",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--c4902c5f-62a8-4eb7-b86a-fb701ce8fc5f@2026-07-31T18:48:03.939Z/external_references/1",
+        "key": "Google Mandiant Storm-0501 Sabbath Ransomware November 2021",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/sabbath-ransomware-affiliate/",
+        "bibliography": "Tyler McLellan, Brandan Schondorfer. (2021, November 29). Kitten.gif: Meet the Sabbath Ransomware Affiliate Program, Again. Retrieved October 19, 2025.",
+        "expected_title": "Kitten.gif: Meet the Sabbath Ransomware Affiliate Program, Again",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--bcf269ba-f79e-4bdf-bbcf-a8313dad7edd",
+    "revision": "2026-04-29T14:23:06.183Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "StrelaStealer",
+    "subject_id": "malware--951313b3-6064-4ce0-b4b6-a153c3973da7",
+    "subject_revision": "2025-03-10T18:57:36.697Z",
+    "subject_external_id": "S1183",
+    "description": "[StrelaStealer](https://attack.mitre.org/software/S1183) variants check system language settings via keyboard layout or similar mechanisms.(Citation: Fortgale StrelaStealer 2023)(Citation: IBM StrelaStealer 2024)",
+    "description_sha256": "752159c3c81fc87ce474bd62ccad63f7ccaf5c14834801e4c5dec60e4bae672c",
+    "citations": [
+      {
+        "id": "relationship--bcf269ba-f79e-4bdf-bbcf-a8313dad7edd@2026-04-29T14:23:06.183Z/external_references/0",
+        "key": "Fortgale StrelaStealer 2023",
+        "url": "https://fortgale.com/blog/malware-analysis/strelastealer-malware-analysis-2/",
+        "bibliography": "Fortgale. (2023, September 18). StrelaStealer Malware Analysis. Retrieved December 31, 2024.",
+        "expected_title": "StrelaStealer Malware Analysis",
+        "marker_count": 1
+      },
+      {
+        "id": "relationship--bcf269ba-f79e-4bdf-bbcf-a8313dad7edd@2026-04-29T14:23:06.183Z/external_references/1",
+        "key": "IBM StrelaStealer 2024",
+        "url": "https://securityintelligence.com/x-force/strela-stealer-todays-invoice-tomorrows-phish/",
+        "bibliography": "Golo Mühr, Joe Fasulo & Charlotte Hammond, IBM X-Force. (2024, November 12). Strela Stealer: Today’s invoice is tomorrow’s phish. Retrieved December 31, 2024.",
+        "expected_title": "Strela Stealer: Today’s invoice is tomorrow’s phish",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--cfed60a3-c288-4c12-bfe2-2c0234a3cfa7",
+    "revision": "2026-04-29T14:23:06.210Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "SynAck",
+    "subject_id": "malware--04227b24-7817-4de1-9050-b7b1b57f5866",
+    "subject_revision": "2025-04-25T14:42:32.305Z",
+    "subject_external_id": "S0242",
+    "description": "[SynAck](https://attack.mitre.org/software/S0242) lists all the keyboard layouts installed on the victim’s system using <code>GetKeyboardLayoutList</code> API and checks against a hardcoded language code list. If a match if found, SynAck sleeps for 300 seconds and then exits without encrypting files.(Citation: SecureList SynAck Doppelgänging May 2018) ",
+    "description_sha256": "6abe8ab265dadb2de8af74d7e0a7a013dc5eda216bcb907498f2734417bddb17",
+    "citations": [
+      {
+        "id": "relationship--cfed60a3-c288-4c12-bfe2-2c0234a3cfa7@2026-04-29T14:23:06.210Z/external_references/0",
+        "key": "SecureList SynAck Doppelgänging May 2018",
+        "url": "https://securelist.com/synack-targeted-ransomware-uses-the-doppelganging-technique/85431/",
+        "bibliography": "Ivanov, A. et al. (2018, May 7). SynAck targeted ransomware uses the Doppelgänging technique. Retrieved May 22, 2018.",
+        "expected_title": "SynAck targeted ransomware uses the Doppelgänging technique",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--1878edcb-e458-494c-81a5-34d8a0390957",
+    "revision": "2026-04-29T14:23:05.938Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "XCSSET",
+    "subject_id": "malware--e14085cb-0e8d-4be6-92ba-e3b93ee5978f",
+    "subject_revision": "2025-04-04T17:39:46.453Z",
+    "subject_external_id": "S0658",
+    "description": "[XCSSET](https://attack.mitre.org/software/S0658) uses AppleScript to check the host's language and location with the command <code>user locale of (get system info)</code>.(Citation: trendmicro xcsset xcode project 2020)",
+    "description_sha256": "d5a092ac153c84a3ea48938d5679087a3191913fc0c65acb9a4a5a9af19eb6c0",
+    "citations": [
+      {
+        "id": "relationship--1878edcb-e458-494c-81a5-34d8a0390957@2026-04-29T14:23:05.938Z/external_references/0",
+        "key": "trendmicro xcsset xcode project 2020",
+        "url": "https://documents.trendmicro.com/assets/pdf/XCSSET_Technical_Brief.pdf",
+        "bibliography": "Mac Threat Response, Mobile Research Team. (2020, August 13). The XCSSET Malware: Inserts Malicious Code Into Xcode Projects, Performs UXSS Backdoor Planting in Safari, and Leverages Two Zero-day Exploits. Retrieved October 5, 2021.",
+        "expected_title": "The XCSSET Malware: Inserts Malicious Code Into Xcode Projects, Performs UXSS Backdoor Planting in Safari, and Leverages Two Zero-day Exploits",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  },
+  {
+    "id": "relationship--a5cbd480-0147-4e70-9551-03a2b5b8fdcb",
+    "revision": "2026-04-29T14:23:06.151Z",
+    "technique": "T1614.001",
+    "technique_name": "System Language Discovery",
+    "technique_id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+    "technique_revision": "2026-05-12T15:12:00.713Z",
+    "subject": "Zeus Panda",
+    "subject_id": "malware--198db886-47af-4f4c-bff5-11b891f85946",
+    "subject_revision": "2024-04-10T20:31:00.234Z",
+    "subject_external_id": "S0330",
+    "description": "[Zeus Panda](https://attack.mitre.org/software/S0330) queries the system's keyboard mapping to determine the language used on the system. It will terminate execution if it detects LANG_RUSSIAN, LANG_BELARUSIAN, LANG_KAZAK, or LANG_UKRAINIAN.(Citation: Talos Zeus Panda Nov 2017)",
+    "description_sha256": "aaf84c3fd2745805323e3df27aa96864c3006100b4bc49a0a712e913e157c407",
+    "citations": [
+      {
+        "id": "relationship--a5cbd480-0147-4e70-9551-03a2b5b8fdcb@2026-04-29T14:23:06.151Z/external_references/0",
+        "key": "Talos Zeus Panda Nov 2017",
+        "url": "https://blog.talosintelligence.com/2017/11/zeus-panda-campaign.html#More",
+        "bibliography": "Brumaghin, E., et al. (2017, November 02). Poisoning the Well: Banking Trojan Targets Google Search Results. Retrieved November 5, 2018.",
+        "expected_title": "Poisoning the Well: Banking Trojan Targets Google Search Results",
+        "marker_count": 1
+      }
+    ],
+    "missing_markers": []
+  }
+]

@@ -1,0 +1,2 @@
+# The full unittest suite uses the same ontology versions. Node enables JS engine tests.
+-r ontology.lock
