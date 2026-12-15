@@ -1,0 +1,1443 @@
+{
+  "schema": "mc-tag-review/1",
+  "technique": "T1614.001",
+  "name": "System Language Discovery",
+  "catalog_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+  "screen_terms": [],
+  "maneuvers": [
+    {
+      "id": "LANG-READ",
+      "name": "Read a language-related setting",
+      "P": "A system or application exposes a language-related setting to the observing component.",
+      "m": "Obtain the value represented by that setting.",
+      "Q": "A language-related value is available to the component if the read succeeds.",
+      "boundary": "An identifier, preference, supported setting or indirect representation can supply the value. A configured value alone establishes neither a user’s language nor physical location.",
+      "unknowns": [
+        "Whether the read succeeded on a particular host",
+        "Privileges and required access",
+        "Use or persistence of the value"
+      ]
+    },
+    {
+      "id": "LANG-TEST",
+      "name": "Test a language-related condition",
+      "P": "A criterion and some accessible evidence of the local language configuration exist.",
+      "m": "Assess whether the evidence satisfies the stated criterion.",
+      "Q": "The assessment yields a possible match or nonmatch if it completes.",
+      "boundary": "The result is a predicate, including presence, absence or membership. An attempted test or a described capability establishes no actual result. A later decision requires its own warrant.",
+      "unknowns": [
+        "Actual predicate result",
+        "Reliability of the indicator",
+        "Whether an application or keyboard setting represents the wider system"
+      ]
+    },
+    {
+      "id": "LANG-INVENTORY",
+      "name": "Inventory installed language-related settings",
+      "P": "A collection of installed settings can be inspected.",
+      "m": "Enumerate members of that collection.",
+      "Q": "A collection of entries becomes available for inspection if enumeration succeeds.",
+      "boundary": "Explicit collection enumeration differs from a single read or a membership test. Checking an installed configuration need not enumerate all entries.",
+      "unknowns": [
+        "Completeness in any one run",
+        "Actual entries on a particular host",
+        "Disposition of the collected entries"
+      ]
+    },
+    {
+      "id": "LANG-DECISION",
+      "name": "Condition a subsequent action on language evidence",
+      "P": "A language-related condition and a subsequent action subject to that condition are present.",
+      "m": "Use the condition outcome to determine the disposition of that action.",
+      "Q": "The action has a conditional disposition, such as being withheld or stopped.",
+      "boundary": "The material change concerns the action. An assertion of purpose, a language match, or a missing effect alone leaves the decision mechanism open. Conditional claims need no observed execution.",
+      "unknowns": [
+        "Whether the condition held in a given execution",
+        "Whether the other branch ran",
+        "Sufficiency of any other prerequisites"
+      ]
+    },
+    {
+      "id": "LANG-ASSOCIATION",
+      "name": "Infer regional association from language evidence",
+      "P": "An observer has a language-related indicator and a possible association between it and a region.",
+      "m": "Interpret the indicator as evidence for a regional association.",
+      "Q": "A host may be assigned an inferred regional association.",
+      "boundary": "The result is an inference about the host. It does not establish actual host location, the identity of a user, or a subsequent action.",
+      "unknowns": [
+        "Accuracy and independence of the association",
+        "Actual location",
+        "Reliability of the underlying indicator"
+      ]
+    }
+  ],
+  "procedures": [
+    {
+      "id": "relationship--1d47e8c0-9f0d-41d1-a889-609025b42298",
+      "revision": "2026-04-29T14:23:05.945Z",
+      "subject": "Avaddon",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Keyboard and operating-system language indicators",
+          "rationale": "The procedure reports checks for specified keyboard and OS language configurations and attributes an exclusion purpose to them.",
+          "catalog": true,
+          "warrants": [
+            "b6ace2d84dc5316612b1808f"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "The Avaddon paper describes comparing language and keyboard settings, with a matching condition followed by exit.",
+          "rationale": "The Avaddon paper describes comparing language and keyboard settings, with a matching condition followed by exit.",
+          "catalog": false,
+          "warrants": [
+            "b6ace2d84dc5316612b1808f"
+          ]
+        }
+      ],
+      "open": "The action disposition is described as a purpose without a particular state transition.",
+      "alternatives": [
+        "A conditional action decision could implement the stated purpose."
+      ],
+      "claims": [
+        {
+          "w": "b6ace2d84dc5316612b1808f",
+          "claim": "The Avaddon paper describes comparing language and keyboard settings, with a matching condition followed by exit.",
+          "support": "partial",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "Native PDF extraction interleaves text columns. The statement concerns the analyzed binary and a conditional outcome."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--682dad6a-277f-46ae-8416-cba070ff5738",
+      "revision": "2026-04-29T14:23:06.067Z",
+      "subject": "Bazar",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Negative criterion over keyboard and language settings",
+          "rationale": "The described capability checks that the machine’s keyboard and language settings do not satisfy a particular condition.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The procedure does not establish which subsequent behavior, if any, depends on that negative result.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--433a58df-14b4-4fc1-ace7-7610369b7094",
+      "revision": "2026-07-31T18:47:35.849Z",
+      "subject": "BlackByte",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "System language settings",
+          "rationale": "The entry says the actor identified the system language settings and gives a purpose concerning follow-on execution.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The text does not state what execution decision followed or under which condition.",
+      "alternatives": [
+        "The stated purpose may correspond to a separate action decision."
+      ],
+      "claims": [],
+      "notes": [
+        {
+          "citation_id": "relationship--433a58df-14b4-4fc1-ace7-7610369b7094@2026-07-31T18:47:35.849Z/external_references/0",
+          "kind": "challenge",
+          "reason": "The primary passages attribute language checks to BlackByte ransomware. The procedure is attached to the BlackByte intrusion set. Those identities and levels of attribution should remain separate."
+        }
+      ]
+    },
+    {
+      "id": "relationship--eac4ee74-494e-41fb-930b-096c5a392e66",
+      "revision": "2026-04-29T14:23:06.245Z",
+      "subject": "BlackByte Ransomware",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "System language value",
+          "rationale": "The software is described as identifying the language of the victim system, without a stated comparison or use.",
+          "catalog": true,
+          "warrants": [
+            "d644e86c9fa106f4def9e137"
+          ]
+        },
+        {
+          "id": "LANG-TEST",
+          "variant": "The analyzed BlackByte ransomware checks the system’s default language against a list and terminates on a match.",
+          "rationale": "The analyzed BlackByte ransomware checks the system’s default language against a list and terminates on a match.",
+          "catalog": false,
+          "warrants": [
+            "d644e86c9fa106f4def9e137"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "The analyzed BlackByte ransomware checks the system’s default language against a list and terminates on a match.",
+          "rationale": "The analyzed BlackByte ransomware checks the system’s default language against a list and terminates on a match.",
+          "catalog": false,
+          "warrants": [
+            "d644e86c9fa106f4def9e137"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "d644e86c9fa106f4def9e137",
+          "claim": "The analyzed BlackByte ransomware checks the system’s default language against a list and terminates on a match.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "This is the reported behavior of the analyzed ransomware. The passage does not document a particular matched host."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--faccdb82-54fb-4d6c-a2ec-7cbfc9e5cc13",
+      "revision": "2026-07-31T02:36:40.702Z",
+      "subject": "CanisterWorm",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Joint language and time-zone indicators",
+          "rationale": "The entry describes checking two distinct system indicators to identify a locale match before a later deployment.",
+          "catalog": true,
+          "warrants": [
+            "bb3b4d6271550c446678d4de"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "The report describes the CanisterWorm payload checking time-zone and locale configuration and changing its path under the stated condition.",
+          "rationale": "The report describes the CanisterWorm payload checking time-zone and locale configuration and changing its path under the stated condition.",
+          "catalog": false,
+          "warrants": [
+            "bb3b4d6271550c446678d4de"
+          ]
+        }
+      ],
+      "open": "A locale match is not independently verified geography, and temporal ordering alone leaves the causal decision open.",
+      "alternatives": [
+        "The ordering might reflect a decision condition; the description does not explicitly give the outcome on nonmatch."
+      ],
+      "claims": [
+        {
+          "w": "bb3b4d6271550c446678d4de",
+          "claim": "The report describes the CanisterWorm payload checking time-zone and locale configuration and changing its path under the stated condition.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The settings are indicators. No independent physical location or observed branch outcome is established."
+        }
+      ],
+      "notes": [
+        {
+          "citation_id": "relationship--faccdb82-54fb-4d6c-a2ec-7cbfc9e5cc13@2026-07-31T02:36:40.702Z/external_references/1",
+          "kind": "note",
+          "reason": "The vendor’s natural-language example describes an analyst interacting with a security product. It contains no claim that the CanisterWorm payload inspected a host language setting."
+        }
+      ]
+    },
+    {
+      "id": "relationship--7a64941e-c585-4ded-b0d7-2d7f3d71eaa8",
+      "revision": "2026-04-29T14:23:06.093Z",
+      "subject": "Clop",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Keyboard-language and character-set evidence",
+          "rationale": "The entry describes checking keyboard language and separately mentions a character-set check. It gives installation avoidance as a purpose.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The contribution of the two signals and the actual installation decision are unspecified.",
+      "alternatives": [
+        "A decision to withhold installation may implement that purpose."
+      ],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--19f3cd7b-3a05-452f-8198-1efdf8207684",
+      "revision": "2026-04-29T14:23:05.940Z",
+      "subject": "Cuba",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Installed input-language presence",
+          "rationale": "The stated capability checks whether a particular language is installed, using input-configuration evidence.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The entry does not claim an inventory result or a follow-on action.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--1285411e-83a3-456a-a211-56896dba2942",
+      "revision": "2026-04-29T14:23:05.929Z",
+      "subject": "Cuckoo Stealer",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Environmental language indication",
+          "rationale": "The stated capability checks a system language indicator for an exclusion purpose.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The procedure does not say how a check result changes the action.",
+      "alternatives": [
+        "The exclusion purpose may correspond to an additional action decision."
+      ],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--6b59ebb4-4993-4a88-96ed-a25d21382d29",
+      "revision": "2026-04-29T14:23:06.071Z",
+      "subject": "DEATHRANSOM",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Alternative language-identifier or layout evidence",
+          "rationale": "Some versions reportedly compared language identifier and keyboard-layout evidence. The scope is limited to those versions.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "Either indicator can condition exit",
+          "rationale": "The description explicitly associates a matching indicator with exit in those versions.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--b0b2abea-e4a0-4e96-8e71-9ff49b4759f7",
+      "revision": "2026-04-29T14:23:06.166Z",
+      "subject": "DropBook",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Installed language presence",
+          "rationale": "The entry reports checking whether a particular language was present in machine settings.",
+          "catalog": true,
+          "warrants": [
+            "d51a1bfae7de20912387548f"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "d51a1bfae7de20912387548f",
+          "claim": "The publisher attributes an installed-language check to both backdoors, previously identified in the article as DropBook and SharpStage.",
+          "support": "partial",
+          "elements": [
+            "m"
+          ],
+          "limit": "This passage summarizes another research team’s findings and uses collective attribution. No individual test result is given."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--1a67b676-a119-4968-a0ce-9f6f48b481de",
+      "revision": "2026-04-29T14:23:05.941Z",
+      "subject": "Flagpro",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Localized user-interface evidence",
+          "rationale": "The procedure describes a capability to check for particular languages using localized interface evidence.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The evidence concerns interface presentation; a system-wide preference and later decision remain unestablished.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--ab0a634d-8b55-4f66-b800-e4d48ebcd7cc",
+      "revision": "2026-04-29T14:23:06.158Z",
+      "subject": "GlassWorm",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Alternative representations of a configured language",
+          "rationale": "The entry reports checking multiple representations of a language setting and gives prevention of execution as the purpose.",
+          "catalog": true,
+          "warrants": [
+            "6f4712eb7cc5161e6622442c"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "The article describes a first-stage GlassWorm loader checking local configuration and stopping early under a matching condition.",
+          "rationale": "The article describes a first-stage GlassWorm loader checking local configuration and stopping early under a matching condition.",
+          "catalog": false,
+          "warrants": [
+            "6f4712eb7cc5161e6622442c"
+          ]
+        }
+      ],
+      "open": "A resulting branch outcome is not independently described.",
+      "alternatives": [
+        "The stated purpose may be implemented as a conditional execution decision."
+      ],
+      "claims": [
+        {
+          "w": "6f4712eb7cc5161e6622442c",
+          "claim": "The article describes a first-stage GlassWorm loader checking local configuration and stopping early under a matching condition.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The report discusses this loader stage and combines language and time-zone indicators."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--5c12d816-bb1e-4f3b-8247-7a1780d2db01",
+      "revision": "2026-04-29T14:23:06.051Z",
+      "subject": "Gootloader",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Operating-system preference criterion",
+          "rationale": "The stated capability determines whether an operating system has specific language preferences.",
+          "catalog": true,
+          "warrants": [
+            "cce2dc1818925a3838c7734f"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "cce2dc1818925a3838c7734f",
+          "claim": "The analysts say the delivery script appears to assess language or localization preferences.",
+          "support": "partial",
+          "elements": [
+            "m"
+          ],
+          "limit": "The authors qualify their interpretation. The described component is part of delivery, and its inference does not establish actual OS settings."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--ac01b568-6d51-415f-8dd4-0d148fa204fb",
+      "revision": "2026-04-29T14:23:06.159Z",
+      "subject": "GrimAgent",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-ASSOCIATION",
+          "variant": "Language preference as a regional proxy",
+          "rationale": "The entry attributes regional identification of hosts to a language-preference indicator. The resulting association is inferential.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The report attribution does not independently verify any host’s actual location or system default language.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--1cce3898-db84-438a-9a7a-5cea536e00e2",
+      "revision": "2026-04-29T14:23:05.944Z",
+      "subject": "IcedID",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "Active console language representation",
+          "rationale": "The catalog reports a check of the active console’s country/language representation. The console is the scope of the observation.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--1a15d017-485e-403b-bad8-da8da074ffed",
+      "revision": "2026-07-31T18:48:00.468Z",
+      "subject": "Ke3chang",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "Collection attributed to deployed implants",
+          "rationale": "The group is reported to have used implants to collect a compromised system’s language identifier.",
+          "catalog": true,
+          "warrants": [
+            "c6a696291c5d5a389c1cec7b"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "c6a696291c5d5a389c1cec7b",
+          "claim": "Microsoft lists a system language identifier among the information NICKEL implants are capable of collecting.",
+          "support": "partial",
+          "elements": [
+            "m"
+          ],
+          "limit": "The list introduction supplies capability and collective attribution; the pinned catalog identifies NICKEL as a Ke3chang alias. This is not evidence of a completed collection."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--b4e02911-e7de-4561-a20d-56ddfd7eab44",
+      "revision": "2026-04-29T14:23:06.172Z",
+      "subject": "LockBit 2.0",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Configured language membership",
+          "rationale": "The entry describes a capability to check for membership in a set of languages.",
+          "catalog": true,
+          "warrants": [
+            "72d0f6376d33fe6084f62855"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "Exit tied to the language test",
+          "rationale": "The same capability description associates a matching setting with exit. It does not establish an observed outcome.",
+          "catalog": true,
+          "warrants": [
+            "918f4336c90d3b459ee5fea3",
+            "72d0f6376d33fe6084f62855"
+          ]
+        },
+        {
+          "id": "LANG-READ",
+          "variant": "The advisory describes LockBit 2.0 determining language settings, checking a condition, and exiting on a match.",
+          "rationale": "The advisory describes LockBit 2.0 determining language settings, checking a condition, and exiting on a match.",
+          "catalog": false,
+          "warrants": [
+            "72d0f6376d33fe6084f62855"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "918f4336c90d3b459ee5fea3",
+          "claim": "The publisher characterizes withholding LockBit 2.0 execution under a system-language condition as alleged.",
+          "support": "partial",
+          "elements": [
+            "Q"
+          ],
+          "limit": "The passage explicitly qualifies its claim and distinguishes system language from keyboard layout."
+        },
+        {
+          "w": "72d0f6376d33fe6084f62855",
+          "claim": "The advisory describes LockBit 2.0 determining language settings, checking a condition, and exiting on a match.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The advisory describes behavior conditional on a setting, without confirming a particular host’s result."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--cf534a00-489d-4980-b647-e4ff020b96d1",
+      "revision": "2026-04-29T14:23:06.209Z",
+      "subject": "LockBit 3.0",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "The advisory says a configuration option controls whether LockBit 3.0 performs its language check and describes termination when the checked condition holds.",
+          "rationale": "The advisory says a configuration option controls whether LockBit 3.0 performs its language check and describes termination when the checked condition holds.",
+          "catalog": false,
+          "warrants": [
+            "6f2230662111eb6344dc9ee1"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "The advisory says a configuration option controls whether LockBit 3.0 performs its language check and describes termination when the checked condition holds.",
+          "rationale": "The advisory says a configuration option controls whether LockBit 3.0 performs its language check and describes termination when the checked condition holds.",
+          "catalog": false,
+          "warrants": [
+            "6f2230662111eb6344dc9ee1"
+          ]
+        }
+      ],
+      "open": "The entry says some language settings are associated with no effect. It does not identify a read, test, stopped action, or point at which the effect is prevented.",
+      "alternatives": [
+        "A conditional action decision would be one explanation for the language-dependent absence of effects."
+      ],
+      "claims": [
+        {
+          "w": "07a6003d830aaeb121e5043e",
+          "claim": "The advisory associates specified language configurations with absence of infection by LockBit 3.0.",
+          "support": "partial",
+          "elements": [
+            "Q"
+          ],
+          "limit": "The absence of an infection is the observable outcome. The passage alone does not identify a check or an action that stopped."
+        },
+        {
+          "w": "6f2230662111eb6344dc9ee1",
+          "claim": "The advisory says a configuration option controls whether LockBit 3.0 performs its language check and describes termination when the checked condition holds.",
+          "support": "supported",
+          "elements": [
+            "P",
+            "m",
+            "Q"
+          ],
+          "limit": "The option is one explicit prerequisite for this runtime check; the complete preconditions and any observed outcome remain unknown."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--602eff7d-5d1c-4023-9fae-a4125df43461",
+      "revision": "2026-04-29T14:23:06.056Z",
+      "subject": "LODEINFO",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Locale-presence criterion",
+          "rationale": "The attributed capability looks for a particular locale on a host. No result or follow-on action is stated.",
+          "catalog": true,
+          "warrants": [
+            "6c7ec737aaf24e05b8b2fd62"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "The report describes a locale check and conditional stop in a feature introduced in LODEINFO version 0.6.2.",
+          "rationale": "The report describes a locale check and conditional stop in a feature introduced in LODEINFO version 0.6.2.",
+          "catalog": false,
+          "warrants": [
+            "6c7ec737aaf24e05b8b2fd62"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "6c7ec737aaf24e05b8b2fd62",
+          "claim": "The report describes a locale check and conditional stop in a feature introduced in LODEINFO version 0.6.2.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The described feature is version-scoped. The claim gives no location determination or observed stop on a particular host."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--f70697d6-11d6-4f1d-81ab-65bbe0d4e80c",
+      "revision": "2026-07-31T18:48:16.190Z",
+      "subject": "Malteiro",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-DECISION",
+          "variant": "One component’s process conditioned by another",
+          "rationale": "The catalog attributes termination of Mispadu’s process to Malteiro when the machine language fails the stated criterion.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The row attributes the resulting action to Malteiro. It does not identify which component acquired the language value.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--149fbbae-8c2e-4391-bb93-47375d4a68be",
+      "revision": "2026-04-29T14:23:05.932Z",
+      "subject": "MarkiRAT",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Keyboard configuration as a predicate",
+          "rationale": "The capability tests whether the keyboard has a particular language setting. The result would describe the keyboard.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--21409e96-7a2f-4109-b23e-1b43005aaaa4",
+      "revision": "2026-04-29T14:23:05.950Z",
+      "subject": "Maze",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "Default interface-language value",
+          "rationale": "The description reports checking the machine’s language through the default interface-language setting.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "Language-list result conditions termination",
+          "rationale": "The procedure explicitly relates a matching value to termination of execution.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--5c316caa-ecd9-4185-bd42-16b16343d405",
+      "revision": "2026-07-29T20:41:28.009Z",
+      "subject": "Mini Shai-Hulud",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "System configuration criterion",
+          "rationale": "The entry describes an ability to check the system’s language configuration.",
+          "catalog": true,
+          "warrants": [
+            "f084989421b2e7877bf18f30"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "Language condition stops actions",
+          "rationale": "The description ties a particular configured language to termination of actions without identifying a particular execution.",
+          "catalog": true,
+          "warrants": [
+            "f084989421b2e7877bf18f30"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "f084989421b2e7877bf18f30",
+          "claim": "The report attributes a language-configuration check and conditional termination to the Mini Shai-Hulud variant it analyzed.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "A conditional behavior in this variant does not establish a particular machine’s settings."
+        }
+      ],
+      "notes": [
+        {
+          "citation_id": "relationship--5c316caa-ecd9-4185-bd42-16b16343d405@2026-07-29T20:41:28.009Z/external_references/1",
+          "kind": "challenge",
+          "reason": "The passage describes a payload in a separate named wave. It does not bind that payload’s configuration checks to the selected Mini Shai-Hulud procedure."
+        }
+      ]
+    },
+    {
+      "id": "relationship--23d11b47-6a99-47ee-bdb5-c6d1dc558782",
+      "revision": "2026-07-31T18:48:08.311Z",
+      "subject": "MirrorFace",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Application language configuration",
+          "rationale": "The reported activity deployed code to check for particular Office settings. The evidence has application scope.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "A system-wide language setting and a successful test are not established.",
+      "alternatives": [],
+      "claims": [],
+      "notes": [
+        {
+          "citation_id": "relationship--23d11b47-6a99-47ee-bdb5-c6d1dc558782@2026-07-31T18:48:08.311Z/external_references/0",
+          "kind": "challenge",
+          "reason": "The passage supports an Office setting check by a particular document version. It does not independently attribute deployment of that sample to MirrorFace; the reference names several entities."
+        }
+      ]
+    },
+    {
+      "id": "relationship--d90f6beb-0936-40ca-b38c-269094d4ed02",
+      "revision": "2026-04-29T14:23:06.221Z",
+      "subject": "Misdat",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Attempted keyboard-type classification",
+          "rationale": "The procedure attributes an attempt to determine whether the host had a particular keyboard type. Success is unspecified.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": [
+        {
+          "citation_id": "relationship--d90f6beb-0936-40ca-b38c-269094d4ed02@2026-04-29T14:23:06.221Z/external_references/0",
+          "kind": "note",
+          "reason": "The Operation Dust Storm PDF snippets show a language preference in recorded request headers. They do not establish that Misdat inspected a keyboard type or that the header value came from the host."
+        }
+      ]
+    },
+    {
+      "id": "relationship--29639eea-ddaf-44ce-95d3-053ba8a9eeb9",
+      "revision": "2026-04-29T14:23:05.961Z",
+      "subject": "Mispadu",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "System language identifier criterion",
+          "rationale": "The description names a check of the compromised system’s language identifier against a criterion.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "Continuation depends on satisfying the criterion",
+          "rationale": "The same entry says execution terminates when the language criterion is unmet.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--746c2ff0-e5a1-494f-a9c9-bc45faceb5c5",
+      "revision": "2026-04-29T14:23:06.084Z",
+      "subject": "Neoichor",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "Host system language identification",
+          "rationale": "The capability is to identify system language on a compromised host. The catalog does not name a decision.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": [
+        {
+          "citation_id": "relationship--746c2ff0-e5a1-494f-a9c9-bc45faceb5c5@2026-04-29T14:23:06.084Z/external_references/0",
+          "kind": "challenge",
+          "reason": "Microsoft lists a system language identifier for NICKEL implants as a class. Neoichor is one of several named families; the topical list item supplies no family-specific attribution."
+        }
+      ]
+    },
+    {
+      "id": "relationship--51eb6034-e6a2-4917-9276-65eb157afacc",
+      "revision": "2026-07-31T18:47:24.480Z",
+      "subject": "Operation Digital Eye",
+      "status": "unresolved",
+      "tags": [],
+      "open": "The catalog reports use of the organization’s local language in naming. It supplies no host-language discovery procedure, test or result.",
+      "alternatives": [
+        "An already-known organizational language could account for the localized naming."
+      ],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--04791b5e-1795-4a1c-a10d-71f919fc420e",
+      "revision": "2026-07-31T21:14:22.369Z",
+      "subject": "Operation Dream Job",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-DECISION",
+          "variant": "Designed nonexecution under a preference condition",
+          "rationale": "The campaign attribution describes deployed software designed to withhold execution under a Windows language-preference condition. This is a design claim.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The description does not identify a read or an observed branch outcome.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--39aa1d6a-fbd7-40cf-90ea-4e83ba2c45cd",
+      "revision": "2026-04-29T14:23:05.999Z",
+      "subject": "PUBLOAD",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "Supported language settings",
+          "rationale": "The entry attributes checking supported languages to the software, so the subject matter is the supported configuration.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "A test for particular supported values and a fuller inventory are both possible.",
+      "alternatives": [
+        "An inventory interpretation would require evidence of which collection entries were enumerated."
+      ],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--7e3b8db0-f8bf-4f61-bfc8-b87b5e42a998",
+      "revision": "2026-04-29T14:23:06.098Z",
+      "subject": "RedLine Stealer",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "Default language within a multi-field retrieval",
+          "rationale": "The entry attributes the capability to retrieve the system default language and a separate time-zone value. The default-language field is in scope.",
+          "catalog": true,
+          "warrants": [
+            "6ae1a7bfabbd51030a617ab1",
+            "aea857ade15e62be2813b092"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "6ae1a7bfabbd51030a617ab1",
+          "claim": "The report lists system default language retrieval among RedLine Stealer’s functions.",
+          "support": "supported",
+          "elements": [
+            "m"
+          ],
+          "limit": "The functions table describes a capability, without a recorded value or an observed retrieval on a particular host."
+        },
+        {
+          "w": "aea857ade15e62be2813b092",
+          "claim": "A separate row lists obtaining an installed input language as a RedLine Stealer capability.",
+          "support": "supported",
+          "elements": [
+            "m"
+          ],
+          "limit": "Input language is distinct from the system default. The row does not establish that these settings coincide."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--b6bce22a-7318-483d-a7dc-0edf32814ee5",
+      "revision": "2026-04-29T14:23:06.175Z",
+      "subject": "REvil",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "User and system interface-language settings",
+          "rationale": "The entry says the software can check user and system default interface languages.",
+          "catalog": true,
+          "warrants": [
+            "f7a584fcb45a02054d9317ee"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "Language match conditions process termination",
+          "rationale": "The entry states that a matching language results in process termination.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "f7a584fcb45a02054d9317ee",
+          "claim": "The report says Sodin, identified by the authors as REvil, checks system language and available keyboard layouts.",
+          "support": "partial",
+          "elements": [
+            "m"
+          ],
+          "limit": "This passage supports inspecting those settings; it does not itself establish termination, a returned value, or exhaustive enumeration."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--4e1f3e6e-33b5-475d-b19b-d9a43227cf1c",
+      "revision": "2026-04-29T14:23:06.031Z",
+      "subject": "Ryuk",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "System installation-language value",
+          "rationale": "The entry reports an observed query for the installed system language value.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "Observed query with a conditional stop rule",
+          "rationale": "The procedure states a condition on the value under which execution stops. It does not report a specific matched execution.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": [
+        {
+          "citation_id": "relationship--4e1f3e6e-33b5-475d-b19b-d9a43227cf1c@2026-04-29T14:23:06.031Z/external_references/0",
+          "kind": "challenge",
+          "reason": "The directly described installation-language check and exit belong to Hermes. The source discusses both Hermes and Ryuk, so the Hermes example cannot independently establish the mechanism for Ryuk."
+        }
+      ]
+    },
+    {
+      "id": "relationship--602c1dc8-314c-4149-805a-a9a741aa074e",
+      "revision": "2026-04-29T14:23:06.056Z",
+      "subject": "S-Type",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Attempted keyboard-type classification",
+          "rationale": "The entry reports an attempt to identify a particular keyboard configuration. It supplies no match result.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": [
+        {
+          "citation_id": "relationship--602c1dc8-314c-4149-805a-a9a741aa074e@2026-04-29T14:23:06.056Z/external_references/0",
+          "kind": "note",
+          "reason": "The same campaign PDF excerpts show request-header text. They neither identify S-Type as its producer nor link the language string to an attempted test of a host keyboard."
+        }
+      ]
+    },
+    {
+      "id": "relationship--dbe09d1f-9826-448d-83e0-5712f575fe76",
+      "revision": "2026-04-29T14:23:06.225Z",
+      "subject": "SharpStage",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Installed language presence",
+          "rationale": "The entry reports code that checks whether a language is installed. It separately describes the affected user population.",
+          "catalog": true,
+          "warrants": [
+            "98c8efbe4f8d457d4e6a3484"
+          ]
+        }
+      ],
+      "open": "A population description alone does not establish a software action conditioned on a test result.",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "98c8efbe4f8d457d4e6a3484",
+          "claim": "The publisher attributes an installed-language check to two backdoors previously identified as SharpStage and DropBook.",
+          "support": "partial",
+          "elements": [
+            "m"
+          ],
+          "limit": "This is a secondary account of another research team’s findings and supplies no host-level outcome."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--392980d3-6cac-4740-824c-4911ab10f135",
+      "revision": "2026-04-29T14:23:05.998Z",
+      "subject": "Spark",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-TEST",
+          "variant": "Agreement with a criterion in two language indicators",
+          "rationale": "The software reportedly checked keyboard and locale evidence against a language criterion before execution.",
+          "catalog": true,
+          "warrants": [
+            "4f87fd7f650d33b4ff0aa651"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "Check treated as a prerequisite to execution",
+          "rationale": "The entry ties satisfying the criterion to proceeding with execution.",
+          "catalog": true,
+          "warrants": [
+            "4f87fd7f650d33b4ff0aa651"
+          ]
+        }
+      ],
+      "open": "No actual branch outcome or behavior on an unmatched host is specified.",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "4f87fd7f650d33b4ff0aa651",
+          "claim": "The analyzed Spark payload checks keyboard and language information. The report says execution is withheld when its condition fails.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "Both the components and the behavior are scoped to the analyzed sample."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--be1a4757-08b1-4fdc-95b5-cb3cc57da2d3",
+      "revision": "2026-04-29T14:23:06.185Z",
+      "subject": "StealBit",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-ASSOCIATION",
+          "variant": "Default language as a location proxy",
+          "rationale": "The software is credited with an ability to infer a system location from the default language.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "Inferred regional association conditions execution",
+          "rationale": "The entry relates the inferred association to a stated condition for withholding execution.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The evidence does not verify geography or a runtime outcome.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--c4902c5f-62a8-4eb7-b86a-fb701ce8fc5f",
+      "revision": "2026-07-31T18:48:03.939Z",
+      "subject": "Storm-0501",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "System language codes",
+          "rationale": "The actor reportedly identified language codes on a compromised system.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "LANG-TEST",
+          "variant": "Language-code eligibility criterion",
+          "rationale": "The entry attributes checking those codes against a language restriction to the actor.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The procedure supplies a policy purpose without a specific action decision or observed regional identity.",
+      "alternatives": [
+        "A deployment decision might have consumed the classification."
+      ],
+      "claims": [],
+      "notes": [
+        {
+          "citation_id": "relationship--c4902c5f-62a8-4eb7-b86a-fb701ce8fc5f@2026-07-31T18:48:03.939Z/external_references/1",
+          "kind": "challenge",
+          "reason": "The passage concerns ROLLCOAST software. It does not independently establish a language assessment by the selected Storm-0501 actor."
+        }
+      ]
+    },
+    {
+      "id": "relationship--bcf269ba-f79e-4bdf-bbcf-a8313dad7edd",
+      "revision": "2026-04-29T14:23:06.183Z",
+      "subject": "StrelaStealer",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "Input-layout evidence across variants",
+          "rationale": "The catalog describes variants checking the system language setting through keyboard layout or a similar source.",
+          "catalog": true,
+          "warrants": [
+            "73c5d3a3d7c272f0a4aa7a6c",
+            "bb00daff313881146c0103b9",
+            "69162bac70af90d4e6d8c74c"
+          ]
+        },
+        {
+          "id": "LANG-TEST",
+          "variant": "The report describes inferring the language in use from the keyboard layout and withholding StrelaStealer execution on an unmatched configuration.",
+          "rationale": "The report describes inferring the language in use from the keyboard layout and withholding StrelaStealer execution on an unmatched configuration.",
+          "catalog": false,
+          "warrants": [
+            "73c5d3a3d7c272f0a4aa7a6c",
+            "bb00daff313881146c0103b9",
+            "69162bac70af90d4e6d8c74c"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "The report describes inferring the language in use from the keyboard layout and withholding StrelaStealer execution on an unmatched configuration.",
+          "rationale": "The report describes inferring the language in use from the keyboard layout and withholding StrelaStealer execution on an unmatched configuration.",
+          "catalog": false,
+          "warrants": [
+            "73c5d3a3d7c272f0a4aa7a6c",
+            "bb00daff313881146c0103b9"
+          ]
+        },
+        {
+          "id": "LANG-INVENTORY",
+          "variant": "The analysts describe a later Strela Stealer revision inspecting all installed layouts and, under a stated condition, comparing the default locale.",
+          "rationale": "The analysts describe a later Strela Stealer revision inspecting all installed layouts and, under a stated condition, comparing the default locale.",
+          "catalog": false,
+          "warrants": [
+            "69162bac70af90d4e6d8c74c"
+          ]
+        }
+      ],
+      "open": "The check does not establish whether the implementation collected a value or tested for a particular one.",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "73c5d3a3d7c272f0a4aa7a6c",
+          "claim": "The report describes inferring the language in use from the keyboard layout and withholding StrelaStealer execution on an unmatched configuration.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The keyboard is a proxy for language use, not proof of user identity, system default or geography."
+        },
+        {
+          "w": "bb00daff313881146c0103b9",
+          "claim": "The researchers describe a keyboard-language check that limits execution of the 2024 Strela Stealer versions they discuss.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The claim applies to the versions covered by this passage."
+        },
+        {
+          "w": "69162bac70af90d4e6d8c74c",
+          "claim": "The analysts describe a later Strela Stealer revision inspecting all installed layouts and, under a stated condition, comparing the default locale.",
+          "support": "supported",
+          "elements": [
+            "m"
+          ],
+          "limit": "The version-specific change concerns which settings are checked. The passage supplies no actual inventory or host result."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--cfed60a3-c288-4c12-bfe2-2c0234a3cfa7",
+      "revision": "2026-04-29T14:23:06.210Z",
+      "subject": "SynAck",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-INVENTORY",
+          "variant": "Enumeration of installed keyboard layouts",
+          "rationale": "The catalog explicitly says the software lists all installed keyboard layouts.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "LANG-TEST",
+          "variant": "Comparison across the enumerated collection",
+          "rationale": "The description separately states that the collected layouts are compared against a language-code criterion.",
+          "catalog": true,
+          "warrants": [
+            "885f5c0e9c2370cb30fae3ee"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "Matched configuration conditions eventual exit",
+          "rationale": "The entry connects a match with a later exit and an absent downstream effect.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "885f5c0e9c2370cb30fae3ee",
+          "claim": "The SynAck article refers to a language check before discussing a separate directory check.",
+          "support": "partial",
+          "elements": [
+            "m"
+          ],
+          "limit": "The exit described here is tied to the directory check. This passage does not establish a language-conditioned exit or inventory."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--1878edcb-e458-494c-81a5-34d8a0390957",
+      "revision": "2026-04-29T14:23:05.938Z",
+      "subject": "XCSSET",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "Host locale information",
+          "rationale": "The entry reports a host language and location check through a locale setting. The language value is in scope.",
+          "catalog": true,
+          "warrants": [
+            "087a71bb54f14dba36f1d220"
+          ]
+        }
+      ],
+      "open": "The entry does not distinguish a locale field from a separate inference about physical location.",
+      "alternatives": [
+        "A regional inference is possible if the software interpreted the locale as a location."
+      ],
+      "claims": [
+        {
+          "w": "087a71bb54f14dba36f1d220",
+          "claim": "The XCSSET analysis lists system language among the fields its analyzed code sends as basic system information.",
+          "support": "partial",
+          "elements": [
+            "Q"
+          ],
+          "limit": "The preceding paragraph introduces the transmitted fields. Presence of the field supports availability to the sender, while its acquisition mechanism remains unknown."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--a5cbd480-0147-4e70-9551-03a2b5b8fdcb",
+      "revision": "2026-04-29T14:23:06.151Z",
+      "subject": "Zeus Panda",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "LANG-READ",
+          "variant": "Keyboard mapping as a language indicator",
+          "rationale": "The description reports querying keyboard mapping to determine system language.",
+          "catalog": true,
+          "warrants": [
+            "3f84212bd4cb54756461f19a"
+          ]
+        },
+        {
+          "id": "LANG-DECISION",
+          "variant": "Identified language conditions termination",
+          "rationale": "The same entry explicitly ties a detected language condition to termination.",
+          "catalog": true,
+          "warrants": [
+            "3f84212bd4cb54756461f19a"
+          ]
+        },
+        {
+          "id": "LANG-TEST",
+          "variant": "The report describes deriving a language indication from keyboard mapping and stopping under a language-related condition in a campaign associated with Zeus Panda.",
+          "rationale": "The report describes deriving a language indication from keyboard mapping and stopping under a language-related condition in a campaign associated with Zeus Panda.",
+          "catalog": false,
+          "warrants": [
+            "3f84212bd4cb54756461f19a"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "3f84212bd4cb54756461f19a",
+          "claim": "The report describes deriving a language indication from keyboard mapping and stopping under a language-related condition in a campaign associated with Zeus Panda.",
+          "support": "partial",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The authors describe the campaign payload as an apparent new version and discuss its first-stage component."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "rereads": []
+}

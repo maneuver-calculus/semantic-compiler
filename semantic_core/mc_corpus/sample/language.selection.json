@@ -1,0 +1,14 @@
+{
+  "release": "20.1",
+  "domain": "enterprise-attack",
+  "commit": "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7",
+  "bundle_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+  "technique": "T1614.001",
+  "relationship_ids": [
+    "relationship--7e3b8db0-f8bf-4f61-bfc8-b87b5e42a998"
+  ],
+  "selection_basis": "A publicly readable functions table distinguishes a language retrieval capability from evidence that it ran on an individual host. The procedure was selected purposively for its explicit capability and table structure.",
+  "bibliography_titles": {
+    "Splunk RedLine Stealer June 2023": "Do Not Cross The 'RedLine' Stealer: Detections and Analysis"
+  }
+}

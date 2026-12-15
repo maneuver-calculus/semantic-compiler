@@ -1,0 +1,115 @@
+{
+  "id": "mc-evidence-system-language-capability/1.0.0",
+  "name": "System default language retrieval capability",
+  "version": "1.0.0",
+  "scope": "The language field of a single functions-table row in the named RedLine Stealer analysis section.",
+  "derivation": {
+    "document": "The Maneuver Calculus evidence corpus",
+    "edition": "Architecture v2, December 10, 2026",
+    "member": "architecture.md",
+    "sha256": "f021fc0aa39f2b25bd1ad6ce2dc406e025861dc280ae2f30b1885ec693d5e079",
+    "sections": [
+      "5. Map claims to maneuvers",
+      "Scientific acceptance"
+    ]
+  },
+  "referenced_baseline": {
+    "specification": "MC-SPEC 0.4.20",
+    "study_core": "mc-core 0.4.20.2",
+    "ontology": "0.5.0-alpha.2",
+    "status": "Inspected the governing specification, study core schema, and separate unsuffixed alpha.2 registry. Their definitions identify the three element roles. This local profile creates interpretive fragments only. Formal conformance and record-to-core alignment are unevaluated.",
+    "sources": {
+      "normative_definition": {
+        "path": "~/Documents/MC Semantic Substrate/core/spec/0.4.20/mc-spec-0.4.20.html",
+        "sha256": "58d0dd8f6272043762bcd63ae7f4416a7e631dcd8cfaf845abac97bddec90494",
+        "sections": {
+          "4.1": "Definition. P is the required contextual pattern conjunction, m the maneuver body, and Q the yielded pattern conjunction.",
+          "4.2": "Availability. This condition is computed by checking whether a state satisfies P.",
+          "4.3": "Declared preconditions. An incomplete P cannot establish maneuver availability."
+        }
+      },
+      "study_core_schema": {
+        "path": "~/Documents/MC Semantic Substrate/core/ontology/0.4.20.2/mc.ttl",
+        "sha256": "0763f3e11edf8ef589fdb35e34ba46033f831cda590335f6d87d9c62491c4864",
+        "anchors": {
+          "mc:ManeuverRecord": "Record sort and triple anatomy under sections 4.1 and 4.4.1.",
+          "mc:hasPreconditionClause": "P",
+          "mc:composesPrimitive": "m",
+          "mc:hasPostconditionClause": "Q"
+        }
+      },
+      "separate_ontology_vocabulary": {
+        "path": "~/Documents/MC Semantic Substrate/core/ontology/packages/0.5.x/mc-ontology-0.5.0-alpha.2-complete.zip",
+        "sha256": "64a1aab9a87fcf0ad0eb5641080b69dbd5c417920674f956f9f77705403bc93b",
+        "member": "mc-ontology-0.5.0-alpha.2/registry/term-registry.json",
+        "member_sha256": "616b65898eb81be778c4dc032f0ae21b533dd9c2bd22a57783d5247905f982ed",
+        "registry_entries": {
+          "/terms/53": {
+            "concept_id": "MC5-000054",
+            "qualified_name": "mc.maneuver.Record"
+          },
+          "/terms/134": {
+            "concept_id": "MC5-000135",
+            "qualified_name": "mc.maneuver.record.composes_primitive"
+          },
+          "/terms/219": {
+            "concept_id": "MC5-000220",
+            "qualified_name": "mc.maneuver.record.precondition_clause"
+          },
+          "/terms/218": {
+            "concept_id": "MC5-000219",
+            "qualified_name": "mc.maneuver.record.postcondition_clause"
+          }
+        }
+      }
+    }
+  },
+  "record_library": {
+    "edition": "empty/1",
+    "starting_records": 0
+  },
+  "mapping_policy": "reported-language-capability-to-conditional-result/1",
+  "activation": {
+    "predicate": "can retrieve",
+    "object": "system default language",
+    "modality": "reported_capability",
+    "polarity": "affirmative"
+  },
+  "interpretation": {
+    "P": {
+      "support": "unknown",
+      "statement_template": "The report supplies no verified conditions sufficient for this retrieval to succeed.",
+      "uncertainties": [
+        "Required privileges",
+        "Availability of a readable language setting",
+        "Conditions for execution"
+      ]
+    },
+    "m": {
+      "support": "partial",
+      "statement_template": "The function description attributes to {subject} the capability to retrieve the {object}.",
+      "uncertainties": [
+        "Retrieval mechanism",
+        "Invocation on a particular host"
+      ]
+    },
+    "Q": {
+      "support": "inferred",
+      "statement_template": "The conditional result of a successful retrieval would be a {object} value available to the component.",
+      "uncertainties": [
+        "Success in any particular execution",
+        "Actual language value",
+        "Storage, transmission or later use"
+      ]
+    }
+  },
+  "limitations": [
+    "The rule was calibrated on an English-language capability table in one report. Recall on other reports, rows and paraphrases is unmeasured.",
+    "A descriptive function row supports a capability. It provides no observed run, recovered language value, decision based on that value, or evidence of location.",
+    "The excerpt covers the default-language field. Other fields in the row and other rows in the table are outside this proposition.",
+    "Scope and subject come from the enclosing headings. The local interpretation does not instantiate formal ConditionPatterns, a primitive decomposition, or an approved maneuver record."
+  ],
+  "technique": "T1614.001",
+  "signal_pattern": "\\blanguages?\\b",
+  "extraction_policy": "redline-system-language-capability/1"
+}

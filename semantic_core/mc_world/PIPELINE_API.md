@@ -53,7 +53,7 @@ ontology reasoning. Research private-restore export rejects mixed ontology/nativ
 history; no unified export adapter is supplied by this integration.
 
 The ordinary native and research custody paths use the Python standard library.
-Ontology admission uses the dependencies pinned by the recovered ontology runtime.
+Ontology admission requires the [consumer-supplied environment](../../DEPENDENCIES.md).
 Run with `semantic_core` on `PYTHONPATH`. On Windows, invoke the interpreter with
 `python -X utf8 -B ...`: the recovered ontology runtime reads UTF-8 source assets
 through Python's default text encoding, so the Windows legacy code page can fail

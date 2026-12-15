@@ -1,8 +1,11 @@
 {
-  "change_scope": "Public repository derivative; runtime algorithms, source pins and fixtures unchanged.",
+  "change_scope": "Added mapping, Enterprise corpus, Navigator and examples. Separated provider loading from frozen execution and retained source identities.",
   "components": {
+    "enterprise": "725baefaebc57f5d25e11d7d13666c4236d1cb8fd8dec6ee8c92c460fe6c861f",
     "maintained_world": "0.2.1-dev / primary yardstick v025",
+    "mapping": "mc-tag-review/1 + mc-tag-atlas/1",
     "native": "mc-mvp-core/1.0.1",
+    "navigator": "mc-implementation-evidence/1",
     "ontology": "mc-ontology-core/0.3.1-public.2",
     "research_swss": "research-swss-app/0.1-m1"
   },
@@ -25,46 +28,58 @@
       "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
     },
     ".github/workflows/build-test.yml": {
-      "bytes": 4199,
+      "bytes": 10241,
       "origin": "public-repository-derivative",
       "parent_sha256": null,
-      "sha256": "22b4164834066932785b16416b54e69e138cf809b11b9fca46cac1e5463ab321"
+      "sha256": "864392729eef5de8bd7e02141d3625c76f69bf283d280d77d4dc1b26089f9d40"
     },
     ".github/workflows/ci.yml": {
-      "bytes": 253,
+      "bytes": 603,
       "origin": "public-repository-derivative",
       "parent_sha256": null,
-      "sha256": "4707b270832f930bda90f849945faa083ffdf41d989b23ce023b64ac97b14990"
+      "sha256": "cdb80b82b58e4253a4eaf6c280f31a2874aa6d0098a3cb24c2153f10615a7183"
     },
     ".github/workflows/publish.yml": {
-      "bytes": 1196,
+      "bytes": 25871,
       "origin": "public-repository-derivative",
       "parent_sha256": null,
-      "sha256": "377df58d46de423628d8035966b571e48d30cce19d00c6fb1ccaa4c921af45b3"
+      "sha256": "2dcedd62df8b47e282c62bf6c24b1fa5c5faf80de4269fe5786be83c9f26421e"
     },
     ".gitignore": {
-      "bytes": 205,
+      "bytes": 244,
       "origin": "public-repository-derivative",
       "parent_sha256": null,
-      "sha256": "755de2e21dc16de22d23d3ffec0f814373478f33987003c95384057955ef5513"
+      "sha256": "cfe6c4a450d0dad38571a345cc9dcd10f17e2215bc01f0f7dbf147d3f6b97223"
     },
     "AUTHORING.md": {
-      "bytes": 3593,
-      "origin": "r5-byte-identical",
+      "bytes": 3706,
+      "origin": "public-repository-derivative",
       "parent_sha256": "a0594945d1e49345f197c64b0efbbf658c07909cb743b29bcdd41daabf295f33",
-      "sha256": "a0594945d1e49345f197c64b0efbbf658c07909cb743b29bcdd41daabf295f33"
+      "sha256": "509a5c0c8dd48a4fe594c7aa334ad28b18fe85a46ddfbdf5dcbded91406662cc"
     },
     "CHANGES.json": {
-      "bytes": 5487,
+      "bytes": 57090,
       "origin": "public-repository-derivative",
       "parent_sha256": "1b7a5139eb0ae2bd1fe993be6a50f57cd5b2553e1736269ad543870db428317b",
-      "sha256": "2c272265952960e37806ddaad8f099c3c0dab09ee5e0cc3e2c87111465b12145"
+      "sha256": "ffcfe311b6d46bf9be45cbedfaf8ea50b2889bbc567dc240e1b3abf690810f98"
+    },
+    "DEPENDENCIES.md": {
+      "bytes": 5318,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "4fb439695d312cb842192de90150f695b990cfdbae2effd3dc46e3aba8d548c6"
+    },
+    "ENTERPRISE.md": {
+      "bytes": 7221,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "983e2db0737f92b52b0e3a7da02e8545807235990bd8948ea194c7cdf787febd"
     },
     "KNOWN_LIMITATIONS.md": {
-      "bytes": 5008,
-      "origin": "r5-byte-identical",
+      "bytes": 5411,
+      "origin": "public-repository-derivative",
       "parent_sha256": "5f0f1ec5e9e71d58e8ff534d6aa57ba84f95a7c8eac1eee378273449067439d1",
-      "sha256": "5f0f1ec5e9e71d58e8ff534d6aa57ba84f95a7c8eac1eee378273449067439d1"
+      "sha256": "d02259fca795f58a7f11b69e1f150bd52444968da840d9c832716fbdf49bc877"
     },
     "LICENSE": {
       "bytes": 11342,
@@ -73,58 +88,76 @@
       "sha256": "8e4f19c9154b210be079e431d8340037d37aa14ce9dec9854d9599e1bc3711d7"
     },
     "MANIFEST.in": {
-      "bytes": 762,
+      "bytes": 913,
       "origin": "public-repository-derivative",
       "parent_sha256": "947a97831dcc79ff4df8c9210193a9c14f366fd39d87ff55a717ec7600bfff39",
-      "sha256": "95335a6b4688df64ab273df57d342529d2f02fc6a44a4f0a66edc6ad1f6525ac"
+      "sha256": "08828dc3c07ec72a726a6bd9adcf8eae91779dde723a4bc055f246e876b6cd3e"
+    },
+    "MAPPING.md": {
+      "bytes": 8679,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "c370c7d417d54276ac07572590b91768b3f8ff04c7edcbffd0606d696bcbb6c0"
+    },
+    "NAVIGATOR.md": {
+      "bytes": 13356,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "2950f2d8901b875d5a29757dc1414811a5e1bb330d23122fbfaad9e3c7a2407e"
     },
     "NOTICE": {
-      "bytes": 210,
-      "origin": "r5-byte-identical",
+      "bytes": 2088,
+      "origin": "public-repository-derivative",
       "parent_sha256": "f35c6ce6f3013a580ee0c5286589119547bd2ce3e3ab22e671b9681998b3b48c",
-      "sha256": "f35c6ce6f3013a580ee0c5286589119547bd2ce3e3ab22e671b9681998b3b48c"
+      "sha256": "a86c73c62d1df47c14fccbb0b3c98569956485a89143cb853b293e07e04e4754"
     },
     "PUBLISHING.md": {
-      "bytes": 4988,
+      "bytes": 5654,
       "origin": "public-repository-derivative",
       "parent_sha256": "8e2d6d316efbe8f96e335e04821b03812e29c4463717e369e586dc92fd563608",
-      "sha256": "8781bd247347d77eec5e374bd6dfd33cf695fd592b8e2184833c1a8fa603d712"
+      "sha256": "27cbdcae82d552dcc7a6949130c13875d3de72d8aa5e9b7f8ed22526c742dbd5"
     },
     "PYPI_README.md": {
-      "bytes": 4782,
+      "bytes": 6745,
       "origin": "public-repository-derivative",
       "parent_sha256": "ceb0942db3538c010a57034bd74d79811e5d584313093f178742b3b12e6669be",
-      "sha256": "2db9bcc57e206b21676fd06c8d24cc5fd080a6d949ebf145a66c5481bdf95729"
+      "sha256": "f3fb0bd9f85f70024da638711b72d2332fbd440477bb1b71e9abeee4f50bea68"
     },
     "README.md": {
-      "bytes": 4767,
+      "bytes": 6732,
       "origin": "public-repository-derivative",
       "parent_sha256": "c5a993653af2563d5c17eb651e9cfed1f44de97bd4214ef8dc347aa99a33813f",
-      "sha256": "6c7a9f1356f4c254b9d13eae176b301c2e79c9fadc1ed1ee8660e2e576752fae"
+      "sha256": "777d16924131101f75549f3149331f634485615239885d3f58a8b0e00e6f4228"
+    },
+    "RELEASE_3_HANDOFF.md": {
+      "bytes": 2069,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "5ed8c5de810c10106acf61540bce362a398be23d63a636bc6f2082938e1fa657"
     },
     "RELEASE_NOTES.md": {
-      "bytes": 7544,
+      "bytes": 12009,
       "origin": "public-repository-derivative",
       "parent_sha256": "6e7f8117acb50892e80cf8157046d5b49037f0bccfb632e3ae603f6db59bb261",
-      "sha256": "01d223dc848865b052c245a6aa3db470650dfd1dc31b213b904670493360e465"
+      "sha256": "3078740d4a0496448c98762082d47f26b35405edc1409416d3d4b25fa19aa164"
     },
     "SETUP.md": {
-      "bytes": 6819,
+      "bytes": 7442,
       "origin": "public-repository-derivative",
       "parent_sha256": "0deafc51061a858e52774445614eb1cc57c94323c9d2be8096d21046b43305f4",
-      "sha256": "58e3f8eccdb5f8e64dc2061b6f88e852553a64684a53c0cbf582e8b61e598642"
+      "sha256": "b4e8e1b475fd68d077c98f0d98fa510f22a222620135a7ae9441cfce3a992dbd"
     },
     "SOURCE_IDENTITY.md": {
-      "bytes": 5390,
+      "bytes": 6157,
       "origin": "public-repository-derivative",
       "parent_sha256": "acba66450a9e57e0ee7f273cb3982db5c697a1e210d49e100488f06ea8fb8b68",
-      "sha256": "399fe6c56b1988204d1c3d4b7304b144cb6ddf6ca0529046798cb71caa6a6b8c"
+      "sha256": "0505c67294d5b0ee76de294d7b73dc70bcfe7b9154eadb11f1910fc657f4f95f"
     },
     "author_case.py": {
-      "bytes": 3206,
-      "origin": "r5-byte-identical",
+      "bytes": 3296,
+      "origin": "public-repository-derivative",
       "parent_sha256": "5469c88dd66e7d153ac9c9aa070efa96b1749fde2dd5621a1243f3f551224667",
-      "sha256": "5469c88dd66e7d153ac9c9aa070efa96b1749fde2dd5621a1243f3f551224667"
+      "sha256": "77db1765577ecc02a6647b1aae1b18dee4f4df6010406c22bc80fae87d4228ec"
     },
     "docs/ontology/2026-10-12/examples/README.md": {
       "bytes": 2344,
@@ -252,6 +285,48 @@
       "parent_sha256": "2a51dcf2209d9e52301407424c36d926c8acb09c0dc694533177616879d4c156",
       "sha256": "2a51dcf2209d9e52301407424c36d926c8acb09c0dc694533177616879d4c156"
     },
+    "locks/development.lock": {
+      "bytes": 106,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "c0b5502a215e45fd221a6b3df29b6f08df38b45dd423ef5dc4b18dd7dd463878"
+    },
+    "locks/ontology.lock": {
+      "bytes": 1088,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "9f62b143340b05963d28353c2e1e0fd7a88c18e384a5203bb196049bd9c862d6"
+    },
+    "locks/package-lock.json": {
+      "bytes": 1048,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "4d58438ba8897ff9bd4db19f6f137f99a2ac687a86aa3aa04b80228a7edcaeeb"
+    },
+    "locks/package.json": {
+      "bytes": 83,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "97c989ed9f9e34412bbae8723182635ee354da3697762413894cdd2627704698"
+    },
+    "locks/provenance.lock": {
+      "bytes": 2891,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "9002a7d5099c57ed7eef0378ddc37c2bdd8e6860529475dbfa06f165b98de7f8"
+    },
+    "locks/release.lock": {
+      "bytes": 3991,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "cca4d081a889a4e526ac55dfe558fafb1fe779cd4655f207a93c4b07c7b1d307"
+    },
+    "locks/security.lock": {
+      "bytes": 98,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "b8039a276a94bb685803444ce1f007cba15d1cff1e0e1b07ff1fcd8282453ef7"
+    },
     "provenance/README.md": {
       "bytes": 1577,
       "origin": "public-repository-derivative",
@@ -271,10 +346,10 @@
       "sha256": "42a72bd50188145364da698a6babcb5342a26a8abee69d8cb232d7dd47cad99a"
     },
     "pyproject.toml": {
-      "bytes": 1974,
+      "bytes": 2532,
       "origin": "public-repository-derivative",
       "parent_sha256": "fedef39f43296c74c103a6917d3e2a7b1c4ed319fa2c1b68c4244f1420f85098",
-      "sha256": "325c96c78b0399f36566d7332dcfc052c4d6a4dc4c4280164e8491d13b948453"
+      "sha256": "e867a5266051bf78d8cfecc178699ac4e0dff3fc25088511e16be78a75287b16"
     },
     "reference/admission-clauses-0.2.0.md": {
       "bytes": 19270,
@@ -282,29 +357,209 @@
       "parent_sha256": "edeb47aa5c86d298e29be150146aff0f45b00d9a6ac20042eca0f748e4b8ada0",
       "sha256": "edeb47aa5c86d298e29be150146aff0f45b00d9a6ac20042eca0f748e4b8ada0"
     },
-    "release_tests/test_check_publication.py": {
-      "bytes": 6547,
+    "release_tests/mapping/atlas/9d4071b1c53a5f5509241b77e7fe92a6262f6e2e2f2ec7516becc13362089099/atlas.html": {
+      "bytes": 2858000,
       "origin": "public-repository-derivative",
       "parent_sha256": null,
-      "sha256": "5c0a323078e360878ed05213163222addc3d02f5ab0ca4dd0cba2dbcb22bbf71"
+      "sha256": "5a311c1282c93eb6442935e574eefa79df3cb5d6a825c846aa640d8620bd6eb4"
+    },
+    "release_tests/mapping/atlas/9d4071b1c53a5f5509241b77e7fe92a6262f6e2e2f2ec7516becc13362089099/atlas.json": {
+      "bytes": 2874985,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "07929cd3640e8c96bed82fffc596a3ab3644240d69462a13bfa93883c647b430"
+    },
+    "release_tests/mapping/atlas/9d4071b1c53a5f5509241b77e7fe92a6262f6e2e2f2ec7516becc13362089099/atlas.md": {
+      "bytes": 1422537,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "ad453ff7c18aed7421c8fa49ad85307ad2c584bd94f0a6a203687c525f2a19bc"
+    },
+    "release_tests/mapping/atlas/9d4071b1c53a5f5509241b77e7fe92a6262f6e2e2f2ec7516becc13362089099/manifest.json": {
+      "bytes": 4074,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "3c4dbf7d18ebd540ea3420b4ba8893320c46df7b2c533c6f6693054906e8c40f"
+    },
+    "release_tests/mapping/atlas/CURRENT": {
+      "bytes": 65,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "5b4596cc86858c2524a2df8d38c0dbfe19559d771936c704ed703ebb13567dfd"
+    },
+    "release_tests/mapping/check_enterprise.cjs": {
+      "bytes": 6158,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "47163747d96977ef355c3de0be5b7e8f7a3342fa76274fce4b4e0e16d99c4669"
+    },
+    "release_tests/mapping/check_navigator.cjs": {
+      "bytes": 7050,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "095a732002966224d3a4fb2ef955ca0cd5517fcaa7aa181e396005ef052c603e"
+    },
+    "release_tests/mapping/check_rosters.cjs": {
+      "bytes": 8302,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "1ea045cb2ae8871d7be6c7c8bb9c7b7fac84720cd35e2ee642cb93b680b585a4"
+    },
+    "release_tests/mapping/check_tag_replay.py": {
+      "bytes": 1888,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "72c83bfd21b0a0e94b5d817ee53056a33b4ac02c4e399354c581600db6ac9b47"
+    },
+    "release_tests/mapping/packets/T1082-map.zip": {
+      "bytes": 1465218,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "2b2426346311b63c850ae5db0782ccd041553e72c010dcca9e1d1a97b20185d4"
+    },
+    "release_tests/mapping/packets/T1124-map.zip": {
+      "bytes": 374314,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "47ca3340d56b679829275ba165caad5f87ddc86b9ebd0900191e84cee8fdc178"
+    },
+    "release_tests/mapping/packets/T1614.001-map.zip": {
+      "bytes": 173042,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "c4d779d6f64e9fd4b1d8dd21d8ab1817098d72d5590f93d300618527726f66db"
+    },
+    "release_tests/mapping/tests/test_catalog.py": {
+      "bytes": 5740,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "a60212c52fe7f69cd7381d7dc90c14947ddbd3853b4bf74bce914d8a11f5f3c9"
+    },
+    "release_tests/mapping/tests/test_enterprise.py": {
+      "bytes": 11428,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "b83ded5b61be1a769dcb0481cea077761a81361baf4312f33bd18bcfb62438f1"
+    },
+    "release_tests/mapping/tests/test_entrypoint.py": {
+      "bytes": 2068,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "cd6c785b7ab97565f7a49108c443e90516a957a8837d10ba989f10dffe1b828f"
+    },
+    "release_tests/mapping/tests/test_fragment.py": {
+      "bytes": 1210,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "c0ea9bbcd31cf56a094e1a8fa3fb60ecc2fecffcb35ad846c22cf037fe9b9083"
+    },
+    "release_tests/mapping/tests/test_interpret.py": {
+      "bytes": 6508,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "5427a0f505aecffa1b14e191db83ab36bd3f9eb7010f49b9dd9a3931da180b8f"
+    },
+    "release_tests/mapping/tests/test_language.py": {
+      "bytes": 3881,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "eadbf080cbe5135d2f3c827a65adc050ec27071777eb55285a8c7e5336f6551f"
+    },
+    "release_tests/mapping/tests/test_navigator.py": {
+      "bytes": 10867,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "a70eb74992dc9916bb31cda1711f0133d72c123073ca11e79da9afced0949123"
+    },
+    "release_tests/mapping/tests/test_pipeline.py": {
+      "bytes": 2035,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "c71b6d752e5fe316f4f630cd4d1f68cbe157540b7fbea08dbfcfa57a370b657b"
+    },
+    "release_tests/mapping/tests/test_project.py": {
+      "bytes": 8003,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "3f7fce8e56327445149fa972f14fd42d8d842c62011e09101c3c0c0b47cec7b4"
+    },
+    "release_tests/mapping/tests/test_publication.py": {
+      "bytes": 1913,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "93477bbf7f3cb9602342ae93e67924e77e45adeffd07068e703bb6067066039c"
+    },
+    "release_tests/mapping/tests/test_review.py": {
+      "bytes": 5970,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "ef87484e28fa486c0769507b00de4cf3b34c85c9d96f4f304ad65a083618b3ca"
+    },
+    "release_tests/mapping/tests/test_sources.py": {
+      "bytes": 6438,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "fa925f2d06d0b9f64824144b79cb233dceef533986c8e4319e19b19e30699392"
+    },
+    "release_tests/mapping/tests/test_system_info.py": {
+      "bytes": 2558,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "fa66c0ac75c283b89b15b3b2ffcf3494fdc30d1968e51ef7ce4fa50f159cd40e"
+    },
+    "release_tests/mapping/tests/test_table_layout.py": {
+      "bytes": 924,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "b9aa8d1fdc9e1c1f6611dee84b02e6139f640457f7e3f47907bd261b6284a653"
+    },
+    "release_tests/mapping/tests/test_tagging.py": {
+      "bytes": 7593,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "43b455aa0e5250b17170671fe801034574d3be788ea1f42bfa7eda3c3a6b8e55"
+    },
+    "release_tests/mapping/tests/test_transport.py": {
+      "bytes": 1160,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "b3abd16698637a74530ee798985d85d92ebde87f4ef85f1d5654c765cbce33fe"
+    },
+    "release_tests/mapping/tests/test_whole_atlas.py": {
+      "bytes": 4922,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "46e2b5aa85872d11d32b59ab8077436cdb0556f70437525e20e8fe562f340ac7"
+    },
+    "release_tests/test_check_publication.py": {
+      "bytes": 6688,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "ec6eb2e665351e9d6ae521a14229bace8eef500254b6387144174721fec2031a"
+    },
+    "release_tests/test_dependency_boundary.py": {
+      "bytes": 5514,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "654ede0d195c609cf2cd975fa7c144c1dfafa5468c7086bd3f502635f8028ea0"
     },
     "release_tests/test_verify_package.py": {
-      "bytes": 14280,
-      "origin": "r5-byte-identical",
+      "bytes": 14305,
+      "origin": "public-repository-derivative",
       "parent_sha256": "14da43b41575908004196e5456828b20376fbcda478446dbec8430dd9b901ef7",
-      "sha256": "14da43b41575908004196e5456828b20376fbcda478446dbec8430dd9b901ef7"
+      "sha256": "0c0bebd8f6ca0834237d516a1460c5ba54978c4bbc81d4bb610b7c0eee26399a"
     },
     "release_tests/verify_installed.py": {
-      "bytes": 17682,
-      "origin": "r5-byte-identical",
+      "bytes": 21573,
+      "origin": "public-repository-derivative",
       "parent_sha256": "126aad7ed3245956343b7489621b1d8b0bce48ecad70d0641b15e41b4886a2a4",
-      "sha256": "126aad7ed3245956343b7489621b1d8b0bce48ecad70d0641b15e41b4886a2a4"
+      "sha256": "5032cd99ef2460d1e508934fc3e5e1131bd3bd396fef417515342096a07aa81d"
     },
     "requirements.txt": {
-      "bytes": 141,
-      "origin": "r5-byte-identical",
+      "bytes": 84,
+      "origin": "public-repository-derivative",
       "parent_sha256": "b78d20767d82453f5a3008047bd5ca2eda96069eb17f366297122e12fa6ca06a",
-      "sha256": "b78d20767d82453f5a3008047bd5ca2eda96069eb17f366297122e12fa6ca06a"
+      "sha256": "50000809352405861d072af05adcafad8cb482791cb72c043a9a39c38c6b5294"
     },
     "research_alpha_full_release/BASELINE_DOCUMENT_EXCERPTS.md": {
       "bytes": 11372,
@@ -325,40 +580,130 @@
       "sha256": "a030884eccc9f539da983d71f0b1b3a6ec14f6258e8607d94c010a3eace13c3e"
     },
     "runtime_checks.py": {
-      "bytes": 4695,
-      "origin": "r5-byte-identical",
+      "bytes": 5078,
+      "origin": "public-repository-derivative",
       "parent_sha256": "c428b2a2087cef0b37b84db8a4a122e838ebf48dee0172ca55934fb3ea5c19e6",
-      "sha256": "c428b2a2087cef0b37b84db8a4a122e838ebf48dee0172ca55934fb3ea5c19e6"
+      "sha256": "b42e96bd0a72002ee4e56dc002ba8c118056d8b4eba2b37ee7b79a994939d0a6"
+    },
+    "scripts/alpha_suites.py": {
+      "bytes": 3325,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "34b4de0608918d586462e9bef66bae92dd0b5d9b53df080fe7aef71a3755d67b"
+    },
+    "scripts/archives.py": {
+      "bytes": 3877,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "411abfff3e558421fac2841025039daf54e13527d70a5fe0b29b05ce4a208c5e"
+    },
+    "scripts/audit_distribution.py": {
+      "bytes": 6554,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "e92dd7ceaa4f1ed8c60f7852f62a0373746de25d13e3d95e248a5cfa8d9374c6"
+    },
+    "scripts/browser_checks.py": {
+      "bytes": 1545,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "9658a766c8a07dd34e1a460ba0a07c95614ced0a22fd4668d53d7b78e39b410c"
+    },
+    "scripts/build_enterprise.py": {
+      "bytes": 4722,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "e77e658b754c7038586c9b11eb820465b9918a66163f71a03f282db0544917a7"
     },
     "scripts/check_publication.py": {
-      "bytes": 13343,
+      "bytes": 13758,
       "origin": "public-repository-derivative",
       "parent_sha256": null,
-      "sha256": "79158f61dea322759e53d16a0f5ed43fa09e1563f6b76beeb0f553b2b3306ef2"
+      "sha256": "98353383a1a6aa070ef9e4f4b5d49625471572ebf05b58e6874cb1126d838352"
     },
     "scripts/check_release_tag.py": {
-      "bytes": 3556,
+      "bytes": 3977,
       "origin": "public-repository-derivative",
       "parent_sha256": null,
-      "sha256": "5d47edef31b5385af65d45001803543b7caf64f8f803c26f04874c6b2b7a5d67"
+      "sha256": "36c1bb79c1d7b3073b486fd18164ff0b67af5d576f005659718b8fb271d4a5e6"
+    },
+    "scripts/installed_profile.py": {
+      "bytes": 3912,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "0abe50fe26b6fc3e1cffd3525529b4cce11ad1cfd98ad2a9eae8bc0dfe0e1c5e"
+    },
+    "scripts/lock_guard.py": {
+      "bytes": 4125,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "167d77465cbcd4f39054550abfbdc9a07c7b61183cbec7c739871b673c99060d"
+    },
+    "scripts/reconcile.py": {
+      "bytes": 4648,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "0a7e5448a01a71cf9cfccdafe15c2c4040c909280928801c1416b8f4c647d2dc"
+    },
+    "scripts/release_pair.py": {
+      "bytes": 4000,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "2306a968d598fb80135cc318a6416e814bc5ece5eb9069c0f81262e483c0ba76"
+    },
+    "scripts/secret_scan.py": {
+      "bytes": 3183,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "c00a2544a257858e67da3e315b2b47a2319c162b0d1fbfaad5118f8bce3ec5c8"
+    },
+    "scripts/security_checks.py": {
+      "bytes": 3474,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "9102b472aaf1dc31bc8f8d67b1fc7043445345f351b72f4a0f91ce690f073e68"
+    },
+    "scripts/test_alpha_pipeline.py": {
+      "bytes": 4213,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "c69a2ce59bb0ce9b94252cb7d69b7a72d67ccfc45da37bd854a043e553edd9ea"
     },
     "scripts/test_check_release_tag.py": {
-      "bytes": 2995,
+      "bytes": 3946,
       "origin": "public-repository-derivative",
       "parent_sha256": null,
-      "sha256": "bfbc83985d9ab8f6265eed21a52430c92ff0defa7ae37f6c26cd37e4e85677d1"
+      "sha256": "b6d0ce2949aa5ac5893d834b64e572f3d65592ad7d9d6c3f85e8571c9c562e51"
+    },
+    "scripts/test_installed_profile.py": {
+      "bytes": 859,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "0819ea744ff5a8982ee39c3cba97258e33b22565d8d397b2a2b3840af63164bb"
+    },
+    "scripts/test_release_pair.py": {
+      "bytes": 3070,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "d898bdd2856748a74e36aa7a26605eb57db6167da2b776c882599f4dbd051e36"
+    },
+    "scripts/test_runtime_policy.py": {
+      "bytes": 961,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "11386503b2a0000b517b45545dcf6256976a3507ff659b87d5f6e90f575b2a94"
     },
     "scripts/update_source_manifest.py": {
-      "bytes": 4538,
+      "bytes": 5394,
       "origin": "public-repository-derivative",
       "parent_sha256": null,
-      "sha256": "b705bfc385a7fbc042e4ef6d67cec67193223a3a2582c748c2c17444ceb6b524"
+      "sha256": "33cd17b07dc7e5477aeb7289268e2967adfaa8d47ad25b362e78e79a1a8447e6"
     },
     "semantic_core/API.md": {
-      "bytes": 5538,
-      "origin": "r5-byte-identical",
+      "bytes": 5532,
+      "origin": "public-repository-derivative",
       "parent_sha256": "c94f23b541cc70a0942615ae1ae94a6e915db23ca378c7b9edff149e31757be1",
-      "sha256": "c94f23b541cc70a0942615ae1ae94a6e915db23ca378c7b9edff149e31757be1"
+      "sha256": "73a3ae498972ad9e763745e4b4ed2e5e77eea7dcfbd3aae916d00a96f52247fa"
     },
     "semantic_core/IMPLEMENTATION_GAPS.md": {
       "bytes": 3253,
@@ -367,10 +712,10 @@
       "sha256": "40a2633ca87a7c11d247810c078ca6c25e2f7954c62f845a8f1d0626ce486755"
     },
     "semantic_core/README.md": {
-      "bytes": 1812,
-      "origin": "r5-byte-identical",
+      "bytes": 1817,
+      "origin": "public-repository-derivative",
       "parent_sha256": "776d980e876e162b5bb0a66e4af6f1009051b2ad00221d689ea4eafe5d8364c2",
-      "sha256": "776d980e876e162b5bb0a66e4af6f1009051b2ad00221d689ea4eafe5d8364c2"
+      "sha256": "afe28e993246e2f70e4d212c70a9c6c6e5c11ab1c49a8d976a6d56a80efba503"
     },
     "semantic_core/SEMANTIC_VERSION_MANIFEST.json": {
       "bytes": 3917,
@@ -439,10 +784,10 @@
       "sha256": "a6b20a9a00f073a9e1f842c28b1401732bb2d56d8b5d1bab740d496b50593948"
     },
     "semantic_core/mc_adapter/runner.py": {
-      "bytes": 6106,
-      "origin": "r5-byte-identical",
+      "bytes": 6205,
+      "origin": "public-repository-derivative",
       "parent_sha256": "71fce6a3602f890a946762158b7a84ddb4787cc5f42c8afd849360b92abe3316",
-      "sha256": "71fce6a3602f890a946762158b7a84ddb4787cc5f42c8afd849360b92abe3316"
+      "sha256": "43a75f42e3077f8210d5ccd461c551be1875d54e9dcd2957a4a68892ccf7f69f"
     },
     "semantic_core/mc_adapter/tests/__init__.py": {
       "bytes": 1,
@@ -479,6 +824,516 @@
       "origin": "r5-byte-identical",
       "parent_sha256": "3491cbc646210f21abc77d7fe4d81f6cb7a79a932369bff116c1a8df4e8d2c23",
       "sha256": "3491cbc646210f21abc77d7fe4d81f6cb7a79a932369bff116c1a8df4e8d2c23"
+    },
+    "semantic_core/mc_atlas/__init__.py": {
+      "bytes": 398,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "a6f431cc3fe0a867807984c3f7b81eee1b83c5fb9c277eb22e168ae99bc8726c"
+    },
+    "semantic_core/mc_atlas/__main__.py": {
+      "bytes": 4532,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "95db1c8dc442f4dea4bd3c4c63b68a184d2f9815643a86d1f0c7c3f51b125ec2"
+    },
+    "semantic_core/mc_atlas/acquire.py": {
+      "bytes": 5782,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "8dc0e13caa3406bc362178169c019f73bbacd7f758c3a7a8eeb1ff18e9c57976"
+    },
+    "semantic_core/mc_atlas/assemble.py": {
+      "bytes": 9710,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "84c91f50d29073ec4ea64ff7eb440ce75bee283cc1632c3e7e7162ae1397790d"
+    },
+    "semantic_core/mc_atlas/catalog_index.py": {
+      "bytes": 2482,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "2598a8cb7d99592a14676af12cc171e44e5ab87b25db66c13143cdd6f61200f2"
+    },
+    "semantic_core/mc_atlas/checks.py": {
+      "bytes": 9950,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "ddacd705d5012f9213614681dc5df55881e593b805d851813424a39b302e501d"
+    },
+    "semantic_core/mc_atlas/cli.py": {
+      "bytes": 9173,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "e56ec3453194e6c01b718e22023ff1c9ae2612b8eeae300706a48eb0daade3ef"
+    },
+    "semantic_core/mc_atlas/corpus.py": {
+      "bytes": 14478,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "a850cfe25364931d265e169826f44cbba8b31fa2d0cd44700adee62ac1c5f1f1"
+    },
+    "semantic_core/mc_atlas/data/ATTACK-LICENSE.txt": {
+      "bytes": 1354,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e"
+    },
+    "semantic_core/mc_atlas/data/TAGGING.md": {
+      "bytes": 7124,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "f7e5a2967f67fa62ce2d245f0364ec87c358591803279844babda28e355c209f"
+    },
+    "semantic_core/mc_atlas/data/enterprise-manifest.json": {
+      "bytes": 608609,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "959370a8c097cc07ebd113a20389bba87fa2a370fe4071668e8d04dcde6feb97"
+    },
+    "semantic_core/mc_atlas/data/enterprise.zip": {
+      "bytes": 16740247,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "a8e5e8c0e4191f34d20271b4d96f771713ad41d5a26c56ca34932945df89725b"
+    },
+    "semantic_core/mc_atlas/data/examples/T1082/catalog.json": {
+      "bytes": 733145,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "541b4bb5d9879ca306407684ebf1c43bc79171d22ee03a8fb3645abc6c24b7fe"
+    },
+    "semantic_core/mc_atlas/data/examples/T1082/releases/440dd95a6b7445aa037b87eaeed788ade85d755cefaf9fdfde53d014802919ab/atlas.html": {
+      "bytes": 2168264,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "25e89c5ed2e47c5e29c91e9b5996cc6ca84d665a5ae16942712290a81e1b6af0"
+    },
+    "semantic_core/mc_atlas/data/examples/T1082/releases/440dd95a6b7445aa037b87eaeed788ade85d755cefaf9fdfde53d014802919ab/atlas.json": {
+      "bytes": 2310320,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "63fd8ab770b11fdfe61a86907a01adf9c30ebafcb8690ea0164069222fe84904"
+    },
+    "semantic_core/mc_atlas/data/examples/T1082/releases/440dd95a6b7445aa037b87eaeed788ade85d755cefaf9fdfde53d014802919ab/atlas.md": {
+      "bytes": 1077393,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "0dc9162f3b4c48ca625af3eec99e0fabd4dad37950645e573f81d78f658077cf"
+    },
+    "semantic_core/mc_atlas/data/examples/T1082/releases/440dd95a6b7445aa037b87eaeed788ade85d755cefaf9fdfde53d014802919ab/manifest.json": {
+      "bytes": 2876,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "b8b5e7f2e5ba11273f40f4118643b794fb51b80057bc4d92377fe7778e9c86e3"
+    },
+    "semantic_core/mc_atlas/data/examples/T1082/releases/440dd95a6b7445aa037b87eaeed788ade85d755cefaf9fdfde53d014802919ab/map.html": {
+      "bytes": 2467276,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "93ce1a3cbef3516e1a0949fa00ea47e889d00191938ddfaba42dd7bb585c486d"
+    },
+    "semantic_core/mc_atlas/data/examples/T1082/releases/CURRENT": {
+      "bytes": 65,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "61a6d6b32c157d9885cc36a380f253995b00e302c985b8d824d3144897f1a926"
+    },
+    "semantic_core/mc_atlas/data/examples/T1082/review.json": {
+      "bytes": 467515,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "2c913cd58dd760afa548c8e4b4b143cb8dea89249604b00bb62d09669284e6a1"
+    },
+    "semantic_core/mc_atlas/data/examples/T1124/catalog.json": {
+      "bytes": 155261,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "e0857fdeb49d8e5c575f1781ece0a5ad659450720d21e84874213f4d04511968"
+    },
+    "semantic_core/mc_atlas/data/examples/T1124/releases/08a91edb644f468cc1627bd0ca8912cbe1b8269d5ef002211f1db81065bf5166/atlas.html": {
+      "bytes": 491519,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "cfffdff0dff5f60397244f1e3ae5a6da65cf65e0cf4882c32e55d8e2b5043ee9"
+    },
+    "semantic_core/mc_atlas/data/examples/T1124/releases/08a91edb644f468cc1627bd0ca8912cbe1b8269d5ef002211f1db81065bf5166/atlas.json": {
+      "bytes": 516047,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "70b578966c871ceb0002491e4f5ff983f185f2720145071c22807ca27190073a"
+    },
+    "semantic_core/mc_atlas/data/examples/T1124/releases/08a91edb644f468cc1627bd0ca8912cbe1b8269d5ef002211f1db81065bf5166/atlas.md": {
+      "bytes": 240484,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "b837b0b019d60fb00256fdef7fb7d49003e8722920c2e8c0bdd4d53df57e5876"
+    },
+    "semantic_core/mc_atlas/data/examples/T1124/releases/08a91edb644f468cc1627bd0ca8912cbe1b8269d5ef002211f1db81065bf5166/manifest.json": {
+      "bytes": 2876,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "8eabd7734c393e0585f1d3bcbb47b9e4692c9c2e76597a9dea5ce87569fb5505"
+    },
+    "semantic_core/mc_atlas/data/examples/T1124/releases/08a91edb644f468cc1627bd0ca8912cbe1b8269d5ef002211f1db81065bf5166/map.html": {
+      "bytes": 580204,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "35c89668dc3799fcefbf4f89938914816a4772674e5c980e054fb5f37b043588"
+    },
+    "semantic_core/mc_atlas/data/examples/T1124/releases/CURRENT": {
+      "bytes": 65,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "f33498beb6dc105d1a608f10565da6855a4ad63a06633c937410d3954456107b"
+    },
+    "semantic_core/mc_atlas/data/examples/T1124/review.json": {
+      "bytes": 120307,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "211416c3ad8fef960f4493a7c37fc7ed4d9eecc2ad093c258051ae001ca75d2e"
+    },
+    "semantic_core/mc_atlas/data/examples/T1614.001/catalog.json": {
+      "bytes": 66019,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "6848a32fd70a304efdaccedb2f3b4d8ce4df9aa899ea70e7823825bee3e3e078"
+    },
+    "semantic_core/mc_atlas/data/examples/T1614.001/releases/CURRENT": {
+      "bytes": 65,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "bbc15da49a9b91864c0f6d2e1181fbf1a6ae585b3a5336b453eb8fc1a30076ca"
+    },
+    "semantic_core/mc_atlas/data/examples/T1614.001/releases/c2f19ce18b40fc865e38e02706903f1a3a3eaf4fbd84497b7f9f7436665bd5db/atlas.html": {
+      "bytes": 221137,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "78bca04b596baad4a1ae6d8e3c69b264e4a8c8136ec1a187d529184e9a56b94f"
+    },
+    "semantic_core/mc_atlas/data/examples/T1614.001/releases/c2f19ce18b40fc865e38e02706903f1a3a3eaf4fbd84497b7f9f7436665bd5db/atlas.json": {
+      "bytes": 213774,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "febf0de071a3ee85d7e113b3547cb37302fc504bbb7a435a1605af456119764d"
+    },
+    "semantic_core/mc_atlas/data/examples/T1614.001/releases/c2f19ce18b40fc865e38e02706903f1a3a3eaf4fbd84497b7f9f7436665bd5db/atlas.md": {
+      "bytes": 109337,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "a2c7df6d8b2a758789f486a2535db1521e1f7968e609d5edd7a9a1a676803d5e"
+    },
+    "semantic_core/mc_atlas/data/examples/T1614.001/releases/c2f19ce18b40fc865e38e02706903f1a3a3eaf4fbd84497b7f9f7436665bd5db/manifest.json": {
+      "bytes": 2908,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "ecf0e2b2ea1a7beaec9aa79b0f8c286ad3681935d0bc0cf51bc96fc0c17c42d0"
+    },
+    "semantic_core/mc_atlas/data/examples/T1614.001/releases/c2f19ce18b40fc865e38e02706903f1a3a3eaf4fbd84497b7f9f7436665bd5db/map.html": {
+      "bytes": 262236,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "df2210b4bd94faae1785f2dcfc680d69c3c080746ffc47cc9a451c29ecde2b30"
+    },
+    "semantic_core/mc_atlas/data/examples/T1614.001/review.json": {
+      "bytes": 56422,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "2c3548063a80f9268563051cb5d62675bfda22c242769482040532cd13b7af0e"
+    },
+    "semantic_core/mc_atlas/data/roster-shell.html": {
+      "bytes": 1615,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "6df3a8801f9ac056e838e330a41726fe7ec29b6896f74ea97e434cff2fad762b"
+    },
+    "semantic_core/mc_atlas/data/roster.css": {
+      "bytes": 5688,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "eb34d82790243ee762d99107f60fe17e0cdb416da85b8494005dc67887d9c284"
+    },
+    "semantic_core/mc_atlas/data/roster.js": {
+      "bytes": 5744,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "6fbdb0474adeda8074703ab36ce10fdac9098d3136b00db422ec6433883f4e4b"
+    },
+    "semantic_core/mc_atlas/data/targeted-passages.json": {
+      "bytes": 412,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "b2e49fd99e36e27a96d29421433203a99f42a3d19d4f7c05710e1c2939e067da"
+    },
+    "semantic_core/mc_atlas/inspect_sources.py": {
+      "bytes": 9558,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "594127c4a42d9548778af493e833bf853f7f895ec3bdc092a7de3f201a7f4f5a"
+    },
+    "semantic_core/mc_atlas/inventory.py": {
+      "bytes": 4182,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "557c4319f63838a1b7cec0803813e4921450f04794cad48e49b8fcef75d921b7"
+    },
+    "semantic_core/mc_atlas/navigator/__init__.py": {
+      "bytes": 3342,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "e54257ac1c3b09b91a97afa23ab52e74c2224fdecf7641a213a52a1d7b45b821"
+    },
+    "semantic_core/mc_atlas/navigator/app.js": {
+      "bytes": 31110,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "0188a397726c3c4117784956f87e5071981d64398f319761d8d550b6137a08a8"
+    },
+    "semantic_core/mc_atlas/navigator/demo.py": {
+      "bytes": 3332,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "865b6866f68eef4587a37454fb027a1b7584ce2d6e13f25cfc9c4c0468451b09"
+    },
+    "semantic_core/mc_atlas/navigator/engine.js": {
+      "bytes": 8524,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "fc4d9d75798b1c6b8dc61e3b0911c329cc1f56573f1a5d6f42a41cad66ac7392"
+    },
+    "semantic_core/mc_atlas/navigator/enterprise.json": {
+      "bytes": 265819,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "05b407e0cd3976a25b3cba50926a22378966a0497ef380b0ff04eacde96dbef6"
+    },
+    "semantic_core/mc_atlas/navigator/import.js": {
+      "bytes": 2340,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "0332d52236f026d6965aa02e11012a0075e3c8fc7cba3467114694973ef9376e"
+    },
+    "semantic_core/mc_atlas/navigator/inputs.py": {
+      "bytes": 7374,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "7d13f3eb8e27459ae6bce1866ae49a7c4c611472b56455a74468bae341bd955c"
+    },
+    "semantic_core/mc_atlas/navigator/matrix.py": {
+      "bytes": 132,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "974f53b73534f7de6fba06d4f2db2669b0215badc61b959897e40efdcfaf48e6"
+    },
+    "semantic_core/mc_atlas/navigator/navigator.css": {
+      "bytes": 8176,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "181c1e0ebd7dfc060dd906a02c1ddec16c07afc9d1896b511da3aa9b331b9021"
+    },
+    "semantic_core/mc_atlas/navigator/shell.html": {
+      "bytes": 2317,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "302e3afef749628bc8b18c9b382c0b402bd60020a0d93adcbf3a1d204b0c88c8"
+    },
+    "semantic_core/mc_atlas/navigator/sources.py": {
+      "bytes": 1614,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "f21f676592a2e646891149e821c9938ce999317398de0ced4408e698a7e07312"
+    },
+    "semantic_core/mc_atlas/presentation.py": {
+      "bytes": 948,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "046d9d1b74d35ec813836ea1a0b04668d8fc59089da1f98b4e359f6faa7addc0"
+    },
+    "semantic_core/mc_atlas/project.py": {
+      "bytes": 6917,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "4df64a89b3c24827530323b79fc80c96adc35c6c9b4c154a42588e6b5ae85699"
+    },
+    "semantic_core/mc_atlas/release.py": {
+      "bytes": 7497,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "0a5ab6de09d81d511432d2aab7992d21433b47a84b7e8a95198d887f688a0a5b"
+    },
+    "semantic_core/mc_atlas/render_html.py": {
+      "bytes": 21744,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "21d259c01d2b622a41d453c64cf73e5f4ec597147171f205ec78f448f6075461"
+    },
+    "semantic_core/mc_atlas/render_md.py": {
+      "bytes": 7058,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "d98f2e8e5c7a86f5a0fda74e820326bd976fa625ae947109243d00fec73c6860"
+    },
+    "semantic_core/mc_atlas/revision.py": {
+      "bytes": 4652,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "eca96bac9c3360977987a94c8940a291979d74eec66e80231c7776fb346df424"
+    },
+    "semantic_core/mc_atlas/tag_map.py": {
+      "bytes": 10452,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "3d615de4332ff9e29192d88dc017f7d2c2093273a0e03a88c4b0ea79cc14fa29"
+    },
+    "semantic_core/mc_atlas/tagging.py": {
+      "bytes": 18302,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "4c75c2f8a6c46a42e659a8e80a0c41dfb13218fa9fd59d63dc0e4ddeb3be0df0"
+    },
+    "semantic_core/mc_corpus/__init__.py": {
+      "bytes": 49,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "da8493989e6dc50caeb8e7d62f27741e42e4ced14b2ed20197b1354d83e26567"
+    },
+    "semantic_core/mc_corpus/__main__.py": {
+      "bytes": 3092,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "994d6bc8489a871714497a7a7233321de4e1bd423fb73548dfbb903bafe199ab"
+    },
+    "semantic_core/mc_corpus/catalog.py": {
+      "bytes": 11789,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "5ae446463361fb07723ed17d5731bf92f860d16529b4f368f69ee6b84e1a6689"
+    },
+    "semantic_core/mc_corpus/fragment.py": {
+      "bytes": 3978,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "74638b460e792be44d577f9aa3ef2d7613962a260b2c9e126f44296d66a40a28"
+    },
+    "semantic_core/mc_corpus/interpret.py": {
+      "bytes": 5843,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "017159244312c9b77da1710df72b9e32d86c792b536d62a702f5ca33f79f2f0b"
+    },
+    "semantic_core/mc_corpus/language.py": {
+      "bytes": 2345,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "e587d7d14fcae0f6aff8733cf94d0433889071a043fe41b2cdeea5cef4ed33ec"
+    },
+    "semantic_core/mc_corpus/mapping.py": {
+      "bytes": 2106,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "703597a5d067617e9b5115adf8ede93a5807f8776d349b283e5b94d208a7da64"
+    },
+    "semantic_core/mc_corpus/pipeline.py": {
+      "bytes": 7820,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "d1b6b03b4b48c6829f6930d27856636570d909614688bb9145c23301da021df2"
+    },
+    "semantic_core/mc_corpus/publish.py": {
+      "bytes": 3297,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "2716ba2cbe51dbce1143c3fddfcbdb6374552f2362cdd0a917527b7388dfd17a"
+    },
+    "semantic_core/mc_corpus/report.py": {
+      "bytes": 8865,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "098cc6233a6e130ad4cab17d83da8c19fc7dae4b81461dd1a9b435b8a7c726a0"
+    },
+    "semantic_core/mc_corpus/review.py": {
+      "bytes": 13831,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "77baea5fa102f01beef2cc6ae1f360fdfe2ccda93b989a1b73975f8cdeda779c"
+    },
+    "semantic_core/mc_corpus/sample/catalog.json": {
+      "bytes": 19561,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "b4df1ed712f3e65a8ff36ca77a89ca0a5ed88d6b406ec453fdb0e43b0b76ad31"
+    },
+    "semantic_core/mc_corpus/sample/language.catalog.json": {
+      "bytes": 11904,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "861b6d196566ddbe2bdfd7337b48c232b7463364c8b82e344a4d82c8c5f65a5a"
+    },
+    "semantic_core/mc_corpus/sample/language.profile.json": {
+      "bytes": 5204,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "ce6febbf97c50c709de7de05bc627e8238c2c6d0616dd5ca8a9fd2d54d45f190"
+    },
+    "semantic_core/mc_corpus/sample/language.selection.json": {
+      "bytes": 691,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "ce1f7b17033ff32c55feef0da44cb896c76ce88f09284ac8d4fd0edb2357959e"
+    },
+    "semantic_core/mc_corpus/sample/profile.json": {
+      "bytes": 5382,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "b8276d532b6d09a62feb6e99250f88d85d942dd781053ec4f3afdfca8f237580"
+    },
+    "semantic_core/mc_corpus/sample/selection.json": {
+      "bytes": 712,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "f5b177a72a8e2178fa2ce428d1dadbb694db8568e6ee7d045c11228f70106e3a"
+    },
+    "semantic_core/mc_corpus/sample/study.json": {
+      "bytes": 682,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "8803a89cd496c3928c3a53977a18ea04cd236e8959345cf97c21d399627dbf9d"
+    },
+    "semantic_core/mc_corpus/sample/system-info.catalog.json": {
+      "bytes": 11361,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "b06b64a4feab1955c5bf15af5f22951fdb7302cb3b4e6fabbecae49232b26d1f"
+    },
+    "semantic_core/mc_corpus/sample/system-info.profile.json": {
+      "bytes": 4625,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "a8e9f0545d3b5bb10f58f0f651175c4eddefaf66a18f6866a78f61ca5bbb6cdd"
+    },
+    "semantic_core/mc_corpus/sample/system-info.selection.json": {
+      "bytes": 620,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "dd021536be8c0cd53d46db9723fe2bb4842d7c19c3f78fdd81adcb26b7a4a531"
+    },
+    "semantic_core/mc_corpus/sources.py": {
+      "bytes": 15079,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "bd6089ec0533c2b0660670b8c01a29b17d9c1ee1d61bbebb8f874e788200d3e9"
+    },
+    "semantic_core/mc_corpus/study.py": {
+      "bytes": 2286,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "e50c2c1a1919d0b47252c54974d10a42ce2e83ad9ba69fd0bc4ffb728c6d2ec7"
+    },
+    "semantic_core/mc_corpus/system_info.py": {
+      "bytes": 2338,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "224b4d82e849468add1b7562bdcce4610f7e25d56485f37cec92103b822aa6a2"
     },
     "semantic_core/mc_mvp/__init__.py": {
       "bytes": 221,
@@ -523,70 +1378,226 @@
       "sha256": "2738ac8c5f2783c2c3796770456638cea9852afa8c1677dba28a1932f2daf988"
     },
     "semantic_core/mc_ontology/README.md": {
-      "bytes": 16438,
-      "origin": "r5-byte-identical",
+      "bytes": 16456,
+      "origin": "public-repository-derivative",
       "parent_sha256": "59acccda4235e1338fbb6f157062864a6738f7ba4e8b6b9d320e3be78230cc80",
-      "sha256": "59acccda4235e1338fbb6f157062864a6738f7ba4e8b6b9d320e3be78230cc80"
+      "sha256": "09b774ad6badae9aafaaf16afa4fd67cc3d2326b815aef7705d384320bf6a715"
     },
     "semantic_core/mc_ontology/__init__.py": {
-      "bytes": 513,
-      "origin": "r5-byte-identical",
+      "bytes": 2956,
+      "origin": "public-repository-derivative",
       "parent_sha256": "b52d31d3e055076fbc1c5fe872bb986692cc9fd07da939a48be4100ac9940b5e",
+      "sha256": "46d107d299fab6948a189c351dad03380fa69951860d8c3356703f2859d3ea77"
+    },
+    "semantic_core/mc_ontology/__main__.py": {
+      "bytes": 670,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "255107538909c4682e8c9b43efdc159ea44a743fdb397e47ac520afafa01a13d"
+    },
+    "semantic_core/mc_ontology/_engine/__init__.py": {
+      "bytes": 513,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
       "sha256": "b52d31d3e055076fbc1c5fe872bb986692cc9fd07da939a48be4100ac9940b5e"
     },
-    "semantic_core/mc_ontology/admission.py": {
+    "semantic_core/mc_ontology/_engine/admission.py": {
       "bytes": 6073,
-      "origin": "r5-byte-identical",
-      "parent_sha256": "f6fe371a6a3c858b78a86b32cc06c6aecdacf0b833d6d7d46fdbc56251a3f70b",
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
       "sha256": "f6fe371a6a3c858b78a86b32cc06c6aecdacf0b833d6d7d46fdbc56251a3f70b"
     },
-    "semantic_core/mc_ontology/analysis_requests.py": {
+    "semantic_core/mc_ontology/_engine/analysis_requests.py": {
       "bytes": 10108,
-      "origin": "r5-byte-identical",
-      "parent_sha256": "2b537ba739d82047dd2350a4ac30a5d35945d510bbd8f435a2304c9b562d9484",
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
       "sha256": "2b537ba739d82047dd2350a4ac30a5d35945d510bbd8f435a2304c9b562d9484"
     },
-    "semantic_core/mc_ontology/assessment.py": {
+    "semantic_core/mc_ontology/_engine/assessment.py": {
       "bytes": 7589,
-      "origin": "r5-byte-identical",
-      "parent_sha256": "45baa0894292216b3c3ad542a93132a779eeb4b4265ead6738f0735c792db26d",
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
       "sha256": "45baa0894292216b3c3ad542a93132a779eeb4b4265ead6738f0735c792db26d"
     },
-    "semantic_core/mc_ontology/conformance.py": {
+    "semantic_core/mc_ontology/_engine/conformance.py": {
       "bytes": 10177,
-      "origin": "r5-byte-identical",
-      "parent_sha256": "40c34656ed71f37b159eea3e20252b403e2ade3d8ec4a3bb4c3395843f0c8116",
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
       "sha256": "40c34656ed71f37b159eea3e20252b403e2ade3d8ec4a3bb4c3395843f0c8116"
     },
-    "semantic_core/mc_ontology/contracts.py": {
+    "semantic_core/mc_ontology/_engine/contracts.py": {
       "bytes": 1471,
-      "origin": "r5-byte-identical",
-      "parent_sha256": "2acb6c623a5fe9213d025de9faf64192a03b421518bd62eb8ba88649f2ab5f6c",
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
       "sha256": "2acb6c623a5fe9213d025de9faf64192a03b421518bd62eb8ba88649f2ab5f6c"
     },
-    "semantic_core/mc_ontology/coordinates.py": {
+    "semantic_core/mc_ontology/_engine/coordinates.py": {
       "bytes": 3625,
-      "origin": "r5-byte-identical",
-      "parent_sha256": "822207962da5914c2270b3dc53b286a895debc7a94f0eb11dd548ba948904de0",
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
       "sha256": "822207962da5914c2270b3dc53b286a895debc7a94f0eb11dd548ba948904de0"
     },
-    "semantic_core/mc_ontology/cores.py": {
+    "semantic_core/mc_ontology/_engine/cores.py": {
       "bytes": 19626,
-      "origin": "r5-byte-identical",
-      "parent_sha256": "32cd24931f90b55a1d470d7e12ed95e4ab1e4ba86662f615711f48f1c21c1ffa",
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
       "sha256": "32cd24931f90b55a1d470d7e12ed95e4ab1e4ba86662f615711f48f1c21c1ffa"
     },
-    "semantic_core/mc_ontology/coverage.py": {
+    "semantic_core/mc_ontology/_engine/coverage.py": {
       "bytes": 46725,
-      "origin": "r5-byte-identical",
-      "parent_sha256": "b5c5826be192abc1fa4aec5a109a49dd4048d8ee3a61d6916ef64ef68bd8bedf",
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
       "sha256": "b5c5826be192abc1fa4aec5a109a49dd4048d8ee3a61d6916ef64ef68bd8bedf"
     },
-    "semantic_core/mc_ontology/establishment.py": {
+    "semantic_core/mc_ontology/_engine/establishment.py": {
       "bytes": 1021,
-      "origin": "r5-byte-identical",
-      "parent_sha256": "4b50906276da03ef65c59c526ab82a5d9a1dafe76ede6353fa7b0d0607bdd078",
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
       "sha256": "4b50906276da03ef65c59c526ab82a5d9a1dafe76ede6353fa7b0d0607bdd078"
+    },
+    "semantic_core/mc_ontology/_engine/grounding.py": {
+      "bytes": 18978,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "426bc11e4507fbc802a3431cecea50647e0404a1bf27e9914c7f61a5e5f9fd50"
+    },
+    "semantic_core/mc_ontology/_engine/health.py": {
+      "bytes": 18438,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "e1ee1ade98379447951742d1f09375cb8ade6c2ff00b6387e2a64112ac1ebe5d"
+    },
+    "semantic_core/mc_ontology/_engine/lifecycle.py": {
+      "bytes": 22081,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "274611d7ee988c816ee7d8d82f7edd090397ee8ae4949fed6f9db78550aed359"
+    },
+    "semantic_core/mc_ontology/_engine/occurrences.py": {
+      "bytes": 18001,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "e9c0c2156cfa74aa3837c91cee49c5cc0a33357ecefd93ec88f0495415167224"
+    },
+    "semantic_core/mc_ontology/_engine/package.py": {
+      "bytes": 4890,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "f45152f84d317b91cc981914bb9848001923778e5d95712dfd292de14a9e1401"
+    },
+    "semantic_core/mc_ontology/_engine/producer_support.py": {
+      "bytes": 9133,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "2068da86312a0c7e1c1b6b1837c486587330a35f7f104b1ab5fddb75fd682f6e"
+    },
+    "semantic_core/mc_ontology/_engine/projections.py": {
+      "bytes": 14343,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "318f9b8bf310290df943fdb36447b1d678c920f61ebf2700ccdebade2a30c980"
+    },
+    "semantic_core/mc_ontology/_engine/provenance.py": {
+      "bytes": 3164,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "41371e15eedea9ae97d9aa5e37ddba8f21d574eccd5c9e61efe05f3552ad091c"
+    },
+    "semantic_core/mc_ontology/_engine/reachability.py": {
+      "bytes": 2489,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "850fdd458deacefe2e8f7c9ff76e99121253e4ab0991b210f002b57497183fcd"
+    },
+    "semantic_core/mc_ontology/_engine/reconstruction.py": {
+      "bytes": 34613,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "eb0f1dd4c251178b20d339f8aea36a832353783bd7710c880324f202febc4fa4"
+    },
+    "semantic_core/mc_ontology/_engine/required_sets.py": {
+      "bytes": 16980,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "4c54a336b5af18d15d9fd6334ef799d1262bcdfcc40c7f6d6c588f0793feaf39"
+    },
+    "semantic_core/mc_ontology/_engine/runtime.py": {
+      "bytes": 30273,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "a1e9c8a498d61ca659ca8a8cce319d1da7820ca7f51c1d6d4dc32636ad32bcf4"
+    },
+    "semantic_core/mc_ontology/_engine/scopes.py": {
+      "bytes": 7409,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "f564f4e1c3fca23a5a8afc0fa968bccb78b8dd0a180847a6431206944d006319"
+    },
+    "semantic_core/mc_ontology/_engine/temporal.py": {
+      "bytes": 9479,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "de6ac605aacd352a5eb388294a68ea95cec7ccfe489ee095b64bc2ce0aa549f3"
+    },
+    "semantic_core/mc_ontology/_engine/typing.py": {
+      "bytes": 15004,
+      "origin": "public-repository-derivative",
+      "parent_sha256": null,
+      "sha256": "50d6ef789a02446cf8cd0b0303924fa6b6d7278ecbcafe5e23d4d638fd4e040d"
+    },
+    "semantic_core/mc_ontology/admission.py": {
+      "bytes": 130,
+      "origin": "public-repository-derivative",
+      "parent_sha256": "f6fe371a6a3c858b78a86b32cc06c6aecdacf0b833d6d7d46fdbc56251a3f70b",
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
+    },
+    "semantic_core/mc_ontology/analysis_requests.py": {
+      "bytes": 130,
+      "origin": "public-repository-derivative",
+      "parent_sha256": "2b537ba739d82047dd2350a4ac30a5d35945d510bbd8f435a2304c9b562d9484",
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
+    },
+    "semantic_core/mc_ontology/assessment.py": {
+      "bytes": 130,
+      "origin": "public-repository-derivative",
+      "parent_sha256": "45baa0894292216b3c3ad542a93132a779eeb4b4265ead6738f0735c792db26d",
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
+    },
+    "semantic_core/mc_ontology/conformance.py": {
+      "bytes": 454,
+      "origin": "public-repository-derivative",
+      "parent_sha256": "40c34656ed71f37b159eea3e20252b403e2ade3d8ec4a3bb4c3395843f0c8116",
+      "sha256": "fca689eeccd5b0a15bc46acef8badadd3c2a9acafb09c99c8485d2e9c2a7cf67"
+    },
+    "semantic_core/mc_ontology/contracts.py": {
+      "bytes": 266,
+      "origin": "public-repository-derivative",
+      "parent_sha256": "2acb6c623a5fe9213d025de9faf64192a03b421518bd62eb8ba88649f2ab5f6c",
+      "sha256": "bc91d6599498c84a2dd76bd9e735d079ddd163f304f65658f4a99d5493de5e2f"
+    },
+    "semantic_core/mc_ontology/coordinates.py": {
+      "bytes": 130,
+      "origin": "public-repository-derivative",
+      "parent_sha256": "822207962da5914c2270b3dc53b286a895debc7a94f0eb11dd548ba948904de0",
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
+    },
+    "semantic_core/mc_ontology/cores.py": {
+      "bytes": 130,
+      "origin": "public-repository-derivative",
+      "parent_sha256": "32cd24931f90b55a1d470d7e12ed95e4ab1e4ba86662f615711f48f1c21c1ffa",
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
+    },
+    "semantic_core/mc_ontology/coverage.py": {
+      "bytes": 130,
+      "origin": "public-repository-derivative",
+      "parent_sha256": "b5c5826be192abc1fa4aec5a109a49dd4048d8ee3a61d6916ef64ef68bd8bedf",
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
+    },
+    "semantic_core/mc_ontology/establishment.py": {
+      "bytes": 130,
+      "origin": "public-repository-derivative",
+      "parent_sha256": "4b50906276da03ef65c59c526ab82a5d9a1dafe76ede6353fa7b0d0607bdd078",
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/examples/required-yields.ttl": {
       "bytes": 1040,
@@ -595,82 +1606,82 @@
       "sha256": "7c58cfc08dd6b4cb8695c736e216fc99b2625d2f15a3cbad052eb2be684c7064"
     },
     "semantic_core/mc_ontology/grounding.py": {
-      "bytes": 18978,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "426bc11e4507fbc802a3431cecea50647e0404a1bf27e9914c7f61a5e5f9fd50",
-      "sha256": "426bc11e4507fbc802a3431cecea50647e0404a1bf27e9914c7f61a5e5f9fd50"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/health.py": {
-      "bytes": 18438,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "e1ee1ade98379447951742d1f09375cb8ade6c2ff00b6387e2a64112ac1ebe5d",
-      "sha256": "e1ee1ade98379447951742d1f09375cb8ade6c2ff00b6387e2a64112ac1ebe5d"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/lifecycle.py": {
-      "bytes": 22081,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "274611d7ee988c816ee7d8d82f7edd090397ee8ae4949fed6f9db78550aed359",
-      "sha256": "274611d7ee988c816ee7d8d82f7edd090397ee8ae4949fed6f9db78550aed359"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/occurrences.py": {
-      "bytes": 18001,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "e9c0c2156cfa74aa3837c91cee49c5cc0a33357ecefd93ec88f0495415167224",
-      "sha256": "e9c0c2156cfa74aa3837c91cee49c5cc0a33357ecefd93ec88f0495415167224"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/package.py": {
-      "bytes": 4890,
-      "origin": "r5-byte-identical",
+      "bytes": 197,
+      "origin": "public-repository-derivative",
       "parent_sha256": "f45152f84d317b91cc981914bb9848001923778e5d95712dfd292de14a9e1401",
-      "sha256": "f45152f84d317b91cc981914bb9848001923778e5d95712dfd292de14a9e1401"
+      "sha256": "eca2147752b27ebafbec58250025df46e18c19625e53fd6e2511a407cf6ad3b3"
     },
     "semantic_core/mc_ontology/producer_support.py": {
-      "bytes": 9133,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "2068da86312a0c7e1c1b6b1837c486587330a35f7f104b1ab5fddb75fd682f6e",
-      "sha256": "2068da86312a0c7e1c1b6b1837c486587330a35f7f104b1ab5fddb75fd682f6e"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/projections.py": {
-      "bytes": 14343,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "318f9b8bf310290df943fdb36447b1d678c920f61ebf2700ccdebade2a30c980",
-      "sha256": "318f9b8bf310290df943fdb36447b1d678c920f61ebf2700ccdebade2a30c980"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/provenance.py": {
-      "bytes": 3164,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "41371e15eedea9ae97d9aa5e37ddba8f21d574eccd5c9e61efe05f3552ad091c",
-      "sha256": "41371e15eedea9ae97d9aa5e37ddba8f21d574eccd5c9e61efe05f3552ad091c"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/reachability.py": {
-      "bytes": 2489,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "850fdd458deacefe2e8f7c9ff76e99121253e4ab0991b210f002b57497183fcd",
-      "sha256": "850fdd458deacefe2e8f7c9ff76e99121253e4ab0991b210f002b57497183fcd"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/reconstruction.py": {
-      "bytes": 34613,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "eb0f1dd4c251178b20d339f8aea36a832353783bd7710c880324f202febc4fa4",
-      "sha256": "eb0f1dd4c251178b20d339f8aea36a832353783bd7710c880324f202febc4fa4"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/required_sets.py": {
-      "bytes": 16980,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "4c54a336b5af18d15d9fd6334ef799d1262bcdfcc40c7f6d6c588f0793feaf39",
-      "sha256": "4c54a336b5af18d15d9fd6334ef799d1262bcdfcc40c7f6d6c588f0793feaf39"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/runtime.py": {
-      "bytes": 30273,
-      "origin": "r5-byte-identical",
+      "bytes": 132,
+      "origin": "public-repository-derivative",
       "parent_sha256": "a1e9c8a498d61ca659ca8a8cce319d1da7820ca7f51c1d6d4dc32636ad32bcf4",
-      "sha256": "a1e9c8a498d61ca659ca8a8cce319d1da7820ca7f51c1d6d4dc32636ad32bcf4"
+      "sha256": "08ffd6802107b95c2a9d784a7da81e199b49568ca9711b186c22cf8abf617087"
     },
     "semantic_core/mc_ontology/scopes.py": {
-      "bytes": 7409,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "f564f4e1c3fca23a5a8afc0fa968bccb78b8dd0a180847a6431206944d006319",
-      "sha256": "f564f4e1c3fca23a5a8afc0fa968bccb78b8dd0a180847a6431206944d006319"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/sources/alpha2/FILE_MANIFEST.sha256": {
       "bytes": 9807,
@@ -1519,16 +2530,16 @@
       "sha256": "58d0dd8f6272043762bcd63ae7f4416a7e631dcd8cfaf845abac97bddec90494"
     },
     "semantic_core/mc_ontology/temporal.py": {
-      "bytes": 9479,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "de6ac605aacd352a5eb388294a68ea95cec7ccfe489ee095b64bc2ce0aa549f3",
-      "sha256": "de6ac605aacd352a5eb388294a68ea95cec7ccfe489ee095b64bc2ce0aa549f3"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_ontology/typing.py": {
-      "bytes": 15004,
-      "origin": "r5-byte-identical",
+      "bytes": 130,
+      "origin": "public-repository-derivative",
       "parent_sha256": "50d6ef789a02446cf8cd0b0303924fa6b6d7278ecbcafe5e23d4d638fd4e040d",
-      "sha256": "50d6ef789a02446cf8cd0b0303924fa6b6d7278ecbcafe5e23d4d638fd4e040d"
+      "sha256": "9966fe5d8e03daf37618479528777a57c76fa544218d1b627da142dfa703062e"
     },
     "semantic_core/mc_practitioner/API.md": {
       "bytes": 11086,
@@ -1711,10 +2722,10 @@
       "sha256": "55b11c8bbe92d903f79c3fb7edc9f8f7e4c0632bdf1935b2624bae20de80f344"
     },
     "semantic_core/mc_world/PIPELINE_API.md": {
-      "bytes": 17249,
-      "origin": "r5-byte-identical",
+      "bytes": 17254,
+      "origin": "public-repository-derivative",
       "parent_sha256": "a7cf94632527d799d912cecbda944e96bd993c0a6327dd946f4ed6d79e3adf0e",
-      "sha256": "a7cf94632527d799d912cecbda944e96bd993c0a6327dd946f4ed6d79e3adf0e"
+      "sha256": "5df062d0f7a424c165bd79bc85b3d31863ad4e7b599f935c6ad33f80d62970a4"
     },
     "semantic_core/mc_world/README.md": {
       "bytes": 4991,
@@ -1777,10 +2788,10 @@
       "sha256": "f607be3b3ed2d836f780dbe71898bb00c5edbf8d822c6acf12ba431057927108"
     },
     "semantic_core/mc_world/pipeline.py": {
-      "bytes": 43930,
-      "origin": "r5-byte-identical",
+      "bytes": 44320,
+      "origin": "public-repository-derivative",
       "parent_sha256": "4bcb875c2d31ba4c8c30a6bfe68e038f6c940fbade99d5548e99bb1a3152f620",
-      "sha256": "4bcb875c2d31ba4c8c30a6bfe68e038f6c940fbade99d5548e99bb1a3152f620"
+      "sha256": "38cfdc3a241bd5b3d4d00bdcebf55e780638112a87fd818ff54dd3ef9483e082"
     },
     "semantic_core/mc_world/qualification.py": {
       "bytes": 8251,
@@ -2095,10 +3106,10 @@
       "sha256": "8d0b00a52b635dff942a26771ac3d0b4193362493184ddd6b4a141f9a5f4412e"
     },
     "semantic_core/requirements-ontology.txt": {
-      "bytes": 57,
-      "origin": "r5-byte-identical",
+      "bytes": 43,
+      "origin": "public-repository-derivative",
       "parent_sha256": "06c2b58a388ddf40329b53a437de8fd640c4b462e7fce066632807b887b33eef",
-      "sha256": "06c2b58a388ddf40329b53a437de8fd640c4b462e7fce066632807b887b33eef"
+      "sha256": "87ceeb9d2ef9eeb583357521631efc2ae74bc9b339a87c265eb81c252da859d3"
     },
     "semantic_core/research_swss/PROFILE.md": {
       "bytes": 9504,
@@ -2875,10 +3886,10 @@
       "sha256": "caa1d1257abb6efb6da66c7fdf7beccfa7273152f9bd75bfae259fe94b16d8e7"
     },
     "verify_package.py": {
-      "bytes": 26316,
-      "origin": "r5-byte-identical",
+      "bytes": 27008,
+      "origin": "public-repository-derivative",
       "parent_sha256": "4508299fd0069ddb7114b467d3d9690c35ea79be61179fc16c96fc22398633ca",
-      "sha256": "4508299fd0069ddb7114b467d3d9690c35ea79be61179fc16c96fc22398633ca"
+      "sha256": "30c2492d78062312327391e152c48a9c484556474db0a77cdc66663026ad4e34"
     }
   },
   "format": "mc-research-alpha-manifest/1",
@@ -2890,10 +3901,10 @@
   "publication_status": "Public source repository; PyPI account registration and upload remain separate.",
   "python_distribution": {
     "name": "maneuver-calculus",
-    "version": "0.1.0a2"
+    "version": "0.1.0a3"
   },
   "recovered_commit": "4cb5e6cef5e017912b9fcebb05ef0113a810c10d",
-  "runtime_behavior_change_scope": "No runtime changes relative to the r5 parent.",
-  "runtime_behavior_changes_by_packaging": false,
+  "runtime_behavior_change_scope": "Adds mc_atlas, mc_corpus and mc-map. Explicit ontology dependencies, early admission checks and explicit adapter baseline injection.",
+  "runtime_behavior_changes_by_packaging": true,
   "source_assets": 140
 }

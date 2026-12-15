@@ -253,6 +253,8 @@ class WorldSession:
         an asserted fact is empirically true. Context is an absolute IRI naming
         the source frame. Reusing an ID with changed bytes or scope is rejected.
         """
+        from mc_ontology import require_ontology
+        require_ontology()
         seq, previous, accepted, verification = self._state()
         self._time(evaluation_time, previous)
         text_field(source_id, "ontology.source_id")
@@ -437,7 +439,13 @@ class WorldSession:
         with self._db() as db:
             row = db.execute("SELECT seq,payload FROM world_runs ORDER BY seq DESC LIMIT 1").fetchone()
             sources = {id: json.loads(p) for id, p in db.execute("SELECT id,payload FROM world_sources")}
-        return (row[0], json.loads(row[1]), sources, verification) if row else (0, None, sources, verification)
+        previous = json.loads(row[1]) if row else None
+        if previous and "ontology" in previous["world"]:
+            # Advancing a mixed world can recompile its ontology. Check before
+            # recording a batch, invoking an extractor or writing any receipts.
+            from mc_ontology import require_ontology
+            require_ontology()
+        return (row[0] if row else 0, previous, sources, verification)
 
     @staticmethod
     def _time(evaluation_time, previous):

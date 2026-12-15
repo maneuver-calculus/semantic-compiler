@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-10",
+  "files": {
+    "atlas.html": "5a311c1282c93eb6442935e574eefa79df3cb5d6a825c846aa640d8620bd6eb4",
+    "atlas.json": "07929cd3640e8c96bed82fffc596a3ab3644240d69462a13bfa93883c647b430",
+    "atlas.md": "ad453ff7c18aed7421c8fa49ad85307ad2c584bd94f0a6a203687c525f2a19bc"
+  },
+  "implementation": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "__main__.py": "7327670683d3bb70289496c194cb730cef7cf9a8462687bb75e6d21a1cb5b3b5",
+    "acquire.py": "69c0bdff8b616a0f340a2eab314cce52908a5d0d7abec18531f9bcf4fa7a7c86",
+    "assemble.py": "15bbe269f9f1a4e8b628311f5ec8437e20481685661e03e57b33c847d6be0f82",
+    "checks.py": "a1d57fae075f5118c1696e5495ab16b0e29e66a48deb3498c86fab55eac3723b",
+    "inspect_sources.py": "7062c4abf84c482084f0f9db42ce4404b3b5a3ce5829bca1eb09617f66762ee7",
+    "inventory.py": "1c0978ae3369317e74284031caf26751147bad70ce7ae458a6767dab9c3b446c",
+    "release.py": "5ff594d3ee27694489a34817e172ced2f5ecbbe5e853aec190afe641874b7b93",
+    "render_html.py": "cbfb8dc8a25f09b37ab1ccf359aa108e66ee1ee2157e644e07862732c926963c",
+    "render_md.py": "b8842b4c7ec1a679499fb02ea90d2e4b440e05034ccd5be4b5dfe8d42296d3f0"
+  },
+  "inputs": {
+    "T1082.challenges.cf.json": "388ac0790c5a671a8068f775baa8fa725e29c3b0b2b94211c2fb4e68dfbd1320",
+    "T1082.challenges.json": "3ff86d152bc7ecba31daaf84931b76ad321b8e4d1b880dc29fd47b2110c96ba0",
+    "T1082.json": "5e399aa56a5a7997fb6fd058d3e26ecbee5abc8f82ef4e24bd3a6a28ee37e099",
+    "T1082.screen-notes.ab.json": "ce267033aff23bf9ca8fe61bf1af442f805580514f355de757b7d527bedfdd46",
+    "T1082.screen-notes.cf.json": "7ec8d2de38de4a195ef9feaba6ab1e1fd48b69a781a8f47aaa4ed2af022f5793",
+    "T1082.screen-notes.gzrange.json": "398f146fe4bcd5b63b00602ced6339201913cd2e3830f2d77dbd24c3a1d50595",
+    "T1082.warrants.ab.json": "3572a6c8607f34611d0cbf10807e24d2e2ce49785a4306739d1021d3593bb076",
+    "T1082.warrants.cf.json": "2ec394a31ac26d5385fec271476085c578f785e92bab6db98b26f7262cf436c1",
+    "T1082.warrants.extra.cf.json": "b07267bfbef998b268d75e63e4f856e841b374e0c033a0cb1d8c3c3c6aa581ca",
+    "T1082.warrants.extraab.json": "689b9a32ec52ac7071da02d939d33a59d8302dcbf8a44585ed28639e3461a328",
+    "T1082.warrants.json": "7aceb4e3e154dfc28a9ac291f9b689524b9e6bc2a9ebf9d66a76c757cd5f8fa9",
+    "T1082.warrants.recheck.json": "6a51a2b2548f912f0b3bcbe935ea30330c9d55e5a3026d54dd4f33df535c04bb",
+    "T1124.alternates.json": "0b27be520863dc028761607297f469414dae9c5544a9ebaee8fd0affbf176b23",
+    "T1124.challenges.json": "20e711821bb6161dffbc7e4ea2f4c973726601e9ff9006c9c2370076a1a4a7d7",
+    "T1124.json": "6dbe0b22b35896dafb47dbf6eac546e6dce0c33f96b5f631c0767dc20e88fefe",
+    "T1124.recovery-attempts.json": "1d3077612b0d81442d556b4025e2c25482c817f2329799efa86da5c4335c5067",
+    "T1124.screen-notes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "T1124.warrants.extraab.json": "33f3f551f9639f3651a605888e1e85e66225cfbff96a819cd63752982ecc01b8",
+    "T1124.warrants.json": "7595937a5044eaa9e39bfda77e90d29ec5b963a4582890b18bcfb327c22df450",
+    "T1124.warrants.reread.json": "b73e01362e137d35fdf0119e2c5ee413ee84332669c96d8a7c490e63473f3987",
+    "T1614.001.challenges.json": "2c6944de8feb58954332074b704aa99d510f115e7e2209f6221170f35e1c97df",
+    "T1614.001.json": "43814fa8f00b6fee371ecef8f4055267bd2c5f7faee9447f502efe2c2d97036f",
+    "T1614.001.screen-notes.json": "5d8f6fb526956150a1c02c41129b01df592381fe9fbb613dc695f78683bb8f1b",
+    "T1614.001.warrants.json": "3b53eb5f4a0464dc883879895b4b2e73be0adbb24c4e63f5d9c78b360577f65d",
+    "targeted-passages.json": "b2e49fd99e36e27a96d29421433203a99f42a3d19d4f7c05710e1c2939e067da"
+  },
+  "release_id": "9d4071b1c53a5f5509241b77e7fe92a6262f6e2e2f2ec7516becc13362089099",
+  "schema": "mc-procedure-atlas/1",
+  "shared_modules": {
+    "catalog.py": "8364e6bcbb15588a77d8402b01c77841d8d62c08eb0d11bfa3da76b93068206e",
+    "sources.py": "bd6089ec0533c2b0660670b8c01a29b17d9c1ee1d61bbebb8f874e788200d3e9"
+  },
+  "techniques": [
+    "T1124",
+    "T1082",
+    "T1614.001"
+  ]
+}

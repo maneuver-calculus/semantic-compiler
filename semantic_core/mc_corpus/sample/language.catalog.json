@@ -1,0 +1,200 @@
+{
+  "bibliography_titles": {
+    "Splunk RedLine Stealer June 2023": "Do Not Cross The 'RedLine' Stealer: Detections and Analysis"
+  },
+  "bundle_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+  "collection_id": "x-mitre-collection--1f5f1533-f617-4ca8-9ab4-6a02367fa019",
+  "collection_manifest_members": 26697,
+  "collection_revision": "2026-11-05T15:11:27.678Z",
+  "commit": "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7",
+  "coverage": {
+    "distinct_procedure_urls": 45,
+    "distinct_technique_and_procedure_urls": 48,
+    "distinct_technique_description_urls": 5,
+    "eligible_procedures": 42,
+    "procedure_bibliography_entries": 49,
+    "procedure_eligibility": "Active direct uses from an active group, campaign, malware, or tool in the pinned Enterprise collection.",
+    "selected_distinct_urls": 1,
+    "selected_procedure_bibliography_entries": 1,
+    "selected_procedures": 1,
+    "selection_basis": "A publicly readable functions table distinguishes a language retrieval capability from evidence that it ran on an individual host. The procedure was selected purposively for its explicit capability and table structure.",
+    "technique": "T1614.001",
+    "technique_description_cited_bibliography_entries": 5,
+    "unselected_procedures": 41,
+    "unselected_status": "Outside pilot scope; no retrieval or semantic review attempted."
+  },
+  "domain": "enterprise-attack",
+  "format": "mc-attack-selection/2",
+  "markings": [
+    {
+      "created": "2017-06-01T00:00:00.000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "definition": {
+        "statement": "Copyright 2015-2026, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      },
+      "definition_type": "statement",
+      "id": "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168",
+      "spec_version": "2.1",
+      "type": "marking-definition"
+    }
+  ],
+  "objects": [
+    {
+      "created": "2021-08-18T14:06:45.244Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "description": "Adversaries may attempt to gather information about the system language of a victim in order to infer the geographical location of that host. This information may be used to shape follow-on behaviors, including whether the adversary infects the target and/or attempts specific actions. This decision may be employed by malware developers and operators to reduce their risk of attracting the attention of specific law enforcement agencies or prosecution/scrutiny from other entities.(Citation: Malware System Language Check)\n\nThere are various sources of data an adversary could use to infer system language, such as system defaults and keyboard layouts. Specific checks will vary based on the target and/or adversary, but may involve behaviors such as [Query Registry](https://attack.mitre.org/techniques/T1012) and calls to [Native API](https://attack.mitre.org/techniques/T1106) functions.(Citation: CrowdStrike Ryuk January 2019) \n\nFor example, on a Windows system adversaries may attempt to infer the language of a system by querying the registry key <code>HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Nls\\Language</code> or parsing the outputs of Windows API functions <code>GetUserDefaultUILanguage</code>, <code>GetSystemDefaultUILanguage</code>, <code>GetKeyboardLayoutList</code> and <code>GetUserDefaultLangID</code>.(Citation: Darkside Ransomware Cybereason)(Citation: Securelist JSWorm)(Citation: SecureList SynAck Doppelgänging May 2018)\n\nOn a macOS or Linux system, adversaries may query <code>locale</code> to retrieve the value of the <code>$LANG</code> environment variable.",
+      "external_references": [
+        {
+          "external_id": "T1614.001",
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1614/001"
+        },
+        {
+          "description": "Cybereason Nocturnus. (2021, April 1). Cybereason vs. Darkside Ransomware. Retrieved August 18, 2021.",
+          "source_name": "Darkside Ransomware Cybereason",
+          "url": "https://www.cybereason.com/blog/cybereason-vs-darkside-ransomware"
+        },
+        {
+          "description": "Fedor Sinitsyn. (2021, May 25). Evolution of JSWorm Ransomware. Retrieved August 18, 2021.",
+          "source_name": "Securelist JSWorm",
+          "url": "https://securelist.com/evolution-of-jsworm-ransomware/102428/"
+        },
+        {
+          "description": "Hanel, A. (2019, January 10). Big Game Hunting with Ryuk: Another Lucrative Targeted Ransomware. Retrieved May 12, 2020.",
+          "source_name": "CrowdStrike Ryuk January 2019",
+          "url": "https://www.crowdstrike.com/blog/big-game-hunting-with-ryuk-another-lucrative-targeted-ransomware/"
+        },
+        {
+          "description": "Ivanov, A. et al. (2018, May 7). SynAck targeted ransomware uses the Doppelgänging technique. Retrieved May 22, 2018.",
+          "source_name": "SecureList SynAck Doppelgänging May 2018",
+          "url": "https://securelist.com/synack-targeted-ransomware-uses-the-doppelganging-technique/85431/"
+        },
+        {
+          "description": "Pierre-Marc Bureau. (2009, January 15). Malware Trying to Avoid Some Countries. Retrieved August 18, 2021.",
+          "source_name": "Malware System Language Check",
+          "url": "https://www.welivesecurity.com/2009/01/15/malware-trying-to-avoid-some-countries/"
+        }
+      ],
+      "id": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "discovery"
+        }
+      ],
+      "modified": "2026-05-12T15:12:00.713Z",
+      "name": "System Language Discovery",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "revoked": false,
+      "spec_version": "2.1",
+      "type": "attack-pattern",
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "Harshal Tupsamudre, Qualys"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.1"
+    },
+    {
+      "created": "2025-09-17T14:42:04.015Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "description": "[RedLine Stealer](https://attack.mitre.org/software/S1240) is an information-stealer malware variant first identified in 2020.(Citation: ESET RedLine Stealer November 2024)(Citation: Proofpoint RedLine Stealer March 2020)(Citation: Splunk RedLine Stealer June 2023)  [RedLine Stealer](https://attack.mitre.org/software/S1240) is a Malware as a Service (MaaS) and was reportedly sold as either a one-time purchase or a monthly subscription service.(Citation: ESET RedLine Stealer November 2024)(Citation: Veriti RedLine Stealer MAAS April 2023)   Information obtained from [RedLine Stealer](https://attack.mitre.org/software/S1240) has been known to be sold on the deep and dark web to Initial Access Brokers (IABs), who use or resell the stolen credentials for further intrusions.(Citation: Kroll RedLine Stealer August 2024)(Citation: Veriti RedLine Stealer MAAS April 2023)",
+      "external_references": [
+        {
+          "external_id": "S1240",
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/software/S1240"
+        },
+        {
+          "description": "Alexandre Cote Cyr. (2024, November 8). Life on a crooked RedLine: Analyzing the infamous infostealer’s backend. Retrieved September 17, 2025.",
+          "source_name": "ESET RedLine Stealer November 2024",
+          "url": "https://www.welivesecurity.com/en/eset-research/life-crooked-redline-analyzing-infamous-infostealers-backend/"
+        },
+        {
+          "description": "George Glass. (2024, August 14). REDLINESTEALER Malware Driving the Initial Access Broker Market. Retrieved September 17, 2025.",
+          "source_name": "Kroll RedLine Stealer August 2024",
+          "url": "https://www.kroll.com/en/publications/cyber/redlinestealer-malware"
+        },
+        {
+          "description": "Proofpoint Threat Insight Team, Jeremy H, Axel F. (2020, March 16). New Redline Password Stealer Malware. Retrieved September 17, 2025.",
+          "source_name": "Proofpoint RedLine Stealer March 2020",
+          "url": "https://www.proofpoint.com/us/blog/threat-insight/new-redline-stealer-distributed-using-coronavirus-themed-email-campaign"
+        },
+        {
+          "description": "Splunk Threat Research Team. (2023, June 1). Do Not Cross The 'RedLine' Stealer: Detections and Analysis. Retrieved September 17, 2025.",
+          "source_name": "Splunk RedLine Stealer June 2023",
+          "url": "https://www.splunk.com/en_us/blog/security/do-not-cross-the-redline-stealer-detections-and-analysis.html"
+        },
+        {
+          "description": "Yair Herling. (2023, April 4). From ChatGPT to RedLine Stealer: The Dark Side of OpenAI and Google Bard. Retrieved September 17, 2025.",
+          "source_name": "Veriti RedLine Stealer MAAS April 2023",
+          "url": "https://veriti.ai/blog/veriti-research/from-chatgpt-to-redline-stealer-the-dark-side-of-openai-and-google-bard/"
+        }
+      ],
+      "id": "malware--8c8e8b01-b4b1-479b-a7a9-78c40a12b916",
+      "is_family": true,
+      "modified": "2025-10-24T03:03:55.275Z",
+      "name": "RedLine Stealer",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "revoked": false,
+      "spec_version": "2.1",
+      "type": "malware",
+      "x_mitre_aliases": [
+        "RedLine Stealer"
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Windows"
+      ],
+      "x_mitre_version": "1.0"
+    },
+    {
+      "created": "2025-09-17T16:46:30.843Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "description": "[RedLine Stealer](https://attack.mitre.org/software/S1240) can retrieve system default language and time zone.(Citation: Splunk RedLine Stealer June 2023)",
+      "external_references": [
+        {
+          "description": "Splunk Threat Research Team. (2023, June 1). Do Not Cross The 'RedLine' Stealer: Detections and Analysis. Retrieved September 17, 2025.",
+          "source_name": "Splunk RedLine Stealer June 2023",
+          "url": "https://www.splunk.com/en_us/blog/security/do-not-cross-the-redline-stealer-detections-and-analysis.html"
+        }
+      ],
+      "id": "relationship--7e3b8db0-f8bf-4f61-bfc8-b87b5e42a998",
+      "modified": "2026-04-29T14:23:06.098Z",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "relationship_type": "uses",
+      "revoked": false,
+      "source_ref": "malware--8c8e8b01-b4b1-479b-a7a9-78c40a12b916",
+      "spec_version": "2.1",
+      "target_ref": "attack-pattern--c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+      "type": "relationship",
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5"
+    }
+  ],
+  "release": "20.1",
+  "source_url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/enterprise-attack/enterprise-attack-20.1.json",
+  "upstream_bundle_id": "bundle--334dd54f-ac9f-4990-9d9e-e51ecfff5430"
+}

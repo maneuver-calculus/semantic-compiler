@@ -1,0 +1,200 @@
+{
+  "bibliography_titles": {
+    "ESET OilRig Campaigns Sep 2023": "OilRig’s Outer Space and Juicy Mix: Same ol’ rig, new drill pipes"
+  },
+  "bundle_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+  "collection_id": "x-mitre-collection--1f5f1533-f617-4ca8-9ab4-6a02367fa019",
+  "collection_manifest_members": 26697,
+  "collection_revision": "2026-11-05T15:11:27.678Z",
+  "commit": "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7",
+  "coverage": {
+    "distinct_procedure_urls": 551,
+    "distinct_technique_and_procedure_urls": 558,
+    "distinct_technique_description_urls": 8,
+    "eligible_procedures": 437,
+    "procedure_bibliography_entries": 616,
+    "procedure_eligibility": "Active direct uses from an active group, campaign, malware, or tool in the pinned Enterprise collection.",
+    "selected_distinct_urls": 1,
+    "selected_procedure_bibliography_entries": 1,
+    "selected_procedures": 1,
+    "selection_basis": "One procedure whose cited report explicitly relates a named software subject, a machine-name field and the identifier incorporating that field.",
+    "technique": "T1082",
+    "technique_description_cited_bibliography_entries": 8,
+    "unselected_procedures": 436,
+    "unselected_status": "Outside pilot scope; no retrieval or semantic review attempted."
+  },
+  "domain": "enterprise-attack",
+  "format": "mc-attack-selection/2",
+  "markings": [
+    {
+      "created": "2017-06-01T00:00:00.000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "definition": {
+        "statement": "Copyright 2015-2026, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      },
+      "definition_type": "statement",
+      "id": "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168",
+      "spec_version": "2.1",
+      "type": "marking-definition"
+    }
+  ],
+  "objects": [
+    {
+      "created": "2017-05-31T21:31:04.307Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "description": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture. Adversaries may use this information to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions. This behavior is distinct from [Local Storage Discovery](https://attack.mitre.org/techniques/T1680) which is an adversary's discovery of local drive, disks and/or volumes.\n\nTools such as [Systeminfo](https://attack.mitre.org/software/S0096) can be used to gather detailed system information. If running with privileged access, a breakdown of system data can be gathered through the <code>systemsetup</code> configuration tool on macOS. Adversaries may leverage a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) on network devices to gather detailed system information (e.g. <code>show version</code>).(Citation: US-CERT-TA18-106A) On ESXi servers, threat actors may gather system information from various esxcli utilities, such as `system hostname get` and `system version get`.(Citation: Crowdstrike Hypervisor Jackpotting Pt 2 2021)(Citation: Varonis)\n\nInfrastructure as a Service (IaaS) cloud providers such as AWS, GCP, and Azure allow access to instance and virtual machine information via APIs. Successful authenticated API calls can return data such as the operating system platform and status of a particular instance or the model view of a virtual machine.(Citation: Amazon Describe Instance)(Citation: Google Instances Resource)(Citation: Microsoft Virutal Machine API)\n\n[System Information Discovery](https://attack.mitre.org/techniques/T1082) combined with information gathered from other forms of discovery and reconnaissance can drive payload development and concealment.(Citation: OSX.FairyTale)(Citation: 20 macOS Common Tools and Techniques) ",
+      "external_references": [
+        {
+          "external_id": "T1082",
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1082"
+        },
+        {
+          "description": "Amazon. (n.d.). describe-instance-information. Retrieved March 3, 2020.",
+          "source_name": "Amazon Describe Instance",
+          "url": "https://docs.aws.amazon.com/cli/latest/reference/ssm/describe-instance-information.html"
+        },
+        {
+          "description": "Google. (n.d.). Rest Resource: instance. Retrieved March 3, 2020.",
+          "source_name": "Google Instances Resource",
+          "url": "https://cloud.google.com/compute/docs/reference/rest/v1/instances"
+        },
+        {
+          "description": "Jason Hill. (2023, February 8). VMware ESXi in the Line of Ransomware Fire. Retrieved March 26, 2025.",
+          "source_name": "Varonis",
+          "url": "https://www.varonis.com/blog/vmware-esxi-in-the-line-of-ransomware-fire"
+        },
+        {
+          "description": "Michael Dawson. (2021, August 30). Hypervisor Jackpotting, Part 2: eCrime Actors Increase Targeting of ESXi Servers with Ransomware. Retrieved March 26, 2025.",
+          "source_name": "Crowdstrike Hypervisor Jackpotting Pt 2 2021",
+          "url": "https://www.crowdstrike.com/en-us/blog/hypervisor-jackpotting-ecrime-actors-increase-targeting-of-esxi-servers/"
+        },
+        {
+          "description": "Microsoft. (2019, March 1). Virtual Machines - Get. Retrieved October 8, 2019.",
+          "source_name": "Microsoft Virutal Machine API",
+          "url": "https://docs.microsoft.com/en-us/rest/api/compute/virtualmachines/get"
+        },
+        {
+          "description": "Phil Stokes. (2021, February 16). 20 Common Tools & Techniques Used by macOS Threat Actors & Malware. Retrieved August 23, 2021.",
+          "source_name": "20 macOS Common Tools and Techniques",
+          "url": "https://labs.sentinelone.com/20-common-tools-techniques-used-by-macos-threat-actors-malware/"
+        },
+        {
+          "description": "Phile Stokes. (2018, September 20). On the Trail of OSX.FairyTale | Adware Playing at Malware. Retrieved August 24, 2021.",
+          "source_name": "OSX.FairyTale",
+          "url": "https://www.sentinelone.com/blog/trail-osx-fairytale-adware-playing-malware/"
+        },
+        {
+          "description": "US-CERT. (2018, April 20). Alert (TA18-106A) Russian State-Sponsored Cyber Actors Targeting Network Infrastructure Devices. Retrieved October 19, 2020.",
+          "source_name": "US-CERT-TA18-106A",
+          "url": "https://www.us-cert.gov/ncas/alerts/TA18-106A"
+        }
+      ],
+      "id": "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "discovery"
+        }
+      ],
+      "modified": "2026-09-11T19:56:24.154Z",
+      "name": "System Information Discovery",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "revoked": false,
+      "spec_version": "2.1",
+      "type": "attack-pattern",
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "Maril Vernon @shewhohacks",
+        "Praetorian",
+        "Austin Clark, @c2defense"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "IaaS",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ],
+      "x_mitre_version": "3.0"
+    },
+    {
+      "created": "2024-11-25T22:02:34.362Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "description": "[Mango](https://attack.mitre.org/software/S1169) is a first-stage backdoor written in C#/.NET that was used by [OilRig](https://attack.mitre.org/groups/G0049) during the [Juicy Mix](https://attack.mitre.org/campaigns/C0044) campaign. [Mango](https://attack.mitre.org/software/S1169) is the successor to [Solar](https://attack.mitre.org/software/S1166) and includes additional exfiltration capabilities, the use of native APIs, and added detection evasion code.(Citation: ESET OilRig Campaigns Sep 2023)",
+      "external_references": [
+        {
+          "external_id": "S1169",
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/software/S1169"
+        },
+        {
+          "description": "Hromcova, Z. and Burgher, A. (2023, September 21). OilRig’s Outer Space and Juicy Mix: Same ol’ rig, new drill pipes. Retrieved November 21, 2024.",
+          "source_name": "ESET OilRig Campaigns Sep 2023",
+          "url": "https://www.welivesecurity.com/en/eset-research/oilrigs-outer-space-juicy-mix-same-ol-rig-new-drill-pipes/"
+        }
+      ],
+      "id": "malware--c5ec3344-e156-4b41-accb-274362e5dae8",
+      "is_family": true,
+      "modified": "2024-11-25T22:08:26.384Z",
+      "name": "Mango",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "revoked": false,
+      "spec_version": "2.1",
+      "type": "malware",
+      "x_mitre_aliases": [
+        "Mango"
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Windows"
+      ],
+      "x_mitre_version": "1.0"
+    },
+    {
+      "created": "2024-11-26T15:48:26.526Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "description": "[Mango](https://attack.mitre.org/software/S1169) can collect the machine name of a compromised system which is later used as part of a unique victim identifier.(Citation: ESET OilRig Campaigns Sep 2023)",
+      "external_references": [
+        {
+          "description": "Hromcova, Z. and Burgher, A. (2023, September 21). OilRig’s Outer Space and Juicy Mix: Same ol’ rig, new drill pipes. Retrieved November 21, 2024.",
+          "source_name": "ESET OilRig Campaigns Sep 2023",
+          "url": "https://www.welivesecurity.com/en/eset-research/oilrigs-outer-space-juicy-mix-same-ol-rig-new-drill-pipes/"
+        }
+      ],
+      "id": "relationship--4a1308c8-a392-4d89-8fb2-90692e07cadb",
+      "modified": "2026-04-29T14:23:06.026Z",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "relationship_type": "uses",
+      "revoked": false,
+      "source_ref": "malware--c5ec3344-e156-4b41-accb-274362e5dae8",
+      "spec_version": "2.1",
+      "target_ref": "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1",
+      "type": "relationship",
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5"
+    }
+  ],
+  "release": "20.1",
+  "source_url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/enterprise-attack/enterprise-attack-20.1.json",
+  "upstream_bundle_id": "bundle--334dd54f-ac9f-4990-9d9e-e51ecfff5430"
+}

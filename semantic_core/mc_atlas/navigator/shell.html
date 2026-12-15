@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Enterprise Navigator · Maneuver Calculus</title><style>/*STYLE*/</style></head>
+<body>
+<header>
+<div class="top"><div><small id="edition"></small><h1>Enterprise Navigator</h1></div>
+<div class="tools"><button id="about">Sources &amp; guide</button><button id="terms">Use MC terms</button><button id="theme">Dark mode</button></div></div>
+<div id="mode"></div>
+<div class="filters">
+<label>Lens<select id="lens"></select></label>
+<label>Platform<select id="platform"></select></label>
+<label>Environment<select id="environment"></select></label>
+<label>Direct placement<select id="placement"><option value="">All entries</option><option value="complete">Complete</option><option value="partial">Partial roster</option><option value="unresolved">Unresolved</option><option value="empty">No direct examples</option><option value="missing">Missing mapping</option></select></label>
+<label>Tactic<select id="tactic"></select></label>
+<label id="pathLabel" hidden>Sequence<select id="path"></select></label>
+<label class="search">Find technique or definition<input type="search" id="query" placeholder="Name, definition or ID" autocomplete="off"></label>
+</div>
+<div class="top"><div class="tools"><button id="mapped" aria-pressed="false">Mapped only</button>
+<button id="expand" aria-pressed="false">Expand all</button><button id="strips" aria-pressed="true">Strips</button>
+<button id="reset">Reset</button></div><div class="tools"><span id="shortcuts"></span><button id="summary"></button></div></div>
+<div id="legend"></div><div id="route"></div>
+</header>
+<main id="matrix" aria-label="Enterprise matrix" tabindex="0"></main>
+<dialog id="drawer" aria-labelledby="title"><div class="bar"><button id="back">Back</button><h2 id="title"></h2><button id="close">Close</button></div><div id="body"></div></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<noscript>Enable JavaScript to explore this offline snapshot.</noscript>
+<!--DATA-->
+<script>/*ENGINE*/</script><script>/*APP*/</script></body></html>

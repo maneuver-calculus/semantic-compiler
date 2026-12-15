@@ -24,6 +24,10 @@ def main():
     parser.add_argument('--out', type=Path)
     parser.add_argument('--replay', type=Path)
     args = parser.parse_args()
+    if not args.replay and (args.source is None or args.out is None or args.context is None or args.at is None):
+        parser.error('--source, --context, --at and a fresh --out are required')
+    from mc_ontology import require_ontology
+    require_ontology()
     from mc_mvp import History
     from mc_world.extraction import ScriptedExtractor
     from mc_world.pipeline import WorldSession
@@ -41,8 +45,6 @@ def main():
         save(args.replay / 'replay.json', checks)
         print(json.dumps(checks, indent=2))
         return
-    if args.source is None or args.out is None or args.context is None or args.at is None:
-        parser.error('--source, --context, --at and a fresh --out are required')
     args.out.mkdir(parents=True, exist_ok=False)
     session = WorldSession(args.out / 'world', ScriptedExtractor({}))
     snapshot = session.admit_ontology(args.source.read_text(encoding='utf-8'), source_id='authored-case:source',

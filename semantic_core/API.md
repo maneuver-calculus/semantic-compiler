@@ -1,6 +1,6 @@
 # Programmatic contract — mc-mvp-core/1.0.1
 
-Use Python 3.12+ with the exact package dependencies in [requirements.txt](../requirements.txt).
+Use Python 3.12+ for the standard runtime. See [environment profiles](../DEPENDENCIES.md).
 Run with `semantic_core` on `PYTHONPATH`, or from that directory; follow [SETUP.md](../SETUP.md) for package verification.
 
 ```python

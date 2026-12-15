@@ -16,7 +16,7 @@ import textwrap
 import time
 
 
-EXPECTED_VERSION = "0.1.0a2"
+EXPECTED_VERSION = "0.1.0a3"
 PYTHON_FLAGS = ["-I", "-B", "-X", "utf8"]
 
 COMMON = """
@@ -45,12 +45,12 @@ import sysconfig
 expected_dependencies = {
     'html5rdf': '1.2.1', 'owlrl': '7.6.2', 'packaging': '26.3',
     'prettytable': '3.18.0', 'pyparsing': '3.3.3', 'pyshacl': '0.40.1',
-    'pyyaml': '6.0.3', 'rdflib': '7.6.0', 'wcwidth': '0.9.2',
+    'rdflib': '7.6.0', 'wcwidth': '0.9.2',
 }
 require(sys.version_info >= (3, 12), 'Python 3.12 or newer is required')
 require(sys.prefix != sys.base_prefix, 'Use a fresh virtual environment')
 dist = metadata.distribution('maneuver-calculus')
-require(dist.version == '0.1.0a2', 'Unexpected distribution version: ' + dist.version)
+require(dist.version == '0.1.0a3', 'Unexpected distribution version: ' + dist.version)
 prefix = Path(sys.prefix).resolve()
 sites = {Path(sysconfig.get_path(key)).resolve() for key in ('purelib', 'platlib')}
 require(all(path.is_relative_to(prefix) for path in sites), 'Site-packages is outside this environment')
@@ -59,14 +59,12 @@ require(Path(dist.locate_file('')).resolve() in sites, 'Distribution metadata is
 def normalized(name):
     return re.sub(r'[-_.]+', '-', name).lower()
 
-declared = {}
-for requirement in dist.requires or []:
-    match = re.fullmatch(r'([A-Za-z0-9_.-]+)\s*==\s*([^ ;]+)', requirement)
-    require(match is not None, 'Unexpected dependency declaration: ' + requirement)
-    declared[normalized(match.group(1))] = match.group(2)
-require(declared == expected_dependencies, 'Distribution dependencies differ from the existing nine pins')
-dependencies = {name: metadata.version(name) for name in expected_dependencies}
-require(dependencies == expected_dependencies, 'Installed dependency versions differ from the pins')
+require('Requires-Dist' not in dist.metadata and 'Provides-Extra' not in dist.metadata,
+        'Public dependency or extra detected')
+expected_dependencies = expected_dependencies if profile == 'ontology' else {}
+dependencies = {normalized(d.metadata['Name']): d.version for d in metadata.distributions()
+                if normalized(d.metadata['Name']) not in {'pip', 'maneuver-calculus'}}
+require(dependencies == expected_dependencies, 'Unexpected environment for '+profile+': '+repr(dependencies))
 
 distribution_files = tuple(dist.files or ())
 legacy_runtime_packages = {'_legacy_v010', '_legacy_v020', '_legacy_v030'}
@@ -79,7 +77,7 @@ for name in (
     'mc_mvp', 'mc_rules_visibility', 'mc_world', 'mc_world.pipeline',
     'mc_ontology', 'mc_adapter', 'mc_practitioner',
     'research_swss.capture', 'research_swss.store', 'research_swss.exchange',
-    'author_case',
+    'author_case', 'mc_atlas', 'mc_corpus',
 ):
     module = import_module(name)
     path = Path(module.__file__).resolve()
@@ -121,9 +119,11 @@ require(import_module('mc_ontology.package').locked_profile() == expected_profil
 from mc_ontology import ONTOLOGY_CORE_VERSION
 from mc_ontology.package import package
 require(ONTOLOGY_CORE_VERSION == 'mc-ontology-core/0.3.1-public.2', 'Unexpected ontology runtime identity')
-loaded = package()
-require(len(loaded.core) == 9109, 'Ontology core graph differs from the existing package')
-require(len(loaded.shapes) == 1929, 'Ontology shapes differ from the existing package')
+require(not set(sys.modules).intersection({'rdflib','owlrl','pyshacl'}), 'Eager provider import')
+if profile == 'ontology':
+    loaded = package()
+    require(len(loaded.core) == 9109, 'Ontology core graph differs from the existing package')
+    require(len(loaded.shapes) == 1929, 'Ontology shapes differ from the existing package')
 
 from mc_mvp import Compiler, History
 from mc_mvp.fixtures import context
@@ -153,10 +153,43 @@ save('installed-assets.json', {
     'source_assets': {'mc_ontology': len(manifest['files'])},
     'historical_ontology_runtimes_included': False, 'legacy_record_entries': len(legacy_entries),
     'rejected_historical_engine_versions': rejected_historical_engine_versions,
-    'core_triples': len(loaded.core), 'shape_triples': len(loaded.shapes),
+    'profile': profile, 'requires_dist': [], 'provides_extra': [],
+    'core_triples': len(loaded.core) if profile == 'ontology' else None,
+    'shape_triples': len(loaded.shapes) if profile == 'ontology' else None,
     'full_ontology_verified': False, 'provider_calls': 0,
 })
 print('Installed imports, dependency pins, wheel RECORD, current ontology assets and historical-version rejection passed')
+"""
+
+BOUNDARY = r"""
+from mc_ontology import OntologyDependencyError, locked_profile, compile_records
+from mc_world.extraction import ScriptedExtractor
+from mc_world.pipeline import WorldSession
+from mc_mvp import History
+import pkgutil
+from importlib import import_module
+import mc_ontology
+for item in pkgutil.iter_modules(mc_ontology.__path__):
+    if not item.name.startswith('_'):
+        import_module("mc_ontology." + item.name)
+require(not set(mc_ontology.TESTED).intersection(sys.modules), "Unexpected dependency during discovery")
+world = WorldSession(out / "standard-world", ScriptedExtractor({}))
+first = world.advance([], evaluation_time=1, checkpoint="first")
+world.advance([], evaluation_time=2, checkpoint="next")
+require(History(world.path).replay(first["snapshot_id"])["semantic_digest"] ==
+        first["world"]["semantic_digest"], "Unexpected maintained-world replay")
+before = world.path.read_bytes()
+for action in [lambda: compile_records([], evaluation_time=1, profile=locked_profile()),
+               lambda: world.admit_ontology("", source_id="test", context="urn:test", evaluation_time=3)]:
+    try:
+        action()
+    except OntologyDependencyError as error:
+        require(set(error.missing) == set(mc_ontology.TESTED), "Incomplete missing dependency list")
+        require(isinstance(error.__cause__, ModuleNotFoundError), "Missing import cause")
+    else:
+        raise AssertionError("Ontology execution must fail without its dependencies")
+    require(world.path.read_bytes() == before, "World changed before dependency failure")
+print("Standard world, replay, lazy discovery and atomic dependency refusal passed")
 """
 
 AUTHOR = """
@@ -179,6 +212,34 @@ sys.argv = [
     '--out', str(out / 'authored-case'),
 ]
 runpy.run_module('author_case', run_name='__main__', alter_sys=True)
+"""
+
+MAPPING = """
+from mc_atlas import MappingProject, examples, read_atlas
+from mc_corpus.catalog import load
+load()
+counts = {}
+for item in examples():
+    t = item["technique"]
+    project = MappingProject(t, out / "maps")
+    project.copy_example()
+    require(project.preview().is_file(), "Missing draft preview")
+    from mc_atlas.presentation import HTML_NOTICE, LICENSE
+    from hashlib import sha256
+    require(sha256(LICENSE.encode()).hexdigest() == "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e",
+            "Wrong Enterprise redistribution terms")
+    original = (project.release() / "map.html").read_text(encoding="utf-8")
+    require(project.render(out / (t + ".html")).read_text(encoding="utf-8") ==
+            original.replace("</footer>", HTML_NOTICE + "</footer>"),
+            "Changed connected map for " + t)
+    data = read_atlas(project.export(out / (t + ".json")))
+    require(data == project.atlas(), "Mapping export changed")
+    group, = data["techniques"]
+    counts[t] = [len(group["procedures"]), len(group["cores"]), group["counts"]["memberships"],
+                 group["counts"]["unplaced"], group["counts"]["citation_edges"]]
+require(counts == {"T1082": [437, 12, 552, 3, 616], "T1124": [104, 9, 150, 2, 119],
+                   "T1614.001": [42, 5, 66, 1, 49]}, "Unexpected example census")
+save("mapping-examples.json", counts)
 """
 
 RESEARCH_RESTORE = """
@@ -269,6 +330,7 @@ def positive_seconds(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", choices=("standard", "ontology"), default="standard")
     parser.add_argument("--out", type=Path, required=True, help="fresh output directory")
     parser.add_argument("--timeout-seconds", type=positive_seconds, default=60.0,
                         help="maximum seconds per check (default: 60)")
@@ -283,8 +345,10 @@ def main():
     logs.mkdir()
     python = [sys.executable, *PYTHON_FLAGS]
     checks = [
-        ("installed_assets", code_command(ASSETS, out), (),
+        ("installed_assets", code_command("profile = " + repr(args.profile) + "\n" + ASSETS, out), (),
          lambda root: read_json(root / "installed-assets.json")),
+        ("mapping_examples", code_command(MAPPING, out), (),
+         lambda root: read_json(root / "mapping-examples.json")),
         ("native_demo", [*python, "-m", "mc_mvp", "demo", "--output", str(out / "native")], (), verify_native),
         ("ontology_authored", code_command(AUTHOR, out), (), verify_authored),
         ("ontology_replay", [*python, "-m", "author_case", "--replay", str(out / "authored-case")],
@@ -294,6 +358,11 @@ def main():
         ("research_restore", code_command(RESEARCH_RESTORE, out), ("research_init",),
          lambda root: read_json(root / "research-restoration.json")),
     ]
+
+    checks.append(("enterprise", code_command("from mc_atlas import MappingCorpus; print(MappingCorpus().verify())", out), (), None))
+    if args.profile == "standard":
+        checks = [item for item in checks if not item[0].startswith("ontology_")]
+        checks.append(("dependency_boundary", code_command(BOUNDARY, out), (), None))
 
     def clean(value):
         if isinstance(value, bytes):
@@ -351,7 +420,7 @@ def main():
 
     passed = all(row["status"] == "PASS" for row in results)
     report = {
-        "distribution": "maneuver-calculus", "version": EXPECTED_VERSION,
+        "distribution": "maneuver-calculus", "version": EXPECTED_VERSION, "profile": args.profile,
         "status": "PASS" if passed else "INCOMPLETE_OR_FAILED",
         "duration_seconds": round(time.monotonic() - started, 3),
         "per_check_timeout_seconds": args.timeout_seconds,

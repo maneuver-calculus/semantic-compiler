@@ -1,0 +1,1 @@
+# Publication and artifact checks run under isolated Python 3.12 using only the standard library.

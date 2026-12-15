@@ -1,0 +1,3365 @@
+{
+  "schema": "mc-tag-review/1",
+  "technique": "T1124",
+  "name": "System Time Discovery",
+  "catalog_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+  "screen_terms": [],
+  "maneuvers": [
+    {
+      "id": "T1124-clock",
+      "name": "Read a current clock or calendar field",
+      "P": "A current-time representation is available to the querying component. Its authority and the caller's privilege can be unknown.",
+      "m": "Retrieve or format the current clock value or one of its calendar components.",
+      "Q": "The requesting component has a value representing the current instant or a calendar field of that instant.",
+      "boundary": "Local time, UTC, an epoch representation, date-only retrieval and differing interfaces preserve this result. An external reference with an explicit network dependency is a separate candidate.",
+      "unknowns": [
+        "Clock accuracy and synchronization",
+        "resolution",
+        "privileges",
+        "which clock supplied an unspecified reading"
+      ]
+    },
+    {
+      "id": "T1124-remote",
+      "name": "Consult a remote time reference",
+      "P": "A remote time-information source is reachable and able to provide a response.",
+      "m": "Request a temporal reading from an external source.",
+      "Q": "The requesting component has a reading attributed to the external reference.",
+      "boundary": "The extra remote authority and response distinguish this from local clock access. Neither an accurate host reading nor an adjustment of the host clock follows.",
+      "unknowns": [
+        "Authority identity",
+        "remote clock accuracy",
+        "relationship between the remote reading and the victim's configured clock"
+      ]
+    },
+    {
+      "id": "T1124-zone",
+      "name": "Recover the configured time zone",
+      "P": "Zone configuration or an equivalent host field is accessible.",
+      "m": "Read the configured zone or its representation.",
+      "Q": "A zone value is available to the requester.",
+      "boundary": "A zone is a setting governing interpretation of time. It does not supply an instant, a verified location, or the result of a comparison with an expected zone.",
+      "unknowns": [
+        "Representation, zone accuracy, physical location, privileges"
+      ]
+    },
+    {
+      "id": "T1124-elapsed",
+      "name": "Read uptime or a relative counter",
+      "P": "A readable runtime-duration field or a running counter with an origin is available.",
+      "m": "Sample the duration or counter.",
+      "Q": "The requester has an elapsed-time value relative to the counter's reference point.",
+      "boundary": "A relative reading cannot be placed on the calendar without an additional anchor. A historical start timestamp is a different object.",
+      "unknowns": [
+        "Counter origin when unspecified",
+        "overflow",
+        "units",
+        "relation to wall-clock time"
+      ]
+    },
+    {
+      "id": "T1124-history",
+      "name": "Recover a timestamp for a prior event",
+      "P": "A record or exposed field links a past event to a stored time value.",
+      "m": "Retrieve the field representing the earlier build or start event.",
+      "Q": "The requester has a timestamp associated with a prior event.",
+      "boundary": "A prior event's time is recovered from an existing field. It need not equal current time or elapsed uptime.",
+      "unknowns": [
+        "Event identity for an unspecified start",
+        "trustworthiness and source of the historical timestamp"
+      ]
+    },
+    {
+      "id": "T1124-decision",
+      "name": "Evaluate a temporal condition",
+      "P": "A current calendar value or zone setting and a comparison criterion are available.",
+      "m": "Evaluate a schedule, threshold or zone predicate against that value.",
+      "Q": "A match or eligibility result is available to the decision consumer.",
+      "boundary": "The additional criterion and the Boolean result distinguish a check from a raw reading. Later behavior is a separate transition. Different criterion types may warrant separate records if their required states diverge.",
+      "unknowns": [
+        "Enforcement, clock reliability, success on any individual host, and whether one predicate spans multiple stages"
+      ]
+    },
+    {
+      "id": "T1124-artifact",
+      "name": "Write temporal information into an artifact",
+      "P": "A time value and a writable representational field or artifact are available.",
+      "m": "Associate the temporal value with a stored event, log entry or artifact name.",
+      "Q": "A record or named artifact carries a time association.",
+      "boundary": "The written artifact distinguishes this from a transient read or an intended log entry. Writing a marker that contains no time field is outside this candidate.",
+      "unknowns": [
+        "Persistence duration",
+        "granularity",
+        "later recovery",
+        "whether writing succeeded on a given host"
+      ]
+    },
+    {
+      "id": "T1124-transfer",
+      "name": "Include a temporal value in an outbound report",
+      "P": "A temporal value and an available reporting path exist.",
+      "m": "Include the value in a message or data transfer.",
+      "Q": "An outbound report carries the temporal field.",
+      "boundary": "The reporting path and outbound representation differ from a private read or a local artifact. Intended transmission alone is insufficient. Evidence for sending does not establish receipt.",
+      "unknowns": [
+        "Delivery, receiver interpretation, accuracy, and original clock or zone acquisition route"
+      ]
+    },
+    {
+      "id": "T1124-derived",
+      "name": "Generate a value with a temporal input",
+      "P": "A temporal value is available to a value-generating operation.",
+      "m": "Use it as an input to construct a distinct generated value.",
+      "Q": "A derived value depends at least in part on the temporal input.",
+      "boundary": "This scope ends at value generation. A record containing an unchanged time field and a verdict from a comparison have different effects. The equivalence of different derived-value types remains provisional.",
+      "unknowns": [
+        "Other inputs, determinism, uniqueness and subsequent use of any individual value"
+      ]
+    }
+  ],
+  "procedures": [
+    {
+      "id": "relationship--38248217-7c11-4ae9-a13e-7296dead0df8",
+      "revision": "2026-04-29T14:23:05.996Z",
+      "subject": "Agent Tesla",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Interface unspecified",
+          "rationale": "The catalog attributes a capability to collect the victim machine's timestamp. It does not identify a clock interface.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The inspected citation in the initial POC did not recover the named report.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--ec134ae1-153b-46bb-b5f8-d1b9ac5275df",
+      "revision": "2026-04-29T14:23:06.246Z",
+      "subject": "AppleSeed",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Interface unspecified",
+          "rationale": "The object pulled by AppleSeed is a host timestamp. Collection supports access to a reading without identifying its representation.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--7f6423c1-9b45-4265-a121-aae7a22b37d9",
+      "revision": "2026-09-30T20:05:48.708Z",
+      "subject": "APT38",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Software-mediated read",
+          "rationale": "APT38 is described as running software that discovers the host time. The group-level example leaves the particular implementation unspecified.",
+          "catalog": true,
+          "warrants": [
+            "16df142557df66775d1aa832"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "16df142557df66775d1aa832",
+          "claim": "Microsoft describes malware associated with Sapphire Sleet collecting the host clock alongside other device fields.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The pinned catalog lists Sapphire Sleet as an APT38 alias. The report scopes the behavior to the described malware."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--04d60222-e8da-4de5-bc58-dcfae65986f5",
+      "revision": "2026-04-29T14:23:05.910Z",
+      "subject": "Astaroth",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Interface unspecified",
+          "rationale": "Astaroth collects a timestamp from the infected machine. The catalog does not describe a recipient or a stored record.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--18787e29-05a1-49c5-9b8b-0376ba020bd7",
+      "revision": "2026-04-29T14:23:05.938Z",
+      "subject": "AsyncRAT",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-decision",
+          "variant": "Calendar-window comparison",
+          "rationale": "The system hour and weekday are checked against configured operating hours. The result is a schedule-match verdict.",
+          "catalog": true,
+          "warrants": [
+            "b5e2e93dccc034bd27280a11"
+          ]
+        },
+        {
+          "id": "T1124-clock",
+          "variant": "Calendar fields",
+          "rationale": "The checked inputs are the current hour and weekday, a subset of the calendar representation.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The check does not establish what happened after a particular verdict.",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "b5e2e93dccc034bd27280a11",
+          "claim": "ESET says the analyzed AsyncRAT variant checks the current hour and weekday against its configured operating schedule.",
+          "support": "supported",
+          "elements": [
+            "P",
+            "m",
+            "Q"
+          ],
+          "limit": "The configuration and available calendar fields are the named comparison inputs. An observed verdict on a particular host is unavailable."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--f2ce9aae-bb45-4018-a5f3-922b9fcdf26a",
+      "revision": "2026-04-29T14:23:06.255Z",
+      "subject": "AvosLocker",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Repeated sample",
+          "rationale": "AvosLocker checked the clock at two points surrounding an operation. Two readings are supported.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [
+        "An interval measurement would additionally require evidence of subtraction or comparison."
+      ],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--9d30b96a-6518-449e-a665-3033dfcb44db",
+      "revision": "2026-04-29T14:23:06.139Z",
+      "subject": "Azorult",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "Azorult's subject matter is the host time zone. A zone setting does not supply the current instant.",
+          "catalog": true,
+          "warrants": [
+            "9e2cac843d26744ed5cd2ae8",
+            "148c484c192afb514882369a"
+          ]
+        },
+        {
+          "id": "T1124-clock",
+          "variant": "A separate AZORult analysis lists both local time and time zone among the host-profile fields the stealer collects.",
+          "rationale": "A separate AZORult analysis lists both local time and time zone among the host-profile fields the stealer collects.",
+          "catalog": false,
+          "warrants": [
+            "148c484c192afb514882369a"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "9e2cac843d26744ed5cd2ae8",
+          "claim": "The Azorult variant report includes time-zone information among the collected host attributes.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The paragraph describes the variant in this campaign. No actual value is supplied."
+        },
+        {
+          "w": "148c484c192afb514882369a",
+          "claim": "A separate AZORult analysis lists both local time and time zone among the host-profile fields the stealer collects.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "This independent description concerns the profiled variant. Neither clock accuracy nor a device location follows."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--39f8de6f-9df3-4e6b-9076-bd3464a2d5d2",
+      "revision": "2026-04-29T14:23:05.999Z",
+      "subject": "BADHATCH",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Date and time value",
+          "rationale": "BADHATCH names a date-time value in addition to uptime.",
+          "catalog": true,
+          "warrants": [
+            "79dd14f9db5a6895a06df090"
+          ]
+        },
+        {
+          "id": "T1124-elapsed",
+          "variant": "Uptime value",
+          "rationale": "The second BADHATCH field is uptime, a duration measured relative to startup.",
+          "catalog": true,
+          "warrants": [
+            "79dd14f9db5a6895a06df090"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "79dd14f9db5a6895a06df090",
+          "claim": "The BADHATCH toolkit report lists date-time and uptime as distinct outputs of its system-information function.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The command table on page 5 follows the BADHATCH shell description on page 4. It specifies outputs rather than one observed run."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--6d9f427b-f016-4100-a30a-c13648536e81",
+      "revision": "2026-04-29T14:23:06.074Z",
+      "subject": "Bazar",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Interface unspecified",
+          "rationale": "Bazar's capability is described as collecting host time without identifying the field format or caller.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--73fdccb0-fbf6-4d38-b935-65bb00fd193a",
+      "revision": "2026-04-29T14:23:06.084Z",
+      "subject": "BeaverTail",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Host timestamp",
+          "rationale": "ATT&CK attributes obtaining the device timestamp to BeaverTail. The primary passage describes the value alongside outgoing data.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-transfer",
+          "variant": "Time carried with data",
+          "rationale": "The catalog separately describes sending the timestamp. The cited ESET passage supports its inclusion in the upload.",
+          "catalog": true,
+          "warrants": [
+            "302b702eabbe1437bf2340e9"
+          ]
+        }
+      ],
+      "open": "The report does not identify the clock source or prove successful receipt.",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "302b702eabbe1437bf2340e9",
+          "claim": "ESET says a current timestamp accompanies data uploaded by BeaverTail.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The paragraph establishes the outbound field. Its origin, clock interface and successful delivery remain unknown."
+        }
+      ],
+      "notes": [
+        {
+          "citation_id": "relationship--73fdccb0-fbf6-4d38-b935-65bb00fd193a@2026-04-29T14:23:06.084Z/external_references/0",
+          "kind": "challenge",
+          "reason": "The article's ATT&CK summary attributes a system-time collection item to InvisibleFerret. The separate BeaverTail paragraph supports a timestamp in uploaded data and leaves its clock source unstated."
+        }
+      ]
+    },
+    {
+      "id": "relationship--c8a023b1-b472-40fc-98be-5709180e2628",
+      "revision": "2026-04-29T14:23:06.199Z",
+      "subject": "BendyBear",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Local time",
+          "rationale": "BendyBear is described as able to determine the local time. The catalog gives no generated artifact or comparison.",
+          "catalog": true,
+          "warrants": [
+            "4af65826e90c846270f61fff"
+          ]
+        },
+        {
+          "id": "T1124-derived",
+          "variant": "Unit 42 reports that the BendyBear code uses current host time as an input to generating another value.",
+          "rationale": "Unit 42 reports that the BendyBear code uses current host time as an input to generating another value.",
+          "catalog": false,
+          "warrants": [
+            "4af65826e90c846270f61fff"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "4af65826e90c846270f61fff",
+          "claim": "Unit 42 reports that the BendyBear code uses current host time as an input to generating another value.",
+          "support": "supported",
+          "elements": [
+            "m"
+          ],
+          "limit": "The host clock is an input. Direct exposure of the original reading to an operator is unreported."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--7e2d9f42-18be-4b95-9300-db7d6afa50ec",
+      "revision": "2026-04-29T14:23:06.098Z",
+      "subject": "BISCUIT",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-elapsed",
+          "variant": "Software-provided field",
+          "rationale": "BISCUIT exposes an uptime field. Its value is elapsed time since startup, distinct from a calendar timestamp.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--e7622538-5858-4804-960e-e9ef427a1a43",
+      "revision": "2026-04-29T14:23:06.240Z",
+      "subject": "Bisonal",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Local time",
+          "rationale": "Bisonal checks the time set on the infected machine. The row contains no test criterion for a separate verdict.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--d1d27a0f-ae6d-4058-b0ad-581aaf939e4a",
+      "revision": "2026-04-29T14:23:06.212Z",
+      "subject": "BLUELIGHT",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Local time",
+          "rationale": "BLUELIGHT's stated capability concerns local time on the host, without an account of its eventual use.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-artifact",
+          "variant": "The BLUELIGHT analysis describes screenshots given filenames that encode a timestamp.",
+          "rationale": "The BLUELIGHT analysis describes screenshots given filenames that encode a timestamp.",
+          "catalog": false,
+          "warrants": [
+            "364fb3af857cc00ea8abe4ba"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "364fb3af857cc00ea8abe4ba",
+          "claim": "The BLUELIGHT analysis describes screenshots given filenames that encode a timestamp.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The named artifact is explicit. Whether that timestamp comes from the local clock requires additional evidence."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--6c053469-7bd4-4b55-90b2-289a09aa53fa",
+      "revision": "2026-07-31T18:48:10.559Z",
+      "subject": "BRONZE BUTLER",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System utility",
+          "rationale": "BRONZE BUTLER used a system utility to check the target's local time. The tool provides a route to a clock reading.",
+          "catalog": true,
+          "warrants": [
+            "4ea63f0716732da7b82fb201"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "4ea63f0716732da7b82fb201",
+          "claim": "The BRONZE BUTLER report describes a utility used to check local time on a target.",
+          "support": "supported",
+          "elements": [
+            "m"
+          ],
+          "limit": "This is a described procedure. It supplies no particular returned time."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--56465210-d279-4982-a9fa-94a69f5b0b80",
+      "revision": "2026-04-29T14:23:06.043Z",
+      "subject": "build_downer",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Local time",
+          "rationale": "Determining local time provides the input described in the build_downer example.",
+          "catalog": true,
+          "warrants": [
+            "16eb5efa0c0faf68681da6ce"
+          ]
+        },
+        {
+          "id": "T1124-decision",
+          "variant": "Calendar-window comparison",
+          "rationale": "The installation window is limited to hours of activity. The distinct decision depends on a time window as well as the reading.",
+          "catalog": true,
+          "warrants": [
+            "16eb5efa0c0faf68681da6ce"
+          ]
+        }
+      ],
+      "open": "The relationship gives no measurements defining an individual device's active hours.",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "16eb5efa0c0faf68681da6ce",
+          "claim": "The build_downer section describes checking local time and limiting installation to a period of host activity.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The software name is established in the section on the preceding PDF page. Successful installation on any given host is unknown."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--c5e582d2-aea4-4828-8b9c-5bfe1ca72504",
+      "revision": "2026-07-31T18:47:25.636Z",
+      "subject": "C0015",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-remote",
+          "variant": "Network time query",
+          "rationale": "C0015's collection is described at network scope. A network-derived reading is the stated target.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The particular responding host and its clock reference are unspecified.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--290c5e81-69e8-4ca1-983e-b24e675e7f89",
+      "revision": "2026-07-27T18:41:54.504Z",
+      "subject": "CanisterWorm",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-decision",
+          "variant": "Zone-membership comparison",
+          "rationale": "CanisterWorm checks whether the configured zone matches a named set. That comparison yields a match result.",
+          "catalog": true,
+          "warrants": [
+            "7f0fdc32fa040d3a25d638dd"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [
+        "Reading the full zone value would be another placement if the implementation exposes it separately."
+      ],
+      "claims": [
+        {
+          "w": "7f0fdc32fa040d3a25d638dd",
+          "claim": "The CanisterWorm report describes different behavior depending on whether zone or locale configuration indicates a target region.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "This is evidence for the comparison. It does not establish the host's actual location."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--a3d44c1d-2833-4355-b560-2a7a4fcaac14",
+      "revision": "2026-04-29T14:23:06.148Z",
+      "subject": "Cannon",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "Cannon can collect the host's current zone. The object is a configuration value rather than a clock reading.",
+          "catalog": true,
+          "warrants": [
+            "bb7f3683bd9c693692f46f47"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "bb7f3683bd9c693692f46f47",
+          "claim": "The Cannon report lists the standard name of the current time zone as a collected information field.",
+          "support": "partial",
+          "elements": [
+            "Q"
+          ],
+          "limit": "The preceding appendix paragraph introduces the list. The field name does not establish a particular zone value."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--40a2c8e2-df1c-41a8-beec-951214c8e101",
+      "revision": "2026-04-29T14:23:06.013Z",
+      "subject": "Carbon",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System utility",
+          "rationale": "Carbon uses a system command to get time information. The description limits the claimed result to system time.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": [
+        {
+          "citation_id": "relationship--40a2c8e2-df1c-41a8-beec-951214c8e101@2026-04-29T14:23:06.013Z/external_references/0",
+          "kind": "challenge",
+          "reason": "The recovered paragraph describes an initial profiling script. Although the same report discusses Carbon elsewhere, this passage does not bind that script's date-time collection to Carbon."
+        }
+      ]
+    },
+    {
+      "id": "relationship--3881653b-bd16-4eba-ab35-81da1872c5c8",
+      "revision": "2026-04-29T14:23:05.997Z",
+      "subject": "ccf32",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Local time",
+          "rationale": "ccf32 determines local time on targeted machines. No other time reference or destination is described.",
+          "catalog": true,
+          "warrants": [
+            "5e6a2b58d09281e035f9503b"
+          ]
+        },
+        {
+          "id": "T1124-artifact",
+          "variant": "The researchers say ccf32 names a temporary directory using the calendar date derived from local time.",
+          "rationale": "The researchers say ccf32 names a temporary directory using the calendar date derived from local time.",
+          "catalog": false,
+          "warrants": [
+            "5e6a2b58d09281e035f9503b"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "5e6a2b58d09281e035f9503b",
+          "claim": "The researchers say ccf32 names a temporary directory using the calendar date derived from local time.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "This establishes date components in a directory name. An absolute timestamp or destination for the data is unreported."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--9736ff6e-3b76-47be-a523-3be6076ce5eb",
+      "revision": "2026-07-31T20:48:41.454Z",
+      "subject": "Chimera",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System utility",
+          "rationale": "Chimera used two command forms for system time discovery. They support a shared retrieval purpose.",
+          "catalog": true,
+          "warrants": [
+            "f8897db514153ce5995a4fe9"
+          ]
+        },
+        {
+          "id": "T1124-remote",
+          "variant": "A separate observed-command entry identifies a time query directed at another host.",
+          "rationale": "A separate observed-command entry identifies a time query directed at another host.",
+          "catalog": false,
+          "warrants": [
+            "95cf36825e55f370a78393c9"
+          ]
+        }
+      ],
+      "open": "The description leaves their time authority, returned precision and site of observation open.",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "f8897db514153ce5995a4fe9",
+          "claim": "The report's observed-command appendix identifies a local-time display operation under system-time discovery.",
+          "support": "partial",
+          "elements": [
+            "m"
+          ],
+          "limit": "The appendix supports the named operation. Neither a returned reading nor its authority is shown."
+        },
+        {
+          "w": "95cf36825e55f370a78393c9",
+          "claim": "A separate observed-command entry identifies a time query directed at another host.",
+          "support": "partial",
+          "elements": [
+            "m"
+          ],
+          "limit": "The target operand supports a remote request. The passage provides no response or completed synchronization."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--b6f54741-1424-4a3c-b83e-1c94df063186",
+      "revision": "2026-04-29T14:23:06.175Z",
+      "subject": "Clambling",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Interface unspecified",
+          "rationale": "Clambling can determine the current time. The wording specifies the result but leaves the retrieval route unstated.",
+          "catalog": true,
+          "warrants": [
+            "c515b3fe9bec1affdb7487e0"
+          ]
+        },
+        {
+          "id": "T1124-transfer",
+          "variant": "The report lists current time among the information its type 1 backdoor sends about the host.",
+          "rationale": "The report lists current time among the information its type 1 backdoor sends about the host.",
+          "catalog": false,
+          "warrants": [
+            "c515b3fe9bec1affdb7487e0"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "c515b3fe9bec1affdb7487e0",
+          "claim": "The report lists current time among the information its type 1 backdoor sends about the host.",
+          "support": "partial",
+          "elements": [
+            "Q"
+          ],
+          "limit": "The Clambling attribution relies on the report's surrounding type 1 backdoor analysis and detection names. The passage does not identify the clock interface."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--c7c1411a-42c8-4d7e-9b56-0465370759de",
+      "revision": "2026-04-29T14:23:06.198Z",
+      "subject": "ComRAT",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Calendar fields",
+          "rationale": "ComRAT checks the victim system's date and time.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-decision",
+          "variant": "Calendar-window comparison",
+          "rationale": "The relationship connects the calendar check to a business-hours condition. The condition adds a schedule requirement.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--3074f3bd-5a30-4ad2-9a2c-45b1573a454e",
+      "revision": "2026-04-29T14:23:05.977Z",
+      "subject": "Conficker",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "UTC calendar field",
+          "rationale": "Conficker's reported input is the current UTC date on the victim system.",
+          "catalog": true,
+          "warrants": [
+            "2285350540995c03532cee8a"
+          ]
+        },
+        {
+          "id": "T1124-remote",
+          "variant": "External date reference",
+          "rationale": "The row also says it contacts time servers for a current date, requiring an external reference.",
+          "catalog": true,
+          "warrants": [
+            "d9232c3c61c5eebbd9e910f2"
+          ]
+        },
+        {
+          "id": "T1124-derived",
+          "variant": "Calendar input to generated name",
+          "rationale": "The date is used in name generation. This supports a value with a date dependency, separate from the initial lookup.",
+          "catalog": true,
+          "warrants": [
+            "2285350540995c03532cee8a"
+          ]
+        }
+      ],
+      "open": "Which source supplied an individual generated value is unresolved.",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "2285350540995c03532cee8a",
+          "claim": "The Conficker report identifies the host's UTC calendar date as an input to generating names.",
+          "support": "supported",
+          "elements": [
+            "m"
+          ],
+          "limit": "The report describes a dependency on the date. It does not establish which clock supplied a particular sample's input."
+        },
+        {
+          "w": "d9232c3c61c5eebbd9e910f2",
+          "claim": "The Conficker entry describes consulting external time services for the current date.",
+          "support": "supported",
+          "elements": [
+            "m"
+          ],
+          "limit": "This establishes the reported purpose of the requests. A successfully returned date is unverified."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--4a5b8515-18ee-45bb-a1e7-48ede93bf56a",
+      "revision": "2026-04-29T14:23:06.027Z",
+      "subject": "Crimson",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Date and time value",
+          "rationale": "Crimson can determine both date and time on a host. These are parts of the same calendar reading.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--83c913fb-b9e4-4468-b3e2-976d59e32e9c",
+      "revision": "2026-07-31T18:47:51.387Z",
+      "subject": "CURIUM",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Mechanism unspecified",
+          "rationale": "CURIUM deployed a mechanism to check system time following a compromise. The timing of deployment gives context only.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": [
+        {
+          "citation_id": "relationship--83c913fb-b9e4-4468-b3e2-976d59e32e9c@2026-07-31T18:47:51.387Z/external_references/0",
+          "kind": "challenge",
+          "reason": "The candidate date belongs to a binary's compilation metadata. It does not establish that CURIUM checked the victim's current clock."
+        }
+      ]
+    },
+    {
+      "id": "relationship--b19ff9ec-1a64-4401-9bbd-e3af5a13ec7f",
+      "revision": "2026-04-29T14:23:06.168Z",
+      "subject": "DarkGate",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Epoch value",
+          "rationale": "DarkGate explicitly queries epoch time and captures time during profiling, supporting a clock value in the process.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-artifact",
+          "variant": "Date-bearing filename",
+          "rationale": "The date is included in a created log filename. This placement requires a named artifact as well as a clock field.",
+          "catalog": true,
+          "warrants": [
+            "ab51d26d0e0cb567cfe2e7a1"
+          ]
+        }
+      ],
+      "open": "The catalog does not state that the epoch query supplies the filename in the same execution.",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "ab51d26d0e0cb567cfe2e7a1",
+          "claim": "The DarkGate analysis identifies the host's current date as part of the name of a saved log.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The reported filename does not establish the separate epoch-time query described in ATT&CK."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--9158696f-fdc6-4869-a395-5d94c7c13d26",
+      "revision": "2026-07-31T18:48:11.986Z",
+      "subject": "Darkhotel",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Software-mediated read",
+          "rationale": "Darkhotel is attributed a time-reading capability through its malware. Neither the program nor clock representation is identified.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--5113edc5-a4ee-4888-89b1-0c3353ea05da",
+      "revision": "2026-04-29T14:23:06.036Z",
+      "subject": "DarkWatchman",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "DarkWatchman collects the time zone as one of two temporal fields.",
+          "catalog": true,
+          "warrants": [
+            "a191a7418d7711657ef928f6"
+          ]
+        },
+        {
+          "id": "T1124-elapsed",
+          "variant": "Uptime value",
+          "rationale": "The other DarkWatchman field is uptime. It describes elapsed runtime, independent of zone configuration.",
+          "catalog": true,
+          "warrants": [
+            "84473dd557dacaa60adeeca4"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "a191a7418d7711657ef928f6",
+          "claim": "The DarkWatchman report lists the victim machine's zone among collected host attributes.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The report supplies a field description, not its value or geographic meaning."
+        },
+        {
+          "w": "84473dd557dacaa60adeeca4",
+          "claim": "The DarkWatchman analysis explicitly describes obtaining operating-system uptime and using it in a condition.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "A relative runtime value is supported. No wall-clock instant is supplied."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--5c6dfc28-fa7c-4941-a144-890a428f9951",
+      "revision": "2026-04-29T14:23:06.051Z",
+      "subject": "DCSrv",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Current time value",
+          "rationale": "DCSrv uses current host time as a comparison operand.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-decision",
+          "variant": "Threshold comparison",
+          "rationale": "The catalog describes comparison with a configured value for a start decision. Evidence for the verdict is distinct from evidence for completion of a subsequent task.",
+          "catalog": true,
+          "warrants": [
+            "2bcd531704cd6f35030472c3"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "2bcd531704cd6f35030472c3",
+          "claim": "The DCSrv analysis describes a comparison between current time and a configured value.",
+          "support": "supported",
+          "elements": [
+            "P",
+            "m"
+          ],
+          "limit": "The caption and adjoining analysis establish the two required inputs. No result from a specific comparison is shown."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--b59cba59-e191-4a12-aa82-1a74ec59df48",
+      "revision": "2026-04-29T14:23:06.173Z",
+      "subject": "DEADWOOD",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-decision",
+          "variant": "Threshold comparison",
+          "rationale": "DEADWOOD uses the relationship between system time and a stored timestamp to determine readiness to proceed.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [
+        "The described marker conveys a decision. Membership in the time-bearing-artifact core would require the marker itself to store a time value."
+      ],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--52516649-550a-4930-8ed1-27391aad0379",
+      "revision": "2026-04-29T14:23:06.038Z",
+      "subject": "DRATzarus",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System time interface",
+          "rationale": "DRATzarus is attributed a system-time interface that returns a clock representation.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-elapsed",
+          "variant": "Tick counter",
+          "rationale": "Its separately named tick-count interface denotes a relative counter. This interpretation uses the type of the named interface.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The row describes inspection. It does not provide the returned values.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--bed5ccbe-02dd-4736-ac42-ce0cce7f6dad",
+      "revision": "2026-04-29T14:23:06.186Z",
+      "subject": "DUSTTRAP",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Current time value",
+          "rationale": "DUSTTRAP explicitly reads current system time.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-artifact",
+          "variant": "Log record",
+          "rationale": "DUSTTRAP writes the time to a log file. The written field supplies an artifact-level postcondition beyond the immediate read.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--4467fb1b-60fe-4e13-a32a-8c1f60a66782",
+      "revision": "2026-04-29T14:23:06.018Z",
+      "subject": "Egregor",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Local time",
+          "rationale": "Egregor has functionality to query local or system time. A capability is the stated level of attribution.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--16f64842-8ba8-4827-a47f-e7d665f942ae",
+      "revision": "2026-04-29T14:23:05.935Z",
+      "subject": "Epic",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Calendar fields",
+          "rationale": "Epic obtains system time and date with a command.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "The same entry explicitly lists a zone value. Adjacent calendar fields do not subsume this setting.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--0c3f8b3b-a6a3-472c-b792-6f5c7ccfbb24",
+      "revision": "2026-04-29T14:23:05.920Z",
+      "subject": "EvilBunny",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System time interface",
+          "rationale": "EvilBunny is linked to system-clock reads within a broader environmental check.",
+          "catalog": true,
+          "warrants": [
+            "034b125b6a3cccff7a77366a"
+          ]
+        },
+        {
+          "id": "T1124-elapsed",
+          "variant": "Tick counter",
+          "rationale": "A separate relative counter is named among the collected time metrics.",
+          "catalog": true,
+          "warrants": [
+            "034b125b6a3cccff7a77366a"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [
+        "An environmental verdict would require the rule and a decision outcome. The catalog describes the reason for collecting metrics."
+      ],
+      "claims": [
+        {
+          "w": "034b125b6a3cccff7a77366a",
+          "claim": "The EvilBunny analysis describes repeated readings from clock and relative-counter interfaces and computing differences.",
+          "support": "supported",
+          "elements": [
+            "m"
+          ],
+          "limit": "The paragraph establishes the measurements. No independent environmental verdict is inferred here."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--8b6dbaf7-d578-4bc6-8f16-07e7c1aeedc8",
+      "revision": "2026-04-29T14:23:06.115Z",
+      "subject": "FELIXROOT",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "FELIXROOT gathers the victim's time-zone information. Neither a clock instant nor a change in the zone is claimed.",
+          "catalog": true,
+          "warrants": [
+            "84a251882e6f2fa25b8e5c31"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "84a251882e6f2fa25b8e5c31",
+          "claim": "ESET includes the time zone among the system information gathered by GreyEnergy mini, identified in the report as FELIXROOT.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The subject binding comes from the surrounding PDF section. Zone information alone does not establish location."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--b846a531-6945-45d6-86f1-7964645d2ef7",
+      "revision": "2026-07-31T20:48:32.156Z",
+      "subject": "FIN7",
+      "status": "unresolved",
+      "tags": [],
+      "open": "FIN7's row reports invocation of a utility with both local and remote time operations. It gives neither the selected target nor a returned temporal field. The Net software row describes both available modes.",
+      "alternatives": [
+        "The separately cited Microsoft Net reference describes a remote display mode when the utility is invoked without parameters. The actor entry could be abbreviating the invocation. The selected authority and actual output remain unobserved."
+      ],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--856ebcb0-cfec-484a-a741-900bb4d7f38a",
+      "revision": "2026-04-29T14:23:06.107Z",
+      "subject": "FunnyDream",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Current time value",
+          "rationale": "FunnyDream checks system time to assist file-change interpretation. The current-time check is explicit.",
+          "catalog": true,
+          "warrants": [
+            "2ebd34afe2229b25d71eea20"
+          ]
+        },
+        {
+          "id": "T1124-artifact",
+          "variant": "A file-monitoring component described in the FunnyDream toolset report saves the time of a completed listing for later comparisons.",
+          "rationale": "A file-monitoring component described in the FunnyDream toolset report saves the time of a completed listing for later comparisons.",
+          "catalog": false,
+          "warrants": [
+            "2ebd34afe2229b25d71eea20"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [
+        "Retrieval of an actual file-event timestamp needs separate evidence."
+      ],
+      "claims": [
+        {
+          "w": "2ebd34afe2229b25d71eea20",
+          "claim": "A file-monitoring component described in the FunnyDream toolset report saves the time of a completed listing for later comparisons.",
+          "support": "partial",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The attribution is to the FilePakMonitor component in this toolset, not to every FunnyDream binary."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--1b6ef810-3d1b-400e-88ea-171618266f54",
+      "revision": "2026-04-29T14:23:05.942Z",
+      "subject": "GlassWorm",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "GlassWorm can check the device's time zone. The entry names no target value for a comparison.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--2ff84270-830f-4de8-b93c-4ee3a9a46781",
+      "revision": "2026-04-29T14:23:05.975Z",
+      "subject": "GoldMax",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Date and time value",
+          "rationale": "GoldMax checks the host date-time value.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-decision",
+          "variant": "Threshold comparison",
+          "rationale": "A comparison to a stored trigger value produces a temporal verdict.",
+          "catalog": true,
+          "warrants": [
+            "edb58474ce6c0e19bea02c60"
+          ]
+        },
+        {
+          "id": "T1124-transfer",
+          "variant": "Time carried with data",
+          "rationale": "The catalog also attributes the capability to send a current timestamp. This does not tie every comparison to a send.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "edb58474ce6c0e19bea02c60",
+          "claim": "Microsoft describes GoldMax comparing the host's date-time reading with a value loaded from its configuration.",
+          "support": "supported",
+          "elements": [
+            "P",
+            "m"
+          ],
+          "limit": "These are explicit inputs. A particular host's comparison outcome and a timestamp transmission are unreported in this passage."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--509a61b8-292e-4292-b4e8-c1c9901582ec",
+      "revision": "2026-04-29T14:23:06.035Z",
+      "subject": "Grandoreiro",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-remote",
+          "variant": "External time-information service",
+          "rationale": "Grandoreiro is described as determining time via an external information service. This requires a service response rather than a local clock read.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "Whether the returned value is an authoritative reading of the victim clock is unknown.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--33e3573b-0f18-417c-be17-727863fc21ec",
+      "revision": "2026-04-29T14:23:05.988Z",
+      "subject": "GravityRAT",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Date and time value",
+          "rationale": "GravityRAT's listed output is system date and time. A single reading can carry both fields.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--e2250609-d3e3-4297-8564-aff8516f8dc3",
+      "revision": "2026-04-29T14:23:06.233Z",
+      "subject": "Green Lambert",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Date and time value",
+          "rationale": "Green Lambert can collect the date and time on a compromised host. The catalog gives no persistent output.",
+          "catalog": true,
+          "warrants": [
+            "9d5fcd8b9042e59a8e207835"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "9d5fcd8b9042e59a8e207835",
+          "claim": "The Green Lambert report's ATT&CK crosswalk lists determination of current date and time.",
+          "support": "partial",
+          "elements": [
+            "Q"
+          ],
+          "limit": "This is a reporter-authored crosswalk, without a sample trace or description of the implementation."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--3ce0fee3-3ad5-49b9-8213-871484674d93",
+      "revision": "2026-04-29T14:23:06.008Z",
+      "subject": "GRIFFON",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Software-mediated read",
+          "rationale": "GRIFFON's reconnaissance module is described as capable of retrieving system date and time. The module is the stated route.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-history",
+          "variant": "The GRIFFON reconnaissance-module analysis reports retrieval of the operating system's installation date and time.",
+          "rationale": "The GRIFFON reconnaissance-module analysis reports retrieval of the operating system's installation date and time.",
+          "catalog": false,
+          "warrants": [
+            "3fe29ed110b99e0ad229d024"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "3fe29ed110b99e0ad229d024",
+          "claim": "The GRIFFON reconnaissance-module analysis reports retrieval of the operating system's installation date and time.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "An installation timestamp is historical. The cited paragraph does not establish retrieval of the current time."
+        }
+      ],
+      "notes": [
+        {
+          "citation_id": "relationship--3ce0fee3-3ad5-49b9-8213-871484674d93@2026-04-29T14:23:06.008Z/external_references/0",
+          "kind": "challenge",
+          "reason": "The GRIFFON module passage specifies operating-system installation time. This is a historical event field. A current wall-clock reading remains uncorroborated by this passage."
+        }
+      ]
+    },
+    {
+      "id": "relationship--4113afe0-e84a-44ba-9180-3033de06d72e",
+      "revision": "2026-07-31T18:47:56.447Z",
+      "subject": "Higaisa",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Software-mediated read",
+          "rationale": "Higaisa used a function to gather current time. Its value source and time standard are unspecified.",
+          "catalog": true,
+          "warrants": [
+            "607ddcc75ee7d7c6dccc30f6"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "607ddcc75ee7d7c6dccc30f6",
+          "claim": "The report on Higaisa describes its FakeTLS component retrieving the current time.",
+          "support": "partial",
+          "elements": [
+            "m"
+          ],
+          "limit": "The claim is limited to the identified component. The resulting reading is not shown."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--d060e004-9eb7-425e-924c-0555fa80e083",
+      "revision": "2026-04-29T14:23:06.211Z",
+      "subject": "HOPLIGHT",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Interface unspecified",
+          "rationale": "HOPLIGHT is described as observed collecting time from victim machines. The row does not include the underlying observation.",
+          "catalog": true,
+          "warrants": [
+            "d2323fff38b6405ce6ff3ab4"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "d2323fff38b6405ce6ff3ab4",
+          "claim": "The HOPLIGHT advisory includes system time among the host fields the malware can collect.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The advisory describes capability rather than one measured host event."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--e0292b89-50c2-4b62-8471-6a1b27dc7fc3",
+      "revision": "2026-04-29T14:23:06.231Z",
+      "subject": "InvisiMole",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Local time",
+          "rationale": "InvisiMole gathers local system time. No zone setting or location inference is asserted in the relationship.",
+          "catalog": true,
+          "warrants": [
+            "47815f1cc87ee8e555e06a52"
+          ]
+        },
+        {
+          "id": "T1124-transfer",
+          "variant": "The InvisiMole analysis says a request from its RC2FM module carries a timestamp alongside a device identifier.",
+          "rationale": "The InvisiMole analysis says a request from its RC2FM module carries a timestamp alongside a device identifier.",
+          "catalog": false,
+          "warrants": [
+            "27ec679cb0bd3f84fed3cbbf"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "27ec679cb0bd3f84fed3cbbf",
+          "claim": "The InvisiMole analysis says a request from its RC2FM module carries a timestamp alongside a device identifier.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "A timestamp in the request does not by itself identify the local clock source."
+        },
+        {
+          "w": "47815f1cc87ee8e555e06a52",
+          "claim": "The InvisiMole report's technique appendix says the software can collect a timestamp from the victim system.",
+          "support": "partial",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The appendix is a publisher classification and supplies no independent event or named clock interface."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--c2150a18-b5ef-4c79-84ea-b6f71b33ac5b",
+      "revision": "2026-10-08T22:20:54.930Z",
+      "subject": "IOControl",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System utility",
+          "rationale": "IOControl is linked to system date and time returned through a utility.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration utility",
+          "rationale": "A separately named zone utility indicates inspection of zone information. The actual value is unspecified.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": [
+        {
+          "citation_id": "relationship--c2150a18-b5ef-4c79-84ea-b6f71b33ac5b@2026-10-08T22:20:54.930Z/external_references/0",
+          "kind": "challenge",
+          "reason": "The recovered IOCONTROL table entry names a zone field in a configuration. A field label does not establish that local zone configuration was read at runtime."
+        }
+      ]
+    },
+    {
+      "id": "relationship--0f38f2dd-e2cf-4571-bb6c-065e50412bac",
+      "revision": "2026-04-29T14:23:05.924Z",
+      "subject": "KEYPLUG",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-elapsed",
+          "variant": "Tick counter",
+          "rationale": "KEYPLUG's current tick count is a relative counter. The word current does not turn that reading into a wall-clock instant.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--ff10ec5e-5a02-4425-be2a-5e65325a94ee",
+      "revision": "2026-07-31T20:48:25.699Z",
+      "subject": "Kimsuky",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Scripting interface",
+          "rationale": "Kimsuky used a scripting interface to gather device time. This varies the retrieval route while preserving the immediate result.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--d0327dce-ca02-48ba-8830-85fcc574113c",
+      "revision": "2026-07-31T20:48:47.174Z",
+      "subject": "Lazarus Group",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Software-mediated read",
+          "rationale": "A Lazarus Group implant is described as able to obtain system time.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-transfer",
+          "variant": "Time carried with data",
+          "rationale": "The same capability description includes sending that time to another system. No delivery acknowledgment is reported.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--81b91e10-b98a-4064-995b-b48aa8ccc897",
+      "revision": "2026-04-29T14:23:06.103Z",
+      "subject": "LODEINFO",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Current time value",
+          "rationale": "LODEINFO can capture system time. The subsequent send is described as its purpose.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-transfer",
+          "variant": "The LODEINFO analysis says the analyzed backdoor sends current time with its initial machine-information report.",
+          "rationale": "The LODEINFO analysis says the analyzed backdoor sends current time with its initial machine-information report.",
+          "catalog": false,
+          "warrants": [
+            "2498ef7c5eed7068acc7c229"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [
+        "A transfer becomes attributable if the source establishes an output or actual sending capability beyond intended use."
+      ],
+      "claims": [
+        {
+          "w": "2498ef7c5eed7068acc7c229",
+          "claim": "The LODEINFO analysis says the analyzed backdoor sends current time with its initial machine-information report.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "This directly supports inclusion in the report. The source does not show the receiver accepting a specific value."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--d4d8ec73-d3ac-481d-81f7-5066bf4e9579",
+      "revision": "2026-04-29T14:23:06.216Z",
+      "subject": "Medusa Ransomware",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-elapsed",
+          "variant": "Tick counter",
+          "rationale": "Medusa Ransomware's named counter is explicitly interpreted as device uptime by ATT&CK.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--4a990ccb-7004-43b8-9328-37668e1a3b6d",
+      "revision": "2026-04-29T14:23:06.027Z",
+      "subject": "Metamorfo",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Scripting interface",
+          "rationale": "Metamorfo gets system time through a scripting language. The entry does not claim that a new clock or date is produced.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--6308284a-ac28-4943-b15f-368da34c01aa",
+      "revision": "2026-07-29T21:02:47.394Z",
+      "subject": "Mini Shai-Hulud",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration and data-file inspection",
+          "rationale": "Mini Shai-Hulud queries zone configuration and zone data alongside locale. These provide location-related inputs, with different evidential roles.",
+          "catalog": true,
+          "warrants": [
+            "16cad545e23f504d019f14b5",
+            "04153ff555a759258cbf124b"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [
+        "A location determination is a further interpretation. A configured zone alone cannot establish the machine's physical location."
+      ],
+      "claims": [
+        {
+          "w": "16cad545e23f504d019f14b5",
+          "claim": "The Mini Shai-Hulud campaign analysis describes a component that examines zone configuration together with locale information.",
+          "support": "partial",
+          "elements": [
+            "m"
+          ],
+          "limit": "This concerns one component. A configured zone cannot prove physical location."
+        },
+        {
+          "w": "04153ff555a759258cbf124b",
+          "claim": "The report describes a component of the Mini Shai-Hulud campaign examining host zone and locale settings as regional indicators.",
+          "support": "partial",
+          "elements": [
+            "m"
+          ],
+          "limit": "This identifies the inputs considered. The passage supplies no actual zone, independent geolocation or case-specific outcome."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--77c63e89-71fe-47e3-babb-13e7722932ad",
+      "revision": "2026-04-29T14:23:06.089Z",
+      "subject": "MoonWind",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Interface unspecified",
+          "rationale": "MoonWind obtains the victim's current time. The catalog supplies neither a comparison criterion nor an interval.",
+          "catalog": true,
+          "warrants": [
+            "0fdd84cfb8a0c2f6de2243e3"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "0fdd84cfb8a0c2f6de2243e3",
+          "claim": "The MoonWind analysis lists current time as one of the victim fields the malware collects.",
+          "support": "supported",
+          "elements": [
+            "Q"
+          ],
+          "limit": "Subject and collection action are established by the MoonWind section and the introduction to the list. Clock source is unspecified."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--12455fe5-42dd-420e-839e-8a96886488f7",
+      "revision": "2026-04-29T14:23:05.929Z",
+      "subject": "Net",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System utility",
+          "rationale": "Net supports a local system-time query.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-remote",
+          "variant": "Network time query",
+          "rationale": "Net also supports reading a remote system time. This route requires an accessible remote authority.",
+          "catalog": true,
+          "warrants": [
+            "4f33e9c0ef05141d0e446e3c"
+          ]
+        }
+      ],
+      "open": "The two capabilities are alternatives. The relationship describes no individual run.",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "4f33e9c0ef05141d0e446e3c",
+          "claim": "The software reference describes a display capability for time supplied by another computer or domain.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "This documents a tool capability. It does not establish a remote lookup, returned value or invocation mode in either actor report."
+        }
+      ],
+      "notes": [
+        {
+          "citation_id": "relationship--12455fe5-42dd-420e-839e-8a96886488f7@2026-04-29T14:23:05.929Z/external_references/0",
+          "kind": "challenge",
+          "reason": "Microsoft's selected parameter description identifies a time authority used for synchronization. It supplies no observation of a particular local or remote time lookup."
+        }
+      ]
+    },
+    {
+      "id": "relationship--8fe98ea7-6bdc-4584-8020-f6668a402a70",
+      "revision": "2026-04-29T14:23:06.121Z",
+      "subject": "Nightdoor",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Local time",
+          "rationale": "Nightdoor can identify system local time information. The result is described without a separate configuration field.",
+          "catalog": true,
+          "warrants": [
+            "7f788a09ef4c95ca3a20ad82"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "7f788a09ef4c95ca3a20ad82",
+          "claim": "The Nightdoor section of ESET's report lists local time among the host fields gathered by the backdoor.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "This is a capability table. It supplies no local-time reading or measurement precision."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--4d9b9464-1ade-45e9-9d7b-1c4c967abd81",
+      "revision": "2026-04-29T14:23:06.031Z",
+      "subject": "NOKKI",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Host timestamp",
+          "rationale": "NOKKI can collect the machine's current timestamp. Precision, epoch and transport are unstated.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": [
+        {
+          "citation_id": "relationship--4d9b9464-1ade-45e9-9d7b-1c4c967abd81@2026-04-29T14:23:06.031Z/external_references/0",
+          "kind": "challenge",
+          "reason": "The selected NOKKI report passages list build timestamps for samples. Those are metadata about binaries, not evidence that the samples retrieved a victim clock."
+        }
+      ]
+    },
+    {
+      "id": "relationship--e6f9ae1e-7002-4c62-be60-f45eca42061e",
+      "revision": "2026-04-29T14:23:06.239Z",
+      "subject": "Okrum",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Date and time value",
+          "rationale": "Okrum's claimed capability yields host date and time. The entry names neither a remote source nor a comparison.",
+          "catalog": true,
+          "warrants": [
+            "55d6a9c5d2e5558f570915ae"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "55d6a9c5d2e5558f570915ae",
+          "claim": "ESET's Okrum technique appendix says the software can obtain the host's date and time.",
+          "support": "partial",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "This publisher-authored classification supports the capability at catalog granularity. It gives no execution trace."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--db4fbefd-e9ed-495a-89af-67c4b6780508",
+      "revision": "2026-04-29T14:23:06.225Z",
+      "subject": "OopsIE",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-decision",
+          "variant": "Zone-configuration comparison",
+          "rationale": "OopsIE checks for a particular daylight setting and region. The predicates concern configuration, not the actual physical location.",
+          "catalog": true,
+          "warrants": [
+            "4659406e3466eca4e7ab22ff"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [
+        "A complete zone value would require independent evidence that it is returned."
+      ],
+      "claims": [
+        {
+          "w": "4659406e3466eca4e7ab22ff",
+          "claim": "Unit 42 describes OopsIE testing a configured daylight-time name against a set of zone names.",
+          "support": "supported",
+          "elements": [
+            "m"
+          ],
+          "limit": "This supports a configuration predicate. It cannot establish an endpoint's location."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--23c72a20-1982-4207-9905-d3aa45f94c23",
+      "revision": "2026-07-31T18:47:28.196Z",
+      "subject": "Operation CuckooBees",
+      "status": "unresolved",
+      "tags": [],
+      "open": "The campaign row places the use of a multi-purpose time utility within reconnaissance. It does not identify its time authority or a returned value. The Net software row describes the possible local and remote capabilities.",
+      "alternatives": [
+        "The separately cited Microsoft Net reference describes a remote display mode when the utility is invoked without parameters. The actor entry could be abbreviating the invocation. The selected authority and actual output remain unobserved."
+      ],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--30ee835f-64a1-4e14-8c9c-648e24fc9b0b",
+      "revision": "2026-07-31T18:47:31.462Z",
+      "subject": "Operation Wocao",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System utility",
+          "rationale": "Operation Wocao explicitly links the named command to retrieving the current time of a compromised system.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--fd5f7b22-1af7-40f7-a43f-47fd6352c634",
+      "revision": "2026-04-29T14:23:06.269Z",
+      "subject": "PAKLOG",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Event-time sample",
+          "rationale": "PAKLOG obtains the timestamp associated with a keypress event.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-artifact",
+          "variant": "Event-stamped record",
+          "rationale": "The time is logged against that event. A durable association with an event is additional evidence beyond a current clock value.",
+          "catalog": true,
+          "warrants": [
+            "1cdd10da7fccac2f77304f51"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "1cdd10da7fccac2f77304f51",
+          "claim": "The PAKLOG analysis describes a timestamp in the record for an individual keypress.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The field is tied to the logged event. The source does not calibrate the clock or demonstrate its claimed precision."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--96f5f2ec-28e6-4ed4-853e-9c6cadbe3dda",
+      "revision": "2026-04-29T14:23:06.131Z",
+      "subject": "PipeMon",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-transfer",
+          "variant": "Zone carried in report",
+          "rationale": "PipeMon can send the compromised host's time-zone information. The explicit result is a zone-bearing transmission.",
+          "catalog": true,
+          "warrants": [
+            "dfaea1e078eda15d89b17bb6"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [
+        "Direct inspection of local zone configuration would need evidence of acquisition distinct from the send."
+      ],
+      "claims": [
+        {
+          "w": "dfaea1e078eda15d89b17bb6",
+          "claim": "The original PipeMon variant has a reported operation that sends time-zone information with other host attributes.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The operation describes a capability. It does not establish delivery or identify the method used to obtain the zone."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--44de6f93-f752-41cd-9372-0e0280c51ee9",
+      "revision": "2026-04-29T14:23:06.019Z",
+      "subject": "PlugX",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Software-provided field",
+          "rationale": "PlugX is attributed system time through its own information command. This supports a returned field with no specified underlying clock API.",
+          "catalog": true,
+          "warrants": [
+            "f567d05cebda2b4ac65e0cf9"
+          ]
+        },
+        {
+          "id": "T1124-elapsed",
+          "variant": "ESET lists calendar fields and a tick counter in the information structure returned by Korplug, a catalog alias for PlugX.",
+          "rationale": "ESET lists calendar fields and a tick counter in the information structure returned by Korplug, a catalog alias for PlugX.",
+          "catalog": false,
+          "warrants": [
+            "f567d05cebda2b4ac65e0cf9"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "f567d05cebda2b4ac65e0cf9",
+          "claim": "ESET lists calendar fields and a tick counter in the information structure returned by Korplug, a catalog alias for PlugX.",
+          "support": "partial",
+          "elements": [
+            "Q"
+          ],
+          "limit": "The fields characterize this analyzed variant. No actual reading, clock correction or wait duration is shown."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--6b38f460-e309-4ab1-bbc9-bd0bb30f4af9",
+      "revision": "2026-04-29T14:23:06.071Z",
+      "subject": "PowerDuke",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-history",
+          "variant": "Build-time field",
+          "rationale": "PowerDuke can retrieve machine build time, a past event associated with the system.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-clock",
+          "variant": "Current time value",
+          "rationale": "The entry separately lists a command for the time itself.",
+          "catalog": true,
+          "warrants": [
+            "41c1d3dfdb8dfa9af6b1f962"
+          ]
+        },
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "Time zone is the third, explicitly different, temporal object.",
+          "catalog": true,
+          "warrants": [
+            "41c1d3dfdb8dfa9af6b1f962"
+          ]
+        },
+        {
+          "id": "T1124-elapsed",
+          "variant": "A separate PowerDuke table entry defines its uptime result as seconds since boot.",
+          "rationale": "A separate PowerDuke table entry defines its uptime result as seconds since boot.",
+          "catalog": false,
+          "warrants": [
+            "89722b9b7b3e8a7832cb1b76"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "41c1d3dfdb8dfa9af6b1f962",
+          "claim": "The PowerDuke backdoor's time operation returns local time and associated time-zone information.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "These fields are distinct. This table entry does not establish a historical system build time."
+        },
+        {
+          "w": "89722b9b7b3e8a7832cb1b76",
+          "claim": "A separate PowerDuke table entry defines its uptime result as seconds since boot.",
+          "support": "supported",
+          "elements": [
+            "Q"
+          ],
+          "limit": "Elapsed seconds are not the timestamp of the boot event."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--d8427910-3c8f-4633-966f-e1a2a8d7c31c",
+      "revision": "2026-04-29T14:23:06.220Z",
+      "subject": "Proxysvc",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Current time value",
+          "rationale": "Proxysvc collects the system time during reconnaissance, with return to a server identified as the purpose.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [
+        "Delivery of an individual time field remains open unless the return or transmission is independently supported."
+      ],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--d579558d-586a-4d4c-a10e-9860d61c7232",
+      "revision": "2026-04-29T14:23:06.217Z",
+      "subject": "PUBLOAD",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-elapsed",
+          "variant": "Tick counter",
+          "rationale": "PUBLOAD collects a machine tick count. The field measures relative progress rather than a date.",
+          "catalog": true,
+          "warrants": [
+            "d0a0546e8be2f7d5d6ffe9c5"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "d0a0546e8be2f7d5d6ffe9c5",
+          "claim": "The PUBLOAD section identifies the machine's tick counter among the fields its main loop enumerates.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The witness and preceding list introduction support a counter read. They do not supply a particular returned count."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--401790f5-abf5-4523-ac98-b200d3b34a7e",
+      "revision": "2026-04-29T14:23:06.012Z",
+      "subject": "QakBot",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Interface unspecified",
+          "rationale": "QakBot can identify a targeted host's system time. The description ends at that retrieval capability.",
+          "catalog": true,
+          "warrants": [
+            "49a410f64cc21a48a35a2f38"
+          ]
+        },
+        {
+          "id": "T1124-elapsed",
+          "variant": "The QakBot analysis describes an outbound information report carrying system time, device uptime and the program's own uptime.",
+          "rationale": "The QakBot analysis describes an outbound information report carrying system time, device uptime and the program's own uptime.",
+          "catalog": false,
+          "warrants": [
+            "49a410f64cc21a48a35a2f38"
+          ]
+        },
+        {
+          "id": "T1124-transfer",
+          "variant": "The QakBot analysis describes an outbound information report carrying system time, device uptime and the program's own uptime.",
+          "rationale": "The QakBot analysis describes an outbound information report carrying system time, device uptime and the program's own uptime.",
+          "catalog": false,
+          "warrants": [
+            "49a410f64cc21a48a35a2f38"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "49a410f64cc21a48a35a2f38",
+          "claim": "The QakBot analysis describes an outbound information report carrying system time, device uptime and the program's own uptime.",
+          "support": "supported",
+          "elements": [
+            "Q"
+          ],
+          "limit": "The two duration fields concern different entities. No actual values or delivery receipt are shown."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--5779f61c-d06b-424d-92b9-3690e5d42a42",
+      "revision": "2026-04-29T14:23:06.045Z",
+      "subject": "Raccoon Stealer",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "Raccoon Stealer gathers a machine's zone data. No offset, region mapping or host location is specified.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--4c3890f0-378d-4cef-8db7-0258161ff3f7",
+      "revision": "2026-04-29T14:23:06.029Z",
+      "subject": "RTM",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "RTM can obtain the victim's time zone. The row does not specify how the value is represented.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-transfer",
+          "variant": "The RTM technical report lists the host time zone in an information report sent after installation or relaunch.",
+          "rationale": "The RTM technical report lists the host time zone in an information report sent after installation or relaunch.",
+          "catalog": false,
+          "warrants": [
+            "39095f4236b7a16b30115a87"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "39095f4236b7a16b30115a87",
+          "claim": "The RTM technical report lists the host time zone in an information report sent after installation or relaunch.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "This directly supports the outbound field. The local acquisition interface is unreported."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--088c3553-db7f-4e97-9f32-75e483d59cba",
+      "revision": "2026-04-29T14:23:05.915Z",
+      "subject": "ShadowPad",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Date and time value",
+          "rationale": "ShadowPad has collected the current system date and time. The catalog attributes collection rather than just a possible use.",
+          "catalog": true,
+          "warrants": [
+            "710ea39e052e302c3043e051"
+          ]
+        },
+        {
+          "id": "T1124-derived",
+          "variant": "The ShadowPad analysis describes using the current calendar month and year to generate a name.",
+          "rationale": "The ShadowPad analysis describes using the current calendar month and year to generate a name.",
+          "catalog": false,
+          "warrants": [
+            "710ea39e052e302c3043e051"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "710ea39e052e302c3043e051",
+          "claim": "The ShadowPad analysis describes using the current calendar month and year to generate a name.",
+          "support": "supported",
+          "elements": [
+            "m"
+          ],
+          "limit": "This supports the use of calendar components. It does not establish that the component queried a full date and time. The sample build dates elsewhere in the report concern different events."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--0024d82d-97ea-4dc5-81a1-8738862e1f3b",
+      "revision": "2026-04-29T14:23:05.903Z",
+      "subject": "Shamoon",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Current time value",
+          "rationale": "Shamoon obtains system time as an input.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-decision",
+          "variant": "Threshold comparison",
+          "rationale": "Activation depends on comparing the reading with a preset date. This yields a condition verdict distinct from retrieval.",
+          "catalog": true,
+          "warrants": [
+            "2094373b62336218cf834c1a",
+            "09a71b25d52b6b729c9dd2c3"
+          ]
+        },
+        {
+          "id": "T1124-remote",
+          "variant": "The same report describes obtaining the time of day from a remote system for a scheduling calculation.",
+          "rationale": "The same report describes obtaining the time of day from a remote system for a scheduling calculation.",
+          "catalog": false,
+          "warrants": [
+            "d1bde6c9f6c0e5087e2a5918"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "2094373b62336218cf834c1a",
+          "claim": "The Shamoon 2 report describes a decision that compares the host clock with a preset date.",
+          "support": "supported",
+          "elements": [
+            "P",
+            "m"
+          ],
+          "limit": "The comparison and its operands are explicit. Subsequent actions are outside the scope of this warrant."
+        },
+        {
+          "w": "d1bde6c9f6c0e5087e2a5918",
+          "claim": "The same report describes obtaining the time of day from a remote system for a scheduling calculation.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "This supports an external time reference in that sample. It supplies no clock synchronization or accuracy result."
+        },
+        {
+          "w": "09a71b25d52b6b729c9dd2c3",
+          "claim": "The Shamoon 3 analysis describes using a stored date as a criterion against the system date.",
+          "support": "supported",
+          "elements": [
+            "P",
+            "m"
+          ],
+          "limit": "This reports a sample-specific temporal predicate. There is no measured result from a particular endpoint."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--e0b5c501-c949-4b60-8e2e-37a584dba8fe",
+      "revision": "2026-04-29T14:23:06.231Z",
+      "subject": "SHARPSTATS",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Date and time value",
+          "rationale": "SHARPSTATS can identify a compromised host's current date and time. There is no attributed state change on the host clock.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--01091a22-80ad-490b-bcc6-5bb5c8b1c9c5",
+      "revision": "2026-04-29T14:23:05.904Z",
+      "subject": "ShrinkLocker",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Host timestamp",
+          "rationale": "ShrinkLocker retrieves a system timestamp.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-derived",
+          "variant": "Time input to generated value",
+          "rationale": "The timestamp contributes to generating another value. This supports dependence on a temporal input without specifying the other inputs or generated value.",
+          "catalog": true,
+          "warrants": [
+            "fb8d76007b58f7c937db18c9"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "fb8d76007b58f7c937db18c9",
+          "claim": "The ShrinkLocker analysis says a generated value uses the current timestamp alongside other host data.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The value has several inputs. The passage gives no basis for inferring uniqueness or reconstructing the time from the result."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--10cf6efc-6415-4a80-834a-565057e76474",
+      "revision": "2026-07-31T18:47:51.712Z",
+      "subject": "Sidewinder",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Software-mediated read",
+          "rationale": "Sidewinder used tools to obtain the current system time. Specific interface and data representation are unreported.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--fe1e198f-8345-4301-a4a2-17c56de0fc52",
+      "revision": "2026-09-28T16:47:22.879Z",
+      "subject": "SIGHTGRAB",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Host timestamp",
+          "rationale": "SIGHTGRAB gathers time from the victim host.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-artifact",
+          "variant": "Time-bearing directory name",
+          "rationale": "The time contributes to the naming of created folders. The resulting directory name is a distinct observable object.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--6316bedb-6962-4da1-8714-08b414fa7c73",
+      "revision": "2026-04-29T14:23:06.060Z",
+      "subject": "SILENTTRINITY",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-history",
+          "variant": "Start-time field",
+          "rationale": "SILENTTRINITY collects a start-time field from the host. A historical starting instant differs from a duration.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "The catalog does not identify what started. Boot time and another start event remain alternatives.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--14e836d1-af9e-423e-8a8d-ad2ab169667f",
+      "revision": "2026-04-29T14:23:05.933Z",
+      "subject": "SombRAT",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System utility",
+          "rationale": "SombRAT has a capability to run a time query to discover current host time. The entry does not claim an observed execution.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--6e9690c6-f3d0-476a-969e-9d56e12c8b95",
+      "revision": "2026-04-29T14:23:06.076Z",
+      "subject": "StarProxy",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System time interface",
+          "rationale": "StarProxy retrieves a local time structure via a platform interface.",
+          "catalog": true,
+          "warrants": [
+            "1a7b8feb5c880d6ef86b6b26"
+          ]
+        },
+        {
+          "id": "T1124-derived",
+          "variant": "Time input to generated value",
+          "rationale": "That structure is used to generate a seed value. The new value is a derivative, not the original timestamp.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "1a7b8feb5c880d6ef86b6b26",
+          "claim": "The StarProxy section explicitly describes reading local system time into a structured value.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The passage binds the time read to StarProxy. Neighboring material on a different tool cannot establish StarProxy's use of a seed."
+        }
+      ],
+      "notes": [
+        {
+          "citation_id": "relationship--6e9690c6-f3d0-476a-969e-9d56e12c8b95@2026-04-29T14:23:06.076Z/external_references/0",
+          "kind": "challenge",
+          "reason": "The report discusses several families. Seed-generation table entries returned for ToneShell cannot support StarProxy's derivative-value placement. The StarProxy passage does support reading local time."
+        }
+      ]
+    },
+    {
+      "id": "relationship--54399f5a-a8ee-4f77-a363-23dd0033af12",
+      "revision": "2026-04-29T14:23:06.040Z",
+      "subject": "StoneDrill",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Date and time value",
+          "rationale": "StoneDrill can obtain current machine date and time. Nothing in this entry describes an external reference.",
+          "catalog": true,
+          "warrants": [
+            "d77622157fc57b63774af7d8"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "d77622157fc57b63774af7d8",
+          "claim": "The StoneDrill command table describes returning current system and local time.",
+          "support": "supported",
+          "elements": [
+            "Q"
+          ],
+          "limit": "The immediately preceding PDF context identifies the StoneDrill command list. The table documents a response type rather than a recorded run."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--8dc0845d-c807-4e30-ac26-086f086b248f",
+      "revision": "2026-04-29T14:23:06.118Z",
+      "subject": "StrifeWater",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "StrifeWater's field is the victim machine's time zone. No separate clock access is specified.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--ce1c1257-f244-4844-8aa5-16992430f9ef",
+      "revision": "2026-04-29T14:23:06.207Z",
+      "subject": "Stuxnet",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Date and time value",
+          "rationale": "Stuxnet collects system time and date at infection. This timing describes the collection context, not a schedule decision.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--544e4a14-6aae-4950-8fed-d1246a98ed06",
+      "revision": "2026-04-29T14:23:06.040Z",
+      "subject": "SUNBURST",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-elapsed",
+          "variant": "Uptime value",
+          "rationale": "SUNBURST is attributed collection of device uptime. There is no associated calendar timestamp in the entry.",
+          "catalog": true,
+          "warrants": [
+            "470d198487fde8814b37f9cd"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "470d198487fde8814b37f9cd",
+          "claim": "Microsoft includes device uptime among the data fields collected by the Solorigate backdoor, a catalog alias for SUNBURST.",
+          "support": "partial",
+          "elements": [
+            "Q"
+          ],
+          "limit": "The short list entry relies on its surrounding backdoor section. It gives no source interface or value."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--9414386b-adbf-4117-ba5b-81a242714d83",
+      "revision": "2026-04-29T14:23:06.127Z",
+      "subject": "SVCReady",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "SVCReady can collect time-zone information. Collection does not establish that the configured zone is accurate.",
+          "catalog": true,
+          "warrants": [
+            "bb95f0a320cc6dcf21c8c55a"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "bb95f0a320cc6dcf21c8c55a",
+          "claim": "The SVCReady report includes time zone among the host attributes the malware gathers.",
+          "support": "supported",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "No named zone, numeric offset or physical location is reported."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--17efbe51-6bd0-458f-98f3-f841b105d7bf",
+      "revision": "2026-04-29T14:23:05.937Z",
+      "subject": "SystemBC",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-artifact",
+          "variant": "Time-bearing filename",
+          "rationale": "SystemBC creates a file whose name incorporates the device time. The persisted name provides the clearest reported postcondition.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [
+        "The catalog does not independently describe source selection or timing confidence for the underlying read."
+      ],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--0d2a66c5-fb8e-4cbb-9526-579b5c9c881c",
+      "revision": "2026-04-29T14:23:05.921Z",
+      "subject": "T9000",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Current time value",
+          "rationale": "T9000 gathers system time during installation.",
+          "catalog": true,
+          "warrants": [
+            "53b8b43b3c5ef4d75eb8e8d1"
+          ]
+        },
+        {
+          "id": "T1124-transfer",
+          "variant": "Time carried with data",
+          "rationale": "Beaconing the time is separately described. Installation is the context of the outbound field.",
+          "catalog": true,
+          "warrants": [
+            "53b8b43b3c5ef4d75eb8e8d1"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "53b8b43b3c5ef4d75eb8e8d1",
+          "claim": "The T9000 analysis includes system time in its list of host data sent with initial reporting.",
+          "support": "partial",
+          "elements": [
+            "Q"
+          ],
+          "limit": "The preceding Stage 4 paragraph supplies the sending context. A returned timestamp or receipt is unavailable."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--08d7395b-b3e6-4ae2-be46-31347d1d5eaa",
+      "revision": "2026-04-29T14:23:05.915Z",
+      "subject": "Taidoor",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System utility",
+          "rationale": "Taidoor can use two command-level routes to collect the same kind of system-time value.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": [
+        {
+          "citation_id": "relationship--08d7395b-b3e6-4ae2-be46-31347d1d5eaa@2026-04-29T14:23:05.915Z/external_references/0",
+          "kind": "challenge",
+          "reason": "The selected Taidoor passage lists imported time functions in a sample. Imports support possible access to the interfaces. They cannot independently establish invocation or a captured clock reading."
+        }
+      ]
+    },
+    {
+      "id": "relationship--bff9fc96-0b27-4c84-ad42-dcea53b907bf",
+      "revision": "2026-04-29T14:23:06.188Z",
+      "subject": "TAINTEDSCRIBE",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System time interface",
+          "rationale": "TAINTEDSCRIBE can call a platform interface whose defined result is the current local time. The catalog explicitly identifies time discovery as its use.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "Capability is supported. No individual call, returned value or subsequent use is established.",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--5c160f0c-1c12-4ab0-bd6e-a30f8d5bc168",
+      "revision": "2026-04-29T14:23:06.051Z",
+      "subject": "TajMahal",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Local time",
+          "rationale": "TajMahal can determine local time on a compromised host. The description gives no calendar comparison.",
+          "catalog": true,
+          "warrants": [
+            "791b67d26a857396601aaf3b"
+          ]
+        },
+        {
+          "id": "T1124-remote",
+          "variant": "The TajMahal module inventory describes checking a difference between local and internet time.",
+          "rationale": "The TajMahal module inventory describes checking a difference between local and internet time.",
+          "catalog": false,
+          "warrants": [
+            "791b67d26a857396601aaf3b"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "791b67d26a857396601aaf3b",
+          "claim": "The TajMahal module inventory describes checking a difference between local and internet time.",
+          "support": "partial",
+          "elements": [
+            "m"
+          ],
+          "limit": "Both time references participate in the check. The component table does not identify the internet authority or provide a result."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--f368f221-bcd5-400d-b350-83173de26423",
+      "revision": "2026-07-31T18:47:59.916Z",
+      "subject": "The White Company",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Calendar date",
+          "rationale": "The White Company checked the current host date. This supports the calendar-date subset without asserting time of day.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--1a192f9a-d515-4d5c-9c52-e904bac96f61",
+      "revision": "2026-04-29T14:23:05.940Z",
+      "subject": "Torisma",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Current time value",
+          "rationale": "Torisma can collect current time on a victim machine. No downstream object or use is identified.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--87b74ba7-99c4-464c-86d2-1dd8c8b578b1",
+      "revision": "2026-07-31T18:48:04.095Z",
+      "subject": "Turla",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System utility",
+          "rationale": "Turla's check-in survey uses a command to discover system time. Check-in describes the occasion, not proof that the time was transmitted.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--be91925a-6d23-4d1d-a2e6-862ff823e010",
+      "revision": "2026-07-31T18:47:54.138Z",
+      "subject": "UNC3886",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Scripting interface",
+          "rationale": "UNC3886 used installation scripts to collect time on targeted virtualization hosts. Platform and lifecycle context distinguish this implementation.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--242236fe-a0b6-4cf0-b604-beb57ce9925a",
+      "revision": "2026-04-29T14:23:05.955Z",
+      "subject": "UPPERCUT",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "UPPERCUT can obtain a victim machine's zone configuration.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-clock",
+          "variant": "Host timestamp",
+          "rationale": "A separate current timestamp is explicitly present in the same capability description.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--80d83fb7-2511-43cc-833a-6be1825a41ed",
+      "revision": "2026-09-11T19:39:35.553Z",
+      "subject": "Vidar",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "System time interface",
+          "rationale": "Vidar's reported platform interface retrieves the host date-time value. File-time representation does not imply a file event.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--3e0fc6a8-83df-41da-ac13-0e37e4cfe89f",
+      "revision": "2026-07-31T18:47:40.048Z",
+      "subject": "Volt Typhoon",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "Volt Typhoon is attributed obtaining system time-zone information. The entry offers no location or schedule verdict.",
+          "catalog": true,
+          "warrants": [
+            "b31c126cc56fda2eaf7a1841"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "b31c126cc56fda2eaf7a1841",
+          "claim": "The joint advisory explicitly attributes obtaining a victim's system time zone to Volt Typhoon.",
+          "support": "partial",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "The evidence is the advisory's ATT&CK crosswalk. It does not supply a specific command result."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--ff019484-a6dc-4250-a9eb-9094f5c9d30f",
+      "revision": "2026-04-29T14:23:06.271Z",
+      "subject": "WindTail",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Date and time value",
+          "rationale": "WindTail can generate a current date-time representation. The reference clock and formatting method are open.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--07eea18c-048c-4187-a6f1-ca97e9bfc846",
+      "revision": "2026-04-29T14:23:05.914Z",
+      "subject": "Zebrocy",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-zone",
+          "variant": "Configuration read",
+          "rationale": "Zebrocy gathers the current system time zone.",
+          "catalog": true,
+          "warrants": [
+            "2ac30492d80a797dc00a9e7d"
+          ]
+        },
+        {
+          "id": "T1124-clock",
+          "variant": "Calendar date",
+          "rationale": "It also gathers date information, a separate calendar field that the zone setting alone cannot supply.",
+          "catalog": true,
+          "warrants": [
+            "0b8245aaf6c379f54c8c57c4"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [
+        {
+          "w": "2ac30492d80a797dc00a9e7d",
+          "claim": "ESET lists the current time zone among the system information collected by the MSIL downloader in its Zebrocy analysis.",
+          "support": "supported",
+          "elements": [
+            "Q"
+          ],
+          "limit": "Attribution is limited to the named downloader variant. The clock and zone configuration source are unspecified."
+        },
+        {
+          "w": "0b8245aaf6c379f54c8c57c4",
+          "claim": "ESET separately lists current date among the fields in the same Zebrocy downloader analysis.",
+          "support": "supported",
+          "elements": [
+            "Q"
+          ],
+          "limit": "The item specifies a date. It does not establish time of day."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "relationship--9494b0d8-26d9-48ae-8dd1-c9d8966b23a0",
+      "revision": "2026-04-29T14:23:06.128Z",
+      "subject": "Zeus Panda",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "UTC time value",
+          "rationale": "Zeus Panda obtains current UTC system time.",
+          "catalog": true,
+          "warrants": []
+        },
+        {
+          "id": "T1124-transfer",
+          "variant": "Time carried with data",
+          "rationale": "The row also describes returning that UTC value to a remote system. Receipt and accuracy remain unknown.",
+          "catalog": true,
+          "warrants": []
+        }
+      ],
+      "open": "",
+      "alternatives": [],
+      "claims": [],
+      "notes": []
+    },
+    {
+      "id": "relationship--576c98f3-5753-4242-a5e3-7c0f769c27a1",
+      "revision": "2026-07-31T18:47:52.233Z",
+      "subject": "ZIRCONIUM",
+      "status": "placed",
+      "tags": [
+        {
+          "id": "T1124-clock",
+          "variant": "Software-mediated read",
+          "rationale": "ZIRCONIUM used a tool to capture time on a compromised host. Registration is named as its objective.",
+          "catalog": true,
+          "warrants": [
+            "dafd33b1a0e531becfaf6cbf"
+          ]
+        }
+      ],
+      "open": "",
+      "alternatives": [
+        "Transmission or a successful registration is a further state change that requires separate evidence."
+      ],
+      "claims": [
+        {
+          "w": "dafd33b1a0e531becfaf6cbf",
+          "claim": "The APT-31 report lists a current timestamp among values collected by its analyzed component for registration.",
+          "support": "partial",
+          "elements": [
+            "Q"
+          ],
+          "limit": "The catalog lists APT31 as an alias of ZIRCONIUM. The time's inclusion among collected fields does not establish successful registration."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "alternates": [
+    {
+      "id": "relationship--b846a531-6945-45d6-86f1-7964645d2ef7",
+      "citation_id": "relationship--b846a531-6945-45d6-86f1-7964645d2ef7@2026-07-31T20:48:32.156Z/external_references/0",
+      "url": "https://arcticwolf.com/resources/blog/fin7-targets-the-united-states-automotive-industry/",
+      "type": "attributed republication",
+      "reason": "The article title matches the ATT&CK bibliography exactly. The page credits the original BlackBerry blog publication on April 17, 2024, matching the cited date.",
+      "claim": "The republished analysis attributes use of a system-time discovery query to a script in the FIN7 case.",
+      "limit": "The source names the query and supplies neither its time authority nor a returned value. Whether the script obtained local or remote time, and whether a result was consumed, remain open.",
+      "locator": "/html[1]/body[1]/div[1]/div[1]/div[2]/section[2]/div[1]/div[1]/div[1]/section[4]/div[1]/div[2]/div[1]/div[1]/div[1]/div[6]/table[5]/tbody[1]/tr[7]",
+      "start": 44,
+      "end": 106,
+      "block_sha256": "a0707c3935099cbdafa9a69a921d57d873f554b6c5027b99a565cbab74b42821",
+      "edition": "82c26152d2b8e964ae6a81ab0af796360fc9d15506c6ddfe57a2be44e494eb74",
+      "observed_title": "Threat Group FIN7 Targets the U.S. Automotive Industry",
+      "parser": "atlas-html-blocks/1"
+    },
+    {
+      "id": "relationship--23c72a20-1982-4207-9905-d3aa45f94c23",
+      "citation_id": "relationship--23c72a20-1982-4207-9905-d3aa45f94c23@2026-07-31T18:47:28.196Z/external_references/0",
+      "url": "https://web.archive.org/web/20220606115417/https://www.cybereason.com/blog/operation-cuckoobees-deep-dive-into-stealthy-winnti-techniques",
+      "type": "dated Internet Archive capture",
+      "capture_at": "2022-06-06T11:54:17Z",
+      "reason": "Internet Archive indexes this dated capture under the exact cited URL. The recovered article matches the bibliography title, credits Cybereason Nocturnus and displays the original May 4, 2022 publication date. The edition digest addresses the HTML served by archive replay.",
+      "claim": "Cybereason’s report lists a system-time discovery query among the reconnaissance activities attributed to Operation CuckooBees.",
+      "limit": "The report associates a query with the operation. The row gives no clock authority, target endpoint, returned value or subsequent use.",
+      "locator": "/html[1]/body[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/span[1]/table[3]/tbody[1]/tr[10]",
+      "start": 0,
+      "end": 32,
+      "block_sha256": "1ffd20753ff6dc5500d0cec0ce66819f38fadb43959698577c15f75539657562",
+      "edition": "76c45cc51f3b1a445c431e7e870f4945b7a603baeb16215cd41dab7da6bb99c6",
+      "observed_title": "Operation CuckooBees: Deep-Dive into Stealthy Winnti Techniques",
+      "parser": "atlas-html-blocks/1"
+    }
+  ],
+  "alternate_attempts": [
+    {
+      "id": "relationship--23c72a20-1982-4207-9905-d3aa45f94c23",
+      "citation_id": "relationship--23c72a20-1982-4207-9905-d3aa45f94c23@2026-07-31T18:47:28.196Z/external_references/0",
+      "url": "https://www.cybereason.com/blog/operation-cuckoobees-deep-dive-into-stealthy-winnti-techniques?hs_amp=true",
+      "reason": "The supplied AMP URL redirected to the LevelBlue site root. It did not yield an identifiable report in this acquisition.",
+      "final_url": "https://www.levelblue.com/"
+    }
+  ],
+  "rereads": [
+    {
+      "citation_id": "relationship--12455fe5-42dd-420e-839e-8a96886488f7@2026-04-29T14:23:05.929Z/external_references/0",
+      "edition": "877fab7eb14ed95a23315fa0a84191c54ed8b2d6fd2d2b5d8de6dfaaa253e5af",
+      "locator": "/html[1]/body[1]/main[1]/div[3]/div[1]/div[6]/p[1]",
+      "reason": "Resolve the documented scope of the Net display capability when reviewing two abbreviated catalog attributions."
+    }
+  ]
+}

@@ -2,22 +2,15 @@
 
 ## Install
 
-Use Python 3.12 or newer in a dedicated virtual environment:
+Use Python 3.12+ in a fresh environment. No dependency resolution or network
+access is needed to install a local wheel. See [environment profiles](DEPENDENCIES.md)
+for separately managed ontology execution and build tools.
 
 ```sh
-python -m pip install "maneuver-calculus==0.1.0a2"
+python -m pip install --no-index ./dist/maneuver_calculus-0.1.0a3-py3-none-any.whl
 python -m pip check
 ```
 
-For development, install from this checkout:
-
-```sh
-python -m pip install .
-```
-
-For a built wheel, use
-`python -m pip install ./dist/maneuver_calculus-0.1.0a2-py3-none-any.whl`.
-Pip installs the nine pinned dependencies in [requirements.txt](requirements.txt).
 Build tools are not runtime dependencies. No `PYTHONPATH` setting is needed after
 installation. Run the existing commands from any working directory:
 
@@ -31,7 +24,7 @@ See [AUTHORING.md](AUTHORING.md) for an authored case. Keep `-X utf8` for ontolo
 execution, especially on Windows: some retained readers use Python's default text
 encoding. `-I` ignores environment overrides, so the explicit flag is intentional.
 
-The wheel includes the seven existing module roots, the `author_case` runner,
+The wheel includes the seven existing module roots, `mc_atlas`, `mc_corpus`, `mc-map`, the `author_case` runner,
 current ontology runtime and 140 source assets, examples, Research SWSS UI files,
 and fixture blobs. Documentation and schemas outside those module roots are in
 the source distribution. Older ontology identities are explicitly unsupported;
@@ -40,7 +33,7 @@ current-version replay remains available. See [SOURCE_IDENTITY.md](SOURCE_IDENTI
 ## Check an installed wheel
 
 Create a fresh virtual environment without `--system-site-packages`. Install the
-wheel normally with dependencies, without `--editable`, `--no-deps`, or a
+wheel using --no-index, without `--editable`, `--no-deps`, or a
 `PYTHONPATH` override. Copy
 [release_tests/verify_installed.py](release_tests/verify_installed.py) into a fresh
 working directory outside the checkout. Using that environment's interpreter:
@@ -52,14 +45,28 @@ python -I -B -X utf8 ./verify_installed.py --out ./mc-install-check
 
 This checks installed import locations and dependencies, current ontology source
 hashes, absence of retired runtime copies, explicit old-version refusal, the
-native demo, an authored ontology result and fresh-process replay, and Research
-SWSS initialization/restoration. No provider calls are made.
+native demo and replay, Research SWSS restoration, mapping examples and
+the complete Enterprise resource. Standard mode checks atomic refusal.
+In a second environment provision the ontology lock independently, install
+the same wheel and add `--profile ontology` to the verifier for authored
+computation and fresh-process ontology replay.
 
 The shared budget is **120 seconds**, with **60 seconds per check**. Failures and
 timeouts are recorded; independent checks continue while budget remains. Failed
 or incomplete runs return nonzero. Every run requires a fresh output directory.
 Dependency installation time is separate from the budget. This is the installed
 workflow used by CI; its reports record which platform and interpreter ran.
+
+For the full offline mapping checks run these from the repository with the
+installed environment active. Isolated mode uses the installed modules.
+
+```sh
+python -I -B -X utf8 -m unittest discover -s release_tests/mapping/tests -v
+python -I -B -X utf8 release_tests/mapping/check_tag_replay.py
+mc-map examples
+```
+
+See [Maneuver mapping](MAPPING.md) for the CLI, API and optional browser check.
 
 ## Verify a clean source export
 
@@ -83,7 +90,6 @@ PowerShell:
 
 ```powershell
 python -m venv ../mc-alpha-env
-& ../mc-alpha-env/Scripts/python.exe -m pip install -r requirements.txt
 & ../mc-alpha-env/Scripts/python.exe -I -B -S -X utf8 verify_package.py --python ../mc-alpha-env/Scripts/python.exe --out ../mc-alpha-check-01
 ```
 
@@ -91,21 +97,22 @@ macOS/Linux:
 
 ```sh
 python3 -m venv ../mc-alpha-env
-../mc-alpha-env/bin/python -m pip install -r requirements.txt
 ../mc-alpha-env/bin/python -I -B -S -X utf8 verify_package.py --python ../mc-alpha-env/bin/python --out ../mc-alpha-check-01
 ```
 
-Choose a fresh output path each time and keep it short on Windows. Installation
-requires a trusted package index or a separately prepared local wheelhouse.
+Choose a fresh output path each time and keep it short on Windows. The standard
+source check requires only Python. Add `--profile ontology` with a provisioned
+interpreter for the authored case and for any of the extended options below.
 
 ## Source verification scope and budgets
 
 | Selection | Included work | Per subprocess limit | Shared total budget |
 | --- | --- | --- | --- |
-| Default | Integrity, dependency/import/current-source pins, small SWSS capture/restore, one authored snapshot, result oracle and fresh replay | 60 seconds | 120 seconds |
-| `--examples` | Default plus nine supplied scenarios and fresh replay | 300 seconds | 600 seconds |
-| `--tests` | Default plus native/ontology tests, ontology-specific world tests and Research SWSS Python tests | 300 seconds per suite | 600 seconds |
-| `--source-conformance` | Default plus source-fixture diagnostics | 300 seconds | 600 seconds |
+| Default | Integrity, dependency/import/current-source pins, small SWSS capture/restore and native demo | 60 seconds | 120 seconds |
+| `--profile ontology` | Integrity, environment checks, authored snapshot, oracle and replay | 60 seconds | 120 seconds |
+| `--examples` | Ontology profile plus nine supplied scenarios and fresh replay | 300 seconds | 600 seconds |
+| `--tests` | Ontology profile plus native/ontology tests, ontology-specific world tests and Research SWSS Python tests | 300 seconds per suite | 600 seconds |
+| `--source-conformance` | Ontology profile plus source-fixture diagnostics | 300 seconds | 600 seconds |
 | `--full` | All groups above | 300 seconds | 600 seconds |
 
 Combining optional flags still gives one 600-second budget. Each subprocess gets
@@ -115,7 +122,7 @@ limits attempted work; it does not promise every selected check will finish.
 Repository-capture tests require Git. To override budgets explicitly:
 
 ```sh
-../mc-alpha-env/bin/python -I -B -S -X utf8 verify_package.py --python ../mc-alpha-env/bin/python --out ../mc-alpha-check-02 --tests --timeout-seconds 30 --total-timeout-seconds 120
+../mc-alpha-env/bin/python -I -B -S -X utf8 verify_package.py --python ../mc-alpha-env/bin/python --out ../mc-alpha-check-02 --profile ontology --tests --timeout-seconds 30 --total-timeout-seconds 120
 ```
 
 Both overrides must be positive seconds. Historical r3 results are retained in

@@ -1,34 +1,75 @@
 # Maneuver Calculus
 
 Maneuver Calculus (MC) is a research alpha for semantic compilation, maintained
-worlds, and research custody. It includes the existing native compiler,
+worlds, research custody and evidence-backed maneuver mapping. It includes the existing native compiler,
 source-locked ontology compiler, persisted world API, and Research SWSS.
 
-## Install
+## Enterprise Navigator · 0.1.0a3
 
-Use Python 3.12 or newer in a dedicated virtual environment:
-
-```sh
-python -m pip install "maneuver-calculus==0.1.0a2"
-```
-
-For development, install from a checkout of the
-[public source repository](https://github.com/maneuver-calculus/semantic-compiler):
+The default offline corpus is Enterprise ATT&CK 20.1 mapping release
+`725baefaebc5`. It covers all 619 entries with direct procedures. Another
+87 active entries have no direct examples. The 17,636 relationships include
+16,988 placed and 648 unresolved. Local definitions remain proposals.
 
 ```sh
-python -m pip install .
+mc-map list
+mc-map open T1614
+mc-map navigator
 ```
 
-The distribution installs all nine pinned dependencies, the complete current
-ontology runtime and its 140 source assets, and synthetic Research SWSS fixtures. No
-repository clone or `PYTHONPATH` setting is needed. Use `python -X utf8` for the
-existing ontology workflows, especially on Windows.
+Open navigator.html, filter direct placement or search a definition, and
+select a technique to follow its procedure links and evidence. In Python,
+`mc_atlas.MappingCorpus().atlas("T1614")` loads one checked map.
+
+Run `mc-map navigator --demo --out demo.html` for deterministic synthetic
+implementations, rule links, telemetry, assessment and test results. Research
+mode keeps missing evidence unknown. The compiler and ontology identities
+are unchanged.
+
+## Install and run
+
+Use Python 3.12+ in a fresh virtual environment. The wheel has zero
+third-party runtime dependencies and no installation extras.
+
+```sh
+python -m pip install --no-index ./maneuver_calculus-0.1.0a3-py3-none-any.whl
+python -m pip check
+python -I -B -X utf8 -m mc_mvp demo --output ./mc-demo
+```
+
+Native compilation and replay, native maintained worlds, Research SWSS,
+Enterprise mapping and Navigator run with the standard library. The wheel
+also includes the current ontology engine and 140 source assets. For ontology
+authoring, execution and replay, supply rdflib 7.6.0, owlrl 7.6.2 and
+pyshacl 0.40.1 with their dependencies in a separate environment.
+Run `python -m mc_ontology` to check compatibility. Missing dependencies
+raise `mc_ontology.OntologyDependencyError`. See [tested environments](https://github.com/maneuver-calculus/semantic-compiler/blob/main/DEPENDENCIES.md).
+
+## Explore maneuver maps offline
+
+Start with a reviewed technique. Each connected map shows shared procedure
+memberships. Select a name to inspect its evidence or a heading to read the
+required context, mechanism and result.
+
+```sh
+mc-map examples
+mc-map open T1124
+mc-map example T1124
+mc-map status T1124
+mc-map export T1124 --out time-atlas.json
+```
+
+The three installed projects cover 583 direct procedure relationships and 768
+memberships in 26 proposed maneuvers. Six cases remain unresolved. The
+`mc_atlas.MappingProject` API and `mc-map` support editing, screening, publication
+and exchange. Screening finds passages for review. Formal ontology admission
+remains a separate operation. See the [mapping quickstart](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.0a3/MAPPING.md).
 
 ## Existing developer workflows
 
 The import names remain `mc_mvp`, `mc_rules_visibility`, `mc_world`,
 `mc_ontology`, `research_swss`, `mc_adapter`, and `mc_practitioner`.
-The distribution name is `maneuver-calculus`; there is no new wrapper API.
+The distribution also includes `mc_atlas` and `mc_corpus`.
 
 Run the supplied native demo from any working directory:
 
@@ -69,7 +110,7 @@ Use `importlib.resources.files("mc_ontology")` to locate its `README.md`,
 
 ## Research status and identity
 
-`0.1.0a2` versions this Python distribution. It preserves the existing native
+`0.1.0a3` versions this Python distribution. It preserves the existing native
 `mc-mvp-core/1.0.1` and ontology `mc-ontology-core/0.3.1-public.2` identities.
 Current semantic rules and source pins are unchanged. Ontology admission and replay
 support `mc-ontology-core/0.3.1-public.2`; the three pre-publication runtimes are

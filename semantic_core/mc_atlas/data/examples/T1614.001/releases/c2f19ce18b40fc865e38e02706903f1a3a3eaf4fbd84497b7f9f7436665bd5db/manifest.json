@@ -1,0 +1,47 @@
+{
+  "assets": {
+    "roster-shell.html": "6df3a8801f9ac056e838e330a41726fe7ec29b6896f74ea97e434cff2fad762b",
+    "roster.css": "eb34d82790243ee762d99107f60fe17e0cdb416da85b8494005dc67887d9c284",
+    "roster.js": "6fbdb0474adeda8074703ab36ce10fdac9098d3136b00db422ec6433883f4e4b"
+  },
+  "date": "2026-12-14",
+  "files": {
+    "atlas.html": "78bca04b596baad4a1ae6d8e3c69b264e4a8c8136ec1a187d529184e9a56b94f",
+    "atlas.json": "febf0de071a3ee85d7e113b3547cb37302fc504bbb7a435a1605af456119764d",
+    "atlas.md": "a2c7df6d8b2a758789f486a2535db1521e1f7968e609d5edd7a9a1a676803d5e",
+    "map.html": "df2210b4bd94faae1785f2dcfc680d69c3c080746ffc47cc9a451c29ecde2b30"
+  },
+  "implementation": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "__main__.py": "b8f088c007638217e4e3818550cea923d8453a24138a3b27e081d1603b626951",
+    "acquire.py": "b20e64c110ab6d8d9f91fd29a950a575b556ea2202f8015b3c828e8c9a6d1c1b",
+    "assemble.py": "92f6db1c53fa8b09b9709e428feefbf418ab3491319577a79066ba0481d504c5",
+    "checks.py": "b44b74b1b6921fe6ae286ee35706038a6bd77342e9668f5d8029dce9036626cd",
+    "inspect_sources.py": "7693a9e477740ac5622c0272211d873a24537a55422566ef9167d4489d0f6773",
+    "inventory.py": "af5a780ca0820a70f5882624b8a2c52122163a6dbfee2f2489d4457efbef37cb",
+    "release.py": "06ffaf697d7c2b272469526a510017e98ce850d65fa4ebbe2ee436e85c791f25",
+    "render_html.py": "cbfb8dc8a25f09b37ab1ccf359aa108e66ee1ee2157e644e07862732c926963c",
+    "render_md.py": "b8842b4c7ec1a679499fb02ea90d2e4b440e05034ccd5be4b5dfe8d42296d3f0",
+    "tag_map.py": "67e063e81d2f83f9322e8fb27d66dad909eee2b10b7bbce53dbd313a19f9861a",
+    "tagging.py": "b5677ecc507dcf60c9d306a40710e2f11d8e146637298d8ff493e5e957a1aeb7"
+  },
+  "inputs": {
+    "T1614.001.alternates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "T1614.001.challenges.json": "2c6944de8feb58954332074b704aa99d510f115e7e2209f6221170f35e1c97df",
+    "T1614.001.json": "c052253b33382617c556333c9ef40f24f9e7c58bf4b119c5e49cf3fef4d72f43",
+    "T1614.001.recovery-attempts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "T1614.001.review.json": "2c3548063a80f9268563051cb5d62675bfda22c242769482040532cd13b7af0e",
+    "T1614.001.screen-notes.json": "5d8f6fb526956150a1c02c41129b01df592381fe9fbb613dc695f78683bb8f1b",
+    "T1614.001.warrants.json": "4f1061b75cdecad0bdaf21f1dcd923b5d8d07a1ffbad49722733d389880bc385",
+    "targeted-passages.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "release_id": "c2f19ce18b40fc865e38e02706903f1a3a3eaf4fbd84497b7f9f7436665bd5db",
+  "schema": "mc-tag-atlas/1",
+  "shared_modules": {
+    "catalog.py": "8364e6bcbb15588a77d8402b01c77841d8d62c08eb0d11bfa3da76b93068206e",
+    "sources.py": "bd6089ec0533c2b0660670b8c01a29b17d9c1ee1d61bbebb8f874e788200d3e9"
+  },
+  "techniques": [
+    "T1614.001"
+  ]
+}

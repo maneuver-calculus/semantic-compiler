@@ -1,43 +1,534 @@
-name: Publish to PyPI
-
+name: MC research alpha
 on:
-  release:
-    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact research alpha version without v
+        required: true
+        type: string
+      commit:
+        description: Reviewed main commit (full SHA)
+        required: true
+        type: string
+      promote:
+        description: Request one protected environment approval
+        type: boolean
+        default: false
+      recovery_run:
+        description: Only for partial publication, original failed run ID
+        type: string
+        default: ""
+      retained_receipt:
+        description: Only for recovery, original approved receipt SHA-256
+        type: string
+        default: ""
 
-permissions:
-  contents: read
-
+permissions: {}
 concurrency:
-  group: pypi-${{ github.event.release.tag_name }}
+  group: mc-alpha-publication
   cancel-in-progress: false
 
 jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      origin: ${{ steps.check.outputs.origin }}
+      original: ${{ steps.check.outputs.original }}
+      receipt: ${{ steps.check.outputs.receipt }}
+    steps:
+      - id: check
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ inputs.commit }}
+          VERSION: ${{ inputs.version }}
+          LIVE: ${{ inputs.promote }}
+          ENABLED: ${{ vars.MC_ALPHA_PUBLISH_ENABLED }}
+          PROTECTED: ${{ github.ref_protected }}
+          REVIEWER: ${{ vars.MC_ALPHA_REVIEWER_ID }}
+          RECOVER: ${{ inputs.recovery_run }}
+          RETAINED: ${{ inputs.retained_receipt }}
+        run: |
+          import json, os, re, subprocess
+          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          e = os.environ
+          def need(ok):
+              if not ok:
+                  raise SystemExit('Release preflight stopped')
+          def api(path):
+              return json.loads(subprocess.check_output(['gh', 'api', 'repos/'+repo+'/'+path]))
+          repo = 'maneuver-calculus/semantic-compiler'
+          sha, version = e['TARGET'], e['VERSION']
+          need(e['GITHUB_REPOSITORY'] == repo and e['GITHUB_REF'] == 'refs/heads/main' and e['GITHUB_RUN_ATTEMPT'] == '1')
+          need(re.fullmatch('[0-9a-f]{40}', sha) and e['GITHUB_SHA'] == sha)
+          need(re.fullmatch(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)a(?:0|[1-9][0-9]*)', version))
+          need(e['LIVE'] in ('true','false'))
+          if e['LIVE'] == 'true':
+              need(e['ENABLED'] == e['PROTECTED'] == 'true' and re.fullmatch('[1-9][0-9]*',e['REVIEWER']))
+              env = api('environments/pypi')
+              rules, = [r for r in env['protection_rules'] if r['type'] == 'required_reviewers']
+              reviewer, = rules['reviewers']
+              need(reviewer['type'] == 'User' and reviewer['reviewer']['type'] == 'User'
+                   and str(reviewer['reviewer']['id']) == e['REVIEWER'])
+              need(env['deployment_branch_policy'] == {'protected_branches':False, 'custom_branch_policies':True})
+              policies = api('environments/pypi/deployment-branch-policies')
+              policy, = policies['branch_policies']
+              need(policies['total_count'] == 1 and policy['type'] == 'branch' and policy['name'] == 'main')
+          need(api('commits/main')['sha'] == sha)
+          ci = api('actions/workflows/ci.yml/runs?branch=main&event=push&head_sha='+sha+'&per_page=1')['workflow_runs'][0]
+          need(ci['head_sha'] == sha and ci['head_branch'] == 'main' and ci['event'] == 'push' and ci['conclusion'] == 'success')
+          tag = 'v'+version
+          refs = api('git/matching-refs/tags/'+tag)
+          need(isinstance(refs,list) and all(r['ref'] != 'refs/tags/'+tag for r in refs))
+          recovery = e['RECOVER']
+          for page in range(1, 11):
+              releases = api('releases?per_page=100&page='+str(page))
+              need(isinstance(releases,list))
+              for r in releases:
+                  if r['tag_name'] == tag:
+                      need(recovery and r['draft'] and r['prerelease'] and r['target_commitish'] == sha)
+              if len(releases) < 100:
+                  break
+          else:
+              need(False)
+          try:
+              with urlopen('https://pypi.org/pypi/maneuver-calculus/'+version+'/json', timeout=25) as r:
+                  need(recovery and r.status == 200)
+          except HTTPError as ex:
+              need(ex.code == 404 and not recovery)
+          outputs = dict(version=version, origin=recovery or e['GITHUB_RUN_ID'])
+          if recovery:
+              need(re.fullmatch('[1-9][0-9]*',recovery) and re.fullmatch('[0-9a-f]{64}',e['RETAINED']))
+              base = 'actions/runs/'+recovery
+              run = api(base)
+              need(run['head_sha'] == sha and run['head_branch'] == 'main' and run['event'] == 'workflow_dispatch'
+                   and run['repository']['full_name'] == repo and run['path'] == '.github/workflows/publish.yml'
+                   and run['run_attempt'] == 1 and run['conclusion'] == 'failure')
+              jobs = api(base+'/jobs?per_page=100')['jobs']
+              need(any(j['name'] == 'review' and j['conclusion'] == 'success' for j in jobs))
+              need(any(j['name'] == 'publish' and j['conclusion'] in ('success','failure') for j in jobs))
+              listing = api(base+'/artifacts')
+              need(listing['total_count'] == 2)
+              for item in listing['artifacts']:
+                  need(not item['expired'] and item['workflow_run']['head_sha'] == sha)
+                  key = {'python-distributions':'original','release-receipt':'receipt'}[item['name']]
+                  outputs[key] = str(item['id'])
+              need('original' in outputs and 'receipt' in outputs)
+          else:
+              need(not e['RETAINED'])
+          with open(e['GITHUB_OUTPUT'],'a') as out:
+              for key, value in outputs.items():
+                  print(key+'='+value, file=out)
+
   distributions:
-    if: github.repository == 'maneuver-calculus/semantic-compiler'
+    needs: preflight
+    if: inputs.recovery_run == ''
+    permissions:
+      contents: read
     uses: ./.github/workflows/build-test.yml
     with:
-      release-tag: ${{ github.event.release.tag_name }}
+      release-tag: v${{ needs.preflight.outputs.version }}
 
-  publish:
-    name: Publish the tested distributions
-    needs: distributions
-    if: github.repository == 'maneuver-calculus/semantic-compiler'
+  recover:
+    needs: preflight
+    if: inputs.recovery_run != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: pypi
-      url: https://pypi.org/p/maneuver-calculus
     permissions:
-      id-token: write
+      actions: read
+      contents: read
+    outputs:
+      artifact: ${{ steps.pair.outputs.artifact-id }}
+      receipt: ${{ steps.upload.outputs.artifact-id }}
+      wheel: ${{ steps.verify.outputs.wheel_sha256 }}
+      sdist: ${{ steps.verify.outputs.sdist_sha256 }}
     steps:
-      - name: Download the exact tested distributions
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          name: python-distributions
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.preflight.outputs.original }}
+          merge-multiple: true
           path: dist
           digest-mismatch: error
-      - name: Publish using the configured PyPI trusted publisher
-        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+          run-id: ${{ inputs.recovery_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          packages-dir: dist/
+          artifact-ids: ${{ needs.preflight.outputs.receipt }}
+          merge-multiple: true
+          path: receipt
+          digest-mismatch: error
+          run-id: ${{ inputs.recovery_run }}
+          github-token: ${{ github.token }}
+      - id: verify
+        env:
+          PIN: ${{ inputs.retained_receipt }}
+          ORIGIN: ${{ needs.preflight.outputs.origin }}
+          ORIGINAL: ${{ needs.preflight.outputs.original }}
+          VERSION: ${{ needs.preflight.outputs.version }}
+        run: |
+          python -IB scripts/release_pair.py verify --dist dist --receipt receipt/release.json \
+            --version "$VERSION" --commit "$GITHUB_SHA" --run-id "$ORIGIN" --artifact-id "$ORIGINAL" \
+            --expected-digest "$PIN" >> "$GITHUB_OUTPUT"
+      - id: pair
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: python-distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: release-receipt
+          path: receipt/release.json
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+  review:
+    needs: [preflight, distributions, recover]
+    if: >-
+      ${{ !cancelled() && needs.preflight.result == 'success' &&
+      ((inputs.recovery_run == '' && needs.distributions.result == 'success' && needs.distributions.outputs.ready == 'true' && needs.recover.result == 'skipped') ||
+      (inputs.recovery_run != '' && needs.recover.result == 'success' && needs.distributions.result == 'skipped')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      plan: ${{ steps.check.outputs.plan }}
+      artifact: ${{ steps.check.outputs.artifact }}
+      original: ${{ steps.check.outputs.original }}
+      receipt: ${{ steps.check.outputs.receipt }}
+      digest: ${{ steps.check.outputs.digest }}
+      wheel: ${{ steps.check.outputs.wheel }}
+      sdist: ${{ steps.check.outputs.sdist }}
+    env:
+      VERSION: ${{ needs.preflight.outputs.version }}
+      ORIGIN: ${{ needs.preflight.outputs.origin }}
+      ORIGINAL_ID: ${{ needs.preflight.outputs.original || needs.distributions.outputs.artifact-id }}
+      ARTIFACT: ${{ needs.recover.outputs.artifact || needs.distributions.outputs.artifact-id }}
+      RECEIPT: ${{ needs.recover.outputs.receipt || needs.distributions.outputs.receipt-id }}
+      PIN: ${{ inputs.retained_receipt || needs.distributions.outputs.receipt-sha256 }}
+      WHEEL: ${{ needs.recover.outputs.wheel || needs.distributions.outputs.wheel-sha256 }}
+      SDIST: ${{ needs.recover.outputs.sdist || needs.distributions.outputs.sdist-sha256 }}
+      RECOVER: ${{ inputs.recovery_run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ env.ARTIFACT }}
+          merge-multiple: true
+          path: dist
+          digest-mismatch: error
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ env.RECEIPT }}
+          merge-multiple: true
+          path: receipt
+          digest-mismatch: error
+      - id: check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in "$ARTIFACT" "$ORIGINAL_ID" "$RECEIPT"; do [[ "$id" =~ ^[1-9][0-9]*$ ]] || exit 1; done
+          base="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$base/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh api "$base/git/matching-refs/tags/v$VERSION" | jq -e --arg tag "refs/tags/v$VERSION" 'type=="array" and all(.[]; .ref != $tag)'
+          python -IB scripts/reconcile.py review
+          printf 'artifact=%s\noriginal=%s\nreceipt=%s\ndigest=%s\nwheel=%s\nsdist=%s\n' "$ARTIFACT" "$ORIGINAL_ID" "$RECEIPT" "$PIN" "$WHEEL" "$SDIST" >> "$GITHUB_OUTPUT"
+      - name: Candidate decision
+        env:
+          PLAN: ${{ steps.check.outputs.plan }}
+          LIVE: ${{ inputs.promote }}
+        run: |
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts"
+          {
+            echo "## v$VERSION · $GITHUB_SHA"
+            echo "Run $GITHUB_RUN_ID · source run $ORIGIN · original pair $ORIGINAL_ID · promotion requested $LIVE · upload $PLAN"
+            echo "[Pair $ARTIFACT]($url/$ARTIFACT) · [Receipt $RECEIPT]($url/$RECEIPT)"
+            echo
+            echo "| File | SHA-256 |"
+            echo "|---|---|"
+            echo "| maneuver_calculus-$VERSION-py3-none-any.whl | $WHEEL |"
+            echo "| maneuver_calculus-$VERSION.tar.gz | $SDIST |"
+            echo "| release.json | $PIN |"
+            echo
+            echo "Source run passed Ubuntu and Windows standard and ontology profiles, source and browser tests, static checks, redacted secrets and advisory scans."
+            echo "Source conformance remains partial (44/45 active and 2/5 alpha expectations). Historical authority fixtures are external."
+            echo "Compare these bytes independently before approval. Dry runs end here."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: [preflight, review]
+    if: ${{ !cancelled() && needs.review.result == 'success' && needs.preflight.result == 'success' && inputs.promote && vars.MC_ALPHA_PUBLISH_ENABLED == 'true' && github.ref_protected && github.run_attempt == '1' && github.ref == 'refs/heads/main' && github.repository == 'maneuver-calculus/semantic-compiler' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    env:
+      VERSION: ${{ needs.preflight.outputs.version }}
+      ORIGIN: ${{ needs.preflight.outputs.origin }}
+      ORIGINAL_ID: ${{ needs.review.outputs.original }}
+      PIN: ${{ needs.review.outputs.digest }}
+      WHEEL: ${{ needs.review.outputs.wheel }}
+      SDIST: ${{ needs.review.outputs.sdist }}
+      RECOVER: ${{ inputs.recovery_run }}
+      PLAN: ${{ needs.review.outputs.plan }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.review.outputs.artifact }}
+          merge-multiple: true
+          path: dist
+          digest-mismatch: error
+      - name: Recheck the approved pair and current destinations
+        shell: python
+        run: |
+          import hashlib, json, os, re
+          from pathlib import Path
+          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          from datetime import datetime, timezone
+          e = os.environ
+          def need(ok):
+              if not ok:
+                  raise SystemExit('Stale approval, destination conflict or changed bytes')
+          def read(url, size=4194304):
+              with urlopen(url, timeout=30) as r:
+                  need(r.status == 200 and r.url == url)
+                  data = r.read(size+1)
+                  need(len(data) <= size)
+                  return data
+          sha, version = e['GITHUB_SHA'], e['VERSION']
+          repo = 'maneuver-calculus/semantic-compiler'
+          need(e['GITHUB_REPOSITORY'] == repo and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+a[0-9]+',version))
+          base = 'https://api.github.com/repos/'+repo+'/'
+          need(json.loads(read(base+'commits/main'))['sha'] == sha)
+          run = json.loads(read(base+'actions/runs/'+e['GITHUB_RUN_ID']))
+          age = datetime.now(timezone.utc) - datetime.fromisoformat(run['created_at'].replace('Z','+00:00'))
+          need(0 <= age.total_seconds() <= 86400 and run['head_sha'] == sha and run['run_attempt'] == 1)
+          refs = json.loads(read(base+'git/matching-refs/tags/v'+version))
+          need(isinstance(refs,list) and all(r['ref'] != 'refs/tags/v'+version for r in refs))
+          stem = 'maneuver_calculus-'+version
+          want = {stem+'-py3-none-any.whl':e['WHEEL'],stem+'.tar.gz':e['SDIST']}
+          dist = Path('dist')
+          need(not dist.is_symlink() and {p.name for p in dist.iterdir()} == set(want))
+          for name, pin in want.items():
+              path = dist/name
+              need(path.is_file() and not path.is_symlink() and path.stat().st_size > 0
+                   and hashlib.sha256(path.read_bytes()).hexdigest() == pin)
+          plan = e['PLAN']
+          missing = set(want)
+          try:
+              data = json.loads(read('https://pypi.org/pypi/maneuver-calculus/'+version+'/json'))
+              need(e['RECOVER'] and data['urls'])
+              for item in data['urls']:
+                  name = item['filename']
+                  need(name in missing and item['digests']['sha256'] == want[name] and item['yanked'] is False
+                       and item['url'].startswith('https://files.pythonhosted.org/')
+                       and item['size'] == (dist/name).stat().st_size
+                       and hashlib.sha256(read(item['url'],item['size'])).hexdigest() == want[name])
+                  missing.remove(name)
+          except HTTPError as ex:
+              need(ex.code == 404 and not e['RECOVER'])
+          need(plan == ('both' if len(missing) == 2 else next(iter(missing),'none')))
+          Path('upload').mkdir()
+          for name in missing:
+              (dist/name).rename(Path('upload')/name)
+      - name: Publish only the missing approved bytes
+        if: needs.review.outputs.plan != 'none'
+        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33
+        with:
+          packages-dir: upload/
+          attestations: true
           print-hash: true
+          skip-existing: false
+
+  reconcile:
+    needs: [preflight, review, publish]
+    if: ${{ !cancelled() && needs.review.result == 'success' && (needs.publish.result == 'success' || needs.publish.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.preflight.outputs.version }}
+      ORIGIN: ${{ needs.preflight.outputs.origin }}
+      ORIGINAL_ID: ${{ needs.review.outputs.original }}
+      PIN: ${{ needs.review.outputs.digest }}
+      WHEEL: ${{ needs.review.outputs.wheel }}
+      SDIST: ${{ needs.review.outputs.sdist }}
+      RECOVER: ${{ inputs.recovery_run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.review.outputs.artifact }}
+          merge-multiple: true
+          path: dist
+          digest-mismatch: error
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.review.outputs.receipt }}
+          merge-multiple: true
+          path: receipt
+          digest-mismatch: error
+      - name: Reconcile actual files, attestations, source SHA and clean install
+        run: |
+          python -IB scripts/lock_guard.py
+          python -m venv "$RUNNER_TEMP/proof"
+          source "$RUNNER_TEMP/proof/bin/activate"
+          python -m pip download --only-binary=:all: --require-hashes -r locks/provenance.lock -d "$RUNNER_TEMP/proof-wheels"
+          python -m pip install --no-index --find-links "$RUNNER_TEMP/proof-wheels" --only-binary=:all: --require-hashes -r locks/provenance.lock
+          python -m pip check
+          python -IB scripts/reconcile.py verify
+
+  finalize:
+    needs: [preflight, review, publish, reconcile]
+    if: ${{ !cancelled() && needs.publish.result == 'success' && needs.reconcile.result == 'success' && needs.review.result == 'success' && needs.preflight.result == 'success' && inputs.promote && vars.MC_ALPHA_PUBLISH_ENABLED == 'true' && github.ref_protected && github.run_attempt == '1' && github.ref == 'refs/heads/main' && github.repository == 'maneuver-calculus/semantic-compiler' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.preflight.outputs.version }}
+      ORIGIN: ${{ needs.preflight.outputs.origin }}
+      ORIGINAL_ID: ${{ needs.review.outputs.original }}
+      PIN: ${{ needs.review.outputs.digest }}
+      WHEEL: ${{ needs.review.outputs.wheel }}
+      SDIST: ${{ needs.review.outputs.sdist }}
+      RECOVER: ${{ inputs.recovery_run }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.review.outputs.artifact }}
+          merge-multiple: true
+          path: dist
+          digest-mismatch: error
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.review.outputs.receipt }}
+          merge-multiple: true
+          path: receipt
+          digest-mismatch: error
+      - name: Verify draft, attachments and published prerelease
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import base64, hashlib, json, os, re, subprocess
+          from pathlib import Path
+          e = os.environ
+          def need(ok):
+              if not ok:
+                  raise SystemExit('Freeze release. Check retained bytes and remote state.')
+          def api(path, data=None, method='GET', binary=False):
+              args = ['gh','api','--method',method,base+path]
+              if binary:
+                  args.extend(['-H','Accept: application/octet-stream'])
+              if data is not None:
+                  args.extend(['--input','-'])
+              raw = subprocess.check_output(args, input=None if data is None else json.dumps(data).encode())
+              return raw if binary else json.loads(raw)
+          def listing(path):
+              for page in range(1,11):
+                  rows = api(path+'?per_page=100&page='+str(page))
+                  need(isinstance(rows,list))
+                  yield from rows
+                  if len(rows)<100:
+                      return
+              need(False)
+          def conflict():
+              need(api('commits/main')['sha'] == sha)
+              refs = api('git/matching-refs/tags/'+tag)
+              need(isinstance(refs,list) and all(r['ref'] != 'refs/tags/'+tag for r in refs))
+              return [r for r in listing('releases') if r['tag_name'] == tag]
+          def validate(row, draft):
+              need(row['draft'] is draft and row['prerelease'] is True and row['tag_name'] == tag
+                   and row['name'] == title and row['body'] == notes and row['target_commitish'] == sha)
+          def assets():
+              seen = set()
+              for item in listing(route+'/assets'):
+                  name = item['name']
+                  need(name in files and name not in seen and item['state'] == 'uploaded'
+                       and item['size'] == len(files[name]) and api('releases/assets/'+str(item['id']),binary=True) == files[name])
+                  seen.add(name)
+              return seen
+          sha, version = e['GITHUB_SHA'], e['VERSION']
+          repo = 'maneuver-calculus/semantic-compiler'
+          base = 'repos/'+repo+'/'
+          need(e['GITHUB_REPOSITORY'] == repo and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+a[0-9]+',version))
+          tag = 'v'+version
+          title = 'Maneuver Calculus '+tag
+          notes = base64.b64decode(api('contents/RELEASE_NOTES.md?ref='+sha)['content']).decode()
+          stem = 'maneuver_calculus-'+version
+          wanted = {stem+'-py3-none-any.whl':e['WHEEL'],stem+'.tar.gz':e['SDIST']}
+          files = {}
+          for folder, expected in [('dist',wanted),('receipt',{'release.json':e['PIN']})]:
+              root = Path(folder)
+              need(not root.is_symlink() and set(expected) == {p.name for p in root.iterdir()})
+              for name, pin in expected.items():
+                  path = root/name
+                  need(path.is_file() and not path.is_symlink())
+                  files[name] = path.read_bytes()
+                  need(hashlib.sha256(files[name]).hexdigest() == pin)
+          receipt = dict(schema=1,repository=repo,project='maneuver-calculus',version=version,tag=tag,
+                         commit=sha,run_id=e['ORIGIN'],attempt=1,artifact_id=e['ORIGINAL_ID'],sha256=wanted)
+          need(files['release.json'] == (json.dumps(receipt,sort_keys=True,indent=2)+'\n').encode())
+          files['SHA256SUMS'] = ''.join(hashlib.sha256(data).hexdigest()+'  '+name+'\n'
+                                        for name,data in sorted(files.items())).encode()
+          drafts = conflict()
+          if drafts:
+              need(e['RECOVER'])
+              draft, = drafts
+          else:
+              draft = api('releases',dict(tag_name=tag,target_commitish=sha,name=title,body=notes,
+                                          draft=True,prerelease=True,generate_release_notes=False),'POST')
+          validate(draft,True)
+          route = 'releases/'+str(int(draft['id']))
+          existing = assets()
+          for name in sorted(files.keys()-existing):
+              url = 'https://uploads.github.com/'+base+route+'/assets?name='+name
+              subprocess.run(['gh','api','--method','POST',url,'-H','Content-Type: application/octet-stream','--input','-'],
+                             input=files[name],check=True,stdout=subprocess.DEVNULL)
+          need(assets() == files.keys())
+          current, = conflict()
+          need(current['id'] == draft['id'])
+          validate(current,True)
+          validate(api(route,dict(draft=False,prerelease=True,make_latest='false'),'PATCH'),False)
+          validate(api('releases/tags/'+tag),False)
+          target = api('git/ref/tags/'+tag)['object']
+          need(target['type'] == 'commit' and target['sha'] == sha and assets() == files.keys())
+          print('Verified prerelease and all four assets')

@@ -32,7 +32,7 @@ def read_bundle(directory):
 
 
 def capture_run(*, condition, release_directory, output_directory, run_id, evaluation_time, previous_output=None,
-                execution_action='NOT_INVOKED'):
+                execution_action='NOT_INVOKED', baseline_capture=None):
     require(condition in ('A', 'B') and isinstance(run_id, str) and bool(run_id), 'invalid condition/run ID')
     require(execution_action == 'NOT_INVOKED', 'dry-run transport does not accept or execute execution provider actions')
     release = load_release(release_directory)
@@ -54,8 +54,8 @@ def capture_run(*, condition, release_directory, output_directory, run_id, evalu
                'source_type': 'DRY_RUN_STUB'}
     artifacts = {'request.json': request, 'current-input.json': data, 'release-manifest.json': release.manifest}
     if condition == 'A':
-        from experiment_harness.contract_stub import capture
-        capture_value = capture(data, 'A', run_id, previous_capture)
+        require(callable(baseline_capture), 'Condition A requires an explicit baseline_capture callable. See DEPENDENCIES.md.')
+        capture_value = baseline_capture(data, 'A', run_id, previous_capture)
         require(not prior or previous_capture['producer'] == capture_value['producer'], 'baseline producer changed')
         artifacts['native.json'] = {'schema_version': 'mc-adapter.baseline-native.v1', 'source_type': 'DRY_RUN_STUB',
                                    'compiler_call_trace': [], 'results': capture_value['results'],

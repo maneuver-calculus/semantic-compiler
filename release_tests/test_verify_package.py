@@ -98,7 +98,7 @@ args = parser.parse_args()
 
     def invoke(self, *arguments):
         command = [sys.executable, "-I", "-B", "-S", str(self.root / "verify_package.py"),
-                   "--python", sys.executable, "--out", str(self.out), *arguments]
+                   "--profile", "ontology", "--python", sys.executable, "--out", str(self.out), *arguments]
         started = time.monotonic()
         result = subprocess.run(command, capture_output=True, text=True, timeout=10)
         self.elapsed = time.monotonic() - started

@@ -1,0 +1,112 @@
+{
+  "id": "mc-evidence-timestamp-fragment/1.0.0",
+  "name": "Timestamp availability in reported output",
+  "version": "1.0.0",
+  "scope": "One English-language passive reporting construction under an exact software section heading, linked only to the cited T1124 procedure.",
+  "derivation": {
+    "document": "The Maneuver Calculus evidence corpus",
+    "edition": "Architecture v2, December 10, 2026",
+    "member": "architecture.md",
+    "sha256": "f021fc0aa39f2b25bd1ad6ce2dc406e025861dc280ae2f30b1885ec693d5e079",
+    "sections": [
+      "5. Map claims to maneuvers",
+      "Scientific acceptance / T1124 regression fixture"
+    ]
+  },
+  "referenced_baseline": {
+    "specification": "MC-SPEC 0.4.20",
+    "study_core": "mc-core 0.4.20.2",
+    "ontology": "0.5.0-alpha.2",
+    "status": "Inspected the governing specification, study core schema, and separate unsuffixed alpha.2 registry. Their definitions identify the three element roles. This local profile creates interpretive fragments only. Formal conformance and record-to-core alignment are unevaluated.",
+    "sources": {
+      "normative_definition": {
+        "path": "~/Documents/MC Semantic Substrate/core/spec/0.4.20/mc-spec-0.4.20.html",
+        "sha256": "58d0dd8f6272043762bcd63ae7f4416a7e631dcd8cfaf845abac97bddec90494",
+        "sections": {
+          "4.1": "Definition. P is the required contextual pattern conjunction, m the maneuver body, and Q the yielded pattern conjunction.",
+          "4.2": "Availability. This condition is computed by checking whether a state satisfies P.",
+          "4.3": "Declared preconditions. An incomplete P cannot establish maneuver availability."
+        }
+      },
+      "study_core_schema": {
+        "path": "~/Documents/MC Semantic Substrate/core/ontology/0.4.20.2/mc.ttl",
+        "sha256": "0763f3e11edf8ef589fdb35e34ba46033f831cda590335f6d87d9c62491c4864",
+        "anchors": {
+          "mc:ManeuverRecord": "Record sort and triple anatomy under sections 4.1 and 4.4.1.",
+          "mc:hasPreconditionClause": "P",
+          "mc:composesPrimitive": "m",
+          "mc:hasPostconditionClause": "Q"
+        }
+      },
+      "separate_ontology_vocabulary": {
+        "path": "~/Documents/MC Semantic Substrate/core/ontology/packages/0.5.x/mc-ontology-0.5.0-alpha.2-complete.zip",
+        "sha256": "64a1aab9a87fcf0ad0eb5641080b69dbd5c417920674f956f9f77705403bc93b",
+        "member": "mc-ontology-0.5.0-alpha.2/registry/term-registry.json",
+        "member_sha256": "616b65898eb81be778c4dc032f0ae21b533dd9c2bd22a57783d5247905f982ed",
+        "registry_entries": {
+          "/terms/53": {
+            "concept_id": "MC5-000054",
+            "qualified_name": "mc.maneuver.Record"
+          },
+          "/terms/134": {
+            "concept_id": "MC5-000135",
+            "qualified_name": "mc.maneuver.record.composes_primitive"
+          },
+          "/terms/219": {
+            "concept_id": "MC5-000220",
+            "qualified_name": "mc.maneuver.record.precondition_clause"
+          },
+          "/terms/218": {
+            "concept_id": "MC5-000219",
+            "qualified_name": "mc.maneuver.record.postcondition_clause"
+          }
+        }
+      }
+    }
+  },
+  "record_library": {
+    "edition": "empty/1",
+    "starting_records": 0
+  },
+  "mapping_policy": "reported-timestamp-to-output/1",
+  "activation": {
+    "predicate": "accompanies uploaded data",
+    "object": "current timestamp",
+    "modality": "reported_behavior",
+    "polarity": "affirmative"
+  },
+  "interpretation": {
+    "P": {
+      "support": "unknown",
+      "statement_template": "Required execution context is unknown.",
+      "uncertainties": [
+        "Required privilege",
+        "Clock access prerequisites"
+      ]
+    },
+    "m": {
+      "support": "partial",
+      "statement_template": "{subject} includes a {object} in outgoing data. How it obtains the value is unknown.",
+      "uncertainties": [
+        "Clock source",
+        "Acquisition interface"
+      ]
+    },
+    "Q": {
+      "support": "inferred",
+      "statement_template": "The reported output carries a {object}. Its inclusion implies availability of the value to the component preparing {subject} output.",
+      "uncertainties": [
+        "Timestamp accuracy",
+        "Subsequent use",
+        "Occurrence on any specific host"
+      ]
+    }
+  },
+  "limitations": [
+    "Rule calibration used the architecture's named case. Extraction recall, independent semantic validation and generalization to other reports are unmeasured.",
+    "An exact subject heading and affirmative reporting construction provide a narrow contextual warrant. Cross-paragraph pronoun resolution, exception handling, figure reading and new mechanism discovery are outside this profile.",
+    "A supported fragment is provisional and example-specific. Source-reported behavior does not establish an observed run, a clock API, an operational purpose or an approved maneuver.",
+    "Report only the short predicate-bearing excerpt. Retain locator and offsets for field evidence. Human approval is a separate activity.",
+    "Q names the output content yielded by inclusion. Availability of the data value is a local inference. Maneuver availability in MC-SPEC section 4.2 requires a state satisfying P and cannot be evaluated here. The profile supplies neither typed ConditionPatterns nor a verified primitive decomposition."
+  ]
+}

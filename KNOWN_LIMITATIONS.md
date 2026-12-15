@@ -1,5 +1,13 @@
 # Known limitations and retained failures
 
+## Release 2 correction · 14 December 2026
+
+**Native API limitations.** An annotation-only change can leave an incremental
+query or absence result stale and prevent replay. Use full compilation for
+these cases. Missing or null identity keys can match in direct native joins.
+Validate both keys before compilation. Historical adapter and practitioner
+verification paths are archival and require unavailable authority material.
+
 The full ontology source-governance gate remains open at
 `REQ-SOURCE-GOVERNANCE-05`. The recovered source review tracks 284 requirements:
 224 verified, 49 represented-only and 11 partial. Finite evidence for required
@@ -74,5 +82,5 @@ runtime, `mc-ontology-core/0.3.1-public.2`. Three pre-publication runtime copies
 have been removed. Their identities and other older ontology identities receive
 an explicit unsupported-version error; replay requires the corresponding archived
 package. Current source pins, compiler rules, and current-version replay are
-unchanged. The distribution version is `0.1.0a2`; this reduction in package size
+unchanged. In `0.1.0a2`, this reduction in package size
 does not change the semantic limitations above.

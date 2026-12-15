@@ -6,7 +6,7 @@ remains bounded at 0.2.0; retained adapter and practitioner paths are historical
 unqualified interfaces. See the [package overview](../README.md) and
 [known limitations](../KNOWN_LIMITATIONS.md) for the supported release scope.
 
-Use Python 3.12+ and the exact package [requirements](../requirements.txt), following
+Use Python 3.12+ with the appropriate [environment profile](../DEPENDENCIES.md), following
 [setup and bounded verification](../SETUP.md). Keep environments and output outside
 the extracted package. Native examples, from this directory in that environment:
 

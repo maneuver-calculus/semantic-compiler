@@ -29,6 +29,22 @@ class ReleaseIdentityTests(unittest.TestCase):
             member.size = len(content)
             sdist.addfile(member, io.BytesIO(content))
 
+    def test_runtime_dependencies_and_extras_are_rejected(self):
+        for header in ("Requires-Dist: synthetic", "Provides-Extra: synthetic"):
+            for target in ("wheel_version", "sdist_version"):
+                with self.subTest(header=header, target=target):
+                    self.write_artifacts(**{target: "0.1.0a2\n" + header})
+                    with self.assertRaisesRegex(ValueError, "zero dependencies"):
+                        check_release(self.project, self.dist)
+
+    def test_dynamic_or_declared_requirements_are_rejected(self):
+        original = self.project.read_text()
+        for setting in ('dependencies=["synthetic"]', 'dynamic=["dependencies"]',
+                        '[project.optional-dependencies]\ntest=["synthetic"]'):
+            self.project.write_text(original + setting)
+            with self.assertRaisesRegex(ValueError, "statically empty"):
+                check_release(self.project, self.dist)
+
     def test_matching_release_and_ordinary_ci_pass(self):
         self.assertEqual(check_release(self.project, self.dist, "v0.1.0a2"), ("maneuver-calculus", "0.1.0a2"))
         self.assertEqual(check_release(self.project, self.dist), ("maneuver-calculus", "0.1.0a2"))

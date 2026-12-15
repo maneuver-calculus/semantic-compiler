@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maneuver-calculus"
-version = "0.1.0a2"
-description = "Maneuver Calculus research alpha: semantic compilation, maintained worlds, and research custody"
+version = "0.1.0a3"
+description = "Maneuver Calculus research alpha: semantic compilation, maintained worlds, research custody and maneuver mapping"
 readme = "PYPI_README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
@@ -21,7 +21,10 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Topic :: Scientific/Engineering",
 ]
-dynamic = ["dependencies"]
+dependencies = []
+
+[project.scripts]
+mc-map = "mc_atlas.cli:main"
 
 [project.urls]
 Repository = "https://github.com/maneuver-calculus/semantic-compiler"
@@ -34,6 +37,8 @@ py-modules = ["author_case"]
 # Keep the established import names and the existing top-level authoring runner.
 [tool.setuptools.package-dir]
 "" = "."
+mc_atlas = "semantic_core/mc_atlas"
+mc_corpus = "semantic_core/mc_corpus"
 mc_mvp = "semantic_core/mc_mvp"
 mc_rules_visibility = "semantic_core/mc_rules_visibility"
 mc_world = "semantic_core/mc_world"
@@ -45,6 +50,8 @@ research_swss = "semantic_core/research_swss"
 [tool.setuptools.packages.find]
 where = ["semantic_core"]
 include = [
+  "mc_atlas", "mc_atlas.*",
+  "mc_corpus", "mc_corpus.*",
   "mc_mvp", "mc_mvp.*",
   "mc_rules_visibility", "mc_rules_visibility.*",
   "mc_world", "mc_world.*",
@@ -53,9 +60,14 @@ include = [
   "mc_practitioner", "mc_practitioner.*",
   "research_swss", "research_swss.*",
 ]
-exclude = ["mc_ontology._legacy_v*"]
+exclude = ["mc_ontology._legacy_v*", "mc_world.tests*", "mc_adapter.tests*", "mc_practitioner.tests*", "research_swss.tests*"]
 # Research SWSS intentionally has no __init__.py.
 namespaces = true
 
-[tool.setuptools.dynamic]
-dependencies = {file = ["requirements.txt"]}
+# Developer suites, including their cross-module test imports, stay in the sdist.
+# Frozen ontology source fixtures are part of the semantic profile.
+[tool.setuptools.exclude-package-data]
+mc_world = ["tests/*", "tests/**/*"]
+mc_adapter = ["tests/*", "tests/**/*"]
+mc_practitioner = ["tests/*", "tests/**/*"]
+research_swss = ["tests/*", "tests/**/*"]

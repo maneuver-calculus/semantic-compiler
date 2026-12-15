@@ -1,7 +1,7 @@
 # Maneuver Calculus semantic compiler
 
 Maneuver Calculus (MC) is a research alpha for semantic compilation, maintained
-worlds, and research custody. This repository includes a native compiler, a
+worlds, research custody and evidence-backed maneuver mapping. This repository includes a native compiler, a
 source-locked ontology compiler, a persisted world API, and Research SWSS.
 
 The ontology workflow accepts authored Turtle and optional JSON inputs, computes
@@ -10,27 +10,69 @@ Research SWSS provides a separate capture, review, and custody workflow for
 research records. It does not automatically interpret those records through the
 ontology compiler.
 
-## Install and run
+## Enterprise Navigator · 0.1.0a3
 
-Use Python 3.12 or newer in a dedicated virtual environment:
+The default offline corpus is Enterprise ATT&CK 20.1 mapping release
+`725baefaebc5`. It covers all 619 entries with direct procedures. Another
+87 active entries have no direct examples. The 17,636 relationships include
+16,988 placed and 648 unresolved. Local definitions remain proposals.
 
 ```sh
-python -m pip install "maneuver-calculus==0.1.0a2"
+mc-map list
+mc-map open T1614
+mc-map navigator
+```
+
+Open navigator.html, filter direct placement or search a definition, and
+select a technique to follow its procedure links and evidence. In Python,
+`mc_atlas.MappingCorpus().atlas("T1614")` loads one checked map.
+See [Enterprise quickstarts](ENTERPRISE.md) for editing and verification.
+
+Run `mc-map navigator --demo --out demo.html` for deterministic synthetic
+implementations, rule links, telemetry, assessment and test results. Research
+mode keeps missing evidence unknown. The compiler and ontology identities
+are unchanged. See the [Navigator guide](NAVIGATOR.md) for scope, identities and source selection.
+
+## Install and run
+
+Use Python 3.12+ in a fresh virtual environment. The wheel has zero
+third-party runtime dependencies and no installation extras.
+
+```sh
+python -m pip install --no-index ./maneuver_calculus-0.1.0a3-py3-none-any.whl
 python -m pip check
 python -I -B -X utf8 -m mc_mvp demo --output ./mc-demo
 ```
 
-The Python distribution is `maneuver-calculus`, version `0.1.0a2`.
-For development, install from a checkout of this repository:
+Native compilation and replay, native maintained worlds, Research SWSS,
+Enterprise mapping and Navigator run with the standard library. The wheel
+also includes the current ontology engine and 140 source assets. For ontology
+authoring, execution and replay, supply rdflib 7.6.0, owlrl 7.6.2 and
+pyshacl 0.40.1 with their dependencies in a separate environment.
+Run `python -m mc_ontology` to check compatibility. Missing dependencies
+raise `mc_ontology.OntologyDependencyError`. See [tested environments](DEPENDENCIES.md).
+
+## Explore maneuver maps offline
+
+Start with a reviewed technique. Each connected map shows shared procedure
+memberships. Select a name to inspect its evidence or a heading to read the
+required context, mechanism and result.
 
 ```sh
-python -m pip install .
+mc-map examples
+mc-map open T1124
+mc-map example T1124
+mc-map status T1124
+mc-map export T1124 --out time-atlas.json
 ```
 
-The installation includes the seven existing module roots, nine pinned
-dependencies, the complete current ontology runtime and its 140 pinned source
-assets, and Research SWSS fixtures. No `PYTHONPATH` setting is needed after
-installation. Keep `-X utf8` for ontology workflows, especially on Windows.
+The three installed projects cover 583 direct procedure relationships and 768
+memberships in 26 proposed maneuvers. Six cases remain unresolved. The
+`mc_atlas.MappingProject` API and `mc-map` support editing, screening, publication
+and exchange. Screening finds passages for review. Formal ontology admission
+remains a separate operation. See the [mapping quickstart](MAPPING.md).
+
+## Compiler and research workflows
 
 Author a Turtle case in your own project, then admit and replay it:
 
@@ -88,8 +130,8 @@ are recorded, later independent checks continue while time remains, and failed
 or incomplete runs return nonzero. Broader suites are opt-in.
 
 This public repository is a documented derivative of the reviewed r5 candidate.
-Its documentation, repository metadata, and release automation have new bytes;
-the reviewed runtime and source assets retain their identities and pins.
+Its mapping modules, documentation, repository metadata and automation are new.
+The previously reviewed runtime and source assets retain their identities and pins.
 The original r5 manifests are preserved under [provenance/r5](provenance/r5).
 The root manifest identifies this repository derivative.
 

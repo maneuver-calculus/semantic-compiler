@@ -1,5 +1,7 @@
 # Independent authoring
 
+Use the [consumer-supplied ontology environment](DEPENDENCIES.md). Check it first with `python -m mc_ontology`.
+
 Author ordinary instance Turtle using the vocabulary in the supplied source assets.
 Optional JSON inputs use `mc-ontology-inputs/1`; optional requests use the ontology
 API request schema. Inputs express declared premises and data, while the compiler

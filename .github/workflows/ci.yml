@@ -15,3 +15,16 @@ concurrency:
 jobs:
   distributions:
     uses: ./.github/workflows/build-test.yml
+
+  required:
+    name: Alpha release gate
+    needs: distributions
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULT: ${{ needs.distributions.result }}
+          READY: ${{ needs.distributions.outputs.ready }}
+        run: test "$RESULT" = success && test "$READY" = true

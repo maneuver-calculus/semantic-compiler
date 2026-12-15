@@ -1,0 +1,14 @@
+{
+  "release": "20.1",
+  "domain": "enterprise-attack",
+  "commit": "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7",
+  "bundle_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+  "technique": "T1082",
+  "relationship_ids": [
+    "relationship--4a1308c8-a392-4d89-8fb2-90692e07cadb"
+  ],
+  "selection_basis": "One procedure whose cited report explicitly relates a named software subject, a machine-name field and the identifier incorporating that field.",
+  "bibliography_titles": {
+    "ESET OilRig Campaigns Sep 2023": "OilRig’s Outer Space and Juicy Mix: Same ol’ rig, new drill pipes"
+  }
+}

@@ -2,13 +2,22 @@
 
 This public repository has the derivative identity
 **mc-research-alpha-2026-10-20-r5-public-repository**. The Python distribution
-remains **maneuver-calculus 0.1.0a2**. Its immediate source is the reviewed r5
+is **maneuver-calculus 0.1.0a3**. Its inventory is measured against the reviewed r5
 candidate, identified by source-manifest SHA-256
 `42a72bd50188145364da698a6babcb5342a26a8abee69d8cb232d7dd47cad99a`.
 
 The repository changes public documentation, package project links, release
-configuration, and publication checks. The reviewed current runtime, 140 ontology
-source assets, Research SWSS fixtures, nine dependency pins, and semantic
+configuration, and publication checks. The mapping alpha builds on public commit
+`69197e621fac28648cd5214f54b006421429c17c`. It adds the supplied tagging pipeline,
+reader, renderer and reviewed projects in two additional module roots.
+The December 14 handoff archive has SHA-256
+`ad0cdcc7fa44daee049bcc0a671dfc91372203000e3011ef77c98effa418f70c`.
+The original three portable map ZIPs and frozen comparison atlas are retained in
+`release_tests/mapping/`. Reviewed projects under `mc_atlas/data/examples/` preserve
+the original publication manifests. Their implementation hashes identify the
+historical build. Newly published projects record the installed implementation.
+The legacy profile paths are historical source labels and are never opened. The reviewed current runtime, 140 ontology
+source assets, Research SWSS fixtures and semantic
 component identities are preserved. Public repository files and newly built
 wheel/sdist metadata are not byte-identical to the original candidate.
 New artifacts require their own recorded hashes and verification results.
@@ -18,7 +27,7 @@ New artifacts require their own recorded hashes and verification results.
 The original candidate's inventories are preserved without modification:
 
 - [provenance/r5/MANIFEST.json](provenance/r5/MANIFEST.json) identifies the reviewed
-  r5 source payload. Its SHA-256 is the immediate-source identity above.
+  r5 source payload. Its SHA-256 is the comparison identity above.
 - [provenance/r5/CHANGES.json](provenance/r5/CHANGES.json) retains the r5 change
   inventory and its recorded parent provenance.
 
@@ -43,7 +52,8 @@ See [SETUP.md](SETUP.md).
 
 | Component | Identity |
 | --- | --- |
-| Python distribution | `maneuver-calculus/0.1.0a2` |
+| Python distribution | `maneuver-calculus/0.1.0a3` |
+| Mapping | `mc-tag-review/1`, `mc-tag-atlas/1`, reader for `mc-procedure-atlas/1` |
 | Native compiler | `mc-mvp-core/1.0.1` |
 | Current ontology compiler | `mc-ontology-core/0.3.1-public.2` |
 | Ontology source profile | `MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2` |
@@ -88,7 +98,7 @@ history.
 The public source repository and Python distribution have separate release
 records. The corresponding GitHub release workflow records the built artifact
 hashes, installed checks, and upload result. Published availability is checked
-against the exact `maneuver-calculus==0.1.0a2` version on PyPI. See
+against the exact `maneuver-calculus==0.1.0a3` version on PyPI. See
 [PUBLISHING.md](PUBLISHING.md) for the publisher identity and release trigger.
 
 The Apache 2.0 [license](LICENSE) and [NOTICE](NOTICE) are preserved. Known

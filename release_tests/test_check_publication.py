@@ -27,6 +27,11 @@ class PublicationScannerTests(unittest.TestCase):
                         "/Users/${USER}/file.txt", "C:/Users/user/project"):
             self.assertEqual(CHECKER.findings(example), [])
 
+    def test_generic_scanner_has_no_organization_policy(self):
+        scanner = CHECKER.Scanner()
+        scanner.scan_bytes("synthetic.txt", b"Fictional Example Laboratory")
+        self.assertEqual(scanner.report()["issues"], [])
+
     def test_credential_findings_never_print_the_credential(self):
         token = "ghp_" + "A1" * 20
         scanner = CHECKER.Scanner()
@@ -100,13 +105,12 @@ class PublicationScannerTests(unittest.TestCase):
             self.assertEqual(json.loads(output.getvalue())["scanned_files"], 2)
             self.assertNotIn(temporary, output.getvalue())
 
-    def test_removed_labels_cloud_paths_and_size_limit(self):
+    def test_cloud_paths_and_size_limit(self):
         scanner = CHECKER.Scanner()
         cloud = "/" + "iCloud" + "Drive" + "/notes.txt"
-        label = "attack" + "iq"
-        scanner.scan_bytes("blob", (cloud + " " + label).encode())
+        scanner.scan_bytes("blob", cloud.encode())
         self.assertEqual({item["category"] for item in scanner.report()["issues"]},
-                         {"personal_cloud_path", "removed_organization_label"})
+                         {"personal_cloud_path"})
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "oversized"
             path.write_bytes(b"x" * 9)
