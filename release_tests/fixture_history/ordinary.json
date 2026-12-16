@@ -1,0 +1,125 @@
+[
+  {
+    "id": "baseline-ordered",
+    "context": "urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:frame",
+    "steps": [
+      {
+        "source": "ordinary/before.candidate-2.ttl",
+        "inputs": "ordinary/inputs.candidate-2.json",
+        "evaluation_time": 0,
+        "absent": [
+          [
+            "<https://maneuvercalculus.org/conformance#M3>",
+            "<https://maneuvercalculus.org/ontology/maneuver/record.available_in>",
+            "<https://maneuvercalculus.org/conformance#s0>"
+          ],
+          [
+            "<https://maneuvercalculus.org/conformance#M3>",
+            "<https://maneuvercalculus.org/ontology/maneuver/record.available_in>",
+            "<https://maneuvercalculus.org/conformance#s1>"
+          ],
+          [
+            "<https://maneuvercalculus.org/conformance#cs1_ch>",
+            "<https://maneuvercalculus.org/ontology/state/condition.satisfies>",
+            "<https://maneuvercalculus.org/conformance#ppre_M3c3>"
+          ]
+        ]
+      },
+      {
+        "source": "ordinary/after-addition.candidate-2.ttl",
+        "evaluation_time": 1,
+        "present": [
+          [
+            "<https://maneuvercalculus.org/conformance#M3>",
+            "<https://maneuvercalculus.org/ontology/maneuver/record.available_in>",
+            "<https://maneuvercalculus.org/conformance#s1>"
+          ],
+          [
+            "<https://maneuvercalculus.org/conformance#cs1_ch>",
+            "<https://maneuvercalculus.org/ontology/state/condition.satisfies>",
+            "<https://maneuvercalculus.org/conformance#ppre_M3c3>"
+          ]
+        ],
+        "absent": [
+          [
+            "<https://maneuvercalculus.org/conformance#M3>",
+            "<https://maneuvercalculus.org/ontology/maneuver/record.available_in>",
+            "<https://maneuvercalculus.org/conformance#s0>"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "baseline-unordered",
+    "context": "urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:frame",
+    "steps": [
+      {
+        "source": "ordinary/unordered.candidate-2.ttl",
+        "evaluation_time": 0,
+        "absent": [
+          [
+            "<https://maneuvercalculus.org/conformance#M3>",
+            "<https://maneuvercalculus.org/ontology/maneuver/record.available_in>",
+            "<https://maneuvercalculus.org/conformance#s0>"
+          ],
+          [
+            "<https://maneuvercalculus.org/conformance#M3>",
+            "<https://maneuvercalculus.org/ontology/maneuver/record.available_in>",
+            "<https://maneuvercalculus.org/conformance#s1>"
+          ],
+          [
+            "<https://maneuvercalculus.org/conformance#cs1_ch>",
+            "<https://maneuvercalculus.org/ontology/state/condition.satisfies>",
+            "<https://maneuvercalculus.org/conformance#ppre_M3c3>"
+          ]
+        ],
+        "expect_unordered": true
+      }
+    ]
+  },
+  {
+    "id": "ordinary-ALPHA-generalized-positive",
+    "context": "urn:mc:test:ctx",
+    "steps": [
+      {
+        "source": "generalized-positive.ttl",
+        "evaluation_time": 0,
+        "forbid_generalized_satisfaction": true
+      }
+    ]
+  },
+  {
+    "id": "ordinary-ALPHA-legacy-unary",
+    "context": "urn:mc:source-review:alpha:legacy-unary",
+    "steps": [
+      {
+        "source": "legacy-unary.ttl",
+        "evaluation_time": 0,
+        "forbid_generalized_satisfaction": true
+      }
+    ]
+  },
+  {
+    "id": "ordinary-ALPHA-legacy-promoted",
+    "context": "urn:mc:source-review:alpha:legacy-promoted",
+    "steps": [
+      {
+        "source": "legacy-promoted.ttl",
+        "evaluation_time": 0,
+        "forbid_generalized_satisfaction": true
+      }
+    ]
+  },
+  {
+    "id": "ordinary-ALPHA-capability-extension-positive",
+    "context": "urn:mc:test:capability:ctx",
+    "steps": [
+      {
+        "source": "capability-extension-positive.ttl",
+        "evaluation_time": 0,
+        "forbid_generalized_satisfaction": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,99 @@
+{
+ "assessed": {
+  "control": 318,
+  "flagged": 1221,
+  "multi": 274
+ },
+ "atlas": "725baefaebc57f5d25e11d7d13666c4236d1cb8fd8dec6ee8c92c460fe6c861f",
+ "availability": "undetermined",
+ "baseline_overlay": "4c054b69d4fe9a097953fc7b861859a76607d44c1698af14b0ea117a2d75fbb9",
+ "bindings": 820,
+ "changes": {
+  "links_added": 407,
+  "links_removed": 3,
+  "new_illustrations": 367,
+  "withdrawn_illustrations": 1
+ },
+ "comparison": {
+  "conflicting_pairs": 60,
+  "contributions": 158,
+  "mixed_pairs": 1,
+  "ordered_pairs": 132496,
+  "other_values_only": 19,
+  "readings": {
+   "ambient": 270,
+   "composable": 96,
+   "contested": 3,
+   "hardening-absence": 61
+  },
+  "requirements": 430,
+  "supplied": 99,
+  "witnesses": 159
+ },
+ "computation": "Local equality comparison. Verify the matching native receipt separately.",
+ "concepts": {
+  "mc.evidence.Warrant": "MC5-000491",
+  "mc.runtime.occurrence.role_binding": "MC5-000484",
+  "mc.state.CoordinateDefinition": "MC5-000459",
+  "mc.state.CoordinateFact": "MC5-000461",
+  "mc.state.CoordinatePattern": "MC5-000462",
+  "mc.state.coordinate.ArgumentBinding": "MC5-000463"
+ },
+ "coordinates": 221,
+ "decisions": {
+  "admit": 166,
+  "hold": 1178,
+  "retain": 467,
+  "withdraw": 2
+ },
+ "definitions": 2345,
+ "empty": 87,
+ "fields": 381,
+ "illustrated_relationships": 7420,
+ "illustrations": 8755,
+ "link_delta": {
+  "added": 166,
+  "removed": 2
+ },
+ "link_origin": {
+  "control": 269,
+  "individual": 644,
+  "inherited": 8122
+ },
+ "links": 9035,
+ "occurrence": "unassessed",
+ "overlay_sha256": "a17a0399a44913f409ff5a0380663f9cfa402f1d0a21676fd167d37b7cdcecff",
+ "placements": 24506,
+ "populated": 619,
+ "profile": {
+  "digest": "d967b1ae37e738937cfb9abfcaf0ef8e00af76e8961b9d89dcf626e4a1c4b612",
+  "id": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2+fixtures.1"
+ },
+ "records": 364,
+ "review": {
+  "authority/admit": 74,
+  "authority/hold": 280,
+  "authority/retain": 46,
+  "authority/revise": 2,
+  "authority/withdraw": 1,
+  "exclusions/admit": 16,
+  "exclusions/hold": 350,
+  "service/admit": 55,
+  "service/hold": 331,
+  "service/retain": 21,
+  "useraction/admit": 222,
+  "useraction/hold": 217
+ },
+ "review_parent": {
+  "distribution": "0.1.2a4",
+  "integrity": "e3c10c723333ae4b0169febfb221fc7609d37f7fe3b928278f8b44a9b1183550",
+  "overlay": "105b8228a264071f9808c0db8b6facad067685254e692311d07bc2ef48aade54",
+  "placements": "4703567d0cf71097206da85a638f387f022d35b927d35c11c651ca37e14f8776",
+  "revision": "r4-20261215-1"
+ },
+ "revision": "r4-20261215-2",
+ "schema": "mc-enterprise-typed/4",
+ "techniques": 706,
+ "unplaced": 648,
+ "variables": 587
+}

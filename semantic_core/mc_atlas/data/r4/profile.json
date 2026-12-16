@@ -1,0 +1,34 @@
+{
+ "compiler": "mc-ontology-core/0.3.1-public.2",
+ "profile": {
+  "id": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2+fixtures.1",
+  "digest": "d967b1ae37e738937cfb9abfcaf0ef8e00af76e8961b9d89dcf626e4a1c4b612"
+ },
+ "implementation": {
+  "__init__.py": "b52d31d3e055076fbc1c5fe872bb986692cc9fd07da939a48be4100ac9940b5e",
+  "admission.py": "f6fe371a6a3c858b78a86b32cc06c6aecdacf0b833d6d7d46fdbc56251a3f70b",
+  "analysis_requests.py": "2b537ba739d82047dd2350a4ac30a5d35945d510bbd8f435a2304c9b562d9484",
+  "assessment.py": "45baa0894292216b3c3ad542a93132a779eeb4b4265ead6738f0735c792db26d",
+  "conformance.py": "40c34656ed71f37b159eea3e20252b403e2ade3d8ec4a3bb4c3395843f0c8116",
+  "contracts.py": "2acb6c623a5fe9213d025de9faf64192a03b421518bd62eb8ba88649f2ab5f6c",
+  "coordinates.py": "822207962da5914c2270b3dc53b286a895debc7a94f0eb11dd548ba948904de0",
+  "cores.py": "32cd24931f90b55a1d470d7e12ed95e4ab1e4ba86662f615711f48f1c21c1ffa",
+  "coverage.py": "b5c5826be192abc1fa4aec5a109a49dd4048d8ee3a61d6916ef64ef68bd8bedf",
+  "establishment.py": "4b50906276da03ef65c59c526ab82a5d9a1dafe76ede6353fa7b0d0607bdd078",
+  "grounding.py": "426bc11e4507fbc802a3431cecea50647e0404a1bf27e9914c7f61a5e5f9fd50",
+  "health.py": "e1ee1ade98379447951742d1f09375cb8ade6c2ff00b6387e2a64112ac1ebe5d",
+  "lifecycle.py": "274611d7ee988c816ee7d8d82f7edd090397ee8ae4949fed6f9db78550aed359",
+  "occurrences.py": "e9c0c2156cfa74aa3837c91cee49c5cc0a33357ecefd93ec88f0495415167224",
+  "package.py": "f45152f84d317b91cc981914bb9848001923778e5d95712dfd292de14a9e1401",
+  "producer_support.py": "2068da86312a0c7e1c1b6b1837c486587330a35f7f104b1ab5fddb75fd682f6e",
+  "projections.py": "318f9b8bf310290df943fdb36447b1d678c920f61ebf2700ccdebade2a30c980",
+  "provenance.py": "41371e15eedea9ae97d9aa5e37ddba8f21d574eccd5c9e61efe05f3552ad091c",
+  "reachability.py": "850fdd458deacefe2e8f7c9ff76e99121253e4ab0991b210f002b57497183fcd",
+  "reconstruction.py": "eb0f1dd4c251178b20d339f8aea36a832353783bd7710c880324f202febc4fa4",
+  "required_sets.py": "4c54a336b5af18d15d9fd6334ef799d1262bcdfcc40c7f6d6c588f0793feaf39",
+  "runtime.py": "a1e9c8a498d61ca659ca8a8cce319d1da7820ca7f51c1d6d4dc32636ad32bcf4",
+  "scopes.py": "f564f4e1c3fca23a5a8afc0fa968bccb78b8dd0a180847a6431206944d006319",
+  "temporal.py": "de6ac605aacd352a5eb388294a68ea95cec7ccfe489ee095b64bc2ce0aa549f3",
+  "typing.py": "50d6ef789a02446cf8cd0b0303924fa6b6d7278ecbcafe5e23d4d638fd4e040d"
+ }
+}

@@ -1,0 +1,348 @@
+{
+  "schema": "mc-release-fixture-ledger/1",
+  "date": "2026-12-15",
+  "basis": {
+    "integrity": "b31a9977a93db664e2cc893eee182f6fa87cd169e49144bd61597d44625e2a20",
+    "revision": "r4-20261215-2",
+    "profile": {
+      "id": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2+fixtures.1",
+      "digest": "d967b1ae37e738937cfb9abfcaf0ef8e00af76e8961b9d89dcf626e4a1c4b612"
+    },
+    "crosswalk_sha256": "e6c3376e31d3b4b5a1d37d70cc6fd8e088950f7214f91e94641e5ec6f5d2f7ea"
+  },
+  "historical": {
+    "role": "Engineering regression only. Keep out of independent sessions.",
+    "origin": "Pinned placements.jsonl and historical reviewed dispositions. Navigation numbers are secondary to scoped keys.",
+    "cases": [
+      {
+        "source_sha256": "20033d1e8ddfdbe85a9addecc820130e50e6e167f0329e792dca93e2f432bf13",
+        "technique": "T1021.002",
+        "definition": "T1021.002-access",
+        "map_key": "0a38e83baefa65120a2a40fa5a1959ccb8efca544c9fbeee98ebd3cc7c49654c",
+        "relationship": "relationship--f43ab4db-5dea-4a1f-977a-f5d779330193",
+        "revision": "2026-07-31T18:48:12.821Z",
+        "types": [
+          "connect-share",
+          "map-shared-resource"
+        ],
+        "status": "illustration",
+        "id": "ATLAS-1911",
+        "note": "Siblings use separate warrants. Catalog only for connect-share and b9234cc7eee6539f8c3969e8 for map-shared-resource."
+      },
+      {
+        "source_sha256": "5f97f32461b2316016aa90807824e7d1a90c7d18dfe9508476294836785abfb2",
+        "technique": "T1074",
+        "definition": "T1074-record",
+        "map_key": "c335548a4ca4c95c0a55a73b3adceff566c5585687588a35a549a64a24703e77",
+        "relationship": "relationship--1e781fb0-6abb-4473-9a55-4028f1ec7d1a",
+        "revision": "2026-09-25T13:25:41.848Z",
+        "types": [],
+        "status": "row-hold",
+        "id": "ATLAS-10203",
+        "note": "Withdrawn from typed support. Retain hold."
+      },
+      {
+        "source_sha256": "6a590dbca64a797656a9daf662fdef18efe956a823e2eb69175d63418cad23f9",
+        "technique": "T1105",
+        "definition": "T1105-deliver",
+        "map_key": "a2d7e2ed42721bc6117d433ecc945605413302b137ed9a4402a0d8a13f957c1d",
+        "relationship": "relationship--b107d35b-fa2b-4dcb-844e-cacaf15f9982",
+        "revision": "2026-09-03T19:47:04.550Z",
+        "types": [
+          "send-file"
+        ],
+        "status": "illustration",
+        "id": "ATLAS-13215",
+        "note": "Retain raw send-file. Exclude this exact link via R4-E01."
+      },
+      {
+        "source_sha256": "e8c8e63481c61a236483d5d00386ace46ed3b2150b72e0565fe8a31779f169e0",
+        "technique": "T1105",
+        "definition": "T1105-store",
+        "map_key": "a2d7e2ed42721bc6117d433ecc945605413302b137ed9a4402a0d8a13f957c1d",
+        "relationship": "relationship--b107d35b-fa2b-4dcb-844e-cacaf15f9982",
+        "revision": "2026-09-03T19:47:04.550Z",
+        "types": [],
+        "status": "row-hold",
+        "id": "ATLAS-13216",
+        "note": "Withdrawn from typed support. Retain hold."
+      },
+      {
+        "source_sha256": "3640a9bea86ba189d4bf676c67928a2a036517a2ee199a1f0ddfd79e4adc28ee",
+        "technique": "T1124",
+        "definition": "T1124-clock",
+        "map_key": "a5a1241a3fa970b489f573f975395937ec0a0d0e083ed86c93cfd4b7896458ec",
+        "relationship": "relationship--9d30b96a-6518-449e-a665-3033dfcb44db",
+        "revision": "2026-04-29T14:23:06.139Z",
+        "types": [
+          "read-calendar"
+        ],
+        "status": "illustration",
+        "id": "ATLAS-14658",
+        "note": "Known report-only link. Retrieval is a regression check."
+      }
+    ]
+  },
+  "authored": {
+    "role": "Engineering regression only. Keep out of independent sessions.",
+    "origin": "R4-D7 synthetic acceptance examples and reader controls.",
+    "sources_sha256": {
+      "ACCEPTANCE": "66578f12ea5556e93de90848a311783a9d8f4a0eefe17b4b3688c3caf247d917",
+      "AGENT-WORKFLOW": "9b07555436b738b70a1e25ed080cb7aa232f6a4d7b5de95497c9e45128325b78",
+      "BUILD-PLAN": "2b55222a8b08d045e562e0a939a82d444b1d378da5115224db75bec73c7564cc",
+      "CONTRACTS": "33e1cd9008acebbf6b1cd84e838a76bcac0e49fcc83316b94b15a1f78d97d37d",
+      "DESIGN": "58d3a6fb84b06b36f869a01de13ed8ebe04d7cdee31df5e5c006731f9fd13730",
+      "START-BUILDER": "d00fe4d702588d3827723a0b66c5e59d7704a33a2dd61ed771bf0dc02f0b93b7"
+    },
+    "cases": [
+      {
+        "id": "AT-06/report",
+        "source": "DESIGN walkthrough",
+        "expected": [
+          "read-calendar",
+          "record-calendar"
+        ],
+        "reason": "Stored time field resolves the immediately preceding returned value."
+      },
+      {
+        "id": "AT-06/standalone-reading",
+        "source": "DESIGN second sentence",
+        "expected": [
+          "read-calendar"
+        ],
+        "reason": "Explicitly received the current reading."
+      },
+      {
+        "id": "AT-06/standalone-field",
+        "source": "DESIGN third sentence",
+        "expected": [],
+        "status": "unresolved",
+        "reason": "Referent absent."
+      },
+      {
+        "id": "AT-07/general",
+        "source": "CONTRACTS passage",
+        "expected": [
+          "T1124-decision"
+        ],
+        "candidates": [
+          "test-calendar",
+          "test-zone"
+        ],
+        "reason": "B044 criterion and verdict with unknown field."
+      },
+      {
+        "id": "AT-07/zone",
+        "source": "ACCEPTANCE AT-07 confirmed zone",
+        "expected": [
+          "test-zone"
+        ],
+        "reason": "Zone criterion, known input, completed comparison."
+      },
+      {
+        "id": "AT-07/near-miss",
+        "source": "CONTRACTS time check",
+        "expected": [],
+        "status": "unresolved",
+        "reason": "insufficient-evidence"
+      },
+      {
+        "id": "AT-08/request",
+        "source": "CONTRACTS request",
+        "expected": [],
+        "status": "partial",
+        "candidates": [
+          "read-calendar"
+        ],
+        "reason": "return-unconfirmed"
+      },
+      {
+        "id": "AT-08/conditional",
+        "source": "CONTRACTS conditional",
+        "expected": [],
+        "reason": "conditional-only"
+      },
+      {
+        "id": "AT-08/correction",
+        "source": "CONTRACTS log correction",
+        "expected": [],
+        "status": "conflict",
+        "reason": "contradictory-claims"
+      },
+      {
+        "id": "AT-08/quotation",
+        "source": "ACCEPTANCE quoted positive",
+        "expected": [
+          "read-calendar"
+        ],
+        "assertion": "quoted",
+        "reason": "A quoted assertion is still unreviewed and occurrence is unassessed."
+      },
+      {
+        "id": "AT-11/disjoint",
+        "source": "ACCEPTANCE disjoint",
+        "pair": [
+          "save-screen",
+          "rename-file"
+        ],
+        "canUnlock": true
+      },
+      {
+        "id": "AT-11/control",
+        "source": "ACCEPTANCE disjoint control",
+        "pair": [
+          "capture-screen",
+          "rename-file"
+        ],
+        "canUnlock": false
+      },
+      {
+        "id": "AT-11/partial",
+        "source": "ACCEPTANCE partial",
+        "pair": [
+          "create-process-as-principal",
+          "resume-process"
+        ],
+        "remaining": [
+          "P1"
+        ]
+      }
+    ]
+  },
+  "independent": {
+    "id": "AT-10/r1",
+    "role": "Supplemental D6 synthetic cases retained independently. Separate from the D7 acceptance trial.",
+    "authority": "Independent evaluation agent. Synthetic labels and technical assessment only. No human sign-off or occurrence claim.",
+    "families": [
+      "calendar",
+      "host name",
+      "locale",
+      "background",
+      "negation",
+      "unsupported behavior",
+      "temporal ambiguity"
+    ],
+    "cases": 11,
+    "separation": "Prelabeled before development. Keep these labels and all earlier outcomes out of agent workspaces and product distributions.",
+    "labels_sha256": "5ee3b5f104729d2dc31077f330e239cdb5eb65dbc71dfd329ee44f3ff517c1b5",
+    "generator_sha256": "813847caafaa0d5720c31e92e699c4b598a50cf22397b7612af96f103c16c769",
+    "reserve": {
+      "id": "AT-10/r2",
+      "cases": 10,
+      "labels_sha256": "b6e8a9bd308e33a176db6fd2a104f6077119778f913b77303b9ade610dde1df2",
+      "role": "Untouched reserve for independent reassessment."
+    }
+  },
+  "technical_review": {
+    "origin": "Agent review against the original Enterprise cores, crosswalk and typed records. No compiler, human or owner approval implied.",
+    "checks": {
+      "T1124-decision": {
+        "technique": "T1124",
+        "map_key": "a5a1241a3fa970b489f573f975395937ec0a0d0e083ed86c93cfd4b7896458ec",
+        "definition": "T1124-decision",
+        "definition_sha256": "84676c3892c38c6aa432028a005f005cf53c5f1f96a733742d674e803d40755d",
+        "decision": "alternatives",
+        "records": [
+          "test-calendar",
+          "test-zone"
+        ],
+        "batch": "B044"
+      },
+      "T1124-zone": {
+        "technique": "T1124",
+        "map_key": "a5a1241a3fa970b489f573f975395937ec0a0d0e083ed86c93cfd4b7896458ec",
+        "definition": "T1124-zone",
+        "definition_sha256": "414087032a6c634033de12832a471193916d1a3ccb51093ef9f1047110d7c811",
+        "decision": "narrower",
+        "records": [
+          "read-zone"
+        ],
+        "batch": "B044"
+      },
+      "T1614-inventory": {
+        "technique": "T1614",
+        "map_key": "c323691d762c8e1119feb378ad4873e03fe1591e4a8b3360f73613029ab81f81",
+        "definition": "T1614-inventory",
+        "definition_sha256": "7d5126981491caf98c5eef05429d2f2c7c2a9f8acb986d05f20f3cbaa429ad06",
+        "decision": "narrower",
+        "records": [
+          "read-locale-list"
+        ],
+        "batch": "B086"
+      },
+      "T1124-clock": {
+        "technique": "T1124",
+        "map_key": "a5a1241a3fa970b489f573f975395937ec0a0d0e083ed86c93cfd4b7896458ec",
+        "definition": "T1124-clock",
+        "definition_sha256": "7e03f4dad3c346147fc3675bf5c0415073a9d9b2c10cea567281fffdff193e69",
+        "decision": "narrower",
+        "records": [
+          "read-calendar"
+        ],
+        "batch": "B044"
+      },
+      "T1124-artifact": {
+        "technique": "T1124",
+        "map_key": "a5a1241a3fa970b489f573f975395937ec0a0d0e083ed86c93cfd4b7896458ec",
+        "definition": "T1124-artifact",
+        "definition_sha256": "6746330ada11e7bde48936a0e1c889bca80deb9a719c49db3930d1e8be098295",
+        "decision": "narrower",
+        "records": [
+          "record-calendar"
+        ],
+        "batch": "B044"
+      },
+      "T1016-name": {
+        "technique": "T1016",
+        "map_key": "dbdce8aedbeab686fcced17e267a58987bc86601bf48cd0182fa71af37cbfbe8",
+        "definition": "T1016-name",
+        "definition_sha256": "98a0a92b35dba0b546949be8079b624bab5b8c166143de62f71625b296a02d14",
+        "decision": "narrower",
+        "records": [
+          "read-host-name"
+        ],
+        "batch": "B004"
+      },
+      "T1082-inventory-properties": {
+        "technique": "T1082",
+        "map_key": "66b1b9a756e28e6ea6a110de8accb0a47a588039aab71a2c9d6510fd23ed895e",
+        "definition": "T1082-inventory-properties",
+        "definition_sha256": "b9499e4ed46a933c0ffe3959468fa313d18d5cffe2d1783ced7d571b7b627d98",
+        "decision": "alternatives",
+        "records": [
+          "read-system-property",
+          "read-host-name"
+        ],
+        "batch": "B032"
+      },
+      "T1614-locale": {
+        "technique": "T1614",
+        "map_key": "c323691d762c8e1119feb378ad4873e03fe1591e4a8b3360f73613029ab81f81",
+        "definition": "T1614-locale",
+        "definition_sha256": "6b110996c016ed485a033121cbf57ab30dd4b4a7007a6c1a50c7b678f161d7f7",
+        "decision": "alternatives",
+        "records": [
+          "read-language",
+          "read-locale"
+        ],
+        "batch": "B086"
+      }
+    },
+    "boundaries": [
+      "A calendar, host name or selected locale reading requires the named field to have been returned. A request, derived identifier, language alone, or inventory of possible locales cannot supply that observation.",
+      "A temporal comparison requires an available input and criterion, evaluation, and a reported match or nonmatch. The original definition covers both field families. Select a typed record only for a confirmed field and matching criterion. No consequent action follows.",
+      "A recorded calendar field requires the current reading, a writable destination and storage. A prior quotation or a plan does not establish an observed write."
+    ]
+  },
+  "revision": "R4-D7",
+  "agent_trial": {
+    "id": "AT-10/D7",
+    "cases": 6,
+    "author": "Independent technical evaluation agent",
+    "approved_input": "Original synthetic text only.",
+    "provenance": "Prelabeled before fresh agent execution. Keep answers outside the product and author session. Require one isolated agent session per source. Compare semantics and context separately from structural checks and offline replay.",
+    "labels_sha256": "892305594ed3a6a0699344a1ff7735e14e61202ec3e06e7781c2e07ce828714f",
+    "generator_sha256": "0ed47b788abf734c92af10266b948fb6d98a783685ddf4d5a3c2acf640dfd954",
+    "technical_reference_sha256": "bfc42089704235bd0095e8a7173419690f79119104f0a20f708046df398f9a97"
+  }
+}

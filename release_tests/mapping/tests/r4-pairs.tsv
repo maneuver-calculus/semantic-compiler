@@ -1,0 +1,62 @@
+read-zone	test-zone	1	The configured zone supplies the observed value. A criterion is still required.
+read-zone	test-calendar	0	Two machines with identical configured zones can have different clock readings.
+read-calendar	test-calendar	1	The current reading supplies the calendar input at the same precision and instant.
+read-calendar	test-zone	0	A clock reading can lack a zone identifier.
+read-history	test-calendar	0	An installation date can remain fixed as the current day changes.
+read-history	test-zone	0	Historical event time does not determine the configured zone.
+read-duration	test-calendar	0	The same uptime can occur on any date.
+read-reference	test-calendar	0	An external source reading need not be the current bound host reading.
+read-system-property	record-system-property	1	The same scalar is an input to recording. The file may be unwritable.
+read-system-property	test-system-property	1	The returned property can be evaluated against a compatible criterion.
+read-keyboard-layout-list	test-language	0	Installed keyboard layouts need not match the selected system language.
+read-language	test-language	1	The selected system language supplies the comparison field.
+read-proxy	test-system-property	0	A dedicated proxy setting is outside the bounded scalar comparison family.
+read-calendar	record-calendar	1	The artifact can incorporate the current field at matching precision.
+read-locale	test-language	0	A formatting locale may differ from the selected interface language.
+read-locale-list	test-language	0	Supported locales need not be selected.
+read-host-name	test-system-property	0	A dedicated name field is outside the residual scalar slot.
+observe-managed-property	test-system-property	1	Returned field from a management provider at the bound host and time.
+observe-native-property	test-system-property	1	The same field read directly supports the comparison.
+submit-managed-query	test-system-property	0	A submitted request may receive no answer.
+observe-managed-property	record-system-property	1	The same returned field is recordable independently of how it was read.
+observe-native-property	record-system-property	1	Mechanism differs while the returned scalar can be identical.
+read-password	record-password	1	The named password supplies the value to be written.
+decode-password	record-password	1	Decoding yields the same known field despite a different required representation.
+read-password-hash	record-password	0	A stored hash need not disclose the password value.
+read-account-inventory	record-password	0	An entry identifier can be returned while its field is hidden.
+copy-process-image	record-password	0	The image may contain no relevant value.
+read-submitted-password	record-password	0	A submitted candidate may differ from the stored value.
+read-password	submit-password	1	A known stored password supplies one input to the bound test.
+submit-password	accept-identity	1	A submitted account-bound assertion can be evaluated. Acceptance remains unestablished.
+submit-password	grant-access	0	A test can fail or receive no answer.
+accept-identity	grant-access	1	Accepted identity is one requirement for this access grant. Authorization is separate.
+register-service	start-service	1	Registration supplies only the manager entry. The service must separately be stopped.
+stop-service	start-service	1	The stopped state contributes without establishing registration.
+remove-service	start-service	0	Absence of the registration fails the positive requirement.
+register-service	stop-service	0	An inactive registered service has no running instance to stop.
+inspect-service-status	stop-service	0	Knowing whether the service runs permits a negative reading.
+inspect-program-status	recover-program	0	An observation can find a running instance. Recovery requires a negative finding.
+register-task	remove-task	1	The bound registration exists.
+remove-task	remove-task	0	A missing entry is not present to delete.
+start-display-session	end-display-session	1	The display session must be the same one.
+end-display-session	end-display-session	0	An inactive session cannot supply its own active precondition.
+create-paused-process	suspend-process	1	Existence contributes. Suspension contradicts the unsuspended requirement for the same instance at that time.
+create-paused-process	resume-process	1	Suspension contributes. Binding the instance remains independent.
+capture-screen	save-screen	1	A still image can be written if the destination permits.
+capture-window	save-screen	1	The same image state is reusable with the application surface bound.
+capture-screen	send-screen	1	Dispatch accepts the sampled frame. A sending channel is separate.
+save-screen	send-screen	0	The retained file alone does not establish current possession of the original frame by the sender.
+capture-camera-still	save-screen	0	The camera field of view need not be the sampled display.
+capture-display-video	save-screen	0	A temporal recording is not an independently bound still frame.
+read-clipboard	record-clipboard	1	The independent record can take the observed clipboard value.
+read-process-list	count-processes	1	The observed process set can be counted.
+count-processes	test-process-list	0	Equal counts can conceal disjoint process sets.
+read-service-list	test-process-list	0	Several services may share one process.
+read-drive-list	test-directory-list	0	A drive inventory can exist without a directory listing.
+receive-file	retain-incoming-file	1	A received file supplies content while the local write is separate.
+send-file	retain-incoming-file	0	Sender dispatch does not guarantee receiver delivery.
+author-source	compile-program	1	Source availability contributes. A compatible build environment remains required.
+compile-program	evaluate-script	0	A compiled artifact does not establish an interpretable script.
+create-user	assign-role	1	The account can be the target of the role assignment in the same authority.
+delete-account	assign-role	0	A removed account cannot satisfy the account-existence requirement.
+shutdown-host	restart-device	0	A device already off fails the running-state requirement.

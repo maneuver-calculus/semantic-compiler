@@ -16,3 +16,26 @@ ex:pattern a mcs:ConditionPattern ;
   mcs:pattern.variable ex:running ;
   mcs:pattern.operator ex:eq ;
   mcs:pattern.required_value ex:true .
+
+# Additive current-profile proposal, 2026-10-13. Not ratified source content.
+# These identical additions preserve the unary/promoted migration relationship.
+# Every added assertion is catalogued in PREMISE_LEDGER.json.
+@prefix ex: <urn:mc:test:legacy:> .
+@prefix mcs: <https://maneuvercalculus.org/ontology/state/> .
+@prefix mcprov: <https://maneuvercalculus.org/ontology/provenance/> .
+
+# A-L01--L03: selected only for this hypothetical worked example.
+# The original does not establish an origin, order kind, or admitted domain.
+ex:running mcs:variable.origin mcs:origin.platform ;
+  mcs:variable.order_kind mcs:order.kind.dominates ;
+  mcs:variable.admits_value ex:true .
+
+# A-L04--L10: asserted example data, never measured or backdated evidence.
+# The named ordering has one key here; no comparison/chronology is asserted.
+ex:state mcprov:kind mcprov:kind.asserted ;
+  mcs:condition.order_key ex:candidateKey .
+ex:candidateKey a mcs:OrderKey ;
+  mcprov:kind mcprov:kind.asserted ;
+  mcs:order_key.ordering ex:candidateSingletonOrdering ;
+  mcs:order_key.source ex:candidateAuthoredExample ;
+  mcs:order_key.value 1 .

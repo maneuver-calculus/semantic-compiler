@@ -1,11 +1,11 @@
 {
-  "parent_compiler": "mc-ontology-core/0.3.1-public.1",
-  "parent_profile": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.1",
-  "parent_source_manifest_sha256": "37048a11ce9a598d8bebc3a18be148581016ab4172da2302cb6e56802a68dc5a",
+  "parent_compiler": "mc-ontology-core/0.3.1-public.2",
+  "parent_profile": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2",
+  "parent_source_manifest_sha256": "f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec",
   "parent_freeze_manifest_sha256": null,
   "compiler": "mc-ontology-core/0.3.1-public.2",
-  "profile": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2",
-  "source_manifest_sha256": "f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec",
+  "profile": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2+fixtures.1",
+  "source_manifest_sha256": "d967b1ae37e738937cfb9abfcaf0ef8e00af76e8961b9d89dcf626e4a1c4b612",
   "original_byte_identity_preserved": false,
-  "change": "Personal ballot attribution removed; existing ratification status and semantic limitations retained. Parent public.1 histories require their parent packages. Runtime algorithm changes are outside this derivative."
+  "change": "Local R4 fixture revision 1. One channel subject, explicit projection and occurrence declarations, and shared synthetic legacy write premises. No changes to axioms, shapes, inference rules or original acceptance expectations. Source governance remains open."
 }

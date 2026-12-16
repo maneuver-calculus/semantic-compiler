@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>MC · Maneuver review · Release 4</title>
+<script>
+const media = window.matchMedia('(prefers-color-scheme: dark)');
+const storageKey = 'mc-r4-reader-theme';
+let chosenTheme;
+try { chosenTheme = localStorage.getItem(storageKey) } catch {}
+function setAppearance(){
+  document.documentElement.dataset.theme = ['dark','light'].includes(chosenTheme) ? chosenTheme : media.matches ? 'dark' : 'light';
+}
+setAppearance();
+</script>
+<style>
+:root {
+  color-scheme:light;
+  --bg:#f5f6f8; --surface:#fff; --soft:#f7f8fb; --ink:#19202b; --muted:#566170;
+  --border:#dce0e6; --strong:#b7bfc9; --accent:#1259ae; --active:#e8f1ff;
+  --good:#007054; --bad:#b03937; --open:#775617; --hover:#f0f2f6; --shade:#1622380a;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#131519; --surface:#1d2025; --soft:#24282f; --ink:#f2f4f8; --muted:#b2bbc9;
+  --border:#373d46; --strong:#566171; --accent:#90c0ff; --active:#213955;
+  --good:#79dbc1; --bad:#ffa297; --open:#efc478; --hover:#2b3039; --shade:#0002;
+}
+* {box-sizing:border-box}
+html {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; font-size:16px; -webkit-text-size-adjust:100%}
+body {margin:0; background:var(--bg); color:var(--ink); line-height:1.5; font-size:.94rem}
+button,input,select {font:inherit; color:inherit; min-width:0; max-width:100%}
+button,select,summary {cursor:pointer}
+button,select,input {border:1px solid var(--border); border-radius:10px; min-height:39px; padding:7px 12px; background:var(--surface)}
+button {font-weight:550; display:inline-flex; align-items:center; justify-content:center; gap:7px; font-size:.875rem}
+button:disabled {color:var(--muted); border-style:dashed; cursor:default}
+button:hover:enabled,summary:hover {background:var(--hover)}
+:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
+a {color:var(--accent)}
+svg {width:18px; height:18px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round}
+h1,h2,h3,p,ul,dl,dt,dd {margin:0}
+h1,h2,h3 {line-height:1.22; font-weight:640; letter-spacing:-.025em}
+h1 {font-size:clamp(1.7rem,3vw,2.25rem)}
+h2 {font-size:clamp(1.25rem,2vw,1.55rem)}
+h3 {font-size:1.04rem; letter-spacing:-.014em}
+ul {padding-left:1.3em}
+li+li {margin-top:.3rem}
+p,dd,dt,li,code,button,h1,h2,h3,summary,strong {overflow-wrap:anywhere}
+code,.mono {font: .82rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-wrap:anywhere}
+button code {font-weight:650}
+.muted,small,.meta {color:var(--muted)}
+small,.meta {font-size:.815rem}
+.label {font-size:.76rem; color:var(--muted); font-weight:620; letter-spacing:.035em}
+.wrap {width:min(1220px,94%); margin:0 auto}
+.row {display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.between {justify-content:space-between}
+.sr-only,.skip:not(:focus) {position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0}
+.skip:focus {position:fixed; top:12px; left:12px; z-index:5; padding:10px; background:var(--surface)}
+[hidden] {display:none!important}
+header {background:var(--surface); border-bottom:1px solid var(--border)}
+header .wrap {min-height:62px; padding-block:10px}
+.brand {letter-spacing:-.02em; font-weight:650}
+.brand span:first-child {font-size:1rem; padding-inline-end:12px; border-right:1px solid var(--strong)}
+header .actions {gap:7px}
+header .actions button {min-height:36px; padding:6px 11px}
+#theme svg {width:16px}
+.intro {margin:30px 0 21px; gap:12px}
+.intro p {margin-top:6px; color:var(--muted); max-width:78ch}
+.nav {gap:12px; margin-bottom:14px}
+.segment {display:inline-flex; min-width:0; padding:3px; background:var(--border); border-radius:12px}
+.segment button {background:none; border-color:transparent; color:var(--muted); min-height:35px; border-radius:9px; line-height:1.25}
+.segment button[aria-pressed=true] {background:var(--surface); box-shadow:0 1px 5px var(--shade); color:var(--ink)}
+.segment button[aria-pressed=true] .total {color:var(--accent)}
+.total {font-variant-numeric:tabular-nums; font-size:.82rem}
+.nav-actions {gap:8px}
+#reset {background:transparent; border-color:transparent; color:var(--accent)}
+#reset:hover {background:var(--hover)}
+.shell {display:grid; grid-template-columns:minmax(280px,28%) minmax(0,1fr); border:1px solid var(--border); border-radius:18px; background:var(--surface); box-shadow:0 4px 18px var(--shade)}
+aside {min-width:0; border-right:1px solid var(--border); display:flex; flex-direction:column; align-self:start}
+.controls {padding:17px; display:grid; gap:10px}
+.controls input,.controls select {width:100%; font-size:.91rem; background:var(--soft); border-color:var(--border)}
+.controls input::placeholder {color:var(--muted)}
+#results {position:relative; overflow-y:auto; padding:7px 9px; border-top:1px solid var(--border); height:clamp(370px,59vh,650px); scrollbar-width:thin; scroll-padding:10px}
+#results button {display:block; min-height:0; padding:11px 12px; width:100%; border:none; text-align:left; font-size:.88rem; line-height:1.33}
+#results button+button {margin-top:3px}
+#results button:focus-visible {outline-offset:-3px}
+#results button[aria-current=true] {color:var(--accent); background:var(--active); box-shadow:inset 3px 0 var(--accent)}
+#results button small {display:block; margin-top:4px; font-weight:450}
+#results button strong {font-weight:590}
+#results .kind {font-weight:560}
+#results:empty {height:0}
+#mobilePick {display:none;text-overflow:ellipsis}
+.main {min-width:0; padding:20px clamp(18px,2.6vw,36px) 28px}
+#detail:focus {outline-offset:5px}
+.paging {gap:7px; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums; margin-bottom:8px}
+.paging button {padding:4px 8px; min-height:32px; border-radius:8px}
+.paging .row {gap:6px}
+.paging svg {width:15px}
+.pair-head {display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:17px; align-items:center}
+.pair-head .label {display:block; margin-bottom:5px}
+.pair-head svg {width:26px; height:26px; color:var(--muted); margin-top:18px}
+.assessment {margin:20px 0; background:var(--soft); border-radius:12px; padding:14px 16px; display:grid; gap:5px; font-size:.917rem}
+.assessment .row {gap:8px 16px}
+.assessment .mono {color:var(--muted)}
+.state {font-weight:620; display:inline-flex; align-items:center; gap:6px; font-size:.875rem; line-height:1.35}
+.state svg {width:16px; height:16px; stroke-width:2}
+.satisfied,.added {color:var(--good)}
+.contradicted,.removed,.mixed {color:var(--bad)}
+.unresolved {color:var(--open)}
+.line {border-top:1px solid var(--border); padding:14px 0; display:grid; gap:9px}
+.line:first-child {margin-top:11px}
+.line .mono {color:var(--muted)}
+.terms {display:grid; grid-template-columns:1fr 1fr; gap:10px 20px}
+.term {min-width:0; font-size:.9rem}
+.term p {margin:3px 0}
+.term code {display:block; color:var(--muted); font-size:.785rem}
+.bind {margin:4px 0 16px; padding:14px 0 0; border-top:1px solid var(--border); font-size:.895rem}
+.bind p {margin-top:6px}
+details {border-top:1px solid var(--border)}
+summary {font-weight:580; padding:13px 5px; font-size:.915rem; border-radius:6px; overflow-wrap:anywhere}
+summary::marker {color:var(--muted)}
+.body {padding:0 5px 17px; font-size:.895rem}
+.body p+p {margin-top:10px}
+.anatomy {padding:10px 0}
+.anatomy+.anatomy {border-top:1px solid var(--border); margin-top:8px; padding-top:17px}
+.anatomy h3 {margin:3px 0 10px}
+.anatomy .clause {margin:7px 0; display:grid; grid-template-columns:2.2rem 1fr; align-items:baseline}
+.clause code {color:var(--muted)}
+.anatomy .scope {background:var(--soft); padding:11px 13px; border-radius:9px; margin-top:12px}
+.dl {margin:14px 0 20px; display:grid; grid-template-columns:minmax(100px,23%) 1fr; gap:9px 14px; font-size:.89rem}
+.dl dt {color:var(--muted)}
+.dl dd {min-width:0}
+.reason {margin:12px 0 22px; max-width:80ch}
+.changeGrid {border-block:1px solid var(--border); padding:16px 0; margin:14px 0 17px}
+.changeGrid strong {display:block; margin:3px 0}
+.changeGrid .mono {font-size:.79rem; color:var(--muted)}
+.empty {padding:42px 0; text-align:center}
+.empty p {margin:10px 0 16px}
+footer {padding:18px 0 32px}
+footer details {border:0}
+footer summary {color:var(--accent)}
+footer .body {max-width:90ch}
+footer .meta {line-height:1.65; margin-bottom:3px}
+@media(max-width:940px){
+ .wrap {width:95%}
+ .shell {grid-template-columns:minmax(248px,32%) minmax(0,1fr)}
+ .main {padding:17px}
+ .controls {padding:14px}
+ .pair-head {gap:10px}
+}
+@media(max-width:760px){
+ .wrap {width:calc(100% - 28px)}
+ .intro {margin-top:21px; margin-bottom:16px}
+ .intro p {font-size:.89rem}
+ .shell {grid-template-columns:minmax(0,1fr); border-radius:14px}
+ aside {border-right:0; border-bottom:1px solid var(--border)}
+ .controls {grid-template-columns:1fr 1fr; gap:9px}
+ .controls input,.controls select {font-size:1rem; padding-inline:9px}
+ #count,#mobilePick {grid-column:1/-1}
+ #mobilePick {display:block}
+ #results {display:none}
+ .nav {gap:7px}
+ .segment button {padding-inline:10px}
+ .main {padding:14px 17px}
+ .pair-head h2 {font-size:1.21rem}
+ .paging button {min-height:37px; padding:4px 10px}
+ .assessment {margin:16px 0}
+ .intro>.meta {font-size:.76rem}
+}
+@media(max-width:540px){
+ .wrap {width:calc(100% - 22px)}
+ .actions button span {display:none}
+ header .actions button {min-height:40px; min-width:40px}
+ .brand {gap:8px}
+ .brand span:first-child {padding-right:8px}
+ .brand .meta {font-size:.75rem}
+ .intro {margin-top:18px}
+ .segment {flex:1}
+ .segment button {flex:1; font-size:.825rem; padding:7px 5px; gap:5px}
+ #reset {padding-inline:5px}
+ #reset svg {display:none}
+ .controls {padding:12px; grid-template-columns:minmax(0,1fr)}
+ .controls #count {font-size:.8rem}
+ .pair-head {display:grid; grid-template-columns:1fr; gap:7px}
+ .pair-head>div {display:grid; grid-template-columns:3.6rem 1fr; gap:6px; align-items:baseline}
+ .pair-head h2 {font-size:1.12rem}
+ .pair-head .label {margin:0}
+ .pair-head svg {display:none}
+ .terms,.dl {grid-template-columns:1fr}
+ .dl {gap:5px}
+ .dl dd+dt {margin-top:8px}
+ .line .row {gap:4px}
+ .line .mono {font-size:.77rem}
+ .assessment {padding:12px}
+ .main {padding:12px 14px 18px}
+}
+@media(max-width:355px){
+ .brand .meta {display:none}
+ .segment button {display:block}
+ .segment .total {display:block}
+}
+@media print {
+ :root,:root[data-theme] {color-scheme:light; --ink:#141414; --muted:#404040; --bg:#fff; --surface:#fff; --soft:#fff; --border:#bbb; --accent:#151515; --good:#174d30; --bad:#7f1818; --open:#523707}
+ .actions,aside,.nav,.paging,.skip {display:none}
+ .shell {display:block; border:0; box-shadow:none}
+ .wrap {width:100%}
+ .main {padding:0}
+ .line,.bind {break-inside:avoid}
+}
+#overview .body {max-width:85ch} #overview .body p {margin-bottom:14px} #overview {margin:0 0 16px}
+#overview h3 {margin:16px 0 7px}
+#overview h3:first-child {margin-top:5px}
+#revision {font-variant-numeric:tabular-nums}
+#detail .decisionTitle {margin:8px 0 14px;gap:6px 12px}
+#detail .decisionTitle strong {font-size:1rem}
+#detail .linkData {font-size:.86rem}
+#detail .detailsList dd code {display:block}
+#detail .recordIndex .anatomy h3 {font-size:1.4rem;margin-top:6px}
+#detail .recordIndex .clause {margin:16px 0}
+#detail .recordIndex .scope {margin-block:18px}
+#detail .decisionTitle, .controls select {min-width:0}
+#results button small {overflow-wrap:anywhere}
+.controls {grid-template-columns:minmax(0,1fr)}
+.controls select {text-overflow:ellipsis}
+@media(max-width:760px) and (min-width:541px){
+ .controls {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .controls.with-group #search {grid-column:1/-1}
+ .nav .segment {flex:1}
+ .segment button {flex:1}
+}
+@media(max-width:620px){
+ .nav {gap:5px}
+ .segment {flex:1}
+ .segment button {font-size:.82rem;display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;padding-inline:4px}
+ .segment .total {display:block;font-size:.76rem}
+ #reset {padding-inline:5px;font-size:.8rem}
+ #reset svg {display:none}
+ #revision {width:100%}
+ .intro {gap:5px}
+}
+@media(max-width:370px){
+ .nav {display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .segment button {font-size:.75rem;padding-inline:2px}
+ .segment .total {font-size:.715rem}
+ #reset {padding-inline:3px}
+ .brand .meta {display:none}
+}
+#detail {overflow-wrap:anywhere} .quote {border-left:3px solid var(--border);padding:3px 0 3px 16px;line-height:1.56;white-space:pre-wrap}
+.support {padding:4px 0 12px;border-top:1px solid var(--border)} .support h3 {margin-bottom:8px}
+#detail pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.87rem}
+@media(min-width:761px) and (max-width:1024px) {
+ .shell {grid-template-columns:minmax(282px,32%) minmax(0,1fr)}
+ .controls input {padding-inline:7px}
+}
+</style>
+</head>
+<body>
+<a href="#detail" class="skip">Skip to selected reading</a>
+<header>
+ <div class="wrap row between">
+  <div class="brand row"><span>MC</span><span>Release 4</span><span class="meta">Saved snapshot</span></div>
+  <div class="actions row">
+   <button id="download" aria-label="Download full review as Markdown" title="Download full review as Markdown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg><span>Markdown</span></button>
+   <button id="theme" aria-label="Switch appearance"></button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="intro row between">
+  <div><h1>Maneuver review</h1><p id="lead">Compare what one maneuver establishes with what another requires.</p></div>
+  <div id="revision" class="meta"></div>
+ </div>
+ <details id="overview"><summary>Release findings and limits</summary><div class="body">__R4_OVERVIEW__</div></details>
+ <div class="nav row between">
+  <nav aria-label="Review sections" class="segment">
+   <button id="pairsTab" aria-pressed="true" aria-controls="workspace">Conditions <span id="pairTotal" class="total"></span></button>
+   <button id="changesTab" aria-pressed="false" aria-controls="workspace">Decisions <span id="changeTotal" class="total"></span></button>
+   <button id="recordsTab" aria-pressed="false" aria-controls="workspace">Records <span id="recordTotal" class="total"></span></button>
+  </nav>
+  <button id="reset" title="Restore the mixed example and clear all sections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+ </div>
+ <div class="shell" id="workspace">
+  <aside aria-label="Find and select a reading">
+   <div class="controls">
+    <label class="sr-only" for="search" id="searchLabel">Search comparisons</label>
+    <input id="search" type="search" autocomplete="off" placeholder="Search comparisons" aria-controls="results mobilePick">
+    <label class="sr-only" for="group" id="groupLabel" hidden>Review group</label>
+    <select id="group" aria-controls="results mobilePick" hidden></select>
+    <label class="sr-only" for="filter" id="filterLabel">Filter results</label>
+    <select id="filter" aria-controls="results mobilePick"></select>
+    <div id="count" class="meta" role="status" aria-live="polite" aria-atomic="true"></div>
+    <label for="mobilePick" class="sr-only">Choose a result</label>
+    <select id="mobilePick" aria-controls="detail"></select>
+   </div>
+   <div id="results" role="group" aria-label="Results. Use arrow keys to move between readings."></div>
+  </aside>
+  <section class="main" aria-label="Selected reading">
+   <div class="paging row between" id="paging">
+    <span id="selected"></span>
+    <div class="row"><span id="position"></span>
+     <button id="prev" aria-label="Previous result" title="Previous result"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+     <button id="next" aria-label="Next result" title="Next result"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+   </div>
+   <div id="live" class="sr-only" role="status" aria-atomic="true"></div>
+   <article id="detail" tabindex="-1"><noscript>Enable JavaScript to inspect the embedded snapshot. The accompanying Markdown contains the review notes.</noscript></article>
+  </section>
+ </div>
+</main>
+<footer class="wrap">
+ <p id="coverage" class="meta"></p>
+ <p class="meta">These comparisons assume identical role bindings. Availability is undetermined, occurrence is unassessed and causation was not evaluated.</p>
+ <details>
+  <summary>Snapshot provenance and limits</summary>
+  <div class="body">
+   <p>This offline reader displays saved comparisons of typed records and all reviewed placement decisions. It compares equalities on the same variable under the same role and object bindings. No event was observed by this reader. It does not infer broader permissions or solve arbitrary relations.</p>
+   <p>Source files include <code>summary.json</code>, <code>readings.json</code>, <code>placements.jsonl</code> and the Release 4 authoring data. Evidence identifiers refer to the placement’s original catalog entry or scoped warrant. A claim about a capability leaves the outcome of any individual incident open.</p>
+   <p>The Markdown download contains the complete review, including all placement decisions and maneuver records. Search terms and selections affect only this view.</p>
+   <dl class="dl" id="provenance"></dl><details><summary>Source license</summary><div class="body" style="white-space:pre-wrap;overflow-wrap:anywhere">__R4_LICENSE__</div></details>
+  </div>
+ </details>
+</footer>
+<script id="snapshot" type="application/json">__R4_JSON__</script>
+<script>
+'use strict';
+(() => {
+ const el=id=>document.getElementById(id);
+ const data=JSON.parse(el('snapshot').textContent);
+ const {summary,records}=data;
+ const fmt=n=>Number(n).toLocaleString('en-US');
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const code=value=>'<code>'+esc(value)+'</code>';
+ const title=value=>String(value||'').replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
+ const list=value=>Array.isArray(value)?value:value?[value]:[];
+ const meta=(name,value)=>'<dt>'+esc(name)+'</dt><dd>'+value+'</dd>';
+ const icon=path=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>';
+ const signs={
+   satisfied:'M4 12l5 5L20 6',
+   contradicted:'M5 5l14 14M19 5L5 19',
+   unresolved:'M8 8a4 4 0 1 1 6 3.5q-2 1-2 3M12 19h.1'
+ };
+ function theme(){
+   const dark=document.documentElement.dataset.theme==='dark';
+   const target=dark?'Light':'Dark';
+   el('theme').innerHTML=icon(dark?'M12 7a5 5 0 1 0 .01 0M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5L20 20M20 4l-1.5 1.5M5.5 18.5L4 20':'M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z')+'<span>'+target+'</span>';
+   el('theme').title='Switch to '+target.toLowerCase()+' mode';
+   el('theme').setAttribute('aria-label',el('theme').title);
+ }
+ el('theme').onclick=()=>{
+   chosenTheme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+   try { localStorage.setItem(storageKey,chosenTheme) } catch {}
+   setAppearance();theme();
+ };
+ function syncTheme(){setAppearance();theme()}
+ if(media.addEventListener)media.addEventListener('change',syncTheme);
+ else if(media.addListener)media.addListener(syncTheme);
+ theme();
+ el('download').onclick=()=>{
+   const url=URL.createObjectURL(new Blob([String(data.notes??'')],{type:'text/markdown;charset=utf-8'}));
+   const a=document.createElement('a');
+   a.href=url;a.download='MC-Release-4-Review.md';document.body.append(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+ };
+ const normalize=text=>String(text).toLowerCase().replace(/[-_.:/\s]+/g,' ').trim();
+ const kinds={mixed:'Mixed',conflict:'Contradiction',unresolved:'Unresolved',complete:'All satisfied'};
+ function pairRow(x,index){
+   const result=x.conditions.map(c=>c.status);
+   const conflict=result.includes('contradicted'),open=result.includes('unresolved');
+   const kind=conflict?(x.canUnlock?'mixed':'conflict'):open?'unresolved':'complete';
+   const name=title(x.earlier)+' → '+title(x.later);
+   return {index,x,kind,open,conflict,name,desc:kinds[kind],tone:conflict?'contradicted':open?'unresolved':'satisfied',
+    haystack:normalize([name,kinds[kind],x.earlier,x.later,x.restriction,...result,...x.conditions.flatMap(c=>[c.requirement.role,c.requirement.variable,c.requirement.value,...c.comparisons.map(m=>m.effect.value)]),...list(records[x.earlier]?.Q),...list(records[x.later]?.P)].join(' '))};
+ }
+ function changeRow(x,index){
+   const before=list(x.before),after=list(x.types);
+   const added=after.filter(k=>!before.includes(k)),removed=before.filter(k=>!after.includes(k));
+   const kind=x.status, desc=data.outcomes[kind], group=data.groups[x.population];
+   const name=x.subject+' · '+x.definition+' · '+x.line;
+   const tone=({admit:'added',withdraw:'removed',hold:'unresolved'})[kind]||'';
+   return {index,x,added,removed,kind,desc,group,name,tone,
+      haystack:normalize([name,desc,kind,group,x.population,x.relationship,x.revision,x.reason,x.method,x.basis,
+        x.line,x.catalog_description,JSON.stringify(x.support),JSON.stringify(x.applicability),x.object_kind,x.source_sha256,x.map_key,x.description_sha256,...before,...after,...list(x.evidence),
+        ...list(x.warrants_checked),JSON.stringify(x.coordinates||[]),JSON.stringify(x.fields||[])].join(' '))};
+ }
+ const pairs=data.pairs.map(pairRow);
+ const changes=data.decisions.map(changeRow);
+ const recordRows=Object.entries(records).map(([key,r])=>({
+    x:r,key,name:title(key),desc:r.P.length+' required · '+r.Q.length+(r.Q.length===1?' effect':' effects'),tone:'',
+    haystack:normalize([key,r.scope,...r.P,...r.m,...r.Q].join(' '))
+ }));
+ const example=pairs.find(t=>t.kind==='mixed'&&t.x.earlier==='create-paused-process')||pairs.find(t=>t.kind==='mixed')||pairs[0];
+ const rank=t=>t===example?0:t.x.earlier===example?.x.earlier&&t.kind==='complete'?1:2;
+ pairs.sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name,'en'));
+ changes.sort((a,b)=>a.name.localeCompare(b.name,'en'));
+ const opts={
+   pairs:[
+    ['all','All shared pairs',()=>true],
+    ['mixed','Mixed results',t=>t.kind==='mixed'],
+    ['conflict','Has a contradiction',t=>t.conflict],
+    ['unresolved','Has unresolved conditions',t=>t.open],
+    ['all-satisfied','All conditions satisfied',t=>t.kind==='complete'],
+    ['contributes','canUnlock is true',t=>t.x.canUnlock]
+   ],
+   changes:[
+     ['all','All outcomes',()=>true],
+     ['lifecycle','Older process-state holds',t=>list(t.x.flags).includes('lifecycle')],
+     ['disputed','Disputed attribution',t=>Object.values(t.x.support).some(s=>s.attribution==='disputed')],
+     ['linked','Multiple current links',t=>t.x.types.length>1],
+     ['applicability','Six-technique review',t=>!!t.x.applicability],
+     ...Object.entries(data.outcomes).map(([key,label])=>[key,label,t=>t.kind===key])
+   ],
+   records:[
+     ['all','All records',()=>true],
+     ['requirements','Multiple requirements',t=>t.x.P.length>1],
+     ['effects','Multiple effects',t=>t.x.Q.length>1]
+   ]
+ };
+ el('recordTotal').textContent=fmt(recordRows.length);
+ el('group').replaceChildren(new Option('All groups ('+fmt(changes.length)+')','all'),
+   ...Object.entries(data.groups).map(([key,label])=>new Option(label+' ('+fmt(changes.filter(t=>t.x.population===key).length)+')',key)));
+ el('pairTotal').textContent=fmt(pairs.length);
+ el('changeTotal').textContent=fmt(changes.length);
+ el('coverage').textContent=fmt(summary.records)+' typed records · '+fmt(pairs.length)+' of '+fmt(summary.comparison.ordered_pairs)+' ordered comparisons share a variable. Every condition in the omitted pairs is unresolved.';
+ const revision=String(summary.revision||'');
+ const dateMatch=revision.match(/(\d{4})(\d\d)(\d\d)/);
+ const date=dateMatch?new Date(dateMatch.slice(1).join('-')+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}):'';
+ el('revision').textContent=[date,'Version '+data.version].filter(Boolean).join(' · ');
+ el('provenance').innerHTML=meta('Revision',code(revision))+(date?meta('Snapshot date',esc(date)):'')+
+  meta('Version',code(data.version))+meta('Enterprise atlas',code(summary.atlas))+meta('Bundled profile',code(summary.profile.id))+meta('Profile digest',code(summary.profile.digest))+
+  meta('Release 3 overlay',code(summary.baseline_overlay))+meta('Release 4 overlay',code(summary.overlay_sha256))+
+  meta('Corpus coverage',esc(fmt(summary.placements)+' placements across '+fmt(summary.techniques)+' techniques'))+
+  meta('Links vs 0.1.2a4',esc(fmt(summary.link_delta.added)+' added · '+fmt(summary.link_delta.removed)+' removed'));
+ function recordBlock(key,label){
+    const r=records[key];
+    if(!r)return '';
+    const clauses=['P','m','Q'].map(phase=>list(r[phase]).map((value,i)=>{
+      const ref=phase==='m'?'m':phase+i;
+      return '<div class="clause">'+code(ref)+'<span>'+esc(value)+'</span></div>';
+    }).join('')).join('');
+    return '<div class="anatomy"><span class="label">'+esc(label)+'</span><h3>'+esc(title(key))+'</h3>'+code(key)+clauses+
+      (r.scope?'<p class="scope">'+esc(r.scope)+'</p>':'')+'</div>';
+ }
+ function disclosure(heading,body){
+    return '<details><summary>'+esc(heading)+'</summary><div class="body">'+body+'</div></details>';
+ }
+ function term(key,label,clause,atom){
+    const text=list(records[key]?.[clause[0]])[Number(clause.slice(1))];
+    return '<div class="term"><span class="label">'+esc(label)+' · '+esc(clause)+'</span>'+
+      (text?'<p>'+esc(text)+'</p>':'')+code(atom.role+' · '+atom.variable+' = '+atom.value)+'</div>';
+ }
+ function condition(pair,c){
+    const status=Object.prototype.hasOwnProperty.call(signs,c.status)?c.status:'unresolved';
+    const effect=c.comparisons.map(t=>term(pair.earlier,'Earlier effect',t.clause,t.effect)).join('')||
+      '<div class="term"><span class="label">Earlier effect</span><p class="muted">No matching observation for this requirement.</p></div>';
+    return '<div class="line"><div class="row between"><span class="state '+status+'">'+icon(signs[status])+esc(title(status))+'</span>'+
+      '<span class="mono">'+esc(c.requirement.variable)+'</span></div><div class="terms">'+effect+
+      term(pair.later,'Later requirement',c.clause,c.requirement)+'</div></div>';
+ }
+ function pairDetail(t){
+    const x=t.x, total=x.conditions.length, met=x.conditions.filter(c=>c.status==='satisfied').length;
+    const read={
+      mixed:'One effect satisfies a requirement while another contradicts one. A partial match cannot establish that the later maneuver is available.',
+      conflict:'The earlier effect conflicts with at least one requirement under the same bindings. No requirement is satisfied.',
+      complete:'The earlier effects satisfy all listed requirements under the assumed bindings. Availability remains undetermined and occurrence is unassessed.',
+      unresolved:'Some requirements lack a corresponding effect. They remain open until independent evidence establishes their state.'
+    };
+    return '<div class="pair-head"><div><span class="label">Earlier</span><h2>'+esc(title(x.earlier))+'</h2></div>'+
+      icon('M3 12h17M14 6l6 6-6 6')+'<div><span class="label">Later</span><h2>'+esc(title(x.later))+'</h2></div></div>'+
+      '<div class="assessment"><div class="row between"><strong class="'+t.tone+'">'+esc(t.desc)+' · '+met+' of '+total+' satisfied</strong>'+
+      '<span class="mono">canUnlock = '+esc(String(x.canUnlock))+'</span></div><p>'+read[t.kind]+'</p></div>'+
+      '<h3>Condition review</h3><div>'+x.conditions.map(c=>condition(x,c)).join('')+'</div>'+
+      '<div class="bind"><h3>Binding assumptions</h3><p>'+esc(x.restriction||
+      'The same role must refer to the same object in the same scope and state interval. If that identity is uncertain, this type comparison cannot establish an individual case.')+'</p></div>'+
+      disclosure('View both maneuver records','<p class="muted">P lists requirements, m names the action and Q lists its independently justified effects.</p>'+
+        recordBlock(x.earlier,'Earlier record')+recordBlock(x.later,'Later record'))+
+      disclosure('How to interpret a result','<p><strong>Satisfied</strong> means the earlier effect establishes the required value. <strong>Contradicted</strong> means it establishes an incompatible value under the same bindings. <strong>Unresolved</strong> means the effect supplies insufficient information.</p>'+
+        '<p>'+code('canUnlock = true')+' means at least one effect contributes to a requirement. Other requirements can still be unresolved or contradicted. The comparison alone cannot establish a real event or a causal relationship.</p>'+
+        '<p>Only pairs sharing a variable appear here. A repeated record compares two possible occurrences of that type. The comparison does not assume that either occurred.</p>');
+ }
+ function side(label,keys,affected,kind){
+    return '<div class="term"><span class="label">'+esc(label)+'</span>'+
+      (keys.length?keys.map(k=>'<strong>'+esc(title(k))+'</strong><div class="mono">'+esc(k)+'</div>'+
+        (affected.includes(k)?'<span class="state '+kind+'">'+esc(title(kind))+'</span>':'<small>Retained</small>')).join(''):
+      '<p class="muted">No typed link</p>')+'</div>';
+ }
+ function evidenceList(ids){
+   return list(ids).map(k=>k==='catalog'?'Original catalog entry':code(k)).join('<br>')||'None';
+ }
+ function bindingData(x){
+   const fields=list(x.fields).map(field=>meta('Record',code(field.record))+meta('Property',code(field.property))+
+      meta('Scope',esc(field.scope))+meta('Unit',esc(field.unit??'Unspecified'))+meta('Precision',esc(field.precision??'Unspecified'))+
+      meta('Evidence',evidenceList(field.evidence)));
+   const coords=list(x.coordinates).map(c=>meta('Record',code(c.record))+meta('Property',code(c.property+' = '+c.value))+
+      meta('Arguments',Object.entries(c.arguments).map(([key,value])=>code(key+' = '+value)).join('<br>'))+
+      meta('Scope',esc(c.scope))+meta('World',esc(c.world==null?'Unbound':JSON.stringify(c.world)))+
+      meta('Entities',esc(c.entities==null?'Unbound':JSON.stringify(c.entities)))+meta('Evidence',evidenceList(c.evidence)));
+   return [...fields,...coords].map(text=>'<dl class="dl linkData">'+text+'</dl>').join('');
+ }
+ const detailJSON=x=>'<pre>'+esc(JSON.stringify(x,null,2))+'</pre>';
+ function linkView([k,s]){
+   return '<section class="support"><h3>'+esc(title(k))+'</h3><p>'+esc(s.claim)+'</p>'+
+     (s.disagreement?'<strong class="contradicted">Disputed attribution</strong><p>'+esc(s.disagreement.note)+'</p>'+
+       disclosure('Publisher evidence for this disagreement',detailJSON(s.disagreement)):'')+
+     '<dl class="dl">'+meta('Record',code(k))+meta('Claim',esc(s.claim_kind)+' · '+s.actions.map(code).join(', '))+meta('Support',evidenceList(s.evidence))+
+     ['actor','object','branch'].map(key=>meta(title(key),esc(s[key]||'Unspecified'))).join('')+
+     meta('Review',esc(({individual:'Individual',control:'Additional control',inherited:'Inherited link'})[s.origin]))+'</dl>'+
+     (s.passages?disclosure('Supporting passage references',detailJSON(s.passages)):'')+'</section>';
+ }
+ function changeDetail(t){
+    const x=t.x,before=list(x.before),after=list(x.types);
+    const unique=[...new Set([...before,...after])];
+    const details=bindingData(x);
+    return '<h2>'+esc(x.subject)+'</h2><div class="decisionTitle row"><strong class="'+t.tone+'">'+esc(t.desc)+'</strong>'+
+      '<span>'+esc(t.group)+'</span>'+code(x.definition)+'<span class="meta">Membership line '+x.line+'</span></div>'+
+      '<div class="terms changeGrid">'+side(x.previous,before,t.removed,'removed')+side('0.1.3a4',after,t.added,'added')+'</div>'+
+      '<h3>Pinned catalog description</h3><p class="quote">'+esc(x.catalog_description)+'</p><p class="meta">'+esc(x.revision)+'</p>'+
+      '<h3>Review judgment</h3><p class="reason">'+esc(x.reason)+'</p>'+
+      Object.entries(x.support).map(linkView).join('')+
+      (x.applicability?disclosure('Applicability remains unassessed',detailJSON(x.applicability)):'')+
+      (x.prior_review?disclosure('Prior Release 4 judgment',detailJSON(x.prior_review)):'')+
+      '<h3>Evidence and attribution</h3><dl class="dl">'+meta('Method',esc(x.method))+(x.flags?meta('Review flags',esc(x.flags.join(' · '))):'')+meta('Original basis',esc(x.basis))+
+      meta('Link references',evidenceList(x.evidence))+meta('Warrants checked',evidenceList(x.warrants_checked))+
+      (x.object_kind?meta('Object',code(x.object_kind)):'')+'</dl>'+
+      '<p class="muted bind">A checked warrant can be partial or supply context only. A link illustrates a maneuver type. Actual occurrence remains unassessed.</p>'+
+      (x.warrants_checked.length?disclosure('Warrant references · publisher text is external',detailJSON(x.warrants)):'')+
+      (details?disclosure('Property and argument bindings',details):'')+
+      (unique.length?disclosure('Inspect linked records',unique.map(k=>recordBlock(k,t.added.includes(k)?'Added':t.removed.includes(k)?'Removed':'Retained')).join('')):'')+
+      disclosure('Source identifiers and hashes','<dl class="dl detailsList">'+meta('Relationship',code(x.relationship))+meta('Source revision',esc(x.revision))+
+        meta('Mapping SHA-256',code(x.map_key))+meta('Source SHA-256',code(x.source_sha256))+meta('Description SHA-256',code(x.description_sha256))+'</dl>');
+ }
+ function recordDetail(t){
+   return '<div class="recordIndex">'+recordBlock(t.key,'Maneuver record')+
+     '<p class="muted bind">P lists the requirements. The action is marked m. Each Q is a separately justified effect. A record describes a type and leaves occurrence unassessed.</p></div>';
+ }
+ const initial=()=>({pairs:{q:'',filter:'all',pick:example},changes:{q:'',group:'all',filter:'all',pick:changes[0]},
+                     records:{q:'',filter:'all',pick:recordRows[0]}});
+ let memory=initial(),mode='pairs',visible=[],pos=-1;
+ const sections={
+   pairs:{rows:pairs,header:'Type comparison',name:'shared pairs',render:pairDetail,filter:'Condition outcome',
+     lead:'Compare what one maneuver establishes with what another requires.',
+     search:'Search comparisons by record, condition or role',hint:'Find a record or condition'},
+   changes:{rows:changes,header:'Placement review',name:'reviewed placements',render:changeDetail,filter:'Review outcome',
+     lead:'Examine every reviewed placement, including retained links and holds. Filter by group and outcome together.',
+     search:'Search decisions by subject, record, evidence identifier or line number',hint:'Find a subject, record or ID'},
+   records:{rows:recordRows,header:'Record index',name:'maneuver records',render:recordDetail,filter:'Record structure',
+     lead:'Read each maneuver’s requirements, action, effects and scope.',
+     search:'Search maneuver records by name, condition, action or scope',hint:'Find a record or phrase'}
+ };
+ const entries=()=>sections[mode].rows;
+ const inGroup=t=>mode!=='changes'||memory.changes.group==='all'||t.x.population===memory.changes.group;
+ const buttons=el('results'),mobile=el('mobilePick');
+ function choose(i,keyboard=false,remember=true){
+   if(i<0||i>=visible.length)return;
+   const t=visible[i];
+   if(remember)memory[mode].pick=t;
+   const old=buttons.querySelector('[aria-current]');
+   if(old){old.removeAttribute('aria-current');old.tabIndex=-1}
+   pos=i;
+   const b=buttons.children[i];
+   b.setAttribute('aria-current','true');b.tabIndex=0;
+   mobile.selectedIndex=i;
+   if(keyboard)b.focus({preventScroll:true});
+   if(b.offsetTop<buttons.scrollTop||b.offsetTop+b.offsetHeight>buttons.scrollTop+buttons.clientHeight){
+      const box=buttons.getBoundingClientRect(),item=b.getBoundingClientRect();
+      if(item.top<box.top)buttons.scrollTop+=item.top-box.top-10;
+      if(item.bottom>box.bottom)buttons.scrollTop+=item.bottom-box.bottom+10;
+   }
+   el('paging').hidden=false;
+   el('selected').textContent=sections[mode].header;
+   el('position').textContent=fmt(i+1)+' of '+fmt(visible.length);
+   el('prev').disabled=i===0;el('next').disabled=i===visible.length-1;
+   el('detail').innerHTML=sections[mode].render(t);
+   el('live').textContent=t.name+' · '+t.desc;
+ }
+ function refresh(){
+    const state=memory[mode],words=normalize(state.q).split(' ').filter(Boolean);
+    const predicate=opts[mode].find(o=>o[0]===state.filter)[2];
+    visible=entries().filter(t=>inGroup(t)&&predicate(t)&&words.every(word=>t.haystack.includes(word)));
+    const desc=sections[mode].name;
+    el('count').textContent=fmt(visible.length)+' of '+fmt(entries().length)+' '+desc;
+    buttons.innerHTML=visible.map((t,i)=>'<button type="button" tabindex="-1" data-i="'+i+'" aria-controls="detail"><strong>'+
+     esc(mode==='changes'?t.x.subject:t.name)+'</strong><small>'+(mode==='changes'?esc(t.x.definition)+' · '+t.x.line+'<br>'+esc(t.group)+' · ':'')+
+     '<span class="kind '+t.tone+'">'+esc(t.desc)+'</span></small></button>').join('');
+    mobile.replaceChildren(...visible.map((t,i)=>new Option(t.name+' · '+t.desc,String(i))));
+    mobile.disabled=!visible.length;
+    buttons.scrollTop=0;
+    if(!visible.length){
+      pos=-1;el('paging').hidden=true;
+      el('detail').innerHTML='<div class="empty"><h2>No matching results</h2><p class="muted">Try another term or clear the filters for this section.</p><button id="clear">Clear filters</button></div>';
+      el('live').textContent='No matching results.';
+      mobile.add(new Option('No matching results',''));
+      el('clear').onclick=()=>{state.q='';state.filter='all';if(mode==='changes')state.group='all';show(mode);el('search').focus()};
+      return;
+    }
+    choose(Math.max(0,visible.indexOf(state.pick)),false,false);
+ }
+ function updateOptions(){
+    const scoped=entries().filter(inGroup);
+    el('filter').replaceChildren(...opts[mode].map(([value,label,test])=>new Option(label+' ('+fmt(scoped.filter(test).length)+')',value)));
+    el('filter').value=memory[mode].filter;
+ }
+ function show(which){
+    mode=which;
+    const sec=sections[mode];
+    for(const key of Object.keys(sections))el(key+'Tab').setAttribute('aria-pressed',String(mode===key));
+    el('lead').textContent=sec.lead;
+    el('searchLabel').textContent=sec.search;
+    el('search').placeholder=sec.hint;
+    el('search').value=memory[mode].q;
+    el('filterLabel').textContent=sec.filter;
+    el('group').hidden=el('groupLabel').hidden=mode!=='changes';
+    el('group').value=memory.changes.group;
+    el('group').parentElement.classList.toggle('with-group',mode==='changes');
+    updateOptions();
+    refresh();
+ }
+ el('group').onchange=e=>{memory.changes.group=e.target.value;updateOptions();refresh()};
+ el('search').oninput=e=>{memory[mode].q=e.target.value;refresh()};
+ el('filter').onchange=e=>{memory[mode].filter=e.target.value;refresh()};
+ el('pairsTab').onclick=()=>show('pairs');
+ el('changesTab').onclick=()=>show('changes');
+ el('recordsTab').onclick=()=>show('records');
+ el('reset').onclick=()=>{memory=initial();document.querySelectorAll('details[open]').forEach(d=>d.open=false);show('pairs')};
+ el('prev').onclick=()=>choose(pos-1);el('next').onclick=()=>choose(pos+1);
+ mobile.onchange=()=>choose(mobile.selectedIndex);
+ buttons.onclick=e=>{const b=e.target.closest('button');if(b)choose(Number(b.dataset.i))};
+ buttons.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    const dest={ArrowUp:pos-1,ArrowDown:pos+1,Home:0,End:visible.length-1}[e.key];
+    if(Number.isInteger(dest)){e.preventDefault();choose(dest,true)}
+ };
+ show('pairs');
+})();
+</script>
+</body>
+</html>

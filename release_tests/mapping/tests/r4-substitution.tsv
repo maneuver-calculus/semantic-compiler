@@ -1,0 +1,47 @@
+T1614-zone	read-zone	Q0	T1124-zone	read-zone	Q0	1	The observer reads the same configured zone on the same machine at the same instant regardless of the proposed use.
+T1614-zone	read-zone	Q0	T1124-decision	test-zone	P0	1	The same configured zone supplies the comparison field. A criterion is a separate input.
+T1124-zone	read-zone	Q0	T1124-decision	test-zone	P1	0	A zone may be known with no criterion. A criterion can be defined before reading any zone.
+T1124-clock	read-calendar	Q0	T1124-decision	test-calendar	P0	1	Same clock, calendar field, precision, observer and observation instant.
+T1124-history	read-history	Q0	T1124-clock	read-calendar	Q0	0	Reading the installation date does not give today's date. Today's date leaves installation unknown.
+LANG-INVENTORY	read-keyboard-layout-list	Q0	LANG-READ	read-language	Q0	0	Installed keyboard layouts may be listed with no system language selection reported. The language setting omits other installed layouts.
+LANG-READ	read-language	Q0	T1614-locale	read-language	Q0	1	Only the selected system language, excluding regional formatting and layout lists.
+T1047-query	observe-managed-property	Q0	T1106-query	observe-native-property	Q0	1	Restrict both results to a single directly returned scalar with the same field, unit, host, observer and time.
+T1106-query	observe-native-property	Q0	T1082-inventory-properties	read-system-property	Q0	1	The field value can be identical after either read. This excludes fields with a separate dedicated condition.
+T1047-query	observe-managed-property	Q0	T1082-test-condition	test-system-property	P0	1	A returned field can be compared when the object, precision, scope and instant agree.
+T1047-query	submit-managed-query	Q0	T1082-test-condition	test-system-property	P0	0	The provider can fail to respond. A field can also be read without a provider query.
+T1047-query	observe-managed-property	P0	T1106-query	observe-native-property	P0	0	The provider can expose a field behind a restricted interface. A direct interface can also work while the provider is unavailable.
+T1016-proxy	read-proxy	Q0	T1090-settings	read-proxy	Q0	1	The same proxy settings were observed. The report attributions differ and neither needs an active route.
+T1003-collect	read-password-hash	Q0	T1003.001-collect	read-password-hash	Q0	1	Both refer to the same account's hash representation in the same store and epoch.
+T1003-collect	read-password-hash	Q0	T1552.002-read	read-password	Q0	0	A stored verifier can be read with no password value. A disclosed password does not identify its stored hash.
+T1003-collect	read-password	Q0	T1552.002-read	read-password	Q0	1	Only the stored value branch, with account, authority, version and holder fixed.
+T1003-collect	read-password	Q0	T1555-collect	read-password	Q0	1	Identical stored password observation independent of the label of the source family.
+T1059.001-credential	read-password	Q0	T1555-collect	read-password	Q0	1	The scripting context leaves the specific observed stored field unchanged.
+T1555-collect	read-password	Q0	T1003-save	record-password	P0	1	The same known stored value can be recorded. The separate file still needs a writable destination.
+T1555-recover	decode-password	Q0	T1003-save	record-password	P0	1	A recovered value can be identical to a read value. Encoded input is a separate requirement.
+T1555-inventory	read-account-inventory	Q0	T1003-save	record-password	P0	0	Names can be listed while their values remain hidden. A single known value does not reveal the roster.
+T1056-login	read-submitted-password	Q0	T1555-collect	read-password	Q0	0	A submitted candidate may be wrong. The stored value may be known without a submission.
+T1003.001-collect	copy-process-image	P0	T1555.002-read	read-process-region	P0	1	Both require the same range to be readable under an identical process and access binding.
+T1003.001-collect	copy-process-image	Q0	T1555.002-read	read-process-region	Q0	0	A copy may remain unread. A live range can be inspected without retaining an image.
+T1555-test	submit-password	Q0	T1078-admit	accept-identity	Q0	0	A submitted test can fail. An accepted identity may rely on another kind of assertion.
+T1078-admit	accept-identity	Q0	T1110.001-access	grant-access	P0	1	Restrict to the same authenticated identity, authority, session and interval. A resource decision remains independent.
+T1078-admit	accept-identity	Q0	T1110.001-access	grant-access	Q0	0	A verified identity may lack permission. A standing grant need not record this verifier's acceptance event.
+T1543.003-register	register-service	Q0	T1569.002-register	register-service	Q0	1	The same manager entry exists for the same service independently of how it was registered.
+T1543.003-register	register-service	Q0	T1569.002-start	start-service	P0	1	A service entry is required for this managed start. It may still be stopped.
+T1543.003-register	register-service	Q0	T1569.002-start	start-service	Q0	0	A registered service can be stopped. An existing instance may survive removal of its registration.
+T1543.003-remove	remove-service	Q0	T1569.002-start	start-service	P0	0	One test requires an absent entry and the other requires an existing one. Neither can substitute for the other.
+T1053.005-register	register-task	Q0	T1070.009-schedule	remove-task	P0	1	The same task registration can be selected for removal regardless of its timing rule.
+T1021-session	start-display-session	Q0	T1021-session	end-display-session	Q0	0	Opening and ending the same session yield incompatible states at one instant.
+T1113-capture	capture-screen	Q0	T1113-save	save-screen	P0	1	The holder has the same frame at the required sampling time. Storage remains separate.
+T1113-capture	capture-screen	Q0	T1113-send	send-screen	P0	1	The sampled display frame can be sent independently of local retention.
+T1113-save	save-screen	Q0	T1113-send	send-screen	Q0	0	A local copy can remain unsent. A frame may be sent without a saved file.
+T1071.001-return	send-file	Q0	T1071.002-receive	receive-file	Q0	0	A transmission may be lost. A received file need not come from this transfer or sender.
+T1027.002-compress	compress-program	P0	T1027.011-payload	store-registry-program	P0	1	Both require the same existing program representation, with no storage permission inferred.
+T1027.002-compress	compress-program	P0	T1027.013-compress	compress-program	P0	1	Program representation held constant. The choice of transformation is separate.
+T1027.011-payload	store-registry-program	P0	T1027.013-compress	compress-program	P0	1	This comparison is restricted to program presence. A destination may still be unwritable.
+T1027.002-pack	pack-program	P0	T1027.015-code	compress-program	P0	1	The same component is present. Its subsequent representation may differ.
+T1059.009-analyze	produce-analysis-report	P0	T1560.001-encode	encoded-collection	P0	0	Remote service input can be a single submitted sample. A local collection can exist without submission to the service.
+T1059.012-stop	stop-machine	P0	T1489-machine	stop-machine	P0	1	The guest is running on the same hypervisor in the same interval.
+T1027.002-compress	compress-program	Q0	T1027.015-code	compress-program	Q0	1	Both produce the same compressed program representation under the same artifact binding.
+T1583.004-enroll	enroll-account	Q0	T1585-enroll	enroll-account	Q0	1	An account exists in the same provider store. Subsequent use and identity assurance remain separate.
+T1598-solicit	submit-mail	Q0	T1598.003-ask	send-reference	Q0	0	Mail can be submitted without a link. A reference may be sent over another channel. Disclosure is an objective in both.
+T1560.001-encode	encoded-collection	Q0	T1140-decode	decode-program	P0	0	An encoded collection may contain only documents. An encoded program can exist without any gathered collection. Only a separately bound identical object could narrow both.

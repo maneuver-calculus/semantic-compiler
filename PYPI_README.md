@@ -1,10 +1,34 @@
 # Maneuver Calculus
 
+**Research Alpha Release 4 · 0.1.3a4 · 15 December 2026**
+The frozen mapping is r4-20261215-2 from 0.1.3a4. Supply a whole report or an isolated passage to an authorized agent. Start with `mc-map report instructions`. The installed tools check and replay authored decisions offline. Fresh interpretation needs an agent and no built-in remote service. See [report review](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/REPORTS.md), [production and restoration](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/PRODUCTION.md) and [frozen replay](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/PRODUCTION_FROZEN.md). The reference material below describes the underlying revision.
+
+R4-E01 excludes only the send-file link on membership 13215 from evidence-sensitive use. The frozen ledger retains all 9,035 links. The 9,034 remaining links do not establish occurrence.
+
+
 Maneuver Calculus (MC) is a research alpha for semantic compilation, maintained
 worlds, research custody and evidence-backed maneuver mapping. It includes the existing native compiler,
 source-locked ontology compiler, persisted world API, and Research SWSS.
 
-## Enterprise Navigator · 0.1.0a3
+## Release 4 · reviewed maneuver records
+
+The installed package includes the Enterprise source atlas and a separately
+reviewed set of 364 maneuver records under the bundled 0.5.0-alpha.2-public.2+fixtures.1
+model. Read conditions, inspect evidence, export decisions and reproduce the
+selection offline. The ontology environment adds native compilation.
+
+```sh
+mc-map typed summary
+mc-map typed show create-paused-process
+mc-map typed explain create-paused-process suspend-process
+mc-map typed verify
+```
+
+A contribution can coexist with a contradictory requirement. All occurrence
+and availability claims remain open. See TYPED_MAPPING.md in the source
+distribution for authoring, verification, receipt checks and rollback.
+
+## Enterprise Navigator · 0.1.3a4
 
 The default offline corpus is Enterprise ATT&CK 20.1 mapping release
 `725baefaebc5`. It covers all 619 entries with direct procedures. Another
@@ -32,7 +56,7 @@ Use Python 3.12+ in a fresh virtual environment. The wheel has zero
 third-party runtime dependencies and no installation extras.
 
 ```sh
-python -m pip install --no-index ./maneuver_calculus-0.1.0a3-py3-none-any.whl
+python -m pip install maneuver-calculus==0.1.3a4
 python -m pip check
 python -I -B -X utf8 -m mc_mvp demo --output ./mc-demo
 ```
@@ -63,7 +87,7 @@ The three installed projects cover 583 direct procedure relationships and 768
 memberships in 26 proposed maneuvers. Six cases remain unresolved. The
 `mc_atlas.MappingProject` API and `mc-map` support editing, screening, publication
 and exchange. Screening finds passages for review. Formal ontology admission
-remains a separate operation. See the [mapping quickstart](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.0a3/MAPPING.md).
+remains a separate operation. See MAPPING.md and TYPED_MAPPING.md in the source distribution.
 
 ## Existing developer workflows
 
@@ -110,7 +134,7 @@ Use `importlib.resources.files("mc_ontology")` to locate its `README.md`,
 
 ## Research status and identity
 
-`0.1.0a3` versions this Python distribution. It preserves the existing native
+`0.1.3a4` versions this Python distribution. It preserves the existing native
 `mc-mvp-core/1.0.1` and ontology `mc-ontology-core/0.3.1-public.2` identities.
 Current semantic rules and source pins are unchanged. Ontology admission and replay
 support `mc-ontology-core/0.3.1-public.2`; the three pre-publication runtimes are

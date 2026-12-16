@@ -1,6 +1,7 @@
 """Bounded validation of a non-editable maneuver-calculus wheel installation.
 
 Run this script with the installed environment's Python, from any directory.
+Pass the exact expected alpha version independently of the installed metadata.
 Checks import only installed modules; no repository path is added to sys.path.
 Existing examples and commands are reused, with no external provider calls.
 """
@@ -10,13 +11,13 @@ import argparse
 import json
 import math
 from pathlib import Path
+import re
 import subprocess
 import sys
 import textwrap
 import time
 
 
-EXPECTED_VERSION = "0.1.0a3"
 PYTHON_FLAGS = ["-I", "-B", "-X", "utf8"]
 
 COMMON = """
@@ -34,14 +35,24 @@ def save(name, value):
     (out / name).write_text(json.dumps(value, indent=2, sort_keys=True) + '\\n', encoding='utf-8')
 """
 
-ASSETS = r"""
+VERSION_PROBE = r"""
+from importlib import metadata
+
+dist = metadata.distribution('maneuver-calculus')
+save('installed-metadata.json', {'distribution': dist.metadata['Name'], 'version': dist.version})
+require(dist.metadata.get_all('Version') == [sys.argv[2]],
+        'Unexpected distribution version: ' + repr(dist.version))
+"""
+
+ASSETS = VERSION_PROBE + r"""
 import base64
 import hashlib
-from importlib import import_module, metadata
+from importlib import import_module
 from importlib.resources import files
 import re
 import sysconfig
 
+profile = sys.argv[3]
 expected_dependencies = {
     'html5rdf': '1.2.1', 'owlrl': '7.6.2', 'packaging': '26.3',
     'prettytable': '3.18.0', 'pyparsing': '3.3.3', 'pyshacl': '0.40.1',
@@ -49,8 +60,6 @@ expected_dependencies = {
 }
 require(sys.version_info >= (3, 12), 'Python 3.12 or newer is required')
 require(sys.prefix != sys.base_prefix, 'Use a fresh virtual environment')
-dist = metadata.distribution('maneuver-calculus')
-require(dist.version == '0.1.0a3', 'Unexpected distribution version: ' + dist.version)
 prefix = Path(sys.prefix).resolve()
 sites = {Path(sysconfig.get_path(key)).resolve() for key in ('purelib', 'platlib')}
 require(all(path.is_relative_to(prefix) for path in sites), 'Site-packages is outside this environment')
@@ -77,7 +86,8 @@ for name in (
     'mc_mvp', 'mc_rules_visibility', 'mc_world', 'mc_world.pipeline',
     'mc_ontology', 'mc_adapter', 'mc_practitioner',
     'research_swss.capture', 'research_swss.store', 'research_swss.exchange',
-    'author_case', 'mc_atlas', 'mc_corpus',
+    'author_case', 'mc_atlas', 'mc_atlas.typed', 'mc_atlas.typed_build',
+    'mc_atlas.condition_readings', 'mc_corpus', 'mc_atlas.reports', 'mc_atlas.production',
 ):
     module = import_module(name)
     path = Path(module.__file__).resolve()
@@ -99,8 +109,8 @@ for member in distribution_files:
 require(record_files > 0, 'Installed distribution has no hashed RECORD entries')
 
 expected_profile = {
-    'id': 'MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2',
-    'digest': 'f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec',
+    'id': 'MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2+fixtures.1',
+    'digest': 'd967b1ae37e738937cfb9abfcaf0ef8e00af76e8961b9d89dcf626e4a1c4b612',
 }
 root = files('mc_ontology')
 require(not any(root.joinpath(name).is_dir() for name in legacy_runtime_packages),
@@ -317,8 +327,8 @@ def verify_replay(out):
     return {"snapshots": 1, "equal": True, "fresh_process": True}
 
 
-def code_command(code, out):
-    return [sys.executable, *PYTHON_FLAGS, "-c", textwrap.dedent(COMMON + code), str(out)]
+def code_command(code, out, *args):
+    return [sys.executable, *PYTHON_FLAGS, "-c", textwrap.dedent(COMMON + code), str(out), *args]
 
 
 def positive_seconds(value):
@@ -331,12 +341,15 @@ def positive_seconds(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=("standard", "ontology"), default="standard")
+    parser.add_argument("--version", required=True, help="independently selected release version")
     parser.add_argument("--out", type=Path, required=True, help="fresh output directory")
     parser.add_argument("--timeout-seconds", type=positive_seconds, default=60.0,
                         help="maximum seconds per check (default: 60)")
     parser.add_argument("--total-timeout-seconds", type=positive_seconds, default=120.0,
                         help="shared budget for all checks (default: 120)")
     args = parser.parse_args()
+    if not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}a(?:0|[1-9][0-9]*)", args.version):
+        parser.error("--version must be a canonical research alpha version")
     out = args.out.resolve()
     if out.exists():
         parser.error("--out must be a fresh directory")
@@ -345,7 +358,7 @@ def main():
     logs.mkdir()
     python = [sys.executable, *PYTHON_FLAGS]
     checks = [
-        ("installed_assets", code_command("profile = " + repr(args.profile) + "\n" + ASSETS, out), (),
+        ("installed_assets", code_command(ASSETS, out, args.version, args.profile), (),
          lambda root: read_json(root / "installed-assets.json")),
         ("mapping_examples", code_command(MAPPING, out), (),
          lambda root: read_json(root / "mapping-examples.json")),
@@ -359,6 +372,46 @@ def main():
          lambda root: read_json(root / "research-restoration.json")),
     ]
 
+    typed = """
+from collections import Counter
+from mc_atlas.typed import Reader
+from mc_atlas.typed_conditions import digest
+r = Reader()
+s = r.verify()
+auth = r.data('authoring.json')
+require(s['schema']=='mc-enterprise-typed/4' and auth['distribution']==sys.argv[2].split('+')[0], 'R4 schema drift')
+require((s['records'],s['placements'],s['illustrations'],s['links'])==(364,24506,8755,9035), 'R4 count drift')
+require(s['overlay_sha256']=='a17a0399a44913f409ff5a0380663f9cfa402f1d0a21676fd167d37b7cdcecff','R4 identity drift')
+require(s['baseline_overlay']=='4c054b69d4fe9a097953fc7b861859a76607d44c1698af14b0ea117a2d75fbb9','R3 baseline drift')
+require(digest(auth['review_populations'])=='049867baa687b728e37ed2a839a96b08c43dde05791ce827550f851c75d89b6b',
+        'R4 source review identity drift')
+require(Counter(auth['review_populations'].values())==dict(authority=403,service=407,useraction=439,exclusions=366),
+        'R4 review groups differ')
+require(sum(s['review'].values())==1615 and s['changes']==dict(links_added=407,links_removed=3,
+        new_illustrations=367,withdrawn_illustrations=1), 'R4 review totals differ')
+require(s['assessed']==dict(multi=274,flagged=1221,control=318)
+        and s['link_delta']==dict(added=166,removed=2), 'R4 revision 2 coverage drift')
+pair = r.explain('create-paused-process','suspend-process')
+require(pair['canUnlock'] and pair['conflicts']==['P1'], 'mixed reading drift')
+require(len(r.record('save-screen')['rendered']['Q'])==2, 'omitted result')
+require(r.explain('create-process-as-principal','resume-process')['remaining']==['P1'], 'identity implies suspension')
+require(not r.explain('present-action-request','approve-content')['canUnlock'], 'request implies approval')
+require(not r.explain('open-service-connection','start-display-session')['canUnlock'], 'connection implies session')
+save('typed.json', s)
+"""
+    pilot = """
+from mc_atlas.typed import Reader
+r = Reader()
+path = out / 'typed-pilot.json.gz'
+s = r.native(path, small=True)
+require((s['contributions'],s['witnesses'],s['mixed_pairs'])==(8,9,1),'typed pilot mismatch')
+require(r.native(path, small=True, verify=True)==s,'pilot receipt replay')
+save('typed-pilot.json',s)
+"""
+    checks.append(("typed_mapping", code_command(typed, out, args.version), (), lambda root:read_json(root/'typed.json')))
+    if args.profile == 'ontology':
+        checks.append(("typed_pilot",code_command(pilot,out),("typed_mapping",),
+                       lambda root:read_json(root/'typed-pilot.json')))
     checks.append(("enterprise", code_command("from mc_atlas import MappingCorpus; print(MappingCorpus().verify())", out), (), None))
     if args.profile == "standard":
         checks = [item for item in checks if not item[0].startswith("ontology_")]
@@ -418,9 +471,14 @@ def main():
         results.append(row)
         print(f"{name}: {row['status']} ({row['duration_seconds']:.3f}s)", flush=True)
 
-    passed = all(row["status"] == "PASS" for row in results)
+    metadata_path = out / "installed-metadata.json"
+    observed = read_json(metadata_path) if metadata_path.exists() else {}
+    passed = (observed.get("distribution") == "maneuver-calculus"
+              and observed.get("version") == args.version
+              and all(row["status"] == "PASS" for row in results))
     report = {
-        "distribution": "maneuver-calculus", "version": EXPECTED_VERSION, "profile": args.profile,
+        "distribution": observed.get("distribution"), "version": observed.get("version"),
+        "expected_version": args.version, "profile": args.profile,
         "status": "PASS" if passed else "INCOMPLETE_OR_FAILED",
         "duration_seconds": round(time.monotonic() - started, 3),
         "per_check_timeout_seconds": args.timeout_seconds,

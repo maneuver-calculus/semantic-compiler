@@ -1,0 +1,130 @@
+{
+  "approvals": [],
+  "expected": [
+    {
+      "path": "packet.json",
+      "role": "expected-prepare",
+      "sha256": "530e36f85c1d97217c9180d5d36606a01a41fbbf60fa8d4656779463ad79352b",
+      "version": "1"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "Aster.html",
+      "role": "Aster.html",
+      "root": "source",
+      "sha256": "95ccfd2d77f733915800a0ef9689d87be166514ce0f4a77cc8680264e1808023",
+      "version": "1"
+    },
+    {
+      "path": "Aster.json",
+      "role": "Aster.json",
+      "root": "source",
+      "sha256": "737af00329da821512173710a1306a5b6f3165f89cd3cd0a382ce3459cab20e1",
+      "version": "1"
+    },
+    {
+      "path": "Birch.html",
+      "role": "Birch.html",
+      "root": "source",
+      "sha256": "60f934bec0952abd8ca9461b93c159301aa547c3a821fa45e69c43eb97a0ce35",
+      "version": "1"
+    },
+    {
+      "path": "Birch.json",
+      "role": "Birch.json",
+      "root": "source",
+      "sha256": "b3cd17791d01c8f0b8dd3c13269e4293452d364b1362606423b5c1c900b45cc2",
+      "version": "1"
+    },
+    {
+      "path": "catalog.json",
+      "role": "catalog.json",
+      "root": "source",
+      "sha256": "3060b8222560e78eb0e55db713ca58948b79915b7ccff91125ec2823ad5e8a85",
+      "version": "1"
+    }
+  ],
+  "kind": "fixture",
+  "schema": "mc-production/1",
+  "selection": {
+    "integrity": "3060b8222560e78eb0e55db713ca58948b79915b7ccff91125ec2823ad5e8a85",
+    "mapping": "fixture/1",
+    "predecessor": null
+  },
+  "stage": "prepare",
+  "tools": [
+    {
+      "path": "production.py",
+      "role": "production.py",
+      "sha256": "f3b865dc7019722f3e42d7deabeac1071c83f89ab16e8aca59475b98341b9287",
+      "version": "1"
+    },
+    {
+      "path": "production_fixture.py",
+      "role": "production_fixture.py",
+      "sha256": "05691d7223d58fe0b193f5c6e8c5698bbce66224c394a3dd5b5c6aba2e27719b",
+      "version": "1"
+    },
+    {
+      "path": "campaign.py",
+      "role": "campaign.py",
+      "sha256": "f3502556daa701f88fa8820ceda8c85cff2e5f4e9d2c63ea02cd75806e9712b6",
+      "version": "1"
+    },
+    {
+      "path": "catalog_scope.py",
+      "role": "catalog_scope.py",
+      "sha256": "a86f0e84502b5d817ec26734108148b6d74c2174157f01a1c4ffe54bc6228bf4",
+      "version": "1"
+    },
+    {
+      "path": "inventory.py",
+      "role": "inventory.py",
+      "sha256": "3e211d424afe71c3e241e43b1bba815957d087426157e32e582e1a3d7bdca52c",
+      "version": "1"
+    },
+    {
+      "path": "tagging.py",
+      "role": "tagging.py",
+      "sha256": "ad369cfac17111eb1c4eae349c14dcebebcce8da467b70ea1ce4e6cd0c572807",
+      "version": "1"
+    },
+    {
+      "path": "inspect_sources.py",
+      "role": "inspect_sources.py",
+      "sha256": "594127c4a42d9548778af493e833bf853f7f895ec3bdc092a7de3f201a7f4f5a",
+      "version": "1"
+    },
+    {
+      "path": "acquire.py",
+      "role": "acquire.py",
+      "sha256": "8dc0e13caa3406bc362178169c019f73bbacd7f758c3a7a8eeb1ff18e9c57976",
+      "version": "1"
+    },
+    {
+      "path": "checks.py",
+      "role": "checks.py",
+      "sha256": "bc7b821ee4510ba9a9e6ed62c1c4c1b609f5b139d881e7f37aadb6f576ab3b3d",
+      "version": "1"
+    },
+    {
+      "path": "project.py",
+      "role": "project.py",
+      "sha256": "4df64a89b3c24827530323b79fc80c96adc35c6c9b4c154a42588e6b5ae85699",
+      "version": "1"
+    },
+    {
+      "path": "assemble.py",
+      "role": "assemble.py",
+      "sha256": "3cba577420e14c28dba6c372df85a636d4b3f885ea77af928bc01005fea4c830",
+      "version": "1"
+    },
+    {
+      "path": "release.py",
+      "role": "release.py",
+      "sha256": "0a5ab6de09d81d511432d2aab7992d21433b47a84b7e8a95198d887f688a0a5b",
+      "version": "1"
+    }
+  ]
+}

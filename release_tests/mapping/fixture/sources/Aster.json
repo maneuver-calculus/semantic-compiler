@@ -1,0 +1,13 @@
+{
+  "url": "https://fixture.example/Aster",
+  "final_url": "https://fixture.example/Aster",
+  "request_url": "https://fixture.example/Aster",
+  "http": 200,
+  "edition": "95ccfd2d77f733915800a0ef9689d87be166514ce0f4a77cc8680264e1808023",
+  "format": "html",
+  "media": "text/html",
+  "status": "retrieved",
+  "redirects": [],
+  "fetched_at": "2026-12-15T00:00:00Z",
+  "reason": ""
+}

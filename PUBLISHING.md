@@ -14,8 +14,7 @@ CHANGES.json and MANIFEST.json with `python -IB scripts/update_source_manifest.p
 Use a clean checkout for CI. Keep all maintainer review inputs outside the tree.
 
 The [reusable workflow](.github/workflows/build-test.yml) runs on pull requests,
-main pushes and candidate dispatches. It tests the whole export, runs the
-source and browser suites, checks the dependency inventories against current
+main pushes and candidate dispatches. It checks the dependency inventories against current
 advisories, and builds the wheel from one sdist. Review lock pins in
 scripts/lock_guard.py when updating locks. Review both the advisory and
 the upstream version before any change. Every open advisory blocks, including
@@ -23,6 +22,37 @@ unknown severity. Assign the release maintainer to revisit it before retrying.
 The public generic secret check uses exact content digests and specific JSON
 fields to distinguish existing catalog and source checksums from API keys.
 Any new finding requires review and a new clean run.
+
+### Source qualification
+
+Every PR and main push runs the native group, conformance, browser checks
+and four world partitions independently. Each partition runs the same
+isolated module commands as the full suite. Partition assignment uses
+sorted discovery after the existing external-input exclusions. All seven
+results must pass along with security, the package and receipt checks,
+and both installed profiles on Ubuntu and Windows. A missing result fails
+the gate. The required check keeps its existing name.
+
+A dry or promoted dispatch first requires successful main CI on the exact
+commit. For up to six hours from CI creation, the latest protected-main
+push can supply source evidence. The read-only check binds the repository,
+commit, workflow, attempt, completed source jobs, step results and both
+gates. The commit binds the tests, dependencies, discovery logic and
+workflow. A successful main run records a runner fingerprint in the
+Source proof job name. It covers the hosted image, OS, architecture,
+Python, Node, npm and browser versions. The dispatch compares it with
+its own preflight runner. A changed or unknown image or mixed fleet,
+rerun, ambiguous evidence, or expired result requires full source checks.
+Select `full_source` for an explicit fresh qualification. A failed
+mandatory main check still blocks the dispatch.
+
+Inspect the decision in the preflight summary. For reuse, compare the CI
+run and commit with the source proof and the candidate summary. A
+different version or commit cannot inherit these results. The dispatcher
+still obtains current advisory results, builds a fresh distribution pair,
+records a new receipt, and verifies the installed files. Recovery takes a
+separate path using only the previously approved pair and receipt.
+Neither source evidence nor a dry run authorizes promotion.
 
 For local packaging from a disposable source copy, put the reviewed tools in a
 separate fresh virtual environment and keep its wheelhouse outside the export.
@@ -81,7 +111,11 @@ both file hashes again. A separate reader verifies the actual index bytes,
 [attestations](https://docs.pypi.org/attestations/consuming-attestations/)
 and a clean hash-pinned install. Only then may the GitHub writer create a
 prerelease draft with the committed RELEASE_NOTES.md, both files, SHA256SUMS
-and the canonical receipt. Check the published tag and all four downloads.
+and the canonical receipt. The writer sends the verified bytes with an explicit
+length, checks the upload response, then lists and downloads all four assets.
+It checks the published release ID, immutable flag, tag target and downloads.
+The read-only rehearsal skips this writer. A successful rehearsal alone cannot
+confirm that the upload service will accept a request.
 
 ## Interrupted publication
 
@@ -94,6 +128,8 @@ and version with `recovery_run` and `retained_receipt` from the original
 failed publication. The plan names the single missing file or says `none`
 for GitHub-only recovery. Check the original receipt and retained bytes again.
 Request a separate live recovery only for that plan. A matching incomplete
-draft may be resumed. Existing tag, conflicting draft, expired artifacts or
+draft may be resumed only if its ID matches preflight. A draft that appears,
+disappears or changes identity after preflight requires fresh review.
+Existing tag, conflicting draft, expired artifacts or
 main drift require maintainer investigation. Never rebuild to fill a partial
 release. Retain the original pair and receipt beyond the 30-day artifact window.

@@ -1,0 +1,573 @@
+{
+  "schema_version": "mc-source-decisions/1",
+  "generated_date": "2026-10-13",
+  "status": "reviewable-proposal-not-acceptance",
+  "source_profile": "MC-SPEC 0.4.20 + final mc-core 0.4.20.2 + mc-ontology 0.5.0-alpha.2",
+  "runtime_identity": "mc-ontology-core/0.3.1",
+  "full_goal_status": "open",
+  "source_gate_closed": false,
+  "source_authority_selected": null,
+  "publication_target_selected": null,
+  "source_release_selected": null,
+  "ratification": null,
+  "verification": {
+    "baseline_scoped": {
+      "status": "recorded",
+      "path": "verification/baseline-static-01/receipt.json",
+      "scope": "Three stage evaluations and source/runtime custody; not the full persisted public path."
+    },
+    "alpha_scoped": {
+      "status": "passed",
+      "path": "candidates/alpha/verification/admission-01.json",
+      "scope": "Three ordinary compile_records admissions and original/candidate migration isomorphism."
+    },
+    "alpha_integrity": {
+      "status": "passed",
+      "path": "candidates/alpha/verification/ledger-checks-01.json",
+      "scope": "83 ledger, hash, additivity and local-link checks."
+    },
+    "public_candidates": {
+      "status": "passed",
+      "path": "verification/public-candidates-03/receipt.json",
+      "sha256": "a29df2423cc03459255893bfb2cb631d634e66bd3d8e357ac6dc2a19bfc3fa0f",
+      "scope": "Final public normal admission, query, incident projection, snapshot and fresh-process replay; finite candidate verification, not source ratification.",
+      "checks": 55,
+      "failures": 0,
+      "ordinary_snapshots": 7,
+      "fresh_replays": 7,
+      "compile_hash_seed": "0",
+      "replay_hash_seed": "5",
+      "replay_comparison": "Full ontology and semantic digest match for all seven snapshots.",
+      "runtime_unchanged": true,
+      "runtime_hashes_checked": 243,
+      "elapsed_seconds": 87.279
+    },
+    "public_attempt01": {
+      "status": "retained-failed-attempt",
+      "path": "verification/public-candidates-01/receipt.json",
+      "scope": "The first baseline public admission rejected a copied fixture-derived order.dominates assertion. The input and rejection are preserved; this is not a native runtime defect."
+    },
+    "public_attempt02": {
+      "status": "retained-failed-harness-attempt",
+      "path": "verification/public-candidates-02/receipt.json",
+      "failures": 7,
+      "scope": "A false harness assertion compared query context metadata directly with the complete snapshot frame. Query contexts omit asserted/derived fields; top-level query triples retain them, and incident projection retains the full frame. The seven failed comparisons were harness errors, not missing compiler evidence. Baseline expected semantic checks passed. Candidate inputs were unchanged for the corrected attempt03."
+    }
+  },
+  "clusters": [
+    {
+      "id": "source-meaning",
+      "title": "1. Meaning of the added source premises",
+      "decision_ids": [
+        "B-D01",
+        "SRC-ALPHA-OCCURRENCE",
+        "SRC-ALPHA-UNARY-ORIGIN",
+        "SRC-ALPHA-UNARY-ORDER"
+      ]
+    },
+    {
+      "id": "example-behavior",
+      "title": "2. Example behavior and invocation",
+      "decision_ids": [
+        "B-D02",
+        "SRC-ALPHA-STATEVIEW",
+        "SRC-ALPHA-UNARY-WRITE"
+      ]
+    },
+    {
+      "id": "source-authority",
+      "title": "3. Fixture roles, authority and publication",
+      "decision_ids": [
+        "SRC-ALPHA-FIXTURE-ROLE",
+        "B-D03"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "B-D01",
+      "title": "Shared entity for the channel facts",
+      "status": "unanswered",
+      "selection": null,
+      "ratification": null,
+      "notes": null,
+      "question": "Do both V-C3-1 channel facts refer to one abstract entity, and is the candidate-local channel_subject identifier appropriate?",
+      "candidate_selection": "One new abstract Entity; both channel facts reference it. No host subtype, real-world identity or alias is claimed.",
+      "minimal_additions": "Three triples: two condition.entity links and one Entity type.",
+      "premise_ids": [
+        "B-P01",
+        "B-P02",
+        "B-P03"
+      ],
+      "recommendation": "Confirm the shared abstract entity interpretation, then approve this scoped referent or supply the intended identity. The source narrates one changing channel but does not assert an entity IRI.",
+      "options": [
+        {
+          "id": "B-D01/option-1",
+          "description": "Approve the explicit shared abstract entity and scoped identifier."
+        },
+        {
+          "id": "B-D01/option-2",
+          "description": "Supply the intended binding or defer this premise; retain the original failure until resolved."
+        }
+      ],
+      "consequences": "Approval supplies the missing grounding only. It does not establish measured identity or an M2 occurrence.",
+      "artifacts": [
+        "candidates/baseline/V-C3-1.entity-overlay.candidate-1.ttl",
+        "candidates/baseline/V-C3-1.entity-completion.candidate-1.ttl",
+        "candidates/baseline/premise-ledger.json"
+      ],
+      "source_references": [
+        {
+          "path": "semantic_core/mc_ontology/sources/baseline/conformance/vectors.trig",
+          "locator": "158-219",
+          "sha256": "d7ebe0655ec35ad493162a3d5a8ef41678561a8d90c6733b0bd79e5b83ffb084"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/baseline/conformance/expected-semantics.md",
+          "locator": "29-35; 227-268",
+          "sha256": "0bf8d46f58c1b3c2286362ad87b956d2da01a4574bd57da9ab3bfdd081b7adb5"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/mc-spec-0.4.20.html",
+          "locator": "313-314; 382-383; 396-407; 423-424",
+          "sha256": "58d0dd8f6272043762bcd63ae7f4416a7e631dcd8cfaf845abac97bddec90494"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "454-488",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        }
+      ]
+    },
+    {
+      "id": "SRC-ALPHA-OCCURRENCE",
+      "title": "Meaning of the generalized occurrence witnesses",
+      "status": "unanswered",
+      "selection": null,
+      "ratification": null,
+      "notes": null,
+      "question": "Should the existing alpha occurrence use the proposed schematic record and variant, or must its source owner supply fully described intended referents?",
+      "candidate_selection": "candidateRecord and candidateVariant are typed structural witnesses attached to the existing occurrence. Existing roleActor-to-Alice grounding is untouched.",
+      "minimal_additions": "Four triples: two type assertions and two occurrence bridges.",
+      "premise_ids": [
+        "A-G01",
+        "A-G02"
+      ],
+      "recommendation": "Use these witnesses only for a clearly declared representation example. If the intended example demonstrates a full maneuver occurrence, obtain authored record, variant and behavioral premises before treating it as such.",
+      "options": [
+        {
+          "id": "SRC-ALPHA-OCCURRENCE/option-1",
+          "description": "Approve the candidate as a bounded structural representation example."
+        },
+        {
+          "id": "SRC-ALPHA-OCCURRENCE/option-2",
+          "description": "Supply the intended record/variant and any required behavioral content; or retain the incomplete example with its failure visible."
+        }
+      ],
+      "consequences": "A shape pass verifies the bridges, not a full P/m/Q record, execution observation, or a causal connection to permissionFact.",
+      "artifacts": [
+        "candidates/alpha/generalized-positive.additions.ttl",
+        "candidates/alpha/generalized-positive.current-profile-candidate.ttl",
+        "candidates/alpha/PREMISE_LEDGER.json"
+      ],
+      "source_references": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "lines 1213-1224; shape.occurrence_bridge_cardinality",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "occurrence.instantiates lines 7209-7226; occurrence.uses_variant lines 4894-4910",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        }
+      ]
+    },
+    {
+      "id": "SRC-ALPHA-UNARY-ORIGIN",
+      "title": "Origin of the unary running variable",
+      "status": "unanswered",
+      "selection": null,
+      "ratification": null,
+      "notes": null,
+      "question": "Which agents may set the unary variable in this example: platform, defender, or neither?",
+      "candidate_selection": "The hypothetical candidate explicitly selects origin.platform. That choice is absent from the original and cannot be inferred from the word running.",
+      "minimal_additions": "One shared triple in each unary candidate.",
+      "premise_ids": [
+        "A-L01"
+      ],
+      "recommendation": "Require an explicit domain-specific author choice. Retain platform only if the author intends this hypothetical example to have platform origin; it is not a default or recovered source fact.",
+      "options": [
+        {
+          "id": "SRC-ALPHA-UNARY-ORIGIN/option-1",
+          "description": "Confirm platform origin for this explicitly hypothetical example."
+        },
+        {
+          "id": "SRC-ALPHA-UNARY-ORIGIN/option-2",
+          "description": "Supply defender or neither with the intended domain meaning, or defer the declaration."
+        }
+      ],
+      "consequences": "Origin can affect defender-settable interpretations. A required slot does not authorize selecting a value without the example author.",
+      "artifacts": [
+        "candidates/alpha/legacy-unary.additions.ttl",
+        "candidates/alpha/legacy-unary.current-profile-candidate.ttl",
+        "candidates/alpha/legacy-promoted.current-profile-candidate.ttl"
+      ],
+      "source_references": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ]
+    },
+    {
+      "id": "SRC-ALPHA-UNARY-ORDER",
+      "title": "Value order and admitted domain for the unary variable",
+      "status": "unanswered",
+      "selection": null,
+      "ratification": null,
+      "notes": null,
+      "question": "Should the represented unary value domain use the proposed total-order kind, and explicitly admit the existing true value?",
+      "candidate_selection": "order.kind.dominates and variable.admits_value ex:true. No false value, domain closure, or dominance edge is invented.",
+      "minimal_additions": "Two shared triples in each unary candidate.",
+      "premise_ids": [
+        "A-L02",
+        "A-L03"
+      ],
+      "recommendation": "Use the proposed declaration only for the author-approved minimal example domain. If the intended domain is a lattice or includes additional values, declare that domain and its ordering explicitly.",
+      "options": [
+        {
+          "id": "SRC-ALPHA-UNARY-ORDER/option-1",
+          "description": "Approve the proposed total-order kind and explicit admission of the existing value for this bounded example."
+        },
+        {
+          "id": "SRC-ALPHA-UNARY-ORDER/option-2",
+          "description": "Supply the intended domain/order policy or defer it."
+        }
+      ],
+      "consequences": "This value order is distinct from write chronology. The original custom ex:eq has no supplied evaluation semantics and is not silently converted to the core equals operator.",
+      "artifacts": [
+        "candidates/alpha/legacy-unary.additions.ttl",
+        "candidates/alpha/legacy-unary.current-profile-candidate.ttl",
+        "candidates/alpha/legacy-promoted.current-profile-candidate.ttl"
+      ],
+      "source_references": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ]
+    },
+    {
+      "id": "B-D02",
+      "title": "Bounded rule vector and separate ordered-snapshot witness",
+      "status": "unanswered",
+      "selection": null,
+      "ratification": null,
+      "notes": null,
+      "question": "Should V-C3-1 keep its bounded static rule-vector role, with the entity completion and a separate explicitly ordered public-invocation supplement?",
+      "candidate_selection": "Retain the 41-triple static entity candidate-1. The separately declared public candidate-2 has 45 triples split into an initial snapshot and later addition. Only in that public witness, replace the fixture-authored order.dominates edge with the same-endpoint order.asserted_dominates seed.",
+      "minimal_additions": "The three entity triples and four source/ordering links remain, plus the explicit write-key-before relation in JSON. Public candidate-2 additionally removes one fixture-derived value-order edge (B-P12) and adds its authored seed (B-P13); it is a declared reencoding, not an additive repair of the frozen graph. Native times 0 and 1 are demonstration indices.",
+      "premise_ids": [
+        "B-P04",
+        "B-P05",
+        "B-P06",
+        "B-P07",
+        "B-P08",
+        "B-P09",
+        "B-P10",
+        "B-P11",
+        "B-P12",
+        "B-P13"
+      ],
+      "recommendation": "Keep the bounded source vector and public invocation witness distinct. Have the source owner approve the underlying declared value-order seed as well as the snapshot/order conventions. Preserve the static candidate, unordered public control, failed attempt01 and pending historical expectations; do not describe the witness as the complete M1\u2013M6 intrusion.",
+      "options": [
+        {
+          "id": "B-D02/option-1",
+          "description": "Approve the bounded static correction and the separately documented public candidate-2, including the proposed declared value-order seed and ordered-snapshot premises."
+        },
+        {
+          "id": "B-D02/option-2",
+          "description": "Specify the fuller reference-example obligation and provide the missing authored content."
+        }
+      ],
+      "consequences": "M2 is absent from the frozen graph. No M2 execution, causal threading, wall clock, consumption completeness or withdrawal history is added. Original Measured annotations remain source assertions. Public attempt01 correctly rejected the fixture-authored derived edge; its inputs/failure and all static originals remain preserved. A source-backed reencoding still requires ratification.",
+      "artifacts": [
+        "candidates/baseline/V-C3-1.entity-completion.candidate-1.ttl",
+        "candidates/baseline/ordinary/current.candidate-2.ttl",
+        "candidates/baseline/ordinary/before.candidate-2.ttl",
+        "candidates/baseline/ordinary/after-addition.candidate-2.ttl",
+        "candidates/baseline/ordinary/inputs.candidate-2.json",
+        "candidates/baseline/manifest.json",
+        "candidates/baseline/ordinary/unordered.candidate-2.ttl"
+      ],
+      "source_references": [
+        {
+          "path": "semantic_core/mc_ontology/sources/baseline/conformance/vectors.trig",
+          "locator": "158-219",
+          "sha256": "d7ebe0655ec35ad493162a3d5a8ef41678561a8d90c6733b0bd79e5b83ffb084"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/baseline/conformance/expected-semantics.md",
+          "locator": "29-35; 227-268",
+          "sha256": "0bf8d46f58c1b3c2286362ad87b956d2da01a4574bd57da9ab3bfdd081b7adb5"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/mc-spec-0.4.20.html",
+          "locator": "313-314; 382-383; 396-407; 423-424",
+          "sha256": "58d0dd8f6272043762bcd63ae7f4416a7e631dcd8cfaf845abac97bddec90494"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/baseline/conformance/expected.json",
+          "locator": "20-28",
+          "sha256": "bb5cba5ac500b0e2cbaa64e02be3d778cfa855dadbaab19a4026d262f76d53de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "lines 5558\u20135577; order.asserted_dominates is the authored seed and subproperty of order.dominates",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        }
+      ]
+    },
+    {
+      "id": "SRC-ALPHA-STATEVIEW",
+      "title": "Declared StateView selection and resolution policy",
+      "status": "unanswered",
+      "selection": null,
+      "ratification": null,
+      "notes": null,
+      "question": "Which exact read-only selection, presentation, narrowing and resolution policy should the generalized StateView declare?",
+      "candidate_selection": "A named view selects represented facts in its declared context/coordinate when any binding matches a selected entity; all bindings and distinct facts remain visible. IRI ordering is display only; conflicting or unordered facts remain distinct.",
+      "minimal_additions": "Five triples: name, rule, collapses_states, declared_narrowing and resolution_policy.",
+      "premise_ids": [
+        "A-G03",
+        "A-G04",
+        "A-G05",
+        "A-G06",
+        "A-G07"
+      ],
+      "recommendation": "Approve or amend this explicit identity-preserving policy as an example declaration. Keep its no-aggregation promise aligned with any future renderer, and do not infer temporal validity from a missing timestamp.",
+      "options": [
+        {
+          "id": "SRC-ALPHA-STATEVIEW/option-1",
+          "description": "Approve the proposed declaration for this bounded view example."
+        },
+        {
+          "id": "SRC-ALPHA-STATEVIEW/option-2",
+          "description": "Supply a different explicit policy and corresponding declarations, or defer adoption."
+        }
+      ],
+      "consequences": "No actual view renderer runs here. The text declares behavior; admission/query retention cannot prove that a renderer implements it. The original knowledge cutoff is carried without inventing validity or warrant evidence.",
+      "artifacts": [
+        "candidates/alpha/generalized-positive.additions.ttl",
+        "candidates/alpha/generalized-positive.current-profile-candidate.ttl"
+      ],
+      "source_references": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.projection_named lines 1306-1321; shape.collapse_declared lines 352-363",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/docs/STATE_MODEL.md",
+          "locator": "\u00a79 Projections",
+          "sha256": "91bf32eb39732be944be38e7928a4a52c3da0aca1744ab5b2d065065d49f4dd6"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 12.1; cid 10.1.2; cid 10.5.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ]
+    },
+    {
+      "id": "SRC-ALPHA-UNARY-WRITE",
+      "title": "New example provenance and singleton write key",
+      "status": "unanswered",
+      "selection": null,
+      "ratification": null,
+      "notes": null,
+      "question": "Should the two unary candidates carry the proposed authored-example provenance and named singleton key/source/ordering, or use supplied original premises?",
+      "candidate_selection": "Asserted provenance for state and key; one new key with integer value 1, a named singleton ordering, and a source referent naming the newly authored example.",
+      "minimal_additions": "Seven shared triples in each unary candidate.",
+      "premise_ids": [
+        "A-L04",
+        "A-L05",
+        "A-L06",
+        "A-L07",
+        "A-L08",
+        "A-L09",
+        "A-L10"
+      ],
+      "recommendation": "Approve these only as newly authored example data. If original observation/order premises exist, use those instead with their provenance. Apply the same chosen additions to both migration input and output.",
+      "options": [
+        {
+          "id": "SRC-ALPHA-UNARY-WRITE/option-1",
+          "description": "Approve the explicit authored singleton witness in both unary candidates."
+        },
+        {
+          "id": "SRC-ALPHA-UNARY-WRITE/option-2",
+          "description": "Supply the intended source/key/order/provenance or defer the premise."
+        }
+      ],
+      "consequences": "Key value 1 is not a timestamp. No before/after relation, global comparator, clock mapping, event observation or completeness claim is inferred. The unchanged promotion tool must still preserve all unary triples.",
+      "artifacts": [
+        "candidates/alpha/legacy-unary.additions.ttl",
+        "candidates/alpha/legacy-promoted.additions.ttl",
+        "candidates/alpha/legacy-unary.current-profile-candidate.ttl",
+        "candidates/alpha/legacy-promoted.current-profile-candidate.ttl"
+      ],
+      "source_references": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ]
+    },
+    {
+      "id": "SRC-ALPHA-FIXTURE-ROLE",
+      "title": "Future alpha fixture adoption and gate scope",
+      "status": "unanswered",
+      "selection": null,
+      "ratification": null,
+      "notes": null,
+      "question": "Should the additive candidates become separately designated current-profile positive examples, and what authoritative gate applies to each original and candidate?",
+      "candidate_selection": "Preserve generalized positive/negative and extension controls, plus the legacy input/output migration role. Keep the existing full-SHACL runner expectations and all original failures visible; candidates are additional proposals.",
+      "minimal_additions": "Role documentation and new fixture files only; no original expectation, migration contract or control is removed.",
+      "premise_ids": [],
+      "recommendation": "Keep FIX-004 as the explicit promotion contract, while adding author-approved current-profile positives separately. Obtain an explicit source-owner gate mapping; do not assume all alpha fixtures are M1\u2013M6 or silently waive their external gate.",
+      "options": [
+        {
+          "id": "SRC-ALPHA-FIXTURE-ROLE/option-1",
+          "description": "Adopt separately identified current-profile positives while retaining original roles and failure history, with an explicit gate mapping."
+        },
+        {
+          "id": "SRC-ALPHA-FIXTURE-ROLE/option-2",
+          "description": "Specify another authoritative correction/compatibility disposition with its rationale; unresolved items stay open."
+        }
+      ],
+      "consequences": "\u00a72.1.2 names M1\u2013M6. The baseline companion maps V-C3-1 to that intrusion; the supplied alpha audit does not map these alpha identities to it. The alpha full-engine gate remains separate and cannot be deleted by reclassification.",
+      "artifacts": [
+        "candidates/alpha/fixture-manifest.json",
+        "candidates/alpha/README.md",
+        "candidates/alpha/PREMISE_LEDGER.json"
+      ],
+      "source_references": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/tests/completeness-audit.md",
+          "locator": "FIX-001 through FIX-004 and EXT-001",
+          "sha256": "d1d28895d64a3048d74b69ff436eaae459d52868ec9c1501af8ec6d232518dd6"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/README.md",
+          "locator": "lines 44-50",
+          "sha256": "70fe389292f96a4275f77d3803b0b8f11bf8e8bfa0ccb995b4c08a322050dbf8"
+        },
+        {
+          "path": "semantic_core/mc_ontology/conformance.py",
+          "locator": "run_alpha2_fixtures and limitations",
+          "sha256": "145c244e34b7ea63f810e1f9934b2541d1e8de64238055ba85e026af3bee2c1a"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/baseline/conformance/expected-semantics.md",
+          "locator": "29-35; 227-268",
+          "sha256": "0bf8d46f58c1b3c2286362ad87b956d2da01a4574bd57da9ab3bfdd081b7adb5"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/mc-spec-0.4.20.html",
+          "locator": "313-314; 382-383; 396-407; 423-424",
+          "sha256": "58d0dd8f6272043762bcd63ae7f4416a7e631dcd8cfaf845abac97bddec90494"
+        }
+      ]
+    },
+    {
+      "id": "B-D03",
+      "title": "Authority, publication and source acceptance evidence",
+      "status": "unanswered",
+      "selection": null,
+      "ratification": null,
+      "notes": null,
+      "question": "Which source authority and publication target should adopt accepted changes, and what evidence is required to close the source-acceptance decision?",
+      "candidate_selection": "No authority acceptance, publication target or source release number is selected. The current package is a reviewable proposal with preserved source evidence.",
+      "minimal_additions": "No source amendment is executed by this decision package.",
+      "premise_ids": [],
+      "recommendation": "Record authoritative ratification of the exact chosen premises and fixture roles, then run the selected acceptance target and bind the resulting evidence to the published source identity.",
+      "options": [
+        {
+          "id": "B-D03/option-1",
+          "description": "Ratify explicitly selected premises under a named source authority/publication target and define the required acceptance evidence."
+        },
+        {
+          "id": "B-D03/option-2",
+          "description": "Defer publication/ratification; retain proposed artifacts and keep source acceptance open."
+        }
+      ],
+      "consequences": "Successful candidate verification is necessary technical evidence, not ratification. REQ-SOURCE-GOVERNANCE-05 and the original full-ontology goal remain open pending authoritative source decisions and the applicable acceptance evidence.",
+      "artifacts": [
+        "candidates/baseline/premise-ledger.json",
+        "candidates/alpha/PREMISE_LEDGER.json",
+        "review-input/MC_Ontology_0.3.1_Review_2026-10-13_ChatGPT_GPT-6.md"
+      ],
+      "source_references": [
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/mc-spec-0.4.20.html",
+          "locator": "313-314; 382-383; 396-407; 423-424",
+          "sha256": "58d0dd8f6272043762bcd63ae7f4416a7e631dcd8cfaf845abac97bddec90494"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/baseline/conformance/expected-semantics.md",
+          "locator": "29-35; 227-268",
+          "sha256": "0bf8d46f58c1b3c2286362ad87b956d2da01a4574bd57da9ab3bfdd081b7adb5"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/baseline/README.md",
+          "locator": "25-49; 64-79; 118-122",
+          "sha256": "b81c06d207073569ef509886d76a2869dd53e7503a886589df75cb3d9776d806"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Every recommendation is an agent proposal; every selection and ratification is null/unanswered. No next source release number is chosen.",
+    "All original fixtures, active and pending historical expectations, negative controls, migration inputs/outputs and failed evidence remain preserved.",
+    "Static baseline candidate-1 stays additive. Public candidate-2 explicitly replaces a fixture-derived value-order edge with its proposed authored seed; it is a separately declared invocation reencoding, not a silent change to source evidence.",
+    "The baseline candidate does not contain or establish an M2 execution or the complete M1\u2013M6 intrusion.",
+    "The generalized occurrence gains structural record/variant witnesses only, not invented behavioral or causal content.",
+    "StateView policies remain declared text; no actual view renderer is exercised by the candidates.",
+    "The custom unary ex:eq is retained and has no supplied evaluation semantics; it is not silently mapped to core equals.",
+    "The original full-ontology implementation goal remains open. This package neither ratifies source choices nor claims full source acceptance."
+  ]
+}

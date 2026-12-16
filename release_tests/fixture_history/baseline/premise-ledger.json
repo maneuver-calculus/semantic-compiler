@@ -1,0 +1,414 @@
+{
+  "schema_version": "mc-source-candidate-premises/1",
+  "candidate_id": "V-C3-1/candidate-1",
+  "date": "2026-10-13",
+  "status": "proposed-unratified",
+  "source_release_selected": null,
+  "source_gate_closed": false,
+  "scope": "Minimal additive entity completion plus separately labeled public-invocation supplement; no normative changes.",
+  "sources": {
+    "vector": {
+      "path": "semantic_core/mc_ontology/sources/baseline/conformance/vectors.trig",
+      "sha256": "d7ebe0655ec35ad493162a3d5a8ef41678561a8d90c6733b0bd79e5b83ffb084",
+      "lines": "158-219",
+      "relevance": "M3 blocked/available comparison; two channel values, roles, order keys; no entity identifier or executable key ordering."
+    },
+    "expected": {
+      "path": "semantic_core/mc_ontology/sources/baseline/conformance/expected.json",
+      "sha256": "bb5cba5ac500b0e2cbaa64e02be3d778cfa855dadbaab19a4026d262f76d53de",
+      "lines": "20-28",
+      "relevance": "Conforms=true is the active assertion; s1 availability and s0 unavailability remain separately pending historical expectations."
+    },
+    "role": {
+      "path": "semantic_core/mc_ontology/sources/baseline/conformance/expected-semantics.md",
+      "sha256": "0bf8d46f58c1b3c2286362ad87b956d2da01a4574bd57da9ab3bfdd081b7adb5",
+      "lines": "29-35; 227-268",
+      "relevance": "Explicitly maps vectors to the fully abstract M1-M6 reference intrusion, and V-C3-1 to the M2/M3 scenario."
+    },
+    "spec": {
+      "path": "semantic_core/mc_ontology/sources/spec/mc-spec-0.4.20.html",
+      "sha256": "58d0dd8f6272043762bcd63ae7f4416a7e631dcd8cfaf845abac97bddec90494",
+      "lines": "313-314; 382-383; 396-407; 423-424",
+      "relevance": "Reference-intrusion obligation, entity grounding, state threading, per-source ordered writes, and exact availability example."
+    },
+    "coordinate_shape": {
+      "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+      "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de",
+      "lines": "454-488",
+      "relevance": "CoordinateFact legacy alternative requires a single condition.entity of world:Entity."
+    },
+    "state_model": {
+      "path": "semantic_core/mc_ontology/sources/alpha2/docs/STATE_MODEL.md",
+      "sha256": "91bf32eb39732be944be38e7928a4a52c3da0aca1744ab5b2d065065d49f4dd6",
+      "lines": "35-79",
+      "relevance": "Unary compatibility and minimal concrete Entity referents; no canonical reference-intrusion entity ID supplied."
+    },
+    "baseline_entity": {
+      "path": "semantic_core/mc_ontology/sources/baseline/mc.ttl",
+      "sha256": "0763f3e11edf8ef589fdb35e34ba46033f831cda590335f6d87d9c62491c4864",
+      "lines": "1924-1930",
+      "relevance": "onEntity is the entity slot of the condition-state fact; baseline entity taxonomy is open."
+    },
+    "baseline_role": {
+      "path": "semantic_core/mc_ontology/sources/baseline/README.md",
+      "sha256": "b81c06d207073569ef509886d76a2869dd53e7503a886589df75cb3d9776d806",
+      "lines": "25-49; 64-79; 118-122",
+      "relevance": "Final 0.4.20.2 deposit includes the 20-vector conformance suite; historical source acceptance is a different profile/result."
+    },
+    "authored_order_contract": {
+      "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+      "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9",
+      "lines": "5558-5577",
+      "relevance": "order.asserted_dominates is the policy-authored seed; it is an rdfs:subPropertyOf derived order.dominates, with asserted relation provenance."
+    }
+  },
+  "established_findings": [
+    {
+      "id": "B-E01",
+      "finding": "V-C3-1 is an M1-M6 acceptance-vector realization, as its own source companion explicitly states.",
+      "support": [
+        "role",
+        "spec",
+        "baseline_role"
+      ]
+    },
+    {
+      "id": "B-E02",
+      "finding": "The vector contains no condition entity/onEntity assertion and no supplied concrete entity IRI for either channel fact.",
+      "support": [
+        "vector"
+      ]
+    },
+    {
+      "id": "B-E03",
+      "finding": "The source describes one channel changing from none to established; using one entity is a reasonable completion, but does not recover an asserted referent or a measured identity.",
+      "support": [
+        "vector",
+        "role",
+        "spec"
+      ]
+    },
+    {
+      "id": "B-E04",
+      "finding": "The vector includes no M2 record or execution, and uses rdfs:seeAlso state membership. The prose's fuller state/M2 account is not fully materialized in this bounded rule vector.",
+      "support": [
+        "vector",
+        "role"
+      ]
+    }
+  ],
+  "added_triples": [
+    {
+      "id": "B-P01",
+      "file": "V-C3-1.entity-overlay.candidate-1.ttl",
+      "triple": [
+        "<https://maneuvercalculus.org/conformance#cs0_ch>",
+        "<https://maneuvercalculus.org/ontology/state/condition.entity>",
+        "<urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:channel_subject>"
+      ],
+      "status": "proposed-unratified",
+      "support": [
+        "vector",
+        "role",
+        "spec",
+        "coordinate_shape",
+        "state_model",
+        "baseline_entity"
+      ],
+      "basis": "The contract requires entity grounding; the shared channel reading supports this proposal. Neither this entity IRI nor the two co-reference links is asserted by the source. Explicit Entity type declares the proposed referent without inventing a domain subtype."
+    },
+    {
+      "id": "B-P02",
+      "file": "V-C3-1.entity-overlay.candidate-1.ttl",
+      "triple": [
+        "<https://maneuvercalculus.org/conformance#cs1_ch>",
+        "<https://maneuvercalculus.org/ontology/state/condition.entity>",
+        "<urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:channel_subject>"
+      ],
+      "status": "proposed-unratified",
+      "support": [
+        "vector",
+        "role",
+        "spec",
+        "coordinate_shape",
+        "state_model",
+        "baseline_entity"
+      ],
+      "basis": "The contract requires entity grounding; the shared channel reading supports this proposal. Neither this entity IRI nor the two co-reference links is asserted by the source. Explicit Entity type declares the proposed referent without inventing a domain subtype."
+    },
+    {
+      "id": "B-P03",
+      "file": "V-C3-1.entity-overlay.candidate-1.ttl",
+      "triple": [
+        "<urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:channel_subject>",
+        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+        "<https://maneuvercalculus.org/ontology/world/Entity>"
+      ],
+      "status": "proposed-unratified",
+      "support": [
+        "vector",
+        "role",
+        "spec",
+        "coordinate_shape",
+        "state_model",
+        "baseline_entity"
+      ],
+      "basis": "The contract requires entity grounding; the shared channel reading supports this proposal. Neither this entity IRI nor the two co-reference links is asserted by the source. Explicit Entity type declares the proposed referent without inventing a domain subtype."
+    },
+    {
+      "id": "B-P04",
+      "file": "ordinary/order-overlay.candidate-1.ttl",
+      "triple": [
+        "<https://maneuvercalculus.org/conformance#ok_s0_c3>",
+        "<https://maneuvercalculus.org/ontology/state/order_key.ordering>",
+        "<urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:scenario_order>"
+      ],
+      "status": "proposed-integration-premise",
+      "support": [
+        "vector",
+        "role",
+        "spec"
+      ],
+      "basis": "The two keys already exist; these named source and ordering carriers make their comparison explicit. The source and ordering IRIs are local proposal identifiers, not recovered measured provenance. Frozen Measured annotations remain verbatim fixture declarations, not independent verification."
+    },
+    {
+      "id": "B-P05",
+      "file": "ordinary/order-overlay.candidate-1.ttl",
+      "triple": [
+        "<https://maneuvercalculus.org/conformance#ok_s0_c3>",
+        "<https://maneuvercalculus.org/ontology/state/order_key.source>",
+        "<urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:scenario_source>"
+      ],
+      "status": "proposed-integration-premise",
+      "support": [
+        "vector",
+        "role",
+        "spec"
+      ],
+      "basis": "The two keys already exist; these named source and ordering carriers make their comparison explicit. The source and ordering IRIs are local proposal identifiers, not recovered measured provenance. Frozen Measured annotations remain verbatim fixture declarations, not independent verification."
+    },
+    {
+      "id": "B-P06",
+      "file": "ordinary/order-overlay.candidate-1.ttl",
+      "triple": [
+        "<https://maneuvercalculus.org/conformance#ok_s1_c3>",
+        "<https://maneuvercalculus.org/ontology/state/order_key.ordering>",
+        "<urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:scenario_order>"
+      ],
+      "status": "proposed-integration-premise",
+      "support": [
+        "vector",
+        "role",
+        "spec"
+      ],
+      "basis": "The two keys already exist; these named source and ordering carriers make their comparison explicit. The source and ordering IRIs are local proposal identifiers, not recovered measured provenance. Frozen Measured annotations remain verbatim fixture declarations, not independent verification."
+    },
+    {
+      "id": "B-P07",
+      "file": "ordinary/order-overlay.candidate-1.ttl",
+      "triple": [
+        "<https://maneuvercalculus.org/conformance#ok_s1_c3>",
+        "<https://maneuvercalculus.org/ontology/state/order_key.source>",
+        "<urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:scenario_source>"
+      ],
+      "status": "proposed-integration-premise",
+      "support": [
+        "vector",
+        "role",
+        "spec"
+      ],
+      "basis": "The two keys already exist; these named source and ordering carriers make their comparison explicit. The source and ordering IRIs are local proposal identifiers, not recovered measured provenance. Frozen Measured annotations remain verbatim fixture declarations, not independent verification."
+    },
+    {
+      "id": "B-P13",
+      "file": "ordinary/current.candidate-2.ttl",
+      "files": [
+        "ordinary/before.candidate-2.ttl",
+        "ordinary/current.candidate-2.ttl",
+        "ordinary/unordered.candidate-2.ttl"
+      ],
+      "triple": [
+        "<https://maneuvercalculus.org/conformance#val_est>",
+        "<https://maneuvercalculus.org/ontology/state/order.asserted_dominates>",
+        "<https://maneuvercalculus.org/conformance#val_none_ch>"
+      ],
+      "status": "proposed-source-supported-reencoding",
+      "support": [
+        "vector",
+        "authored_order_contract",
+        "spec"
+      ],
+      "basis": "Represent the source's established-dominates-none value-order declaration with the existing public authored seed. The ontology entails the same closure edge. This is distinct from the separate proposed write-key order and does not select a tiebreak."
+    }
+  ],
+  "invocation_premises": [
+    {
+      "id": "B-P08",
+      "field": "items[0].orders[0].before[0]",
+      "value": [
+        "https://maneuvercalculus.org/conformance#ok_s0_c3",
+        "https://maneuvercalculus.org/conformance#ok_s1_c3"
+      ],
+      "status": "proposed-source-supported-order",
+      "support": [
+        "role",
+        "spec"
+      ],
+      "qualification": "The qualitative before/after relation is supported by the narrated state sequence; associating these measured fixture keys with an executable source/ordering is this proposal, not an existing assertion."
+    },
+    {
+      "id": "B-P09",
+      "field": "native invocation times and split",
+      "value": {
+        "before_at": 0,
+        "after_at": 1,
+        "context": "urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:frame"
+      },
+      "status": "proposed-integration-convention",
+      "support": [
+        "vector",
+        "role"
+      ],
+      "qualification": "0 and 1 order recorded admissions only. They are not recovered timestamps or proof of an M2 occurrence. The graph split exposes the source's s0/s1 comparison as two selected snapshot inputs. Both facts keep their exact identities."
+    },
+    {
+      "id": "B-P10",
+      "field": "items[0].consumption_history_complete",
+      "value": false,
+      "status": "conservative-carrier-declaration",
+      "support": [
+        "vector"
+      ],
+      "qualification": "No consumption evidence or completeness assertion is invented. No consumable fact is declared in this vector."
+    },
+    {
+      "id": "B-P11",
+      "field": "items[0].clock/threadings/uses/withdrawals",
+      "value": [],
+      "status": "no-event-premises-supplied",
+      "support": [
+        "vector"
+      ],
+      "qualification": "Empty input lists are not evidence that no events exist. This witness tests ordered stated snapshots, not M2 execution or universal history completeness."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "B-D01",
+      "question": "Do both channel facts refer to one abstract scenario entity, and is channel_subject an acceptable scoped referent (or should the source owner supply another identity)?",
+      "recommendation": "Accept one explicit shared abstract entity only after source-owner confirmation.",
+      "selected": null
+    },
+    {
+      "id": "B-D02",
+      "question": "Should V-C3-1 remain a bounded static source-rule vector with the 3-triple completion, accompanied by the separately versioned ordered-snapshot witness?",
+      "recommendation": "Keep those roles separate. Do not characterize the supplement as a supplied M2 execution or the complete M1-M6 suite.",
+      "selected": null
+    },
+    {
+      "id": "B-D03",
+      "question": "Which source authority/version should publish the accepted correction, and what evidence closes its source-acceptance decision?",
+      "recommendation": "Record authoritative ratification and rerun the selected acceptance target; no upstream release number is chosen here.",
+      "selected": null
+    }
+  ],
+  "public_invocation_revision": {
+    "candidate_id": "V-C3-1/public-candidate-2",
+    "status": "proposed-unratified",
+    "failed_attempt": "docs/ontology/2026-10-13-source-review/verification/public-candidates-01/",
+    "preserved_inputs": "docs/ontology/2026-10-13-source-review/verification/public-candidates-01/baseline-inputs/",
+    "failure": "First ordinary admission rejected fixture-authored state/order.dominates at the public source gate. Lower-level static stage checks did not establish public admission.",
+    "source_candidate_1_changed": false,
+    "transformation": {
+      "ordinary/before.candidate-2.ttl": {
+        "previous": "ordinary/before.candidate-1.ttl",
+        "previous_sha256": "624b729565fee39fd0946624d043ea23d63a4ff07be9e06ba96a4136a7949622",
+        "sha256": "1dafc1c5025849fc2946cebfac5f692f1974a51555ae47a5a3792229963174bb",
+        "triples": 38,
+        "removed": [
+          [
+            "<https://maneuvercalculus.org/conformance#val_est>",
+            "<https://maneuvercalculus.org/ontology/state/order.dominates>",
+            "<https://maneuvercalculus.org/conformance#val_none_ch>"
+          ]
+        ],
+        "added": [
+          [
+            "<https://maneuvercalculus.org/conformance#val_est>",
+            "<https://maneuvercalculus.org/ontology/state/order.asserted_dominates>",
+            "<https://maneuvercalculus.org/conformance#val_none_ch>"
+          ]
+        ]
+      },
+      "ordinary/after-addition.candidate-2.ttl": {
+        "previous": "ordinary/after-addition.candidate-1.ttl",
+        "previous_sha256": "614ff3330c49c8351ce6c00a5be737327b500e1e9559dd8794846a5909185f8f",
+        "sha256": "4339afaa3305e5623caaf36cfb44a6196c6b1494ae371ae5519f408ce71b34c0",
+        "triples": 7,
+        "removed": [],
+        "added": []
+      },
+      "ordinary/current.candidate-2.ttl": {
+        "previous": "ordinary/current.candidate-1.ttl",
+        "previous_sha256": "8fbaf0ee6148a925e9433c4f644e4d3391b6e03b39a7ebc3f41b2601e105ec01",
+        "sha256": "6e39e586ed6acf46861fe2a52d56c4d85eacf1461c1d0c8bb092893903af96fb",
+        "triples": 45,
+        "removed": [
+          [
+            "<https://maneuvercalculus.org/conformance#val_est>",
+            "<https://maneuvercalculus.org/ontology/state/order.dominates>",
+            "<https://maneuvercalculus.org/conformance#val_none_ch>"
+          ]
+        ],
+        "added": [
+          [
+            "<https://maneuvercalculus.org/conformance#val_est>",
+            "<https://maneuvercalculus.org/ontology/state/order.asserted_dominates>",
+            "<https://maneuvercalculus.org/conformance#val_none_ch>"
+          ]
+        ]
+      },
+      "ordinary/unordered.candidate-2.ttl": {
+        "previous": "V-C3-1.entity-completion.candidate-1.ttl",
+        "previous_sha256": "4dc74c4b0612dbd4b9c5237fccf943b097d83866ab1ce9525b12fa6ec815a421",
+        "sha256": "052a917960e1cd4ce41af2a278780012698331e7d0c369c911dd7f8d156fbd1b",
+        "triples": 41,
+        "removed": [
+          [
+            "<https://maneuvercalculus.org/conformance#val_est>",
+            "<https://maneuvercalculus.org/ontology/state/order.dominates>",
+            "<https://maneuvercalculus.org/conformance#val_none_ch>"
+          ]
+        ],
+        "added": [
+          [
+            "<https://maneuvercalculus.org/conformance#val_est>",
+            "<https://maneuvercalculus.org/ontology/state/order.asserted_dominates>",
+            "<https://maneuvercalculus.org/conformance#val_none_ch>"
+          ]
+        ]
+      }
+    }
+  },
+  "removed_triples": [
+    {
+      "id": "B-P12",
+      "triple": [
+        "<https://maneuvercalculus.org/conformance#val_est>",
+        "<https://maneuvercalculus.org/ontology/state/order.dominates>",
+        "<https://maneuvercalculus.org/conformance#val_none_ch>"
+      ],
+      "files": [
+        "ordinary/before.candidate-2.ttl",
+        "ordinary/current.candidate-2.ttl",
+        "ordinary/unordered.candidate-2.ttl"
+      ],
+      "status": "public-invocation-reencoding-only",
+      "support": [
+        "vector",
+        "authored_order_contract"
+      ],
+      "basis": "Remove the fixture's closure assertion only in public-candidate-2 inputs, where authoring a derived relation is prohibited. Static source and candidate-1 retain it byte-for-byte. No value-order fact is withdrawn from the proposed meaning."
+    }
+  ]
+}

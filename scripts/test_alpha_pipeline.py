@@ -41,20 +41,42 @@ class Gates(unittest.TestCase):
             with self.assertRaises(ValueError):
                 security_checks.static(name, data)
 
-    def test_regression_or_silent_fix(self):
-        vectors = [dict(name=str(i), active_passed=True, active_checks=[dict(passed=True)]*n,
-                        pending_checks=[dict(passed=True)] if i < 9 else []) for i,n in enumerate([3]*6+[2]*13)]
-        vectors.append(dict(name='V-C3-1',active_passed=False,pending_checks=[],
-                            active_checks=[dict(kind='conforms',expected=True,observed=False,passed=False)]))
-        fixtures = [dict(name=n+'.ttl',passed=False,expected_conforms=True,conforms=False)
-                    for n in ('generalized-positive','legacy-unary','legacy-promoted')]
-        fixtures.extend(dict(name=str(i),passed=True) for i in range(2))
-        report = dict(passed=False,alpha2=dict(fixtures=fixtures),baseline=dict(vectors=vectors))
-        alpha_suites.compare(report, 1)
-        for row, field, value in [(fixtures[0],'conforms',True), (vectors[-1],'name','changed'),
-                                  (fixtures[-1],'error',{}), (vectors[-1],'active_passed',True)]:
-            with patch.dict(row, {field:value}), self.assertRaises(ValueError):
-                alpha_suites.compare(report, 1)
+    def test_conformance_requires_every_expected_outcome(self):
+        vectors = [dict(name=name, active_passed=True, active_checks=[dict(passed=True) for _ in range(n)],
+                        pending_checks=[dict(passed=True) for _ in range(m)])
+                   for name,(n,m) in alpha_suites.COVERAGE.items()]
+        for vector in vectors:
+            if vector['name'] in alpha_suites.ADVISORIES:
+                focus,shape,count=alpha_suites.ADVISORIES[vector['name']]
+                results=[dict(focus=[f'<https://maneuvercalculus.org/conformance#{focus}>'],
+                              shape=[f'<https://maneuvercalculus.org/ontology/validation/shape.{shape}>'],
+                              severity=[alpha_suites.INFO])]
+                results.extend(dict(severity=[alpha_suites.VIOLATION]) for _ in range(count))
+                vector.update(observed=dict(validation=dict(conforms=count==0,results=results)))
+        fixtures = [dict(name=name,passed=True,expected_conforms=ok,conforms=ok)
+                    for name,ok in alpha_suites.FIXTURES.items()]
+        report = dict(passed=True,alpha2=dict(fixtures=fixtures),baseline=dict(vectors=vectors))
+        alpha_suites.compare(report, 0)
+        with self.assertRaises(ValueError):
+            alpha_suites.compare(report, 1)
+        for vector in vectors:
+            if vector['name'] in alpha_suites.ADVISORIES:
+                validation=vector['observed']['validation']
+                with patch.dict(validation,results=validation['results'][1:]), self.assertRaises(ValueError):
+                    alpha_suites.compare(report, 0)
+                with patch.dict(validation['results'][0],focus=[]), self.assertRaises(ValueError):
+                    alpha_suites.compare(report, 0)
+        for f in fixtures:
+            for change in [dict(conforms=not f['conforms']), dict(passed=False), dict(error={}),
+                           dict(expected_conforms=not f['conforms'], conforms=not f['conforms'])]:
+                with patch.dict(f, change), self.assertRaises(ValueError):
+                    alpha_suites.compare(report, 0)
+        for row,field,value in [(vectors[-1],'name','changed'), (vectors[2],'active_passed',False),
+                                (vectors[2],'active_checks',[]), (vectors[2],'pending_checks',[]),
+                                (vectors[2]['pending_checks'][1],'passed',False),
+                                (report,'passed',False)]:
+            with patch.dict(row,{field:value}), self.assertRaises(ValueError):
+                alpha_suites.compare(report, 0)
 
     def test_recovery_is_exact(self):
         with tempfile.TemporaryDirectory() as tmp:

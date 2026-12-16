@@ -1,0 +1,102 @@
+{
+  "draft": {
+    "catalog_sha256": "3060b8222560e78eb0e55db713ca58948b79915b7ccff91125ec2823ad5e8a85",
+    "maneuvers": [],
+    "name": "Calendar",
+    "procedures": [
+      {
+        "alternatives": [],
+        "claims": [],
+        "id": "relationship--0",
+        "notes": [],
+        "open": "",
+        "revision": "2026-12-15T00:00:00Z",
+        "status": "pending",
+        "subject": "Aster",
+        "tags": []
+      },
+      {
+        "alternatives": [],
+        "claims": [],
+        "id": "relationship--1",
+        "notes": [],
+        "open": "",
+        "revision": "2026-12-15T00:00:00Z",
+        "status": "pending",
+        "subject": "Birch",
+        "tags": []
+      }
+    ],
+    "schema": "mc-tag-review/1",
+    "screen_terms": [
+      "Calendar"
+    ],
+    "technique": "T9999"
+  },
+  "edges": [
+    {
+      "candidates": [
+        {
+          "block_sha256": "6815bf5dc5f4ec89268065409ace149899d7ddea24e63bf5d04ea5a9c7989703",
+          "edition": "95ccfd2d77f733915800a0ef9689d87be166514ce0f4a77cc8680264e1808023",
+          "end": 65,
+          "excerpt_sha256": "6815bf5dc5f4ec89268065409ace149899d7ddea24e63bf5d04ea5a9c7989703",
+          "h": [],
+          "locator": "/html[1]/body[1]/p[1]",
+          "start": 0,
+          "subject_in_block_or_heading": true,
+          "text": "Aster received the current calendar reading from the local clock.",
+          "w": "e52007fda780c4345dc4bc62"
+        }
+      ],
+      "citation_id": "relationship--0@2026-12-15T00:00:00Z/external_references/0",
+      "edition": "95ccfd2d77f733915800a0ef9689d87be166514ce0f4a77cc8680264e1808023",
+      "expected_title": "Aster observation",
+      "id": "relationship--0",
+      "identity": "matched",
+      "observed_title": "Aster observation",
+      "parser": "atlas-html-blocks/1",
+      "reason": "bibliography title in document title or PDF opening",
+      "subject": "Aster",
+      "topical_blocks": 1,
+      "total_blocks": 1,
+      "url": "https://fixture.example/Aster"
+    },
+    {
+      "candidates": [
+        {
+          "block_sha256": "2488810eb023e9b517d639f2e14a11c7d792c6e5afdaca20fd2e753a53a2fc4b",
+          "edition": "60f934bec0952abd8ca9461b93c159301aa547c3a821fa45e69c43eb97a0ce35",
+          "end": 68,
+          "excerpt_sha256": "2488810eb023e9b517d639f2e14a11c7d792c6e5afdaca20fd2e753a53a2fc4b",
+          "h": [],
+          "locator": "/html[1]/body[1]/p[1]",
+          "start": 0,
+          "subject_in_block_or_heading": true,
+          "text": "Birch requested a calendar reading. The request remained unanswered.",
+          "w": "21cb7aa9cbc3111fdc8bea83"
+        }
+      ],
+      "citation_id": "relationship--1@2026-12-15T00:00:00Z/external_references/0",
+      "edition": "60f934bec0952abd8ca9461b93c159301aa547c3a821fa45e69c43eb97a0ce35",
+      "expected_title": "Birch observation",
+      "id": "relationship--1",
+      "identity": "matched",
+      "observed_title": "Birch observation",
+      "parser": "atlas-html-blocks/1",
+      "reason": "bibliography title in document title or PDF opening",
+      "subject": "Birch",
+      "topical_blocks": 1,
+      "total_blocks": 1,
+      "url": "https://fixture.example/Birch"
+    }
+  ],
+  "missing": [
+    {
+      "field": "returned-value",
+      "relationship": "relationship--1"
+    }
+  ],
+  "schema": "mc-source-packet/1",
+  "synthetic": true
+}

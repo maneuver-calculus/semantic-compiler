@@ -14,6 +14,10 @@ on:
         description: Request one protected environment approval
         type: boolean
         default: false
+      full_source:
+        description: Require fresh source qualification on this non-recovery dispatch
+        type: boolean
+        default: false
       recovery_run:
         description: Only for partial publication, original failed run ID
         type: string
@@ -40,6 +44,8 @@ jobs:
       origin: ${{ steps.check.outputs.origin }}
       original: ${{ steps.check.outputs.original }}
       receipt: ${{ steps.check.outputs.receipt }}
+      draft_id: ${{ steps.check.outputs.draft_id }}
+      proof: ${{ steps.plan.outputs.proof }}
     steps:
       - id: check
         shell: python
@@ -87,12 +93,15 @@ jobs:
           refs = api('git/matching-refs/tags/'+tag)
           need(isinstance(refs,list) and all(r['ref'] != 'refs/tags/'+tag for r in refs))
           recovery = e['RECOVER']
+          draft_id = ''
           for page in range(1, 11):
               releases = api('releases?per_page=100&page='+str(page))
               need(isinstance(releases,list))
               for r in releases:
                   if r['tag_name'] == tag:
                       need(recovery and r['draft'] and r['prerelease'] and r['target_commitish'] == sha)
+                      need(not draft_id and type(r['id']) is int and r['id'] > 0)
+                      draft_id = str(r['id'])
               if len(releases) < 100:
                   break
           else:
@@ -102,7 +111,7 @@ jobs:
                   need(recovery and r.status == 200)
           except HTTPError as ex:
               need(ex.code == 404 and not recovery)
-          outputs = dict(version=version, origin=recovery or e['GITHUB_RUN_ID'])
+          outputs = dict(version=version, origin=recovery or e['GITHUB_RUN_ID'], draft_id=draft_id)
           if recovery:
               need(re.fullmatch('[1-9][0-9]*',recovery) and re.fullmatch('[0-9a-f]{64}',e['RETAINED']))
               base = 'actions/runs/'+recovery
@@ -122,9 +131,27 @@ jobs:
               need('original' in outputs and 'receipt' in outputs)
           else:
               need(not e['RETAINED'])
+              outputs['main_ci'] = str(ci.get('id', ''))
           with open(e['GITHUB_OUTPUT'],'a') as out:
               for key, value in outputs.items():
                   print(key+'='+value, file=out)
+      - if: inputs.recovery_run == ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - if: inputs.recovery_run == ''
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - id: plan
+        name: Check protected main source evidence
+        if: inputs.recovery_run == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE_FULL: ${{ inputs.full_source }}
+          MAIN_CI: ${{ steps.check.outputs.main_ci }}
+        run: python -IB scripts/source_qualification.py plan
 
   distributions:
     needs: preflight
@@ -134,6 +161,7 @@ jobs:
     uses: ./.github/workflows/build-test.yml
     with:
       release-tag: v${{ needs.preflight.outputs.version }}
+      source-proof: ${{ needs.preflight.outputs.proof }}
 
   recover:
     needs: preflight
@@ -263,6 +291,7 @@ jobs:
           printf 'artifact=%s\noriginal=%s\nreceipt=%s\ndigest=%s\nwheel=%s\nsdist=%s\n' "$ARTIFACT" "$ORIGINAL_ID" "$RECEIPT" "$PIN" "$WHEEL" "$SDIST" >> "$GITHUB_OUTPUT"
       - name: Candidate decision
         env:
+          PROOF: ${{ needs.preflight.outputs.proof }}
           PLAN: ${{ steps.check.outputs.plan }}
           LIVE: ${{ inputs.promote }}
         run: |
@@ -278,8 +307,14 @@ jobs:
             echo "| maneuver_calculus-$VERSION.tar.gz | $SDIST |"
             echo "| release.json | $PIN |"
             echo
-            echo "Source run passed Ubuntu and Windows standard and ontology profiles, source and browser tests, static checks, redacted secrets and advisory scans."
-            echo "Source conformance remains partial (44/45 active and 2/5 alpha expectations). Historical authority fixtures are external."
+            if [[ -n "$RECOVER" ]]; then
+              echo "Reconciled original run $ORIGIN without rebuilding."
+            elif [[ -n "$PROOF" ]]; then
+              echo "Source and browser checks reused from protected main CI ${PROOF%%.*} on $GITHUB_SHA."
+            else
+              echo "Source and browser checks executed in this run."
+            fi
+            echo "Fixture checks passed for the local successor profile. Source governance remains open. Historical authority fixtures are external."
             echo "Compare these bytes independently before approval. Dry runs end here."
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -426,6 +461,7 @@ jobs:
       VERSION: ${{ needs.preflight.outputs.version }}
       ORIGIN: ${{ needs.preflight.outputs.origin }}
       ORIGINAL_ID: ${{ needs.review.outputs.original }}
+      EXPECTED_DRAFT: ${{ needs.preflight.outputs.draft_id }}
       PIN: ${{ needs.review.outputs.digest }}
       WHEEL: ${{ needs.review.outputs.wheel }}
       SDIST: ${{ needs.review.outputs.sdist }}
@@ -448,8 +484,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          import base64, hashlib, json, os, re, subprocess
+          import base64, hashlib, http.client, json, os, re, subprocess
           from pathlib import Path
+          from urllib.parse import urlencode
           e = os.environ
           def need(ok):
               if not ok:
@@ -478,13 +515,34 @@ jobs:
           def validate(row, draft):
               need(row['draft'] is draft and row['prerelease'] is True and row['tag_name'] == tag
                    and row['name'] == title and row['body'] == notes and row['target_commitish'] == sha)
+              need(type(row['id']) is int and row['id'] > 0 and row['id'] == draft_id)
+          def upload(name, payload):
+              # Send the verified bytes directly. Do not stream stdin or follow redirects.
+              conn = http.client.HTTPSConnection('uploads.github.com', timeout=90)
+              try:
+                  path = '/' + base + route + '/assets?' + urlencode({'name':name})
+                  conn.request('POST', path, body=payload, headers={
+                      'Authorization':'Bearer ' + e['GH_TOKEN'],
+                      'User-Agent':'mc-release-finalizer',
+                      'Accept':'application/vnd.github+json',
+                      'Content-Type':'application/octet-stream',
+                      'Content-Length':str(len(payload))})
+                  response = conn.getresponse()
+                  need(response.status == 201)
+                  item = json.loads(response.read(1048576))
+                  need(item['name'] == name and item['state'] == 'uploaded' and item['size'] == len(payload))
+                  need(type(item['id']) is int and item['id'] > 0)
+                  return item['id']
+              finally:
+                  conn.close()
           def assets():
-              seen = set()
+              seen = {}
               for item in listing(route+'/assets'):
                   name = item['name']
                   need(name in files and name not in seen and item['state'] == 'uploaded'
+                       and type(item['id']) is int and item['id'] > 0 and item['id'] not in seen.values()
                        and item['size'] == len(files[name]) and api('releases/assets/'+str(item['id']),binary=True) == files[name])
-                  seen.add(name)
+                  seen[name] = item['id']
               return seen
           sha, version = e['GITHUB_SHA'], e['VERSION']
           repo = 'maneuver-calculus/semantic-compiler'
@@ -510,25 +568,28 @@ jobs:
           files['SHA256SUMS'] = ''.join(hashlib.sha256(data).hexdigest()+'  '+name+'\n'
                                         for name,data in sorted(files.items())).encode()
           drafts = conflict()
-          if drafts:
+          if e['EXPECTED_DRAFT']:
               need(e['RECOVER'])
               draft, = drafts
+              need(str(draft['id']) == e['EXPECTED_DRAFT'])
           else:
+              need(not drafts)
               draft = api('releases',dict(tag_name=tag,target_commitish=sha,name=title,body=notes,
                                           draft=True,prerelease=True,generate_release_notes=False),'POST')
+          draft_id = draft['id']
           validate(draft,True)
           route = 'releases/'+str(int(draft['id']))
           existing = assets()
-          for name in sorted(files.keys()-existing):
-              url = 'https://uploads.github.com/'+base+route+'/assets?name='+name
-              subprocess.run(['gh','api','--method','POST',url,'-H','Content-Type: application/octet-stream','--input','-'],
-                             input=files[name],check=True,stdout=subprocess.DEVNULL)
-          need(assets() == files.keys())
+          for name in sorted(files.keys()-existing.keys()):
+              existing[name] = upload(name, files[name])
+          need(assets() == existing and existing.keys() == files.keys())
           current, = conflict()
           need(current['id'] == draft['id'])
           validate(current,True)
           validate(api(route,dict(draft=False,prerelease=True,make_latest='false'),'PATCH'),False)
-          validate(api('releases/tags/'+tag),False)
+          published = api('releases/tags/'+tag)
+          validate(published,False)
+          need(published['immutable'] is True)
           target = api('git/ref/tags/'+tag)['object']
-          need(target['type'] == 'commit' and target['sha'] == sha and assets() == files.keys())
+          need(target['type'] == 'commit' and target['sha'] == sha and assets() == existing)
           print('Verified prerelease and all four assets')

@@ -8,6 +8,7 @@ This bounded heuristic is a release check, not proof that all data is public.
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 import io
 import json
 import os
@@ -27,7 +28,7 @@ MAX_FILE_BYTES = 64 * 1024 * 1024
 MAX_ARCHIVE_BYTES = 256 * 1024 * 1024
 MAX_ARCHIVE_MEMBERS = 20_000
 MAX_ARCHIVE_DEPTH = 3
-MAX_SCAN_BYTES = 512 * 1024 * 1024
+MAX_SCAN_BYTES = 768 * 1024 * 1024
 MAX_SCAN_FILES = 100_000
 ARCHIVE_SUFFIXES = (".whl", ".zip", ".tar.gz", ".tgz", ".tar", ".tar.bz2", ".tar.xz")
 
@@ -150,8 +151,25 @@ def texts(data: bytes):
             yield data.decode(encoding, errors="replace")
 
 
+# The Enterprise 20.1 source quotes path examples. Reconcile only the 18
+# reviewed locations in the immutable catalog, including its exact encoding.
+# No account names, directories or other assets are exempt from detection.
+CATALOG_SHA256 = "504e76e031210c2265c0cd95e231d19df0dd37f73421497784e801fe36f467ca"
+PATH_SPANS_SHA256 = "f5acb3d2a439482de954f6432cec3c36cd7b996d280f1590eb1e79b375da6199"
+
+
+def reviewed_catalog(label, data, spans):
+    name = label.rsplit("!", 1)[-1]
+    expected = "mc_atlas/data/r4/catalog.json"
+    return ((name == expected or name.endswith("/"+expected))
+            and len(spans)==18 and all(k=="personal_home_path" for k,_,_ in spans)
+            and sha256(data).hexdigest()==CATALOG_SHA256
+            and sha256(json.dumps(spans).encode()).hexdigest()==PATH_SPANS_SHA256)
+
+
 class Scanner:
     def __init__(self):
+        self.catalog_examples = {}
         self.scanned_files = 0
         self.scanned_bytes = 0
         self.limit_reached = False
@@ -172,7 +190,11 @@ class Scanner:
         for category, _, _ in findings(label, filename=True):
             self.issue(label, category)
         for text in texts(data):
-            for category, _, _ in findings(text):
+            spans = findings(text)
+            if reviewed_catalog(label, data, spans):
+                self.catalog_examples[safe_label(label)] = len(spans)
+                continue
+            for category, _, _ in spans:
                 self.issue(label, category)
         if (label.lower().endswith(ARCHIVE_SUFFIXES) or data.startswith((b"PK\x03\x04", b"\x1f\x8b"))
                 or data[257:262] == b"ustar"):
@@ -302,6 +324,7 @@ class Scanner:
         return {
             "status": "incomplete" if self.errors else "findings" if self.issues else "clean",
             "scanned_files": self.scanned_files,
+            "reviewed_public_catalog_path_examples": self.catalog_examples,
             "scanned_bytes": self.scanned_bytes,
             "issues": [{"path": path, "category": category}
                        for path, category in sorted(self.issues)],

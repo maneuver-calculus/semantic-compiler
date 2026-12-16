@@ -1,0 +1,7 @@
+{
+  "defs": "clock|Read the current local calendar value|The local clock exposes a calendar reading.|Retrieve that reading.|The requesting component has the current calendar value.|A mere request is insufficient.|Clock accuracy is unknown.",
+  "assign": "0|+clock|Local clock|The source states that the calendar reading reached Aster.",
+  "issues": [[1, "There is no returned value."]],
+  "claims": "0.0|clock|mQ*|Aster received a local calendar reading.|No verification of clock accuracy or actual occurrence.",
+  "notes": [[1, "An unanswered request supplies no result.", "note"]]
+}

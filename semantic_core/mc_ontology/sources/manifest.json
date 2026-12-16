@@ -1,7 +1,7 @@
 {
-  "target": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2",
+  "target": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2+fixtures.1",
   "files": {
-    "alpha2/FILE_MANIFEST.sha256": "2d57692d205623ef7e17d00d4c896fbdbdce9cac6b8b59fdfce94e6f6d246e99",
+    "alpha2/FILE_MANIFEST.sha256": "60936585c87da654a50016d027b58a91620d51b9e2baa7dea57a47e2a14c11b6",
     "alpha2/NAMING_AND_IDENTITY_CONTRACT.md": "4e5faddcfb98dae1cceaa8982d698f9b3077160c81d7e1585f7a44f73e760902",
     "alpha2/PACKAGE_SUMMARY.json": "09fecc602b59d1998ffedeafb61eceaf4a25785ea8ac15859d8e155aa1ceba95",
     "alpha2/README.md": "d9279b836a990d59877bfb06f43591f2990ea56c5347e40649792b2b9b5cddc4",
@@ -89,14 +89,14 @@
     "alpha2/tests/completeness-audit.md": "48b1c39a9df89ae908c46b4432e18fee2bfced0d89a9e16c2f34ef113cf0a392",
     "alpha2/tests/fixtures/capability-extension-positive.ttl": "4945bd1bf6cc58050af0d10e54bdba554e70f08cea5543e99fcc7107c9960f63",
     "alpha2/tests/fixtures/generalized-negative.ttl": "557552467f1de811ae4be01622fb12201e71dea423afbe751d54620f90de9a69",
-    "alpha2/tests/fixtures/generalized-positive.ttl": "4b81d01a26683afd2bd588e16aea91e690a720acd6f692fe18409b35a0447b6c",
-    "alpha2/tests/fixtures/legacy-promoted.ttl": "5b383f3a5a04b86930940fabb8c37b923e956f7b668d9f82eac1ba26ecc529cb",
+    "alpha2/tests/fixtures/generalized-positive.ttl": "152d32b93272ea15166ffef5366986e3e8843e6f899be6ca3313ce75e5a8fbe8",
+    "alpha2/tests/fixtures/legacy-promoted.ttl": "bd68290f7de992661803dfa40b539e2b90ae3fc593f55fdf3ca4f7e708e02b4b",
     "alpha2/tests/fixtures/legacy-promotion-report.json": "a3dd1e99d67042dba13062908c4993224d286325b6c9e2283c3402cb48ce68df",
-    "alpha2/tests/fixtures/legacy-unary.ttl": "8ae0bb08f318b5e5303499513d75a4770216485e355673f96969bdf7f33aaab3",
+    "alpha2/tests/fixtures/legacy-unary.ttl": "b8616543c2c3edab437458c8e05d903b9d71113a9f9db09c0c2d2f21cb1ef9ec",
     "alpha2/tools/migrate_0_4_to_0_5.py": "8609934a20ea9a6c2e98b2b25d3abac15e0c702984f0352ff0f67ca3d7a2ddd4",
     "alpha2/tools/migrate_alpha1_to_alpha2.py": "64357820bb3b4dc0b576c26673199a1d27617fbb1cb6c947741e51e1b3482280",
     "alpha2/tools/promote_unary_state.py": "eec89e75956a1e8c4c3b866b6f2756b7ef39698547bd718489a9249d2ed93690",
-    "baseline/CHECKSUMS.sha256": "fab073854d064fde5005f791a99367d24ad9c9e41bbb7025123122c7ea8a50f5",
+    "baseline/CHECKSUMS.sha256": "196993a305c09a934c8fc413a7288bbe35039ad32bf3d3a700677ac59f182ac0",
     "baseline/README.md": "9a6fef2662d2694f93ff6dee50713a8fe1bade4b95c536555fd27a8de1ea85db",
     "baseline/REPAIR-MANIFEST.md": "a63f64e9727fa94cac1e4ad115dce9164b95e322a02f569bb99734167e5dfe0e",
     "baseline/conformance/RUNNER-EDITS.md": "60146811b7416d8a14dddf8853ae9cf9172143b445ae6aa98c2a98b6426d4a1d",
@@ -109,7 +109,7 @@
     "baseline/conformance/regression-ind-20260813/run_conformance.py": "a804a990254a3584b723b0c22794a8b4909abb370b202a2c2200b603ed15328d",
     "baseline/conformance/regression-ind-20260813/vectors.trig": "af99e93f695cf9b228e974fda5de8890ada1d452833a100b3a5517c1cf0acf33",
     "baseline/conformance/run_conformance.py": "fe7f03ca4784943dcd06e684035d1af40a84abbec473e5b05ec3252c29fe4229",
-    "baseline/conformance/vectors.trig": "d7ebe0655ec35ad493162a3d5a8ef41678561a8d90c6733b0bd79e5b83ffb084",
+    "baseline/conformance/vectors.trig": "1b2c89e851e1ed895725478d7f003b9239f91a90f678bfa9661e8bf887734200",
     "baseline/mc-policy.ttl": "6b1498a5f1234ff608b14883589a32e4935eeb1eba67e52d3a3e8eafdc1f772f",
     "baseline/mc.ttl": "5d30872f2efefa541625bdaf899dde4930e71ffe966c68c3354c5d132124cf68",
     "baseline/rules/INDEX.md": "172bf871f81b277e6eeab543f6b9fd23d03188493500f4caf17c4bf411f64c36",
@@ -143,8 +143,8 @@
     "spec/mc-spec-0.4.20.html": "58d0dd8f6272043762bcd63ae7f4416a7e631dcd8cfaf845abac97bddec90494"
   },
   "derivation": {
-    "parent_profile": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.1",
-    "parent_source_manifest_sha256": "37048a11ce9a598d8bebc3a18be148581016ab4172da2302cb6e56802a68dc5a",
-    "change": "Personal ballot attribution removed without changing pending or ratified qualifications, ontology axioms, rule bodies, or prior semantic limitations."
+    "parent_profile": "MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2",
+    "parent_source_manifest_sha256": "f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec",
+    "change": "Local R4 fixture revision 1. One channel subject, explicit projection and occurrence declarations, and shared synthetic legacy write premises. No changes to axioms, shapes, inference rules or original acceptance expectations. Source governance remains open."
   }
 }

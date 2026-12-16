@@ -1,4 +1,8 @@
-# Enterprise Navigator for Maneuver Calculus 0.1.0a3
+# Enterprise Navigator in Release 4
+
+This guide documents the inherited source atlas viewer. The separate Release 4
+review HTML shows typed records, placement evidence and pair comparisons.
+Generate the source viewer from the compiler installation as described below.
 
 ## Release 2 correction
 
@@ -219,4 +223,4 @@ node release_tests/mapping/check_navigator.cjs research.html demo.html preview.j
 
 - [MITRE ATT&CK Enterprise v20.1](https://github.com/mitre-attack/attack-stix-data/tree/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/enterprise-attack), copyright 2015–2026 The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation.
 - Center for Threat-Informed Defense, Detection Coverage Calculator and Antonia Feffer, [Beyond the Heatmap](https://ctid.mitre.org/blog/2026/09/10/summiting-the-pyramid-2026/), September 10, 2026.
-- Supplied Implementation-Level Navigator package 0.1.0, December 14, 2026, [whiteboard 0.15.0](https://claude.ai/artifact/A1C1Rdmz6gcpUPWp5LVVHz) and its cited MC-SPEC 0.4.19 draft. Published maps retain their own baseline metadata.
+- Supplied Implementation-Level Navigator package 0.1.0, December 14, 2026, the background whiteboard 0.15.0 and its cited MC-SPEC 0.4.19 draft. Published maps retain their own baseline metadata.

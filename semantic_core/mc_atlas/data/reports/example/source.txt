@@ -1,0 +1,1 @@
+The app compared either the current calendar value or the configured time zone with a criterion and returned a match.

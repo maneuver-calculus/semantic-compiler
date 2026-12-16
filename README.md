@@ -1,5 +1,11 @@
 # Maneuver Calculus semantic compiler
 
+**Research Alpha Release 4 · 0.1.3a4 · 15 December 2026**
+The frozen mapping is r4-20261215-2 from 0.1.3a4. Supply a whole report or an isolated passage to an authorized agent. Start with `mc-map report instructions`. The installed tools check and replay authored decisions offline. Fresh interpretation needs an agent and no built-in remote service. See [report review](REPORTS.md), [production and restoration](PRODUCTION.md) and [frozen replay](PRODUCTION_FROZEN.md). The reference material below describes the underlying revision.
+
+R4-E01 excludes only the send-file link on membership 13215 from evidence-sensitive use. The frozen ledger retains all 9,035 links. The 9,034 remaining links do not establish occurrence.
+
+
 Maneuver Calculus (MC) is a research alpha for semantic compilation, maintained
 worlds, research custody and evidence-backed maneuver mapping. This repository includes a native compiler, a
 source-locked ontology compiler, a persisted world API, and Research SWSS.
@@ -10,7 +16,36 @@ Research SWSS provides a separate capture, review, and custody workflow for
 research records. It does not automatically interpret those records through the
 ontology compiler.
 
-## Enterprise Navigator · 0.1.0a3
+## Release 4 · 0.1.3a4
+
+This revision uses the bundled 0.5.0-alpha.2-public.2+fixtures.1 model.
+It retains the four fixture corrections and all original membership identities.
+The new evidence ledger records 274 multi-type placements, 1,221 flagged
+placements and 318 controls. The typed view now contains 8,755 illustrations
+and 9,035 links. A separate comparison identifies each deliberate change.
+Source acceptance remains open. See [R4-E01](KNOWN_LIMITATIONS.md) before
+using the Uroburos link at membership 13215 as evidence. The original
+research kit and the public distribution have separate artifact identities.
+
+## Release 4 · reviewed maneuver records
+
+The installed package includes the Enterprise source atlas and a separately
+reviewed set of 364 maneuver records under the bundled 0.5.0-alpha.2-public.2+fixtures.1
+model. Read conditions, inspect evidence, export decisions and reproduce the
+selection offline. The ontology environment adds native compilation.
+
+```sh
+mc-map typed summary
+mc-map typed show create-paused-process
+mc-map typed explain create-paused-process suspend-process
+mc-map typed verify
+```
+
+A contribution can coexist with a contradictory requirement. All occurrence
+and availability claims remain open. See TYPED_MAPPING.md in the source
+distribution for authoring, verification, receipt checks and rollback.
+
+## Enterprise Navigator · 0.1.3a4
 
 The default offline corpus is Enterprise ATT&CK 20.1 mapping release
 `725baefaebc5`. It covers all 619 entries with direct procedures. Another
@@ -39,7 +74,7 @@ Use Python 3.12+ in a fresh virtual environment. The wheel has zero
 third-party runtime dependencies and no installation extras.
 
 ```sh
-python -m pip install --no-index ./maneuver_calculus-0.1.0a3-py3-none-any.whl
+python -m pip install maneuver-calculus==0.1.3a4
 python -m pip check
 python -I -B -X utf8 -m mc_mvp demo --output ./mc-demo
 ```
@@ -131,7 +166,7 @@ or incomplete runs return nonzero. Broader suites are opt-in.
 
 This public repository is a documented derivative of the reviewed r5 candidate.
 Its mapping modules, documentation, repository metadata and automation are new.
-The previously reviewed runtime and source assets retain their identities and pins.
+The R4 fixture revision and its source pins are recorded in [source governance](SOURCE_GOVERNANCE.md).
 The original r5 manifests are preserved under [provenance/r5](provenance/r5).
 The root manifest identifies this repository derivative.
 

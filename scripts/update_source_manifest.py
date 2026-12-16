@@ -40,6 +40,8 @@ def main():
         current = json.loads((ROOT / "MANIFEST.json").read_bytes())
         if current.get("python_distribution") != DISTRIBUTION:
             raise ValueError("Public manifest distribution differs from pyproject.toml")
+        if current["ontology_source_manifest_sha256"] != sha((ROOT/'semantic_core/mc_ontology/sources/manifest.json').read_bytes()):
+            raise ValueError("Ontology profile digest differs from source manifest")
         expected = set(names) - {"MANIFEST.json"}
         if set(current["files"]) != expected:
             raise ValueError("Public manifest membership differs from tracked files")
@@ -72,7 +74,7 @@ def main():
     write("CHANGES.json", {
         "distribution": IDENTITY,
         "parent_source_manifest_sha256": PARENT_SHA256,
-        "change_scope": "Public repository, packaging, CI, maneuver mapping library, Enterprise Navigator, reviewed examples, dependency-free packaging and profile tests.",
+        "change_scope": "Public repository, packaging, CI, maneuver mapping library, Enterprise Navigator, reviewed examples, dependency-free packaging and profile tests. Release 4 adds the reviewed typed mapping, historical producer, offline validation and agent-authored reports.",
         "changed_payloads": changed,
         "removed_payloads": removed,
         "excluded_from_change_list": ["MANIFEST.json", "CHANGES.json"],
@@ -81,15 +83,18 @@ def main():
     manifest.update(
         distribution=IDENTITY,
         python_distribution=DISTRIBUTION,
+        ontology_source_manifest_sha256=sha((ROOT/'semantic_core/mc_ontology/sources/manifest.json').read_bytes()),
         components={**parent["components"], "mapping": "mc-tag-review/1 + mc-tag-atlas/1",
                     "navigator": "mc-implementation-evidence/1",
+                    "producer": "mc-production/1", "agent_workflow": "mc-report-agent/1",
+                    "typed_mapping": json.loads((ROOT / "semantic_core/mc_atlas/data/r4/summary.json").read_bytes())["overlay_sha256"],
                     "enterprise": json.loads((ROOT / "semantic_core/mc_atlas/data/enterprise-manifest.json").read_bytes())["release"]},
         parent_distribution=parent["distribution"],
         parent_manifest_sha256=PARENT_SHA256,
         parent_archive_sha256="78e333e3a82f3474b3ba6d9ec80d07ffab5857833769ed364c59158fc9d1bf41",
         parent_source_manifest_sha256=PARENT_SHA256,
-        publication_status="Public source repository; PyPI account registration and upload remain separate.",
-        change_scope="Added mapping, Enterprise corpus, Navigator and examples. Separated provider loading from frozen execution and retained source identities.",
+        publication_status="Research alpha. Consult the tagged release and index for publication status.",
+        change_scope="Added mapping, Enterprise corpus, Navigator, Release 4 typed selection, historical production and agent-authored report replay. Separated provider loading from frozen execution and retained source identities.",
         runtime_behavior_changes_by_packaging=True,
         runtime_behavior_change_scope="Adds mc_atlas, mc_corpus and mc-map. Explicit ontology dependencies, early admission checks and explicit adapter baseline injection.",
         files={},

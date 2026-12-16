@@ -1,4 +1,5 @@
 """Freeze complete direct procedure sets from exact active Enterprise collection members."""
+from .catalog_scope import identity as catalog_identity
 from collections import Counter
 from hashlib import sha256
 import json
@@ -19,13 +20,13 @@ def title_of(bibliography):
 def active_collection(bundle):
     """Read active members of the digest-pinned Enterprise collection."""
     if not Path(bundle).is_file():
-        raise ValueError(f"Missing Enterprise {catalog.RELEASE} catalog at {bundle}. Supply --bundle PATH. "
-                         f"Download {catalog.BUNDLE_URL} (SHA-256 {catalog.BUNDLE_SHA256}).")
+        raise ValueError(f"Missing Enterprise {catalog_identity().RELEASE} catalog at {bundle}. Supply --bundle PATH. "
+                         f"Download {catalog_identity().BUNDLE_URL} (SHA-256 {catalog_identity().BUNDLE_SHA256}).")
     raw = Path(bundle).read_bytes()
-    if sha256(raw).hexdigest() != catalog.BUNDLE_SHA256:
+    if sha256(raw).hexdigest() != catalog_identity().BUNDLE_SHA256:
         raise ValueError("upstream bundle digest mismatch")
     objects = catalog.indexed(json.loads(raw)["objects"])
-    collection = objects[catalog.COLLECTION]
+    collection = objects[catalog_identity().COLLECTION]
     active = {}
     for ref in collection["x_mitre_contents"]:
         obj = objects[ref["object_ref"]]

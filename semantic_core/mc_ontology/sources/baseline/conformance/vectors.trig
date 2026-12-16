@@ -165,6 +165,11 @@ v:V-C2-2 {
 #       satisfy ppre_M3c3 (val_est) under opDominates (none does not dominate est)
 # =============================================================================
 v:V-C3-1 {
+  # Local fixture correction. Both snapshots concern the same hypothetical channel.
+  <urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:channel_subject> a <https://maneuvercalculus.org/ontology/world/Entity> .
+  v:cs0_ch mc:onEntity <urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:channel_subject> .
+  v:cs1_ch mc:onEntity <urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:channel_subject> .
+
   v:run_c3_1 a mc:ReconstructionRun ;
       mc:depthBound 5 ;
       mc:libraryRevision "lib-test" .
