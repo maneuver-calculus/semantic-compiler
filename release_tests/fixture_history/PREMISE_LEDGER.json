@@ -1,0 +1,645 @@
+{
+  "schema": "mc-source-premise-ledger/1",
+  "generated_date": "2026-10-13",
+  "status": "candidate assertions are proposed and unratified; source requirement existence does not establish a chosen value",
+  "preserved_premises": [
+    {
+      "description": "Generalized actor role remains roleActor -> alice; b1/b2/b3 remain subject -> alice, operation -> read, resource -> file42. No entity or argument binding is added or changed.",
+      "source": {
+        "path": "semantic_core/mc_ontology/sources/alpha2/tests/fixtures/generalized-positive.ttl",
+        "locator": "entity/fact/RoleBinding triples",
+        "sha256": "4b81d01a26683afd2bd588e16aea91e690a720acd6f692fe18409b35a0447b6c"
+      }
+    },
+    {
+      "description": "Both unary fixtures retain concrete ex:proc, schematic ex:role, custom ex:eq, and all original state/pattern triples. ex:eq is not silently replaced by the core equals operator.",
+      "source": {
+        "path": "semantic_core/mc_ontology/sources/alpha2/tests/fixtures/legacy-unary.ttl",
+        "locator": "all 14 original triples",
+        "sha256": "8ae0bb08f318b5e5303499513d75a4770216485e355673f96969bdf7f33aaab3"
+      }
+    },
+    {
+      "description": "Promoted stable argument/binding IRIs are deterministic products of the unchanged source converter; no new promotion algorithm or identity choice is introduced.",
+      "source": {
+        "path": "semantic_core/mc_ontology/sources/alpha2/tools/promote_unary_state.py",
+        "locator": "lines 11-31",
+        "sha256": "eec89e75956a1e8c4c3b866b6f2756b7ef39698547bd718489a9249d2ed93690"
+      }
+    }
+  ],
+  "premises": [
+    {
+      "id": "A-G01",
+      "applies_to": [
+        "generalized-positive"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:candidateRecord>",
+          "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+          "<https://maneuvercalculus.org/ontology/maneuver/Record>"
+        ],
+        [
+          "<urn:mc:test:occurrence>",
+          "<https://maneuvercalculus.org/ontology/runtime/occurrence.instantiates>",
+          "<urn:mc:test:candidateRecord>"
+        ]
+      ],
+      "description": "Occurrence record binding",
+      "source_requirement": "Exactly one type/variant per occurrence; OWL ranges name the corresponding class.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "The original fixture has no such referent. This newly authored schematic node is a proposed witness, not recovered historical content. It has no invented mechanism or P/Q effects.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "lines 1213-1224; shape.occurrence_bridge_cardinality",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "occurrence.instantiates lines 7209-7226; occurrence.uses_variant lines 4894-4910",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-OCCURRENCE"
+    },
+    {
+      "id": "A-G02",
+      "applies_to": [
+        "generalized-positive"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:candidateVariant>",
+          "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+          "<https://maneuvercalculus.org/ontology/maneuver/ImplementationVariant>"
+        ],
+        [
+          "<urn:mc:test:occurrence>",
+          "<https://maneuvercalculus.org/ontology/runtime/occurrence.uses_variant>",
+          "<urn:mc:test:candidateVariant>"
+        ]
+      ],
+      "description": "Occurrence implementation-variant binding",
+      "source_requirement": "Exactly one type/variant per occurrence; OWL ranges name the corresponding class.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "The original fixture has no such referent. This newly authored schematic node is a proposed witness, not recovered historical content. It has no invented mechanism or P/Q effects.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "lines 1213-1224; shape.occurrence_bridge_cardinality",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "occurrence.instantiates lines 7209-7226; occurrence.uses_variant lines 4894-4910",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-OCCURRENCE"
+    },
+    {
+      "id": "A-G03",
+      "applies_to": [
+        "generalized-positive"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:view1>",
+          "<https://maneuvercalculus.org/ontology/projection/named.name>",
+          "\"Permission facts for the declared selection (candidate)\""
+        ]
+      ],
+      "description": "StateView display name",
+      "source_requirement": "StateView inherits NamedProjection; its name must be declared.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "Proposed candidate display label; no unique name is supplied by original.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.projection_named lines 1306-1321; shape.collapse_declared lines 352-363",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/docs/STATE_MODEL.md",
+          "locator": "\u00a79 Projections",
+          "sha256": "91bf32eb39732be944be38e7928a4a52c3da0aca1744ab5b2d065065d49f4dd6"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 12.1; cid 10.1.2; cid 10.5.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-STATEVIEW"
+    },
+    {
+      "id": "A-G04",
+      "applies_to": [
+        "generalized-positive"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:view1>",
+          "<https://maneuvercalculus.org/ontology/projection/named.rule>",
+          "\"Read represented coordinate facts in the declared context for the selected coordinate when any binding names a selected entity; retain every binding and every distinct fact. Order by fact IRI and argument IRI for presentation only; do not infer chronology or a winner.\""
+        ]
+      ],
+      "description": "StateView selection and presentation rule",
+      "source_requirement": "NamedProjection must state a read-only rule.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "Proposed any-selected-entity match with all selected-fact bindings retained; IRI sort is display only, not chronology.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.projection_named lines 1306-1321; shape.collapse_declared lines 352-363",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/docs/STATE_MODEL.md",
+          "locator": "\u00a79 Projections",
+          "sha256": "91bf32eb39732be944be38e7928a4a52c3da0aca1744ab5b2d065065d49f4dd6"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 12.1; cid 10.1.2; cid 10.5.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-STATEVIEW"
+    },
+    {
+      "id": "A-G05",
+      "applies_to": [
+        "generalized-positive"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:view1>",
+          "<https://maneuvercalculus.org/ontology/projection/named.collapses_states>",
+          "\"declares-none: retain distinct facts, all argument bindings, and their values without aggregating them.\""
+        ]
+      ],
+      "description": "StateView collapse declaration",
+      "source_requirement": "Every NamedProjection must explicitly declare distinctions collapsed or declares-none.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "Proposed no-aggregation policy; preserving all bindings and distinct facts is the intended interpretation, not an executed rendering proof.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.projection_named lines 1306-1321; shape.collapse_declared lines 352-363",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/docs/STATE_MODEL.md",
+          "locator": "\u00a79 Projections",
+          "sha256": "91bf32eb39732be944be38e7928a4a52c3da0aca1744ab5b2d065065d49f4dd6"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 12.1; cid 10.1.2; cid 10.5.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-STATEVIEW"
+    },
+    {
+      "id": "A-G06",
+      "applies_to": [
+        "generalized-positive"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:view1>",
+          "<https://maneuvercalculus.org/ontology/projection/named.declared_narrowing>",
+          "\"Select only the declared context, coordinate, and entity matches; retain other arguments of selected facts. The context knowledge cutoff is carried, not used to infer missing observation or validity times. IRI presentation order is not chronology.\""
+        ]
+      ],
+      "description": "StateView narrowing declaration",
+      "source_requirement": "\u00a712.1 requires a narrowing/reordering that changes interpretation to be declared.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "Proposed explicit context/coordinate/entity filter using the pre-existing selections. It carries, but does not infer temporal eligibility from, the context cutoff.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.projection_named lines 1306-1321; shape.collapse_declared lines 352-363",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/docs/STATE_MODEL.md",
+          "locator": "\u00a79 Projections",
+          "sha256": "91bf32eb39732be944be38e7928a4a52c3da0aca1744ab5b2d065065d49f4dd6"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 12.1; cid 10.1.2; cid 10.5.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-STATEVIEW"
+    },
+    {
+      "id": "A-G07",
+      "applies_to": [
+        "generalized-positive"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:view1>",
+          "<https://maneuvercalculus.org/ontology/projection/state_view.resolution_policy>",
+          "\"Identity-preserving display of already represented facts; conflicting or unordered facts remain distinct. No truth resolution, satisfaction, warrant assessment, or new state is computed by this declaration.\""
+        ]
+      ],
+      "description": "StateView deterministic resolution policy",
+      "source_requirement": "STATE_MODEL \u00a79 calls for a deterministic resolution policy over the same substrate.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "Proposed identity-preserving display only. It invents no resolver for conflicting facts, n-ary satisfaction, warrant, or validity.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.projection_named lines 1306-1321; shape.collapse_declared lines 352-363",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/docs/STATE_MODEL.md",
+          "locator": "\u00a79 Projections",
+          "sha256": "91bf32eb39732be944be38e7928a4a52c3da0aca1744ab5b2d065065d49f4dd6"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 12.1; cid 10.1.2; cid 10.5.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-STATEVIEW"
+    },
+    {
+      "id": "A-L01",
+      "applies_to": [
+        "legacy-unary",
+        "legacy-promoted"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:legacy:running>",
+          "<https://maneuvercalculus.org/ontology/state/variable.origin>",
+          "<https://maneuvercalculus.org/ontology/state/origin.platform>"
+        ]
+      ],
+      "description": "Variable origin",
+      "source_requirement": "\u00a73.1.1 requires exactly one origin.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "Platform is proposed for this hypothetical running variable. Original says nothing about who can set it; its spelling is not evidence of platform origin.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-UNARY-ORIGIN"
+    },
+    {
+      "id": "A-L02",
+      "applies_to": [
+        "legacy-unary",
+        "legacy-promoted"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:legacy:running>",
+          "<https://maneuvercalculus.org/ontology/state/variable.order_kind>",
+          "<https://maneuvercalculus.org/ontology/state/order.kind.dominates>"
+        ]
+      ],
+      "description": "Variable value-order kind",
+      "source_requirement": "\u00a73.1 requires exactly one declared value-order kind.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "Dominates/total order is proposed over the represented value domain; the original chooses neither total order nor lattice.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-UNARY-ORDER"
+    },
+    {
+      "id": "A-L03",
+      "applies_to": [
+        "legacy-unary",
+        "legacy-promoted"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:legacy:running>",
+          "<https://maneuvercalculus.org/ontology/state/variable.admits_value>",
+          "<urn:mc:test:legacy:true>"
+        ]
+      ],
+      "description": "Variable admitted value",
+      "source_requirement": "\u00a73.1 names a declared StateValue domain.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "Proposes explicitly admitting ex:true, the original state and pattern value. This is not a claim that no other value exists and adds no dominance edge.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-UNARY-ORDER"
+    },
+    {
+      "id": "A-L04",
+      "applies_to": [
+        "legacy-unary",
+        "legacy-promoted"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:legacy:state>",
+          "<https://maneuvercalculus.org/ontology/provenance/kind>",
+          "<https://maneuvercalculus.org/ontology/provenance/kind.asserted>"
+        ]
+      ],
+      "description": "State provenance",
+      "source_requirement": "PF-1 requires explicit reified-fact provenance.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "Asserted records this newly authored example as a seed; no evidence supports a measured or derived claim.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-UNARY-WRITE"
+    },
+    {
+      "id": "A-L05",
+      "applies_to": [
+        "legacy-unary",
+        "legacy-promoted"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:legacy:state>",
+          "<https://maneuvercalculus.org/ontology/state/condition.order_key>",
+          "<urn:mc:test:legacy:candidateKey>"
+        ]
+      ],
+      "description": "State order-key link",
+      "source_requirement": "\u00a73.4.1.1 requires a write order key.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "The new candidateKey is proposed for this example; no source key or timestamp was present.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-UNARY-WRITE"
+    },
+    {
+      "id": "A-L06",
+      "applies_to": [
+        "legacy-unary",
+        "legacy-promoted"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:legacy:candidateKey>",
+          "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+          "<https://maneuvercalculus.org/ontology/state/OrderKey>"
+        ]
+      ],
+      "description": "OrderKey type",
+      "source_requirement": "The condition.order_key range is OrderKey.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "New typed key belongs only to this candidate.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-UNARY-WRITE"
+    },
+    {
+      "id": "A-L07",
+      "applies_to": [
+        "legacy-unary",
+        "legacy-promoted"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:legacy:candidateKey>",
+          "<https://maneuvercalculus.org/ontology/provenance/kind>",
+          "<https://maneuvercalculus.org/ontology/provenance/kind.asserted>"
+        ]
+      ],
+      "description": "OrderKey provenance",
+      "source_requirement": "PF-1 requires provenance on the reified key.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "Asserted records new authoring, not an observed world event.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-UNARY-WRITE"
+    },
+    {
+      "id": "A-L08",
+      "applies_to": [
+        "legacy-unary",
+        "legacy-promoted"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:legacy:candidateKey>",
+          "<https://maneuvercalculus.org/ontology/state/order_key.ordering>",
+          "<urn:mc:test:legacy:candidateSingletonOrdering>"
+        ]
+      ],
+      "description": "Declared write ordering",
+      "source_requirement": "\u00a73.4.1.1 names a declared ordering for keys.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "A new named singleton ordering contains one key; it declares no before/after edge, total numeric comparator, wall clock, or closed-world completeness.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-UNARY-WRITE"
+    },
+    {
+      "id": "A-L09",
+      "applies_to": [
+        "legacy-unary",
+        "legacy-promoted"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:legacy:candidateKey>",
+          "<https://maneuvercalculus.org/ontology/state/order_key.source>",
+          "<urn:mc:test:legacy:candidateAuthoredExample>"
+        ]
+      ],
+      "description": "Write source",
+      "source_requirement": "\u00a73.4.1.1 requires ordering per source.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "The referent names the newly authored example, not an invented original observation source or attribution to a source author.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-UNARY-WRITE"
+    },
+    {
+      "id": "A-L10",
+      "applies_to": [
+        "legacy-unary",
+        "legacy-promoted"
+      ],
+      "added_assertions": [
+        [
+          "<urn:mc:test:legacy:candidateKey>",
+          "<https://maneuvercalculus.org/ontology/state/order_key.value>",
+          "\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>"
+        ]
+      ],
+      "description": "Write key value",
+      "source_requirement": "\u00a73.4.1.1 keys carry a comparable value within a declared ordering.",
+      "premise_status": "proposed-unratified",
+      "selected_candidate_value_basis": "Integer 1 is a proposed singleton key label, not an execution timestamp or chronology relative to another key.",
+      "source_support": [
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/shacl/shapes-0.5.0-alpha.2.ttl",
+          "locator": "shape.state_variable lines 1500-1518; shape.condition_state lines 417-435; shape.order_key_provenance lines 1245-1257",
+          "sha256": "90e31239aed2e93dd34825ceda0073917e8235f4db26a58d9987dab6bc30d6de"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/alpha2/generated/rdf/mc-core-0.5.0-alpha.2.ttl",
+          "locator": "order_key.ordering / source / value lines 5628-5675",
+          "sha256": "6359c04aab6f3ccebf5262eebe71a4d8367e5cc661e5c72ac41eb9843d14aed9"
+        },
+        {
+          "path": "semantic_core/mc_ontology/sources/spec/clauses.jsonl",
+          "locator": "cid 3.1; cid 3.1.1; cid 3.4.1.1; cid 2.3",
+          "sha256": "c4a0f4c0dd4b7dc5002b382e1aa8dceb2e685adec756b2351f3530836aa96853"
+        }
+      ],
+      "decision_id": "SRC-ALPHA-UNARY-WRITE"
+    }
+  ],
+  "limitations": [
+    "The occurrence candidate adds named schematic type/variant witnesses only; it does not establish a full behavioral record, P/m/Q, execution event, or causal relation to permissionFact.",
+    "StateView policy strings are declarations preserved at admission, not executed renderer code; a validation pass cannot prove a renderer obeys them.",
+    "No generic semantics for custom ex:eq or generalized n-ary satisfaction are added.",
+    "The declared singleton write order introduces no ordering relation, clock mapping, source completeness, or consumption-history closure.",
+    "All source originals and source expectations remain unchanged. Candidates are not an upstream release and do not close the full source acceptance gate."
+  ]
+}

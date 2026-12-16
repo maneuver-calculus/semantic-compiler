@@ -1,0 +1,98 @@
+{
+  "objects": [
+    {
+      "id": "attack-pattern--fixture",
+      "modified": "2026-12-15T00:00:00Z",
+      "type": "attack-pattern",
+      "name": "Calendar",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T9999"
+        }
+      ]
+    },
+    {
+      "id": "tool--0",
+      "modified": "2026-12-15T00:00:00Z",
+      "type": "tool",
+      "name": "Aster",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "S9990"
+        }
+      ]
+    },
+    {
+      "id": "relationship--0",
+      "modified": "2026-12-15T00:00:00Z",
+      "type": "relationship",
+      "relationship_type": "uses",
+      "source_ref": "tool--0",
+      "target_ref": "attack-pattern--fixture",
+      "description": "See synthetic case (Citation: Fixture).",
+      "external_references": [
+        {
+          "source_name": "Fixture",
+          "url": "https://fixture.example/Aster",
+          "description": "Test author. (2026). Aster observation."
+        }
+      ]
+    },
+    {
+      "id": "tool--1",
+      "modified": "2026-12-15T00:00:00Z",
+      "type": "tool",
+      "name": "Birch",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "S9991"
+        }
+      ]
+    },
+    {
+      "id": "relationship--1",
+      "modified": "2026-12-15T00:00:00Z",
+      "type": "relationship",
+      "relationship_type": "uses",
+      "source_ref": "tool--1",
+      "target_ref": "attack-pattern--fixture",
+      "description": "See synthetic case (Citation: Fixture).",
+      "external_references": [
+        {
+          "source_name": "Fixture",
+          "url": "https://fixture.example/Birch",
+          "description": "Test author. (2026). Birch observation."
+        }
+      ]
+    },
+    {
+      "id": "x-mitre-collection--fixture",
+      "type": "x-mitre-collection",
+      "x_mitre_contents": [
+        {
+          "object_ref": "attack-pattern--fixture",
+          "object_modified": "2026-12-15T00:00:00Z"
+        },
+        {
+          "object_ref": "tool--0",
+          "object_modified": "2026-12-15T00:00:00Z"
+        },
+        {
+          "object_ref": "relationship--0",
+          "object_modified": "2026-12-15T00:00:00Z"
+        },
+        {
+          "object_ref": "tool--1",
+          "object_modified": "2026-12-15T00:00:00Z"
+        },
+        {
+          "object_ref": "relationship--1",
+          "object_modified": "2026-12-15T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,22 @@ SPEC.loader.exec_module(CHECKER)
 
 
 class PublicationScannerTests(unittest.TestCase):
+    def test_only_exact_catalog_can_reconcile_published_path_examples(self):
+        name = "mc_atlas/data/r4/catalog.json"
+        catalog = SCRIPT.parents[1] / "semantic_core" / name
+        data = catalog.read_bytes()
+        good = CHECKER.Scanner()
+        good.scan_bytes(name, data)
+        self.assertFalse(good.issues or good.errors)
+        self.assertEqual(good.report()["reviewed_public_catalog_path_examples"], {name: 18})
+        for label, value in [(name, data+b" "), ("elsewhere.json", data),
+                             (name, data+b"/Users/"+b"fixture-person/file")]:
+            scanner = CHECKER.Scanner()
+            scanner.scan_bytes(label, value)
+            self.assertFalse(scanner.catalog_examples)
+            self.assertIn((label, "personal_home_path"), scanner.issues)
+
+
     def test_real_looking_paths_are_detected_but_templates_are_allowed(self):
         account = "fixture-person"
         for prefix in ("C:" + "/Users/", "/home/", "/Users/"):

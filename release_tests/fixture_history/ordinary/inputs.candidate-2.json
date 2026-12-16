@@ -1,0 +1,26 @@
+{
+  "schema_version": "mc-ontology-inputs/1",
+  "items": [
+    {
+      "id": "urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:lifecycle",
+      "kind": "state_lifecycle",
+      "orders": [
+        {
+          "ordering": "urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:scenario_order",
+          "source": "urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:scenario_source",
+          "before": [
+            [
+              "https://maneuvercalculus.org/conformance#ok_s0_c3",
+              "https://maneuvercalculus.org/conformance#ok_s1_c3"
+            ]
+          ]
+        }
+      ],
+      "clock": [],
+      "threadings": [],
+      "uses": [],
+      "withdrawals": [],
+      "consumption_history_complete": false
+    }
+  ]
+}

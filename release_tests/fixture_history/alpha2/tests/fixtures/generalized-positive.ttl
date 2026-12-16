@@ -1,0 +1,79 @@
+@prefix ex: <urn:mc:test:> .
+@prefix mcs: <https://maneuvercalculus.org/ontology/state/> .
+@prefix mcworld: <https://maneuvercalculus.org/ontology/world/> .
+@prefix mcctx: <https://maneuvercalculus.org/ontology/context/> .
+@prefix mce: <https://maneuvercalculus.org/ontology/evidence/> .
+@prefix mceval: <https://maneuvercalculus.org/ontology/evaluation/> .
+@prefix mcproj: <https://maneuvercalculus.org/ontology/projection/> .
+@prefix mcr: <https://maneuvercalculus.org/ontology/runtime/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:alice a mcworld:Entity .
+ex:read a mcworld:Entity .
+ex:file42 a mcworld:Entity .
+ex:tenantA a mcworld:Entity .
+ex:reportA a mcworld:Entity .
+ex:parserA a mcworld:Entity .
+
+ex:allowed a mcs:Value .
+ex:roleActor a mcs:Role .
+
+ex:argSubject a mcs:coordinate.Argument ; mcs:coordinate.argument.position 0 .
+ex:argOperation a mcs:coordinate.Argument ; mcs:coordinate.argument.position 1 .
+ex:argResource a mcs:coordinate.Argument ; mcs:coordinate.argument.position 2 .
+
+ex:effectivePermission a mcs:CoordinateDefinition ;
+  mcs:coordinate.argument ex:argSubject, ex:argOperation, ex:argResource ;
+  mcs:coordinate.admits_value ex:allowed .
+
+ex:actualWorld a mcctx:World ; mcctx:world.kind mcctx:world.kind.actual .
+ex:evalTime a mcctx:EvaluationContext ; mcctx:evaluation.time "2026-09-19T08:00:00Z"^^xsd:dateTime .
+ex:ctx a mcctx:StateContext ;
+  mcctx:state.world ex:actualWorld ;
+  mcctx:state.environment ex:tenantA ;
+  mcctx:state.evaluation_context ex:evalTime ;
+  mcctx:state.knowledge_cutoff "2026-09-19T08:01:00Z"^^xsd:dateTime .
+
+ex:b1 a mcs:coordinate.ArgumentBinding ; mcs:binding.argument ex:argSubject ; mcs:binding.entity ex:alice .
+ex:b2 a mcs:coordinate.ArgumentBinding ; mcs:binding.argument ex:argOperation ; mcs:binding.entity ex:read .
+ex:b3 a mcs:coordinate.ArgumentBinding ; mcs:binding.argument ex:argResource ; mcs:binding.entity ex:file42 .
+ex:permissionFact a mcs:CoordinateFact ;
+  mcs:fact.coordinate ex:effectivePermission ;
+  mcs:fact.binding ex:b1, ex:b2, ex:b3 ;
+  mcs:fact.value ex:allowed ;
+  mcs:fact.context ex:ctx .
+
+ex:roleBinding a mcs:RoleBinding ; mcs:role_binding.role ex:roleActor ; mcs:role_binding.entity ex:alice .
+ex:occurrence a mcr:ManeuverOccurrence ; mcr:occurrence.role_binding ex:roleBinding .
+
+ex:evidence1 a mce:Item ;
+  mce:item.source ex:reportA ;
+  mce:item.locator "paragraph 12" ;
+  mce:item.producer ex:parserA ;
+  mce:item.observed_at "2026-09-19T07:59:00Z"^^xsd:dateTime .
+ex:warrant1 a mce:Warrant .
+ex:claim1 a mce:Claim ;
+  mce:claim.proposition ex:permissionFact ;
+  mce:claim.context ex:ctx ;
+  mce:claim.basis mce:claim.basis.observed_interpreted ;
+  mce:claim.supported_by ex:evidence1 ;
+  mce:claim.warrant ex:warrant1 .
+
+ex:window1 a mce:ObservationWindow ;
+  mce:window.target ex:claim1 ;
+  mce:window.context ex:ctx ;
+  mce:window.starts_at "2026-09-19T07:55:00Z"^^xsd:dateTime ;
+  mce:window.ends_at "2026-09-19T08:05:00Z"^^xsd:dateTime ;
+  mce:window.status mce:window.status.complete ;
+  mce:window.evidence ex:evidence1 .
+
+ex:result1 a mceval:Result ;
+  mceval:result.subject ex:claim1 ;
+  mceval:result.context ex:ctx ;
+  mceval:result.evidence ex:evidence1 ;
+  mceval:result.status mceval:status.supported .
+
+ex:view1 a mcproj:StateView ;
+  mcproj:state_view.context ex:ctx ;
+  mcproj:state_view.coordinate ex:effectivePermission ;
+  mcproj:state_view.entity ex:alice, ex:file42 .

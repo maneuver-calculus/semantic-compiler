@@ -1,0 +1,13 @@
+{
+  "url": "https://fixture.example/Birch",
+  "final_url": "https://fixture.example/Birch",
+  "request_url": "https://fixture.example/Birch",
+  "http": 200,
+  "edition": "60f934bec0952abd8ca9461b93c159301aa547c3a821fa45e69c43eb97a0ce35",
+  "format": "html",
+  "media": "text/html",
+  "status": "retrieved",
+  "redirects": [],
+  "fetched_at": "2026-12-15T00:00:00Z",
+  "reason": ""
+}

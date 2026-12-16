@@ -1,0 +1,8 @@
+# PROPOSED public invocation candidate-2; derived order edge replaced by its declared seed. Static candidate-1 is unchanged.
+<https://maneuvercalculus.org/conformance#cs1_ch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://maneuvercalculus.org/ontology/state/ConditionState> .
+<https://maneuvercalculus.org/conformance#cs1_ch> <https://maneuvercalculus.org/ontology/provenance/kind> <https://maneuvercalculus.org/ontology/provenance/kind.measured> .
+<https://maneuvercalculus.org/conformance#cs1_ch> <https://maneuvercalculus.org/ontology/state/condition.entity> <urn:mc:source-review:2026-10-13:V-C3-1:candidate-1:channel_subject> .
+<https://maneuvercalculus.org/conformance#cs1_ch> <https://maneuvercalculus.org/ontology/state/condition.order_key> <https://maneuvercalculus.org/conformance#ok_s1_c3> .
+<https://maneuvercalculus.org/conformance#cs1_ch> <https://maneuvercalculus.org/ontology/state/condition.value> <https://maneuvercalculus.org/conformance#val_est> .
+<https://maneuvercalculus.org/conformance#cs1_ch> <https://maneuvercalculus.org/ontology/state/condition.variable> <https://maneuvercalculus.org/conformance#varCh> .
+<https://maneuvercalculus.org/conformance#s1> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://maneuvercalculus.org/conformance#cs1_ch> .

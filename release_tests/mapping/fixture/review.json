@@ -1,0 +1,73 @@
+{
+  "catalog_sha256": "3060b8222560e78eb0e55db713ca58948b79915b7ccff91125ec2823ad5e8a85",
+  "maneuvers": [
+    {
+      "P": "The local clock exposes a calendar reading.",
+      "Q": "The requesting component has the current calendar value.",
+      "boundary": "A mere request is insufficient.",
+      "id": "T9999-clock",
+      "m": "Retrieve that reading.",
+      "name": "Read the current local calendar value",
+      "unknowns": [
+        "Clock accuracy is unknown."
+      ]
+    }
+  ],
+  "name": "Calendar",
+  "procedures": [
+    {
+      "alternatives": [],
+      "claims": [
+        {
+          "claim": "Aster received a local calendar reading.",
+          "elements": [
+            "m",
+            "Q"
+          ],
+          "limit": "No verification of clock accuracy or actual occurrence.",
+          "support": "supported",
+          "w": "e52007fda780c4345dc4bc62"
+        }
+      ],
+      "id": "relationship--0",
+      "notes": [],
+      "open": "",
+      "revision": "2026-12-15T00:00:00Z",
+      "status": "placed",
+      "subject": "Aster",
+      "tags": [
+        {
+          "catalog": false,
+          "id": "T9999-clock",
+          "rationale": "The source states that the calendar reading reached Aster.",
+          "variant": "Local clock",
+          "warrants": [
+            "e52007fda780c4345dc4bc62"
+          ]
+        }
+      ]
+    },
+    {
+      "alternatives": [],
+      "claims": [],
+      "id": "relationship--1",
+      "notes": [
+        {
+          "citation_id": "relationship--1@2026-12-15T00:00:00Z/external_references/0",
+          "kind": "note",
+          "reason": "An unanswered request supplies no result."
+        }
+      ],
+      "open": "There is no returned value.",
+      "revision": "2026-12-15T00:00:00Z",
+      "status": "unresolved",
+      "subject": "Birch",
+      "tags": []
+    }
+  ],
+  "schema": "mc-tag-review/1",
+  "screen_terms": [
+    "Calendar"
+  ],
+  "technique": "T9999"
+}

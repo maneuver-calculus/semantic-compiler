@@ -1,5 +1,28 @@
 # Known limitations and retained failures
 
+**Evidence correction R4-E01.** The frozen export retains the Uroburos
+`send-file` link at membership 13215. The evidence supports a destination
+write but does not establish transmission of an existing file. Exclude
+this link from evidence-sensitive analyses unless independent evidence
+establishes transmission. The export contains 9,035 links, or 9,034
+after this exclusion. All 132,496 type comparisons are unchanged.
+
+## Release 4 review · 15 December 2026
+
+Agents assessed 1,813 placements in revision 2. Of these, 1,298 had a
+revision 1 review. Another 317 earlier judgments are preserved separately
+in the reader. These decisions describe types. They do not establish which
+events occurred. A held row can still contain valid partial or contextual
+evidence. Catalog descriptions and warrant joins have been checked against
+the retained corpus. The release does not contain the private evidence cache.
+The bundled 0.5 model supports the coordinate grammar. The compiler provides
+unary contribution reasoning. Matching named argument bindings and reporting
+incompatible conditions are local operations. [Source governance](SOURCE_GOVERNANCE.md)
+remains open. The local 0.1.2a4 fixture revision passes 45/45 active assertions,
+nine pending checks and 5/5 alpha expectations. Three of the 20 baseline
+vectors have no active assertions. The release wrapper checks their advisories
+separately. Negative graph verdicts on scoped examples are preserved.
+
 ## Release 2 correction · 14 December 2026
 
 **Native API limitations.** An annotation-only change can leave an incremental
@@ -14,12 +37,9 @@ The full ontology source-governance gate remains open at
 runtime behavior does not resolve unselected source policies or validate every
 source fixture. `full_ontology_verified` remains false.
 
-Frozen source conformance previously recorded 44/45 active baseline assertions,
-19/20 vector statuses (three have no active assertions), 9/9 separately pending
-assertions and 2/5 alpha expectations. These are inherited source-fixture results,
-not fresh results from installing this package. Optional `--source-conformance`
-records current results without editing those fixtures. Unratified source-example
-proposals are not transferred into the compiler or its pins.
+Historical results through 0.1.1a4 were 44/45 active baseline assertions,
+19/20 vector statuses, 9/9 separately pending assertions and 2/5 alpha
+expectations. Original inputs are retained in the source archive.
 
 The recovered native receipt, typing, key and observability behavior remains.
 In particular, field-name-shaped receipt containers can pass native confirmation;

@@ -7,7 +7,7 @@ access is needed to install a local wheel. See [environment profiles](DEPENDENCI
 for separately managed ontology execution and build tools.
 
 ```sh
-python -m pip install --no-index ./dist/maneuver_calculus-0.1.0a3-py3-none-any.whl
+python -m pip install --no-index ./dist/maneuver_calculus-0.1.3a4-py3-none-any.whl
 python -m pip check
 ```
 
@@ -36,11 +36,13 @@ Create a fresh virtual environment without `--system-site-packages`. Install the
 wheel using --no-index, without `--editable`, `--no-deps`, or a
 `PYTHONPATH` override. Copy
 [release_tests/verify_installed.py](release_tests/verify_installed.py) into a fresh
-working directory outside the checkout. Using that environment's interpreter:
+working directory outside the checkout. Supply the exact release version you
+intended to install. The example uses the wheel above. Run these commands with
+the environment's interpreter.
 
 ```sh
 python -m pip check
-python -I -B -X utf8 ./verify_installed.py --out ./mc-install-check
+python -I -B -X utf8 ./verify_installed.py --version 0.1.3a4 --out ./mc-install-check
 ```
 
 This checks installed import locations and dependencies, current ontology source

@@ -1,0 +1,16 @@
+{
+  "id": "R4-E01",
+  "source": "Release 4 reference manifest (0.1.3a4)",
+  "freeze_sha256": "222d79f275addf115303eba4b14d11eb3965cd07100747d30b6ae4ebcf80dd54",
+  "integrity": "b31a9977a93db664e2cc893eee182f6fa87cd169e49144bd61597d44625e2a20",
+  "mapping": "r4-20261215-2",
+  "membership": {
+    "source_sha256": "6a590dbca64a797656a9daf662fdef18efe956a823e2eb69175d63418cad23f9",
+    "relationship": "relationship--b107d35b-fa2b-4dcb-844e-cacaf15f9982",
+    "revision": "2026-09-03T19:47:04.550Z",
+    "definition": "T1105-deliver",
+    "map_key": "a2d7e2ed42721bc6117d433ecc945605413302b137ed9a4402a0d8a13f957c1d"
+  },
+  "record": "send-file",
+  "reason": "A destination write alone leaves the source file and transmission unestablished."
+}

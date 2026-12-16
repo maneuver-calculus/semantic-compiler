@@ -1,4 +1,4 @@
-# Enterprise mapping · Release 2
+# Enterprise mapping · Release 4
 
 ## Reading the roster
 
@@ -13,7 +13,7 @@ Confirming the publisher text requires the original edition.
 
 Keep the ATT&CK terms in NOTICE with redistributed raw data and frozen maps.
 
-Install the 0.1.0a3 wheel in a fresh Python 3.12+ environment. The independently
+Install the 0.1.3a4 wheel in a fresh Python 3.12+ environment. The independently
 versioned research corpus ships inside the distribution. No post-install
 reconstruction, database or server is required.
 
@@ -152,4 +152,4 @@ metadata. Verbatim source bodies and publisher documents are absent. Of the
 17,636 relationships, 10,292 have a passage-linked membership. The remaining
 evidence and qualifications are inspectable. Recurrence of a description
 does not establish a canonical implementation, effectiveness or execution
-order. See [Navigator](NAVIGATOR.md) and [Release 3 handoff](RELEASE_3_HANDOFF.md).
+order. See [Navigator](NAVIGATOR.md) and [Release 4 handoff](RELEASE_4_HANDOFF.md).

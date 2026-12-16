@@ -1,0 +1,3345 @@
+[
+ {
+  "variable": "account-creation",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Repository or tenant policy can revoke the bound identity’s right to perform this change. The underlying service is a separate dependency.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "account-db-readable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Store or file access policy can deny the bound reader access to this protected object. Check the exact store, subject and object. No availability of data is inferred.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "account-inventory-readable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Store or file access policy can deny the bound reader access to this protected object. Check the exact store, subject and object. No availability of data is inferred.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "account-password",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "account-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "address-evaluable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "address-reference-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "agent-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "approval-available",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Whether the user can grant this scope depends on role and service. A review opportunity alone gives no effective permission.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "approval-channel",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "archive-or-document-present",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The artifact custodian or author supplies this specific archive or document. Its existence says nothing about authorization.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "artifact-icon",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "authentication-accepted",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Acceptance concerns the particular authentication outcome. A general administrator right over authentication policy does not determine this result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "authority-checkable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "autorun-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Configuration access policy can deny the scoped change by this subject. The supporting facility is assumed to exist independently.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "backup-index",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "boot-record",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "browser-extensible",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "calendar-criterion-defined",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "calendar-known",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "calendar-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "camera-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "carrier-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "certificate-held",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "certificate-source",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "certificate-store",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "clipboard-known",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "clipboard-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "collection-held",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "collection-sent",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "command-history",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "compute-capacity",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "connection-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "contact-established",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "content-key",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "database-entry",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "database-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "database-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Per-object write policy can deny this create or write for an otherwise compatible destination. Check subject, store and operation.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "delegation-record",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "dependency-reference",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "desktop-autostart-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Configuration access policy can deny the scoped change by this subject. The supporting facility is assumed to exist independently.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "desktop-configurable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "desktop-enumerable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "destination-record",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "device-connection",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "device-enrollable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Repository or tenant policy can revoke the bound identity’s right to perform this change. The underlying service is a separate dependency.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "device-running",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "directory-creatable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Per-object write policy can deny this create or write for an otherwise compatible destination. Check subject, store and operation.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "directory-db-readable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Store or file access policy can deny the bound reader access to this protected object. Check the exact store, subject and object. No availability of data is inferred.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "directory-list-criterion-defined",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "directory-list-known",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "directory-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "directory-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "display-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "domain-reference",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "domain-registrable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "drive-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "duration-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "elevation-reviewable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The interaction is eligible for review. User action and any change of authority remain separate.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "encoded-password",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "enrollment-enabled",
+  "origin": "defender",
+  "previous_origin": "defender",
+  "lifecycle": "retained",
+  "reason": "Account security policy can restrict factor enrollment for this account.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "entry-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "existing-proxy",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "file-association",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "file-message",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "file-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "file-queryable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "file-received",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "file-source",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "file-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Per-object write policy can deny this create or write for an otherwise compatible destination. Check subject, store and operation.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "filter-enabled",
+  "origin": "defender",
+  "previous_origin": "defender",
+  "lifecycle": "retained",
+  "reason": "Network policy control can set filter activation and rule membership separately for this scope.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "filter-policy",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "filter-rule",
+  "origin": "defender",
+  "previous_origin": "defender",
+  "lifecycle": "retained",
+  "reason": "Network policy control can set filter activation and rule membership separately for this scope.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "foreground-window-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "function-resolvable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "group-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "group-members-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "guest-provisionable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "hidden-flag",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "history-destination",
+  "origin": "defender",
+  "previous_origin": "defender",
+  "lifecycle": "retained",
+  "reason": "History collection policy can change retention or its designated destination within the configured session.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "history-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "history-recording",
+  "origin": "defender",
+  "previous_origin": "defender",
+  "lifecycle": "retained",
+  "reason": "History collection policy can change retention or its designated destination within the configured session.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "host-ip-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "host-name-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "host-property-criterion-defined",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "host-property-known",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "host-property-managed",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "host-property-native",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "host-property-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "host-query-available",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "host-text",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "hosted-function-defined",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "hosted-function-supported",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "hosted-writable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The hosting service must support this update. The scope does not identify the owner of a separate administrative policy.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "identity-assertion",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "identity-tested",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "image-carrier",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "image-channel",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "image-held",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "install-hook-supported",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "installed-programs-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "installer-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "installer-usable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "instructions-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "interactive-session",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "interface-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "key-event-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "keyboard-layout-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "language-criterion-defined",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "language-known",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "language-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "leg-encryptable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "library-host",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "library-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "link-address-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "link-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "listener-allowed",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Endpoint registration can depend on platform facilities, resource availability and authorization. The key does not isolate policy.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "literal-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "locale-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "locale-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "log-entry",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "log-forwarding",
+  "origin": "defender",
+  "previous_origin": "defender",
+  "lifecycle": "retained",
+  "reason": "Logging policy can configure local capture and forwarding separately for an identified source and scope.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "log-has-history",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "log-recording",
+  "origin": "defender",
+  "previous_origin": "defender",
+  "lifecycle": "retained",
+  "reason": "Logging policy can configure local capture and forwarding separately for an identified source and scope.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "login-item-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Configuration access policy can deny the scoped change by this subject. The supporting facility is assumed to exist independently.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "logon-configurable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "logon-script-configurable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Configuration capability depends on account and environment. No independent right of an identified subject is isolated.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "logon-shell-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Configuration access policy can deny the scoped change by this subject. The supporting facility is assumed to exist independently.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "macro-loadable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The host application must support the supplied routine. A policy decision for this subject remains unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "mail-content",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "mail-policy-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Management policy can deny a change to the specified configuration. The declaration is scoped to administrative access.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "mail-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "mailbox-device-list",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "managed-source",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "management-events",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "mapped-storage-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "message-content",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "message-key",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "message-signing",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The signer and available signing material govern this capability. The existence of a managed signing policy is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "message-submittable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "mic-audio-held",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "mic-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "mirror-control",
+  "origin": "defender",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Management policy can deny a change to the specified configuration. The declaration is scoped to administrative access.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "model-access",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "model-offered",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "module-loadable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The loader must support the component in this process. A policy decision for this subject remains unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "mutex-namespace",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "mutex-queryable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "nearby-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "package-designation",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "package-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "package-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retired",
+  "reason": "The generic artifact requirement is retired. An archive or document and a software package require separate evidence.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "parent-namespace",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "password-hash-readable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Store or file access policy can deny the bound reader access to this protected object. Check the exact store, subject and object. No availability of data is inferred.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "password-known",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "password-readable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Store or file access policy can deny the bound reader access to this protected object. Check the exact store, subject and object. No availability of data is inferred.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "policy-refresh-supported",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "principal-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "print-registerable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "print-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Per-object write policy can deny this create or write for an otherwise compatible destination. Check subject, store and operation.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "process-creatable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The runtime must be capable of instantiation. The broad environment condition omits the creator, policy and program. A managed policy may impose additional requirements.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "process-input-routable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "process-list-criterion-defined",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "process-list-known",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "process-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "process-memory-readable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Process protection can deny a reader access to this range. Scope this predicate to access authorization, with process existence and address validity separate.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "process-output-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "process-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "process-running",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "process-suspended",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "profile-readable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Store or file access policy can deny the bound reader access to this protected object. Check the exact store, subject and object. No availability of data is inferred.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "program-archived",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "program-compressed",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "program-embedded",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "program-encoded",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "program-encrypted",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "program-file",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "program-launch-permitted",
+  "origin": "defender",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "Application control can deny launching the identified program for this subject. Format and architecture are independent.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "program-launchable",
+  "origin": "platform",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The platform supports the executable format and architecture. Application control is separately represented by program-launch-permitted.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "program-missing",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "program-packagable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "program-packed",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "program-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "program-specified",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "program-status-visible",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "provider-directory",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "proxy-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "public-contact",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "public-ip-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "public-key",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "quarantine-attribute",
+  "origin": "defender",
+  "previous_origin": "defender",
+  "lifecycle": "retained",
+  "reason": "File protection policy can set or remove this attribute for an identified object.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "receiver-enabled",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "reference-execution-context",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The initiating execution supplies the reference. Authority is compared only within the same domain. No administrative control follows.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "reference-message",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "reference-reachable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "reference-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "registry-accepts",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The facility must accept the required representation. Access to change a specific entry is separately scoped.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "registry-key",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "registry-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "registry-value",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "registry-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Configuration access policy can deny the scoped change by this subject. The supporting facility is assumed to exist independently.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "relay-path",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "remote-analysis-input",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "remote-file",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "remote-program",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "removable-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Per-object write policy can deny this create or write for an otherwise compatible destination. Check subject, store and operation.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "report-editable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The reporting component defines whether the report can be extended. No access policy is singled out.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "repository-creation",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Repository or tenant policy can revoke the bound identity’s right to perform this change. The underlying service is a separate dependency.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "repository-visibility",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "A repository owner or service determines visibility within its own scope. A managed enterprise policy is not given.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "repository-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Repository or tenant policy can revoke the bound identity’s right to perform this change. The underlying service is a separate dependency.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "requested-location",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "reset-addressable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "resident-program",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "resource-addressed",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "runtime-installable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "scan-path-excluded",
+  "origin": "defender",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The scanner policy owner can remove a scoped path exception. The current library may itself provide such a change.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "scan-policy",
+  "origin": "defender",
+  "previous_origin": "defender",
+  "lifecycle": "retained",
+  "reason": "An endpoint security administrator can configure the scoped exclusion policy. This does not establish any particular path exception.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "screen-active",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "screen-openable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "script-evaluation-permitted",
+  "origin": "defender",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "Script execution policy can deny evaluation for the identified subject and script. Interpreter compatibility remains a separate requirement.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "script-loadable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Compatibility is supplied by the interpreter and script version. Policy access is separately represented by script-evaluation-permitted.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "script-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "self-issue",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "service-definable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Manager policy can deny registration of a definition in a specified scope to a particular principal. Syntax and workload support are separate.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "service-enrollment",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Availability of an enrollment facility is a service condition. Account policy for a given subject must be checked separately.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "service-feature-configurable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Support for configuration is a device feature. Whether a particular requester is allowed to change it remains open.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "service-inspectable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "service-list-criterion-defined",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "service-list-known",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "service-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "service-principal",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "service-registered",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "service-running",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "session-key",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "settings-encrypted",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "settings-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "share-connected",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "share-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Per-object write policy can deny this create or write for an otherwise compatible destination. Check subject, store and operation.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "shared-channel",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "shared-region-supported",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "shell-configurable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "shell-launchable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The host and requesting context jointly determine launch capability. No independent authorization setting is identified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "signing-authority",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The identity, signing material and authorization can come from different parties. A managed controller remains unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "socket-reference",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "software-authoring",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "software-held",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "software-installable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "An installation context can depend on platform compatibility, authorization and the supplied software. The current scope does not identify an independent controller.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "software-installed",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "software-offered",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "software-package-present",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The author or distributor supplies this software package. Administrative control over distribution does not establish package existence.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "source-buildable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "source-code-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "staff-source",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "startup-directory-defined",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "startup-directory-writable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Directory access policy can deny entry creation for a specific writer. Directory existence remains independent.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "startup-object-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "startup-script",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "stored-routines-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "stream-set",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "submitted-password-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "summary-submitted",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "support-contact",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "task-baseline",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "task-definable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Manager policy can deny registration of a definition in a specified scope to a particular principal. Syntax and workload support are separate.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "task-output",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "task-policy-editable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Management policy can deny a change to the specified configuration. The declaration is scoped to administrative access.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "task-registered",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "template-reference",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "template-supported",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "temporal-field-writable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "A destination must support the field. Write access to an actual artifact is a distinct question.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "text-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "timer-settable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "token-renewal",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "traffic-visible",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "trusted-host-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "upgrade-requested",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "user-name-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "validation-endpoint",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "vault-db-readable",
+  "origin": "defender",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "Store or file access policy can deny the bound reader access to this protected object. Check the exact store, subject and object. No availability of data is inferred.",
+  "reachable": [
+   "absent",
+   "present"
+  ],
+  "scope": "Assume a managed scope in which an administrator can set and withdraw this control. No deployment state or coverage follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "video-generation",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "vm-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "vm-running",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "volume-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "volume-snapshot",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The particular environment, actor or artifact determines this prerequisite. The reviewed statement gives no single platform or policy owner.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "wallpaper-configurable",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "The responsible party depends on the provider, requester and resource context. The condition does not isolate a policy controlled by the defender.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "window-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "window-present",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "Object lifecycle, custodian or prior activity determines the state of this particular instance. Control by an enterprise administrator is unspecified.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "window-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "window-title-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "wireless-access",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "A client can request access. The admission decision and control over it are unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "individual"
+ },
+ {
+  "variable": "wireless-profile-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "wireless-visible-list-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "work-dispatchable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The environment or provider supplies this capability. A separate authorization decision for an identified subject is unresolved.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "zone-criterion-defined",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "zone-known",
+  "origin": "neither",
+  "previous_origin": "neither",
+  "lifecycle": "retained",
+  "reason": "This depends on an observer, holder or prior event. A managed policy does not by itself determine the result.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "zone-readable",
+  "origin": "platform",
+  "previous_origin": "platform",
+  "lifecycle": "retained",
+  "reason": "The source platform defines the available observation interface and visible scope. The statement does not isolate a protected store or a policy decision for this reader. Check access separately in each deployment.",
+  "reachable": null,
+  "scope": "Reachability unassessed. A declaration of possible values is not evidence of a deployed state.",
+  "method": "screened"
+ },
+ {
+  "variable": "user-channel",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The sender, interface or document supplies the communication path. It need not be under administrative control.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "offer-reference",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The presenting party or document supplies the reference. A configured browser or host policy cannot by itself supply this particular offer.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "page-renderable",
+  "origin": "platform",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The browser must be able to present the available document. This describes local presentation capability, independent of a navigation policy.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "link-selectable",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The author or interface supplies the particular link. A particular user’s opportunity to select it is distinct from browsing permission.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "file-selectable",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "This item is supplied by its carrier or application for this interaction. Operating system support alone does not supply it.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "file-openable",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "retired",
+  "reason": "Replaced by independent user access and handler compatibility conditions.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "launch-control",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The program, project or image must be addressable in this interaction. This is distinct from the policy governing successful execution.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "content-decision",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The request concerns a particular document control and user. The source does not establish a separately managed restriction or the administrator’s authority over it.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "embedded-item-selectable",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The content author or application determines which embedded item is available in this carrier. Its presence is distinct from a policy allowing it to run.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "shortcut-selectable",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The particular shortcut belongs to the presented set of items. Its target need not be reachable and execution need not be permitted.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "image-mountable",
+  "origin": "platform",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The host supplies format and mounting support. This capability leaves any policy and actual user choice open.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "image-access",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The image available to a particular user depends on delivery and local context. Nothing here establishes a separately administered permission.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "input-available",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "A document, interface or other source provides the particular text. Merely having a working input device does not supply the content.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "input-surface",
+  "origin": "platform",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The local interface supplies an input surface. Accepting text does not imply permission to evaluate it.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "authentication-decision",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The service and current transaction determine which decision is pending for this user. A generic authentication policy or sent notification cannot establish its presentation.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "authorization-input-available",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The current transaction supplies this particular input opportunity. Application approval and identity verification are independent conditions.",
+  "reachable": null,
+  "scope": "Scoped to the identified interaction and time. No deployment or reachability is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "principal-present",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The authority for the selected identity domain maintains the principal. The identity need not be under a defender’s control.",
+  "reachable": null,
+  "scope": "Existence is relative to the selected host or identity domain and time. No deployment, authority or reachability follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "execution-context-present",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "An executing workload and its environment determine the lifetime of this context. No specific administrative control is given.",
+  "reachable": null,
+  "scope": "Existence is relative to the selected host or identity domain and time. No deployment, authority or reachability follows.",
+  "method": "individual"
+ },
+ {
+  "variable": "addressed-service",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "The reference belongs to the client context. It may be supplied independently of the service provider.",
+  "reachable": null,
+  "scope": "One client, service and endpoint. No reachability or access decision is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "addressed-share",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "Resource identification is distinct from a configured association and access policy.",
+  "reachable": null,
+  "scope": "One client and resource at a time. The reference does not guarantee a connection.",
+  "method": "individual"
+ },
+ {
+  "variable": "share-mapping-supported",
+  "origin": "platform",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "Mapping support is a client capability. Resource permission is a separate question.",
+  "reachable": null,
+  "scope": "One client environment. Neither an existing session nor a persistent association is assumed.",
+  "method": "individual"
+ },
+ {
+  "variable": "prior-authority-scope",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "This is the comparison basis for the same actor, not a presumption that one policy controls all access.",
+  "reachable": null,
+  "scope": "Compare the two named scopes within one domain. Authority levels across unrelated systems are incomparable.",
+  "method": "individual"
+ },
+ {
+  "variable": "existing-authenticated-session",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "Authentication and session history depend on prior activity. They do not specify the current controller.",
+  "reachable": null,
+  "scope": "Use the same session throughout. No particular identity or access control setting is implied.",
+  "method": "individual"
+ },
+ {
+  "variable": "user-file-access",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "Access concerns this particular file. The grant mechanism remains open.",
+  "reachable": null,
+  "scope": "Bound object and interval only. Deployment remains unassessed.",
+  "method": "individual"
+ },
+ {
+  "variable": "handler-compatible",
+  "origin": "platform",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "Format support is a host capability. It leaves user access unresolved.",
+  "reachable": null,
+  "scope": "Bound object and interval only. Deployment remains unassessed.",
+  "method": "individual"
+ },
+ {
+  "variable": "recipient-eligible",
+  "origin": "neither",
+  "previous_origin": null,
+  "lifecycle": "added",
+  "reason": "Existence, activity or suspension alone cannot establish eligibility.",
+  "reachable": null,
+  "scope": "Bound object and interval only. Deployment remains unassessed.",
+  "method": "individual"
+ }
+]

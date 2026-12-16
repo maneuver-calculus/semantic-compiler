@@ -16,6 +16,19 @@ jobs:
   distributions:
     uses: ./.github/workflows/build-test.yml
 
+  source_receipt:
+    name: Source proof ${{ needs.distributions.outputs.basis }}
+    needs: distributions
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 5
+    steps:
+      - name: Confirm qualification
+        env:
+          READY: ${{ needs.distributions.outputs.ready }}
+        run: test "$READY" = true
+
   required:
     name: Alpha release gate
     needs: distributions

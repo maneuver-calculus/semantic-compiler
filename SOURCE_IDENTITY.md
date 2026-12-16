@@ -2,7 +2,7 @@
 
 This public repository has the derivative identity
 **mc-research-alpha-2026-10-20-r5-public-repository**. The Python distribution
-is **maneuver-calculus 0.1.0a3**. Its inventory is measured against the reviewed r5
+is **maneuver-calculus 0.1.3a4**. Its inventory is measured against the reviewed r5
 candidate, identified by source-manifest SHA-256
 `42a72bd50188145364da698a6babcb5342a26a8abee69d8cb232d7dd47cad99a`.
 
@@ -52,14 +52,14 @@ See [SETUP.md](SETUP.md).
 
 | Component | Identity |
 | --- | --- |
-| Python distribution | `maneuver-calculus/0.1.0a3` |
+| Python distribution | `maneuver-calculus/0.1.3a4` |
 | Mapping | `mc-tag-review/1`, `mc-tag-atlas/1`, reader for `mc-procedure-atlas/1` |
 | Native compiler | `mc-mvp-core/1.0.1` |
 | Current ontology compiler | `mc-ontology-core/0.3.1-public.2` |
-| Ontology source profile | `MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2` |
+| Ontology source profile | `MC-SPEC/0.4.20+mc-core/0.4.20.2+mc-ontology/0.5.0-alpha.2-public.2+fixtures.1` |
 
 The ontology source manifest remains
-`f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec`.
+`d967b1ae37e738937cfb9abfcaf0ef8e00af76e8961b9d89dcf626e4a1c4b612`.
 The current runtime and source pins preserve current snapshot and replay identity.
 The native compiler's current-only ontology dispatch is retained from r5.
 
@@ -97,8 +97,7 @@ history.
 
 The public source repository and Python distribution have separate release
 records. The corresponding GitHub release workflow records the built artifact
-hashes, installed checks, and upload result. Published availability is checked
-against the exact `maneuver-calculus==0.1.0a3` version on PyPI. See
+hashes, installed checks, and upload result. The Release 4 research kit and public distributions have separate artifact identities. See
 [PUBLISHING.md](PUBLISHING.md) for the publisher identity and release trigger.
 
 The Apache 2.0 [license](LICENSE) and [NOTICE](NOTICE) are preserved. Known
@@ -107,3 +106,31 @@ historical adapter gates remain as described in
 [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) and [RELEASE_NOTES.md](RELEASE_NOTES.md).
 Documentation, packaging, installation, and finite replay checks do not resolve
 those limitations.
+
+## Initial Release 4 selection
+
+Release 4 builds on the verified Release 3 source inventory with manifest
+SHA-256 `90766336c5ce0ae28f5ca5d1642e95f16fc69bf8f13be63e80c059348301b0b1`.
+This was the 0.1.1a4 packaging baseline. The repository's original r5
+comparison in CHANGES.json is retained. The typed selection has its own
+integrity manifest and predecessor hashes in data/r4/authoring.json.
+
+## Release 4 fixture revision
+
+The 0.1.2a4 derivative starts from the local Release 4 0.1.1a4 selection.
+The ontology source manifest moves from
+`f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec` to
+`d967b1ae37e738937cfb9abfcaf0ef8e00af76e8961b9d89dcf626e4a1c4b612`.
+The profile covers example bytes. Its digest therefore changes even though
+the engine and model have the same identity. Original examples and the October
+proposal records are in release_tests/fixture_history. See
+[SOURCE_GOVERNANCE.md](SOURCE_GOVERNANCE.md) for the scope of adoption.
+
+## Release 4 evidence revision
+
+Build 0.1.3a4 derives from the 0.1.2a4 fixture revision. Profile, compiler
+and historical atlas bytes are unchanged. The mapping revision is
+r4-20261215-2. Its predecessor hashes are in authoring.json under review_parent.
+The native inspection must use the new overlay and matching receipt.
+Portable atlas files replace local path hints with content identifiers.
+Their manifest records both original and derivative digests.

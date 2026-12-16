@@ -1,4 +1,5 @@
 """Whole-technique, analyst-authored maneuver tags over the pinned evidence pipeline."""
+from .catalog_scope import identity as catalog_identity
 from .presentation import LICENSE
 from collections import Counter
 from datetime import date
@@ -43,7 +44,7 @@ def load(path):
 def new_review(rows):
     first=rows[0]
     return dict(schema="mc-tag-review/1", technique=first["technique"], name=first["technique_name"],
-                catalog_sha256=inventory.catalog.BUNDLE_SHA256,
+                catalog_sha256=catalog_identity().BUNDLE_SHA256,
                 screen_terms=[] if first["technique"] in TOPICS else [first["technique_name"]],
                 maneuvers=[], procedures=[
                     dict(id=r["id"], revision=r["revision"], subject=r["subject"], status="pending",
@@ -79,7 +80,7 @@ def text(value):
 
 def validate(review, rows, final=False):
     t=rows[0]["technique"]
-    require(review["schema"]=="mc-tag-review/1" and review["catalog_sha256"]==inventory.catalog.BUNDLE_SHA256
+    require(review["schema"]=="mc-tag-review/1" and review["catalog_sha256"]==catalog_identity().BUNDLE_SHA256
             and review["technique"]==t and review["name"]==rows[0]["technique_name"], "wrong technique or catalog pin")
     terms=review["screen_terms"]
     require(isinstance(terms,list) and all(text(s) for s in terms) and (terms or t in TOPICS),
@@ -180,7 +181,7 @@ def reconcile(data, review):
             require(set(tag["warrants"])==set(m.get("warrants",[])),"tag warrant drift "+p["id"])
             tag.update(variant=m["variant"],rationale=m["rationale"])
     data["schema"]="mc-tag-atlas/1"
-    data["date"]=date.today().isoformat()
+    data["date"] = getattr(catalog_identity(), "DATE", date.today().isoformat())
     data["method"]={**data["method"],
         "profile":"Textual maneuver proposals use the P, m and Q roles of MC-SPEC 0.4.20 §§4.1–4.3. Formal admission and availability in a specific world require separate checks.",
         "classification":"Each maneuver has a technique-local ID, required context, mechanism, result and boundary. Each membership represents one independently reviewed tag. Multiple tags imply no sequence. Unresolved procedures have no tags.",

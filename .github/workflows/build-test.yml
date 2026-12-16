@@ -2,6 +2,10 @@ name: Build and test distributions
 on:
   workflow_call:
     inputs:
+      source-proof:
+        description: Verified protected main CI source result from publication preflight only
+        type: string
+        default: ""
       release-tag:
         type: string
         default: ""
@@ -16,6 +20,8 @@ on:
         value: ${{ jobs.record.outputs.sdist }}
       receipt-sha256:
         value: ${{ jobs.record.outputs.receipt }}
+      basis:
+        value: ${{ jobs.gate.outputs.basis }}
       ready:
         value: ${{ jobs.gate.outputs.ready }}
 
@@ -41,6 +47,20 @@ jobs:
           python -IB scripts/lock_guard.py --audit
 
   source:
+    name: source (${{ matrix.lane }})
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(inputs.source-proof != '' && '["reuse"]' || '["native","browser","conformance","world0","world1","world2","world3"]') }}
+    outputs:
+      native: ${{ steps.result.outputs.native }}
+      browser: ${{ steps.result.outputs.browser }}
+      conformance: ${{ steps.result.outputs.conformance }}
+      world0: ${{ steps.result.outputs.world0 }}
+      world1: ${{ steps.result.outputs.world1 }}
+      world2: ${{ steps.result.outputs.world2 }}
+      world3: ${{ steps.result.outputs.world3 }}
+      reuse: ${{ steps.result.outputs.reuse }}
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
@@ -51,7 +71,11 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: "3.12"
+      - id: context
+        if: matrix.lane != 'reuse'
+        run: python -IB scripts/source_qualification.py context
       - name: Provision the isolated development environment
+        if: matrix.lane != 'reuse'
         run: |
           python -IB scripts/lock_guard.py
           python -m venv "$RUNNER_TEMP/dev"
@@ -60,25 +84,54 @@ jobs:
           python -m pip install --no-index --find-links "$RUNNER_TEMP/providers" --only-binary=:all: --require-hashes -r locks/development.lock
           python -m pip check
           echo "$RUNNER_TEMP/dev/bin" >> "$GITHUB_PATH"
-      - name: Native, ontology, research and adapter boundary
-        working-directory: semantic_core
+      - name: Run ${{ matrix.lane }}
+        id: lane
+        env:
+          LANE: ${{ matrix.lane }}
+          PROOF: ${{ inputs.source-proof }}
         run: |
-          python -B -m unittest discover -s tests
-          python -B -m unittest discover -s research_swss/tests
-          python -B -m unittest discover -s mc_adapter/tests -p test_provider_boundary.py
-          node --test research_swss/tests/*.test.cjs
-      - name: Public world suites and case-level source diagnostics
+          set -euo pipefail
+          case "$LANE" in
+            native)
+              cd semantic_core
+              python -B -m unittest discover -s tests
+              python -B -m unittest discover -s research_swss/tests
+              python -B -m unittest discover -s mc_adapter/tests -p test_provider_boundary.py
+              node --test research_swss/tests/*.test.cjs
+              ;;
+            world[0-3]) python -IB scripts/alpha_suites.py world "${LANE#world}" ;;
+            conformance) python -IB scripts/alpha_suites.py conformance ;;
+            browser)
+              mkdir "$RUNNER_TEMP/browser"
+              cp locks/package*.json "$RUNNER_TEMP/browser"
+              npm ci --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund
+              export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+              CHROMIUM="$(command -v google-chrome)"
+              export CHROMIUM
+              test -x "$CHROMIUM"
+              python -IB scripts/browser_checks.py
+              ;;
+            reuse)
+              test -n "$PROOF"
+              echo "Protected main CI source proof $PROOF" >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            *) exit 1 ;;
+          esac
+      - name: Record source result
+        id: result
+        env:
+          LANE: ${{ matrix.lane }}
+          OUTCOME: ${{ steps.lane.outcome }}
+          BASIS: ${{ steps.context.outputs.context }}
+          PROOF: ${{ inputs.source-proof }}
         run: |
-          python -IB scripts/alpha_suites.py world
-          python -IB scripts/alpha_suites.py conformance
-      - name: Offline browser regressions
-        run: |
-          mkdir "$RUNNER_TEMP/browser"
-          cp locks/package*.json "$RUNNER_TEMP/browser"
-          npm ci --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund
-          export NODE_PATH="$RUNNER_TEMP/browser/node_modules" CHROMIUM="$(command -v google-chrome)"
-          test -x "$CHROMIUM"
-          python -IB scripts/browser_checks.py
+          test "$OUTCOME" = success
+          if [[ "$LANE" == reuse ]]; then
+            echo "reuse=$PROOF" >> "$GITHUB_OUTPUT"
+          else
+            test -z "$PROOF" && test -n "$BASIS" || exit 1
+            echo "$LANE=$BASIS" >> "$GITHUB_OUTPUT"
+          fi
 
   build:
     runs-on: ubuntu-latest
@@ -237,7 +290,20 @@ jobs:
     timeout-minutes: 5
     outputs:
       ready: ${{ steps.final.outputs.ready }}
+      basis: ${{ steps.source_check.outputs.basis }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - id: source_check
+        env:
+          RESULTS: ${{ toJSON(needs.source.outputs) }}
+          PROOF: ${{ inputs.source-proof }}
+        run: python -IB scripts/source_qualification.py gate
       - id: final
         env:
           JOBS: ${{ toJSON(needs) }}
@@ -247,4 +313,4 @@ jobs:
             (.build.outputs.artifact | test("^[1-9][0-9]*$")) and (.record.outputs["receipt-id"] | test("^[1-9][0-9]*$")) and
             (.record.outputs | [.receipt,.wheel,.sdist] | all(test("^[a-f0-9]{64}$")))' <<< "$JOBS"
           echo "ready=true" >> "$GITHUB_OUTPUT"
-          echo 'All four installed profiles passed. Source conformance remains partial (44/45 active, 2/5 alpha expectations).' >> "$GITHUB_STEP_SUMMARY"
+          echo 'All four installed profiles passed. Fixture checks passed for the local successor profile. Source governance remains open.' >> "$GITHUB_STEP_SUMMARY"

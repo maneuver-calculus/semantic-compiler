@@ -1,0 +1,257 @@
+[
+ {
+  "earlier": "save-screen",
+  "later": "assign-compound-suffix",
+  "restriction": "The saved image must be the file whose name is subsequently changed. Its initial extension provides no evidence of multiple suffixes."
+ },
+ {
+  "earlier": "save-screen",
+  "later": "delete-file",
+  "restriction": "The image must still be the same file at the named location when deletion is considered. Temporary storage alone does not establish deletion or disappearance of copies."
+ },
+ {
+  "earlier": "save-screen",
+  "later": "encode-file",
+  "restriction": "The saved file must be the input to a separately evidenced text representation. An image format or encrypted storage alone cannot identify that representation."
+ },
+ {
+  "earlier": "save-screen",
+  "later": "encrypt-file-content",
+  "restriction": "The same file and relevant content range must be identified. The saved image gives no evidence about later encryption, output identity or loss of access."
+ },
+ {
+  "earlier": "save-screen",
+  "later": "grant-file-execution",
+  "restriction": "The change must concern the same file, a permission model that supports this mode and a specified principal class. Saving an image implies neither a permission change nor executable content."
+ },
+ {
+  "earlier": "save-screen",
+  "later": "overwrite-file",
+  "restriction": "The same stored file must persist until the later operation and the affected range must be identified. An initial save does not establish replacement of existing bytes."
+ },
+ {
+  "earlier": "save-screen",
+  "later": "pad-binary",
+  "restriction": "The later object must be independently identified as an eligible binary representation of this very file. A still image alone provides no such type guarantee and no evidence of added filler."
+ },
+ {
+  "earlier": "save-screen",
+  "later": "rename-file",
+  "restriction": "The saved file must be the object identified by the earlier and later names. An initial name provides no evidence of a subsequent rename, and a separate copy requires its own binding."
+ },
+ {
+  "earlier": "save-screen",
+  "later": "schedule-reboot-deletion",
+  "restriction": "The later disposition must refer to this file at the same location. Temporary storage provides no evidence of a restart disposition or eventual removal."
+ },
+ {
+  "earlier": "save-screen",
+  "later": "send-file",
+  "restriction": "The destination of the save must be the same file available at the later source. Capture or storage alone establishes neither transmission of that file nor receipt."
+ },
+ {
+  "earlier": "create-paused-process",
+  "later": "resume-process",
+  "restriction": "For the same process instance, runtime and uninterrupted state interval, both existence and suspension are established. A reused identifier or a single thread does not suffice. Actual resumption and scheduling remain open."
+ },
+ {
+  "earlier": "create-paused-process",
+  "later": "suspend-process",
+  "restriction": "For the same process instance, runtime and uninterrupted state interval, existence is satisfied and the unsuspended requirement is contradicted. A later interval requires new evidence. No suspension event follows from the partial match."
+ },
+ {
+  "earlier": "record-collection",
+  "later": "assign-compound-suffix",
+  "restriction": "Match the destination file for this collection at the same location and interval. The saved file must be the file whose name is subsequently changed. Its initial extension provides no evidence of multiple suffixes."
+ },
+ {
+  "earlier": "retain-incoming-file",
+  "later": "assign-compound-suffix",
+  "restriction": "Match the destination file for this incoming file copy at the same location and interval. The saved file must be the file whose name is subsequently changed. Its initial extension provides no evidence of multiple suffixes."
+ },
+ {
+  "earlier": "save-audio",
+  "later": "assign-compound-suffix",
+  "restriction": "Match the destination file for this audio sample at the same location and interval. The saved file must be the file whose name is subsequently changed. Its initial extension provides no evidence of multiple suffixes."
+ },
+ {
+  "earlier": "record-collection",
+  "later": "delete-file",
+  "restriction": "Match the destination file for this collection at the same location and interval. The saved file must still be the same file at the named location when deletion is considered. Temporary storage alone does not establish deletion or disappearance of copies."
+ },
+ {
+  "earlier": "retain-incoming-file",
+  "later": "delete-file",
+  "restriction": "Match the destination file for this incoming file copy at the same location and interval. The saved file must still be the same file at the named location when deletion is considered. Temporary storage alone does not establish deletion or disappearance of copies."
+ },
+ {
+  "earlier": "save-audio",
+  "later": "delete-file",
+  "restriction": "Match the destination file for this audio sample at the same location and interval. The saved file must still be the same file at the named location when deletion is considered. Temporary storage alone does not establish deletion or disappearance of copies."
+ },
+ {
+  "earlier": "record-collection",
+  "later": "encode-file",
+  "restriction": "Match the destination file for this collection at the same location and interval. The saved file must be the input to a separately evidenced text representation. A stored file format or encrypted storage alone cannot identify that representation."
+ },
+ {
+  "earlier": "retain-incoming-file",
+  "later": "encode-file",
+  "restriction": "Match the destination file for this incoming file copy at the same location and interval. The saved file must be the input to a separately evidenced text representation. A stored file format or encrypted storage alone cannot identify that representation."
+ },
+ {
+  "earlier": "save-audio",
+  "later": "encode-file",
+  "restriction": "Match the destination file for this audio sample at the same location and interval. The saved file must be the input to a separately evidenced text representation. A stored file format or encrypted storage alone cannot identify that representation."
+ },
+ {
+  "earlier": "record-collection",
+  "later": "encrypt-file-content",
+  "restriction": "Match the destination file for this collection at the same location and interval. The same file and relevant content range must be identified. The saved file gives no evidence about later encryption, output identity or loss of access."
+ },
+ {
+  "earlier": "retain-incoming-file",
+  "later": "encrypt-file-content",
+  "restriction": "Match the destination file for this incoming file copy at the same location and interval. The same file and relevant content range must be identified. The saved file gives no evidence about later encryption, output identity or loss of access."
+ },
+ {
+  "earlier": "save-audio",
+  "later": "encrypt-file-content",
+  "restriction": "Match the destination file for this audio sample at the same location and interval. The same file and relevant content range must be identified. The saved file gives no evidence about later encryption, output identity or loss of access."
+ },
+ {
+  "earlier": "record-collection",
+  "later": "grant-file-execution",
+  "restriction": "Match the destination file for this collection at the same location and interval. The change must concern the same file, a permission model that supports this mode and a specified principal class. Saving a file implies neither a permission change nor executable content."
+ },
+ {
+  "earlier": "retain-incoming-file",
+  "later": "grant-file-execution",
+  "restriction": "Match the destination file for this incoming file copy at the same location and interval. The change must concern the same file, a permission model that supports this mode and a specified principal class. Saving a file implies neither a permission change nor executable content."
+ },
+ {
+  "earlier": "save-audio",
+  "later": "grant-file-execution",
+  "restriction": "Match the destination file for this audio sample at the same location and interval. The change must concern the same file, a permission model that supports this mode and a specified principal class. Saving a file implies neither a permission change nor executable content."
+ },
+ {
+  "earlier": "author-software",
+  "later": "load-program-memory",
+  "restriction": "Compare only the same process instance, host and interval. Existence does not imply eligibility, continued activity or authorization. Bind the component separately wherever required."
+ },
+ {
+  "earlier": "create-paused-process",
+  "later": "load-program-memory",
+  "restriction": "Compare only the same process instance, host and interval. Existence does not imply eligibility, continued activity or authorization. Bind the component separately wherever required."
+ },
+ {
+  "earlier": "create-process",
+  "later": "load-program-memory",
+  "restriction": "Compare only the same process instance, host and interval. Existence does not imply eligibility, continued activity or authorization. Bind the component separately wherever required."
+ },
+ {
+  "earlier": "create-process-as-principal",
+  "later": "load-program-memory",
+  "restriction": "Compare only the same process instance, host and interval. Existence does not imply eligibility, continued activity or authorization. Bind the component separately wherever required."
+ },
+ {
+  "earlier": "launch-received-program",
+  "later": "load-program-memory",
+  "restriction": "Compare only the same process instance, host and interval. Existence does not imply eligibility, continued activity or authorization. Bind the component separately wherever required."
+ },
+ {
+  "earlier": "record-collection",
+  "later": "overwrite-file",
+  "restriction": "Match the destination file for this collection at the same location and interval. The same stored file must persist until the later operation and the affected range must be identified. An initial save does not establish replacement of existing bytes."
+ },
+ {
+  "earlier": "retain-incoming-file",
+  "later": "overwrite-file",
+  "restriction": "Match the destination file for this incoming file copy at the same location and interval. The same stored file must persist until the later operation and the affected range must be identified. An initial save does not establish replacement of existing bytes."
+ },
+ {
+  "earlier": "save-audio",
+  "later": "overwrite-file",
+  "restriction": "Match the destination file for this audio sample at the same location and interval. The same stored file must persist until the later operation and the affected range must be identified. An initial save does not establish replacement of existing bytes."
+ },
+ {
+  "earlier": "record-collection",
+  "later": "pad-binary",
+  "restriction": "Match the destination file for this collection at the same location and interval. The later object must be independently identified as an eligible binary representation of this very file. A saved file alone provides no such type guarantee and no evidence of added filler."
+ },
+ {
+  "earlier": "retain-incoming-file",
+  "later": "pad-binary",
+  "restriction": "Match the destination file for this incoming file copy at the same location and interval. The later object must be independently identified as an eligible binary representation of this very file. A saved file alone provides no such type guarantee and no evidence of added filler."
+ },
+ {
+  "earlier": "save-audio",
+  "later": "pad-binary",
+  "restriction": "Match the destination file for this audio sample at the same location and interval. The later object must be independently identified as an eligible binary representation of this very file. A saved file alone provides no such type guarantee and no evidence of added filler."
+ },
+ {
+  "earlier": "record-collection",
+  "later": "rename-file",
+  "restriction": "Match the destination file for this collection at the same location and interval. The saved file must be the object identified by the earlier and later names. An initial name provides no evidence of a subsequent rename, and a separate copy requires its own binding."
+ },
+ {
+  "earlier": "retain-incoming-file",
+  "later": "rename-file",
+  "restriction": "Match the destination file for this incoming file copy at the same location and interval. The saved file must be the object identified by the earlier and later names. An initial name provides no evidence of a subsequent rename, and a separate copy requires its own binding."
+ },
+ {
+  "earlier": "save-audio",
+  "later": "rename-file",
+  "restriction": "Match the destination file for this audio sample at the same location and interval. The saved file must be the object identified by the earlier and later names. An initial name provides no evidence of a subsequent rename, and a separate copy requires its own binding."
+ },
+ {
+  "earlier": "launch-received-program",
+  "later": "rename-process",
+  "restriction": "Compare only the same process instance, host and interval. Existence does not imply eligibility, continued activity or authorization. Bind the component separately wherever required."
+ },
+ {
+  "earlier": "launch-received-program",
+  "later": "resume-process",
+  "restriction": "Compare only the same process instance, host and interval. Existence does not imply eligibility, continued activity or authorization. Bind the component separately wherever required."
+ },
+ {
+  "earlier": "record-collection",
+  "later": "schedule-reboot-deletion",
+  "restriction": "Match the destination file for this collection at the same location and interval. The later disposition must refer to this file at the same location. Temporary storage provides no evidence of a restart disposition or eventual removal."
+ },
+ {
+  "earlier": "retain-incoming-file",
+  "later": "schedule-reboot-deletion",
+  "restriction": "Match the destination file for this incoming file copy at the same location and interval. The later disposition must refer to this file at the same location. Temporary storage provides no evidence of a restart disposition or eventual removal."
+ },
+ {
+  "earlier": "save-audio",
+  "later": "schedule-reboot-deletion",
+  "restriction": "Match the destination file for this audio sample at the same location and interval. The later disposition must refer to this file at the same location. Temporary storage provides no evidence of a restart disposition or eventual removal."
+ },
+ {
+  "earlier": "record-collection",
+  "later": "send-file",
+  "restriction": "Match the destination file for this collection at the same location and interval. The destination of the save must be the same file available at the later source. Capture or storage alone establishes neither transmission of that file nor receipt."
+ },
+ {
+  "earlier": "retain-incoming-file",
+  "later": "send-file",
+  "restriction": "Match the destination file for this incoming file copy at the same location and interval. The destination of the save must be the same file available at the later source. Capture or storage alone establishes neither transmission of that file nor receipt."
+ },
+ {
+  "earlier": "save-audio",
+  "later": "send-file",
+  "restriction": "Match the destination file for this audio sample at the same location and interval. The destination of the save must be the same file available at the later source. Capture or storage alone establishes neither transmission of that file nor receipt."
+ },
+ {
+  "earlier": "launch-received-program",
+  "later": "stop-process",
+  "restriction": "Compare only the same process instance, host and interval. Existence does not imply eligibility, continued activity or authorization. Bind the component separately wherever required."
+ },
+ {
+  "earlier": "launch-received-program",
+  "later": "suspend-process",
+  "restriction": "Compare only the same process instance, host and interval. Existence does not imply eligibility, continued activity or authorization. Bind the component separately wherever required."
+ }
+]

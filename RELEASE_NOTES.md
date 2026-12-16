@@ -1,4 +1,84 @@
-# Release notes — 0.1.0a3
+# Release 4 · 0.1.3a4 · 15 December 2026
+
+Release 4 adds offline replay and verification of agent-authored judgments
+for whole reports and passages. Start with `mc-map report instructions`.
+An authorized agent supplies the interpretation. The tools check the
+decisions against the supplied text and evidence. Historical reconstruction
+requires separately authorized inputs. The frozen mapping remains unchanged.
+See the [report guide](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/REPORTS.md).
+
+This revision uses the bundled 0.5.0-alpha.2-public.2+fixtures.1 model.
+It retains the four fixture corrections and all original membership identities.
+The new evidence ledger records 274 multi-type placements, 1,221 flagged
+placements and 318 controls. The typed view now contains 8,755 illustrations
+and 9,035 links. A separate comparison identifies each deliberate change.
+Source acceptance remains open. This research alpha packages the frozen
+`r4-20261215-2` selection with updated release tooling and documentation.
+
+**Evidence correction R4-E01.** The frozen export retains the Uroburos
+`send-file` link at membership 13215. The evidence supports a destination
+write but does not establish transmission of an existing file. Exclude
+this link from evidence-sensitive analyses unless independent evidence
+establishes transmission. The export contains 9,035 links, or 9,034
+after this exclusion. All 132,496 type comparisons are unchanged.
+
+Of the 318 controls, 139 revisit earlier process-state holds.
+The review adds 166 links and removes two. The single example of T1074-record
+does not establish local storage, so that projection is on hold. Seven records
+change. The new comparison finds 158 contributing pairs, 60 pairs with a
+contradiction and one pair in both sets. Coverage remains 99 supplied requirements
+out of 430. Consult [the mapping guide](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/TYPED_MAPPING.md) for the evidence
+policy and [source acceptance](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/SOURCE_GOVERNANCE.md) for governance.
+
+The source scanner distinguishes 18 public path examples within the exact
+pinned catalog. Both file and finding digests must match. Edited catalogs
+receive the usual checks. The aggregate scan budget accommodates the larger
+distribution, while individual file and archive limits are unchanged.
+
+## Historical Release 4 · 0.1.2a4 · 15 December 2026
+
+This local patch adds one shared entity to the V-C3-1 channel example,
+completes the generalized occurrence and StateView declarations and gives
+the unary and promoted migration examples identical variable and write
+metadata. It retains all previous source expectations and the rejection
+control. The release checks now require the corrected outcomes, count all
+assertions and verify three separate advisories.
+
+The compiler's bundled 0.5 model, rules, shapes and mapping decisions
+are unchanged. The profile suffix is `+fixtures.1`. Use this build's own
+receipt for replay. [Source acceptance](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/SOURCE_GOVERNANCE.md) is still open.
+No public release or upstream adoption is claimed.
+
+## Historical Release 4 · 0.1.1a4 · 15 December 2026
+
+This local release completes the individual review of the 1,249 actor-related
+placements and 366 remaining exclusions from Release 3. The review admits
+367 placements, specializes two, withdraws one, retains 67 and records a
+specific hold on 1,178. The complete mapping now has 8,591 illustrations,
+8,871 links and 364 records. The source atlas is unchanged.
+
+The wheel and source archive carry the pipeline and the complete typed
+selection. Review evidence remains attached to placements. The source archive
+also includes the offline reader generator, cross-release comparison and
+receipt checker. See [the guide](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/TYPED_MAPPING.md) for the exact scope,
+provenance, authoring contract and rollback. The compiler continues to use
+its bundled 0.5.0-alpha.2-public.2 semantic model. Availability is undetermined.
+The retained source-conformance failures remain open.
+
+## Historical Release 3 · 0.1.0a4 · 15 December 2026
+
+This local alpha includes the typed mapping, authoring decisions, build,
+reader and verification commands in the wheel. The source distribution adds
+fixtures and release checks. The unchanged atlas and the native compiler
+retain their independent identities. See [TYPED_MAPPING.md](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/TYPED_MAPPING.md).
+
+The selection has 8,225 illustrative placements and 8,467 links. The
+December 15 candidate had 8,132 and 8,370. Earlier overlays and receipts
+are incompatible. The qualifying native result does not imply an occurrence.
+The local comparison checks named arguments without claiming general
+coordinate satisfaction. Individual review of the broader screen remains open.
+
+## Prior release · 0.1.0a3
 
 ## Release 2 correction · 14 December 2026
 
@@ -20,7 +100,7 @@ Consumers supply a separate ontology environment for graph execution,
 authoring and replay. The previous YAML dependency was removed. The source
 identity and implementation receipts are preserved. Missing libraries now
 fail before admission writes. The historical baseline adapter takes an
-explicit callback. See [environments and verification](DEPENDENCIES.md).
+explicit callback. See [environments and verification](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/DEPENDENCIES.md).
 
 ## Enterprise Navigator · 0.1.0a3
 
@@ -38,12 +118,12 @@ mc-map navigator
 Open navigator.html, filter direct placement or search a definition, and
 select a technique to follow its procedure links and evidence. In Python,
 `mc_atlas.MappingCorpus().atlas("T1614")` loads one checked map.
-See [Enterprise quickstarts](ENTERPRISE.md) for editing and verification.
+See [Enterprise quickstarts](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/ENTERPRISE.md) for editing and verification.
 
 Run `mc-map navigator --demo --out demo.html` for deterministic synthetic
 implementations, rule links, telemetry, assessment and test results. Research
 mode keeps missing evidence unknown. The compiler and ontology identities
-are unchanged. See the [Navigator guide](NAVIGATOR.md) for scope, identities and source selection.
+are unchanged. See the [Navigator guide](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/NAVIGATOR.md) for scope, identities and source selection.
 
 Release 2 adds checked alternate-edition warrants, compressed per-map
 loading, offline local publication against frozen evidence, and a direct
@@ -56,7 +136,7 @@ shown separately. The original examples retain their release identities.
 This local release candidate adds `mc-map`, `mc_atlas` and `mc_corpus` to
 `maneuver-calculus`. Install the review wheel with Python 3.12 or newer, then
 run `mc-map examples` and `mc-map open T1614.001`. See the
-[mapping quickstart](MAPPING.md) for an end-to-end project.
+[mapping quickstart](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/MAPPING.md) for an end-to-end project.
 
 - Explore and copy three reviewed projects. Their 583 procedures link to
   26 proposed maneuvers through 768 tags. All 784 citation edges and six
@@ -74,7 +154,7 @@ Existing users need no data migration. The catalog and raw publisher cache
 are separate inputs for new studies. The supplied decisions can be replayed
 and rendered offline. Source access, title matching and passage selection
 limit coverage. A proposed maneuver does not establish formal availability,
-execution or success. Existing [compiler limitations](KNOWN_LIMITATIONS.md)
+execution or success. Existing [compiler limitations](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/KNOWN_LIMITATIONS.md)
 remain open.
 
 ### Priorities for subsequent releases
@@ -119,7 +199,7 @@ The retained `verification/` logs are historical r3 evidence. The r5/r4/r3
 sections below preserve earlier release preparation and checks, including their
 then-current publication status. They do not describe the result of the current
 release workflow. The two semantic errata listed below and all
-[known limitations](KNOWN_LIMITATIONS.md) remain open.
+[known limitations](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/KNOWN_LIMITATIONS.md) remain open.
 
 ## Historical r5: Current ontology runtime only
 
@@ -212,6 +292,6 @@ Current `mc-ontology-core/0.3.1-public.2` snapshots remain supported. The remove
 `0.1.0-public.2`, `0.2.0-public.2`, and `0.3.0-public.2` identities require an
 archived r3 or r4 package. Use r2 for `-public.1` saved ontology identities and r1
 for original unsuffixed identities. This derivative explicitly rejects unsupported
-identities. See [source identity](SOURCE_IDENTITY.md) and
+identities. See [source identity](https://github.com/maneuver-calculus/semantic-compiler/blob/v0.1.3a4/SOURCE_IDENTITY.md) and
 [verification](verification/README.md). The archive is prepared for distribution;
 no public publication is performed by this update.

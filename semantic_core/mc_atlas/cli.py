@@ -1,18 +1,53 @@
 """Explore reviewed maps, edit maneuver assignments and publish local evidence atlases."""
 import argparse
 import json
+import os
 from pathlib import Path
 import webbrowser
+import sys
+
+from .errors import MappingError
 
 from . import MappingCorpus, MappingProject, examples, verify
 from .project import FORMATS
 from .tagging import CACHE
 
 
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        if self.prog.startswith(('mc-map report', 'mc-map production')) or getattr(self, 'structured', False):
+            _fail(MappingError('invalid-arguments', 'arguments', 2))
+        super().error(message)
+
+
+def _fail(error):
+    print(json.dumps(error.diagnostic(), sort_keys=True, separators=(',', ':')), file=sys.stderr)
+    raise SystemExit(error.exit_code)
+
+
+def _workflow(args):
+    if args.command == 'production':
+        from .production import run
+        result = run(args.stage, args.manifest, args.out, source_root=args.source_root)
+    else:
+        from .report_cli import dispatch as report
+        return report(args)
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False))
+
+
 def parser():
-    p = argparse.ArgumentParser(prog="mc-map", description=__doc__,
+    p = _Parser(prog="mc-map", description=__doc__,
                                 epilog="Start offline with mc-map examples, then mc-map open T1124.")
     sub = p.add_subparsers(dest="command", required=True)
+    from . import typed
+    typed.parser(sub)
+    from .report_cli import configure
+    configure(sub)
+    production = sub.add_parser('production', help='run a locked offline production stage')
+    production.add_argument('stage', choices=('prepare', 'replay', 'verify'))
+    production.add_argument('manifest', type=Path)
+    production.add_argument('out', type=Path)
+    production.add_argument('--source-root', type=Path)
     sub.add_parser("examples", help="list installed examples and counts")
     listing = sub.add_parser("list", help="list every exact Enterprise technique and mapping state")
     listing.add_argument("--json", action="store_true")
@@ -84,6 +119,9 @@ def parser():
 
 def dispatch(args):
     command = args.command
+    if command == "typed":
+        from . import typed
+        return typed.dispatch(args)
     select = dict(pair.split("=", 1) for pair in getattr(args, "select", []))
 
     def corpus(root):
@@ -166,7 +204,26 @@ def dispatch(args):
 
 def main(argv=None):
     p = parser()
+    argv = sys.argv[1:] if argv is None else argv
+    p.structured = bool(argv and argv[0] in ('report', 'production'))
     args = p.parse_args(argv)
+    if p.structured:
+        try:
+            result = _workflow(args)
+            sys.stdout.flush()
+            return result
+        except MappingError as exc:
+            _fail(exc)
+        except OSError:
+            # Prevent Python from retrying a failed buffered write at shutdown.
+            try:
+                with open(os.devnull, 'wb') as sink:
+                    os.dup2(sink.fileno(), sys.stdout.fileno())
+            except (OSError, ValueError, AttributeError):
+                pass
+            _fail(MappingError('check-output-access', 'output', 5))
+        except Exception:
+            _fail(MappingError('check-installed-resources', args.command))
     try:
         dispatch(args)
     except (ValueError, KeyError, TypeError, OSError, AttributeError, IndexError) as exc:

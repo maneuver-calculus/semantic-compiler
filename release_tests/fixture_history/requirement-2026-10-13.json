@@ -1,0 +1,29 @@
+{
+  "id": "REQ-SOURCE-GOVERNANCE-05",
+  "family_id": "B-SOURCE-GOVERNANCE",
+  "source_blocks": [
+    "SPEC:2.1.2"
+  ],
+  "sources": [
+    {
+      "path": "semantic_core/mc_ontology/sources/spec/mc-spec-0.4.20.html",
+      "clauses": [
+        "2.1.2"
+      ]
+    }
+  ],
+  "required_behavior": "The reference acceptance examples must conform to both the specification and ontology.",
+  "obligation_kind": "required",
+  "status": "partial",
+  "implementation": [
+    {
+      "path": "semantic_core/mc_ontology/conformance.py",
+      "symbol": "main"
+    }
+  ],
+  "tests": [],
+  "qualifications": "Frozen source fixtures retain documented contradictions and omissions: baseline active 44/45 and alpha 2/5 in reviewed 0.3. Source fixture changes require source adjudication; current probes and maintained tests do not erase these failures.",
+  "disposition": "Source-authoring conformance obligation. Frozen contradictory/incomplete examples require source adjudication; this remains an open conformance result, separate from executable runtime obligations.",
+  "verification_ready": false,
+  "acceptance_domain": "source-artifact-conformance"
+}

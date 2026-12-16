@@ -12,8 +12,8 @@ from tempfile import TemporaryDirectory
 import venv
 
 COMMON = {"installed_assets", "mapping_examples", "native_demo", "research_init",
-          "research_restore", "enterprise"}
-SPECIFIC = {"standard": {"dependency_boundary"}, "ontology": {"ontology_authored", "ontology_replay"}}
+          "research_restore", "enterprise", "typed_mapping"}
+SPECIFIC = {"standard": {"dependency_boundary"}, "ontology": {"ontology_authored", "ontology_replay", "typed_pilot"}}
 
 
 def validate(report, profile, version):
@@ -41,7 +41,7 @@ def main():
             a.profile == "standard" and (a.lock or a.wheelhouse)):
         p.error("provide both --lock and --wheelhouse only for ontology")
     if (a.wheel.is_symlink() or not a.wheel.is_file()
-            or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+a[0-9]+", a.version)
+            or not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}a(?:0|[1-9][0-9]*)", a.version)
             or a.wheel.name != f"maneuver_calculus-{a.version}-py3-none-any.whl"):
         p.error("unexpected wheel")
     with TemporaryDirectory() as tmp:
@@ -66,13 +66,17 @@ def main():
         run(*pip, "check")
         if a.profile == "ontology":
             run("-m", "mc_ontology")
-        run(script, "--profile", a.profile, "--out", root / "result")
+        run(script, "--profile", a.profile, "--version", a.version, "--out", root / "result")
         report = json.loads((root / "result/report.json").read_text(encoding="utf-8"))
         validate(report, a.profile, a.version)
         if a.mapping:
             mapping = a.mapping.resolve(strict=True)
             run('-m', 'unittest', 'discover', '-s', mapping/'tests', '-v')
             run(mapping/'check_tag_replay.py')
+            run('-m', 'mc_atlas.cli', 'report', 'instructions')
+            run('-m', 'mc_atlas.cli', 'report', 'schema')
+            if a.profile == 'ontology':
+                run(mapping.parent/'check_r4_scopes.py', '-v')
             cli = python.with_name('mc-map.exe' if sys.platform == 'win32' else 'mc-map')
             subprocess.run([cli, 'examples'], cwd=root, check=True, timeout=120,
                            env=dict(os.environ, PYTHONUTF8='1'))

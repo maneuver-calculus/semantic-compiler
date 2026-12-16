@@ -1,4 +1,5 @@
 """Reconcile the census, authored interpretations, edition receipts and selected warrants."""
+from .catalog_scope import identity as catalog_identity
 from collections import defaultdict
 from .checks import evidence_counts
 import gzip
@@ -156,5 +157,5 @@ def assemble(work,sources,techniques,store=None):
                           "T1614.001":"System Language Discovery"}[t],cores=list(cores.values()),
                          procedures=procedures,counts=counts))
     return {"schema":"mc-procedure-atlas/1","date":max((r["fetched_at"] for r in fetches.values()),default=intake[0]["technique_revision"])[:10],
-            "catalog":{"release":catalog.RELEASE,"commit":catalog.COMMIT,"sha256":catalog.BUNDLE_SHA256,
-            "url":catalog.BUNDLE_URL,"collection":catalog.COLLECTION},"techniques":groups,"fetches":fetches}
+            "catalog":{"release":catalog_identity().RELEASE,"commit":catalog_identity().COMMIT,"sha256":catalog_identity().BUNDLE_SHA256,
+            "url":catalog_identity().BUNDLE_URL,"collection":catalog_identity().COLLECTION},"techniques":groups,"fetches":fetches}

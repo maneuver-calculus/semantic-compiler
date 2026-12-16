@@ -1,10 +1,10 @@
-# Runtime environments · Release 2
+# Runtime environments · Release 4
 
 Use a dedicated Python 3.12+ environment. The public wheel has no runtime
 requirements or installation extras. Install the wheel from a local file.
 
 ```sh
-python -m pip install --no-index ./dist/maneuver_calculus-0.1.0a3-py3-none-any.whl
+python -m pip install --no-index ./dist/maneuver_calculus-0.1.3a4-py3-none-any.whl
 python -m pip check
 python -m mc_mvp demo --output native-example
 mc-map verify-corpus

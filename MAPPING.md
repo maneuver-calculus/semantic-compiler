@@ -1,11 +1,29 @@
-# Maneuver mapping in 0.1.0a3
+# Maneuver mapping in 0.1.3a4
 
 Use the connected maps to see which procedures share a maneuver, then follow a
 membership to its implementation variant, rationale and evidence. Each tag
 expresses one reviewed interpretation. A connecting line joins copies of the
 same procedure. It makes no claim about execution order or success.
 
-## Enterprise Navigator · 0.1.0a3
+## Release 4 · reviewed maneuver records
+
+The installed package includes the Enterprise source atlas and a separately
+reviewed set of 364 maneuver records under the bundled 0.5.0-alpha.2-public.2+fixtures.1
+model. Read conditions, inspect evidence, export decisions and reproduce the
+selection offline. The ontology environment adds native compilation.
+
+```sh
+mc-map typed summary
+mc-map typed show create-paused-process
+mc-map typed explain create-paused-process suspend-process
+mc-map typed verify
+```
+
+A contribution can coexist with a contradictory requirement. All occurrence
+and availability claims remain open. See TYPED_MAPPING.md in the source
+distribution for authoring, verification, receipt checks and rollback.
+
+## Enterprise Navigator · 0.1.3a4
 
 The default offline corpus is Enterprise ATT&CK 20.1 mapping release
 `725baefaebc5`. It covers all 619 entries with direct procedures. Another
@@ -34,7 +52,7 @@ Use Python 3.12 or newer in a fresh environment. From the directory containing
 the review wheel, run the following once.
 
 ```sh
-python -m pip install ./maneuver_calculus-0.1.0a3-py3-none-any.whl
+python -m pip install ./maneuver_calculus-0.1.3a4-py3-none-any.whl
 python -m pip check
 mc-map examples
 mc-map open T1614.001

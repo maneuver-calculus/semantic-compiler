@@ -77,3 +77,25 @@ ex:view1 a mcproj:StateView ;
   mcproj:state_view.context ex:ctx ;
   mcproj:state_view.coordinate ex:effectivePermission ;
   mcproj:state_view.entity ex:alice, ex:file42 .
+
+# Additive current-profile proposal, 2026-10-13. Not ratified source content.
+# Every added assertion is catalogued in PREMISE_LEDGER.json.
+@prefix ex: <urn:mc:test:> .
+@prefix mcm: <https://maneuvercalculus.org/ontology/maneuver/> .
+@prefix mcr: <https://maneuvercalculus.org/ontology/runtime/> .
+@prefix mcproj: <https://maneuvercalculus.org/ontology/projection/> .
+
+# A-G01/G02: the original names no record or implementation variant.
+# These two new referents are proposed schematic witnesses, not recovered facts.
+ex:candidateRecord a mcm:Record .
+ex:candidateVariant a mcm:ImplementationVariant .
+ex:occurrence mcr:occurrence.instantiates ex:candidateRecord ;
+  mcr:occurrence.uses_variant ex:candidateVariant .
+
+# A-G03--G07: a proposed read-only policy for the already declared selection.
+# These strings declare a policy; this fixture does not implement a renderer.
+ex:view1 mcproj:named.name "Permission facts for the declared selection (candidate)" ;
+  mcproj:named.rule "Read represented coordinate facts in the declared context for the selected coordinate when any binding names a selected entity; retain every binding and every distinct fact. Order by fact IRI and argument IRI for presentation only; do not infer chronology or a winner." ;
+  mcproj:named.collapses_states "declares-none: retain distinct facts, all argument bindings, and their values without aggregating them." ;
+  mcproj:named.declared_narrowing "Select only the declared context, coordinate, and entity matches; retain other arguments of selected facts. The context knowledge cutoff is carried, not used to infer missing observation or validity times. IRI presentation order is not chronology." ;
+  mcproj:state_view.resolution_policy "Identity-preserving display of already represented facts; conflicting or unordered facts remain distinct. No truth resolution, satisfaction, warrant assessment, or new state is computed by this declaration." .

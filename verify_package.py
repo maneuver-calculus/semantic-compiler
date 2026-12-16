@@ -251,7 +251,9 @@ def main():
     parser.add_argument('--out', type=Path, required=True, help='Fresh output directory outside the extracted package')
     parser.add_argument('--examples', action='store_true', help='also run all nine ordinary examples and their fresh-process replays')
     parser.add_argument('--tests', action='store_true', help='also run native, ontology-world and Research SWSS suites, with verbose output and no failfast')
-    parser.add_argument('--source-conformance', action='store_true', help='also record source-fixture diagnostics; known failures remain visible and return nonzero')
+    parser.add_argument('--source-conformance', action='store_true', help='record source-fixture diagnostics and fail on unmet expectations')
+    parser.add_argument('--parallel-world', action='store_true',
+                        help='run selected ontology-world modules with four workers and verify discovery parity')
     parser.add_argument('--full', action='store_true', help='select --examples --tests --source-conformance under one total budget')
     parser.add_argument('--timeout-seconds', type=float, help='Per-check limit; default 60 for smoke, 300 with any extended option')
     parser.add_argument('--total-timeout-seconds', type=float, help='One total budget for all selected checks and cleanup; default 120 for smoke, 600 with any extended option')
@@ -350,7 +352,10 @@ def main():
                 runner.run('ordinary-examples', 'script', ROOT / 'docs/ontology/2026-10-12/run_examples.py', ['--output', out / 'examples'])
             if selected['native-tests']:
                 runner.run('native-tests', 'module', 'unittest', ['discover', '-s', ROOT / 'semantic_core/tests', '-v'])
-                runner.run('ontology-world-tests', 'module', 'unittest', ['discover', '-s', ROOT / 'semantic_core/mc_world/tests', '-p', 'test_ontology*.py', '-v'])
+                if args.parallel_world:
+                    runner.run('ontology-world-tests', 'script', ROOT / 'scripts/r4_world_suite.py', [])
+                else:
+                    runner.run('ontology-world-tests', 'module', 'unittest', ['discover', '-s', ROOT / 'semantic_core/mc_world/tests', '-p', 'test_ontology*.py', '-v'])
                 if not manifest['components'].get('research_swss'):
                     runner.skip('research-swss-tests', 'This package does not include Research SWSS', 'component_not_included', requested=False)
                 elif not shutil.which('git'):

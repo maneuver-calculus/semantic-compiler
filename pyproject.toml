@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maneuver-calculus"
-version = "0.1.0a3"
+version = "0.1.3a4"
 description = "Maneuver Calculus research alpha: semantic compilation, maintained worlds, research custody and maneuver mapping"
 readme = "PYPI_README.md"
 requires-python = ">=3.12"

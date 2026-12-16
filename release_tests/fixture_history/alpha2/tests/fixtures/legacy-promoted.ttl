@@ -1,0 +1,45 @@
+@prefix ex: <urn:mc:test:legacy:> .
+@prefix mcs: <https://maneuvercalculus.org/ontology/state/> .
+@prefix mcworld: <https://maneuvercalculus.org/ontology/world/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:pattern a mcs:ConditionPattern,
+        mcs:CoordinatePattern ;
+    mcs:pattern.binding <urn:mc:legacy-unary-pattern-binding:0a5014fd0b4d592f2161d823> ;
+    mcs:pattern.coordinate ex:running ;
+    mcs:pattern.operator ex:eq ;
+    mcs:pattern.required_value ex:true ;
+    mcs:pattern.role ex:role ;
+    mcs:pattern.variable ex:running .
+
+ex:state a mcs:ConditionState,
+        mcs:CoordinateFact ;
+    mcs:condition.entity ex:proc ;
+    mcs:condition.value ex:true ;
+    mcs:condition.variable ex:running ;
+    mcs:fact.binding <urn:mc:legacy-unary-binding:dcdb4028a7118f7470a7b412> ;
+    mcs:fact.coordinate ex:running ;
+    mcs:fact.value ex:true .
+
+<urn:mc:legacy-unary-binding:dcdb4028a7118f7470a7b412> a mcs:coordinate.ArgumentBinding ;
+    mcs:binding.argument <urn:mc:legacy-unary-argument:8a2325ea8bd7f5eaa983e7aa> ;
+    mcs:binding.entity ex:proc .
+
+<urn:mc:legacy-unary-pattern-binding:0a5014fd0b4d592f2161d823> a mcs:coordinate.ArgumentBinding ;
+    mcs:binding.argument <urn:mc:legacy-unary-argument:8a2325ea8bd7f5eaa983e7aa> ;
+    mcs:binding.role ex:role .
+
+ex:eq a mcs:Operator .
+
+ex:proc a mcworld:Entity .
+
+ex:role a mcs:Role .
+
+<urn:mc:legacy-unary-argument:8a2325ea8bd7f5eaa983e7aa> a mcs:coordinate.Argument ;
+    rdfs:label "subject" .
+
+ex:true a mcs:Value .
+
+ex:running a mcs:Variable ;
+    mcs:coordinate.argument <urn:mc:legacy-unary-argument:8a2325ea8bd7f5eaa983e7aa> .
+

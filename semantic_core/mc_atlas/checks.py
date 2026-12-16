@@ -1,4 +1,5 @@
 """Read-only checks for the exchange JSON. Optional external pin verifies catalog identity."""
+from .catalog_scope import identity as catalog_identity
 from collections import Counter
 from hashlib import sha256
 import json
@@ -73,10 +74,10 @@ def check(data,expected_rows=None):
     need(data.get("schema") in ("mc-tag-atlas/1", "mc-procedure-atlas/1"), "unsupported atlas schema")
     scope = [g["id"] for g in data["techniques"]]
     need(scope and len(scope) == len(set(scope)), "empty or duplicate technique")
-    need(data["catalog"]["sha256"] == catalog.BUNDLE_SHA256 and
-         data["catalog"]["commit"] == catalog.COMMIT and
-         data["catalog"]["collection"] == catalog.COLLECTION and
-         data["catalog"]["release"] == catalog.RELEASE, "catalog pin mismatch")
+    need(data["catalog"]["sha256"] == catalog_identity().BUNDLE_SHA256 and
+         data["catalog"]["commit"] == catalog_identity().COMMIT and
+         data["catalog"]["collection"] == catalog_identity().COLLECTION and
+         data["catalog"]["release"] == catalog_identity().RELEASE, "catalog pin mismatch")
     seen=set(); referenced_fetches=set()
     citations = set()
     witnesses = set()

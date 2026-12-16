@@ -1,0 +1,16 @@
+{
+ "files": {
+  "authoring.json": "6239e31c0aef2ac30371c5915dbbc92f65e85de6b87d2437b1d801250437a0a1",
+  "catalog.json": "504e76e031210c2265c0cd95e231d19df0dd37f73421497784e801fe36f467ca",
+  "origins.json": "1e8562d0d057fac7e6ad011fe0b2c2b20b93cebcba4f24da62e964e5c9ffbe78",
+  "overlay.json": "e94bc7952162da3545de451027a5e90db7d5acdbde816df474ce10dfee95763d",
+  "pair-boundaries.json": "b91424d93b4057af1d6ceea16efd9b6b4fc4f247dd432d05de1af7a8c0dccebe",
+  "placements.jsonl": "b0cfcf0f327a215e840e67ba8a8d65d50017b05bb70904f4c92f38b24e92b972",
+  "profile.json": "8fa6caca271be2e4317a07f25f96cb574941c4c63d7590a0b9d1919eda024b30",
+  "readings.json": "7d9f945d161d850b497d51db3c600758a2383fcfa1a67de3f7219d4f6dda3b61",
+  "registry.json": "3488ba3076bcb8831f27050146a7a26aadd3bdb5173fc7b2060fa8e3e78e6da0",
+  "selection.json": "26aebb0b7f4988a0e0757b48841e80e5a80617230269ac60cabac2870806941f",
+  "summary.json": "f65d4ab845cd645215be4dfc237b2099b29db33d33bc9bf0340ddc12bc312495"
+ },
+ "schema": "mc-enterprise-typed/4"
+}

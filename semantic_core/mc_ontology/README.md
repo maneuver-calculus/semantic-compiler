@@ -5,7 +5,7 @@
 The current execution identity is `mc-ontology-core/0.3.1-public.2`, targeting
 **MC-SPEC 0.4.20 + final mc-core 0.4.20.2 + mc-ontology 0.5.0-alpha.2**.
 The 140 source assets are pinned to this public derivative; their parent source identity is retained separately. The source manifest digest is
-`f1a2c0b130fa473a75f5cbc40d54894dbf3de6f5cb498c54cc0913a8d91565ec`.
+`d967b1ae37e738937cfb9abfcaf0ef8e00af76e8961b9d89dcf626e4a1c4b612`.
 Current behavior, verification evidence and remaining source decisions are in the
 [current review handoff](../../docs/ontology/2026-10-13-source-review/README.md) and
 [individual requirement map](../../docs/ontology/2026-10-13-source-review/REQUIREMENT_MAP.md).
